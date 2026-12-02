@@ -325,6 +325,10 @@ html{font-size:100%}
 .namebox input{width:100%;max-width:none;box-sizing:border-box;font:inherit;font-size:1.25rem;min-height:3.25rem;padding:.4rem .8rem;border:3px solid var(--line);border-radius:.8rem;background:#fff;color:var(--fg)}
 .namebox input:focus-visible{outline:4px solid var(--focus);outline-offset:3px;border-color:var(--accent)}
 .namebox .note.err{color:#b00020;font-weight:700}
+.note.err{color:#b00020;font-weight:700}
+.ranklist{list-style:none;padding:0;margin:1rem 0;display:grid;gap:.6rem}
+.ranklist li{border:3px solid var(--line);border-radius:.8rem;padding:.7rem 1rem;background:var(--surface)}
+.ranklist li.me{border-color:var(--accent);font-weight:800}
 .zpreview{border:3px dashed var(--line);border-radius:1rem;padding:1rem 1.2rem;margin:1rem 0;background:var(--surface);overflow-wrap:anywhere}
 .btn[aria-pressed="true"]::after{content:" (dipilih)";font-weight:400}
 </style>
@@ -344,6 +348,21 @@ html{font-size:100%}
 <main class="wrap" id="main">
 
 <!-- MENU UTAMA -->
+<!-- MASUK (LOGIN) -->
+<section class="view" id="v-login" hidden>
+  <h1 tabindex="-1">Masuk ke Tech Adventure</h1>
+  <p class="lead">Masukkan nama pengguna dan kata sandi dari instruktur Anda. Kemajuan permainan Anda tersimpan otomatis dan bisa dilanjutkan kapan saja.</p>
+  <div class="namebox">
+    <label for="loginUser">Nama pengguna</label>
+    <input type="text" id="loginUser" maxlength="40" autocomplete="username" autocapitalize="none" spellcheck="false">
+    <label for="loginPass" style="margin-top:1rem">Kata sandi</label>
+    <input type="password" id="loginPass" maxlength="60" autocomplete="current-password" aria-describedby="loginMsg">
+  </div>
+  <label><input type="checkbox" id="loginShow"><span class="rowlab">Tampilkan kata sandi (agar bisa diperiksa dengan pembaca layar)</span></label>
+  <div class="stack"><button class="btn primary" id="btnLogin" type="button">Masuk</button></div>
+  <p class="note" id="loginMsg" role="status"></p>
+</section>
+
 <section class="view" id="v-menu" hidden>
   <h1 tabindex="-1">Tech Adventure</h1>
   <p class="lead">Petualangan menjelajahi dunia teknologi, mulai dari keterampilan mengetik hingga pengetahuan komputer.</p>
@@ -355,23 +374,41 @@ html{font-size:100%}
   <p>Di era teknologi yang terus berkembang, kemampuan menggunakan komputer menjadi salah satu keterampilan penting untuk belajar, bekerja, berkomunikasi, dan berkarya. Teman-teman tunanetra juga memiliki kesempatan yang sama untuk menguasai teknologi dan meraih berbagai cita-cita.</p>
   <p>Jangan takut salah, jangan takut mencoba, dan teruslah berlatih. Setiap latihan akan membantu kalian menjadi lebih terampil dan percaya diri.</p>
   <p>Yuk, mulai petualanganmu! ilmu komputermu luaskan duniamu!</p>
-  <div class="namebox">
+  <div class="namebox" id="nameBox">
     <label for="playerName" id="nameLabel">Tulis nama Anda</label>
     <input type="text" id="playerName" maxlength="30" autocomplete="off" autocapitalize="words" spellcheck="false" aria-describedby="nameHint nameMsg">
     <p class="note" id="nameHint">Nama wajib diisi sebelum memilih game. Nama akan muncul di laporan dan di file simpanan.</p>
     <p class="note" id="nameMsg" role="status"></p>
   </div>
+  <p class="note" id="userInfo" role="status" hidden></p>
   <ul class="stack" aria-label="Menu utama">
+    <li hidden><button class="btn primary" id="btnResume" type="button"><span class="ico" aria-hidden="true">▶️</span><span id="resumeText">Lanjutkan permainan</span></button></li>
     <li><button class="btn g1" data-go="typing"><span class="ico" aria-hidden="true">⌨️</span><span>Game 1: Belajar Mengetik</span></button></li>
     <li><button class="btn g3" data-go="navigasi"><span class="ico" aria-hidden="true">🧭</span><span>Game 2: Berlatih Cara Navigasi</span></button></li>
     <li><button class="btn g2" data-go="kuis"><span class="ico" aria-hidden="true">🧠</span><span>Game 3: Pengetahuan Komputer</span></button></li>
     <li><button class="btn" id="btnSave" type="button"><span class="ico" aria-hidden="true">💾</span><span>Simpan permainan ke file</span></button></li>
     <li><button class="btn" id="btnLoad" type="button"><span class="ico" aria-hidden="true">📂</span><span>Muat permainan dari file</span></button><input type="file" id="fileLoad" accept=".json,application/json" hidden></li>
+    <li hidden><button class="btn" data-go="rank" id="btnRank"><span class="ico" aria-hidden="true">🏆</span><span>Ranking pemain</span></button></li>
     <li><button class="btn" data-go="zoom"><span class="ico" aria-hidden="true">🔎</span><span>Ukuran tulisan (untuk low vision)</span></button></li>
     <li><button class="btn" data-go="settings"><span class="ico" aria-hidden="true">🔊</span><span>Pengaturan suara dan waktu</span></button></li>
+    <li hidden><button class="btn quiet" id="btnLogout" type="button"><span class="ico" aria-hidden="true">🚪</span><span>Keluar dari akun</span></button></li>
     <li><button class="btn" data-go="help"><span class="ico" aria-hidden="true">💡</span><span>Petunjuk penggunaan</span></button></li>
   </ul>
   <p class="note" id="saveMsg" role="status"></p>
+</section>
+
+<!-- RANKING -->
+<section class="view" id="v-rank" hidden>
+  <h1 tabindex="-1">Ranking</h1>
+  <p class="lead">Lihat peringkat semua pemain pada satu level. Hanya hasil yang lulus yang masuk peringkat. Urutan berdasarkan nilai tertinggi, lalu waktu tercepat.</p>
+  <label for="rankGame">Game</label>
+  <select id="rankGame"></select>
+  <label for="rankLevel">Level</label>
+  <select id="rankLevel"></select>
+  <div class="stack"><button class="btn primary" id="btnRankGo" type="button">Tampilkan ranking</button></div>
+  <p class="note" id="rankSum" role="status"></p>
+  <ul id="rankOut" class="ranklist" aria-label="Daftar peringkat"></ul>
+  <div class="stack"><button class="btn quiet" data-go="menu">Kembali ke menu utama</button></div>
 </section>
 
 <!-- PILIH LEVEL MENGETIK -->
@@ -1473,7 +1510,7 @@ function clockLeft(){ return clock.paused?clock.remaining:(clock.id?Math.max(0,c
 var cur='menu', curGame=null, curLevel=1, G=null;
 function show(id,focusSel){
   cur=id;
-  if(id==='menu'){$('#saveMsg').textContent='';}
+  if(id==='menu'){$('#saveMsg').textContent='';applyAccountUI();}
   if(id==='report')$('#saveMsgReport').textContent='';
   // Backsound 1 menyala sejak layar pilihan Game 1 (Pemula/Mahir), lalu pilih level dan aturan level; semua layar lain menghentikannya.
   // (Backsound 2 dan 3 dimulai oleh startCountdown setelah lonceng, bukan di sini.)
@@ -1489,7 +1526,7 @@ function show(id,focusSel){
 function goBack(){
   if(cur==='levels') return show((curGame==='kuis'||curGame==='navigasi')?'menu':'typing');
   if(cur==='intro'||cur==='report') return buildLevels(curGame);
-  if(cur==='typing'||cur==='settings'||cur==='help'||cur==='zoom') return goMenu();
+  if(cur==='typing'||cur==='settings'||cur==='help'||cur==='zoom'||cur==='rank') return goMenu();
 }
 function goMenu(){
   show('menu');
@@ -1873,7 +1910,7 @@ function finishTyping(){
             correctLetters:correctLetters,repeats:G.repeats,hints:G.hints,backs:G.backs,wrongItems:r.filter(function(x){return !x.ok;}),score:null};
   if(passed&&G.level<10&&P[G.game]<G.level+1){P[G.game]=G.level+1;saveAll();}
   if(passed&&G.level===10&&P[G.game]<10){P[G.game]=10;saveAll();}
-  var savedNote=passed?' Tekan tombol Simpan permainan ke file di layar ini agar kemajuan tersimpan.':'';
+  var savedNote=passed?saveHint():''; syncResult(info);
   if(passed&&G.level===10)sfx.kembangapi();else if(passed)sfx.naik();else sfx.gagal();
   var summary='Laporan level '+G.level+'. '+(passed?'Lulus. ':'Belum lulus. ')+(stopped?'Permainan dihentikan karena batas kesalahan terlampaui setelah '+answered+' soal. ':'')+'Benar '+ok+' dari '+n+' soal, '+String(pct).replace('.',',')+' persen. '+
     (passed?(G.level<10?'Level '+(G.level+1)+' terbuka.':'Semua level selesai.'):'Syarat naik level adalah '+typingPass(G.level)+' persen, yaitu minimal '+typingNeed(n,G.level)+' soal benar.')+savedNote;
@@ -1991,7 +2028,7 @@ function finishQuiz(timedOut){
   var info={game:'kuis',level:G.level,passed:passed,total:G.total,ok:ok,wrong:wrong,unanswered:unanswered,timeMs:timeMs,score:G.score,timedOut:!!timedOut,stopped:(!timedOut&&unanswered>0),
             wrongItems:r.filter(function(x){return !x.ok;}),unansweredItems:G.items.slice(r.length)};
   if(passed&&G.level<10&&P.kuis<G.level+1){P.kuis=G.level+1;saveAll();}
-  var savedNote=passed?' Tekan tombol Simpan permainan ke file di layar ini agar kemajuan tersimpan.':'';
+  var savedNote=passed?saveHint():''; syncResult(info);
   if(passed&&G.level===10)sfx.kembangapi();else if(passed)sfx.naik();else sfx.gagal();
   var summary='Laporan level '+G.level+'. '+(passed?'Lulus. ':'Belum lulus. ')+'Nilai '+G.score+'. Benar '+ok+', salah '+wrong+(unanswered?', tidak terjawab '+unanswered:'')+'. '+
     (!timedOut&&unanswered>0?'Permainan dihentikan karena batas kesalahan terlampaui. ':'')+
@@ -2124,13 +2161,119 @@ document.addEventListener('visibilitychange',function(){ if(document.hidden&&G&&
 $('#stage').addEventListener('blur',function(){ if(cur==='play'&&G&&!G.over){setTimeout(function(){if(cur==='play'&&G&&document.activeElement===document.body){try{$('#stage').focus();}catch(e){}}},50);} });
 document.addEventListener('click',function(){ if(cur==='play'&&G&&!G.over){try{$('#stage').focus();}catch(e){}} });
 
+/* ================== AKUN, RIWAYAT, DAN RANKING (Google Sheets lewat Apps Script) ==================
+   API_URL = alamat Web App Apps Script (berakhiran /exec). Jika dikosongkan, game berjalan tanpa login seperti sebelumnya
+   (nama diisi di menu, simpan lewat file). Kata sandi hanya disimpan di memori halaman, jadi muat ulang halaman = masuk lagi. */
+var API_URL='';
+var AUTH=null, lastGame=null, outbox=[], flushing=false;
+function hasApi(){return !!API_URL;}
+function saveHint(){return hasApi()?' Kemajuan Anda disimpan otomatis ke server.':' Tekan tombol Simpan permainan ke file di layar ini agar kemajuan tersimpan.';}
+function api(body){
+  var ctl=window.AbortController?new AbortController():null, tm=ctl?setTimeout(function(){ctl.abort();},20000):0;
+  var b=Object.assign({},body,AUTH?{username:AUTH.u,password:AUTH.p}:{});
+  return fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(b),signal:ctl?ctl.signal:undefined})
+    .then(function(r){clearTimeout(tm);return r.json();});
+}
+function lvOf(x){x=parseInt(x,10);return (x>=1&&x<=10)?x:1;}
+function setNote(sel,msg,err,speak){var n=$(sel); if(n){n.textContent=msg;n.className='note'+(err?' err':'');} if(speak!==false)say(msg);}
+function applyAccountUI(){
+  var on=hasApi(), li=function(sel,hide){var e=$(sel); if(e&&e.parentNode)e.parentNode.hidden=hide;};
+  $('#nameBox').hidden=on;
+  li('#btnSave',on); li('#btnLoad',on); $('#btnSaveReport').hidden=on;
+  li('#btnRank',!on); li('#btnLogout',!on);
+  li('#btnResume',!(on&&AUTH&&lastGame&&CFG[lastGame]));
+  var ui=$('#userInfo'); ui.hidden=!(on&&AUTH);
+  if(on&&AUTH){ui.textContent='Masuk sebagai '+PLAYER+'. '+saveSummary(P)+'.';}
+  if(on&&AUTH&&lastGame&&CFG[lastGame])$('#resumeText').textContent='Lanjutkan: '+CFG[lastGame].name+', level '+P[lastGame];
+}
+function doLogin(){
+  var u=$('#loginUser').value.trim(), p=$('#loginPass').value, btn=$('#btnLogin');
+  if(!u||!p){setNote('#loginMsg','Isi nama pengguna dan kata sandi dulu.',true);return;}
+  btn.disabled=true; setNote('#loginMsg','Sedang masuk, mohon tunggu.');
+  AUTH={u:u,p:p};
+  api({aksi:'login'}).then(function(r){
+    btn.disabled=false;
+    if(!r||!r.ok){AUTH=null; setNote('#loginMsg',(r&&r.pesan)||'Nama pengguna atau kata sandi salah.',true); $('#loginPass').focus(); return;}
+    var g=r.progres||{};
+    P=freshProgress(); P.pemula=lvOf(g.pemula); P.mahir=lvOf(g.mahir); P.navigasi=lvOf(g.navigasi); P.kuis=lvOf(g.kuis);
+    lastGame=CFG[g.terakhir]?g.terakhir:null;
+    PLAYER=cleanName(r.nama||u); $('#loginPass').value=''; setNote('#loginMsg','',false,false);
+    show('menu',lastGame?'#btnResume':'[data-go="typing"]');
+    setTimeout(function(){say('Halo, '+PLAYER+'. '+(lastGame?'Selamat datang kembali. ':'')+saveSummary(P)+'.'+(lastGame?' Tombol Lanjutkan permainan membawa Anda ke level terakhir.':''));},400);
+  }).catch(function(){
+    btn.disabled=false; AUTH=null;
+    setNote('#loginMsg','Tidak dapat terhubung ke server. Periksa sambungan internet Anda lalu coba lagi.',true);
+  });
+}
+function doLogout(){
+  AUTH=null; P=freshProgress(); PLAYER=''; lastGame=null; outbox=[];
+  $('#loginUser').value=''; $('#loginPass').value=''; setNote('#loginMsg','',false,false);
+  show('login','#loginUser'); setTimeout(function(){say('Anda sudah keluar dari akun.');},400);
+}
+function syncResult(info){
+  if(!hasApi()||!AUTH)return;
+  lastGame=info.game;
+  outbox.push({aksi:'simpan',game:info.game,level:info.level,passed:!!info.passed,skor:info.game==='kuis'?info.score:info.pct,
+    benar:info.ok,total:info.total,persen:info.pct!=null?info.pct:Math.round(info.ok/info.total*1000)/10,waktuMs:info.timeMs,
+    id:Date.now()+'-'+Math.random().toString(36).slice(2,8)});
+  flushOutbox();
+}
+function flushOutbox(){
+  if(flushing||!outbox.length||!AUTH)return; flushing=true;
+  api(outbox[0]).then(function(r){
+    flushing=false;
+    if(r&&r.ok){outbox.shift(); if(!outbox.length)setNote('#saveMsgReport','Hasil dan kemajuan Anda sudah tersimpan di server.',false); else flushOutbox();}
+    else{setNote('#saveMsgReport',(r&&r.pesan)||'Hasil belum dapat disimpan ke server.',true);}
+  }).catch(function(){
+    flushing=false; setNote('#saveMsgReport','Hasil belum terkirim ke server karena tidak ada sambungan. Akan dicoba lagi setelah permainan berikutnya.',true);
+  });
+}
+function openRank(){
+  var g=lastGame||'pemula'; $('#rankGame').value=g; $('#rankLevel').value=String(Math.max(1,P[g]-1));
+  $('#rankOut').innerHTML=''; setNote('#rankSum','',false,false);
+  show('rank','#rankGame');
+}
+function num(x){return String(Math.round(Number(x)*10)/10).replace('.',',');}
+function loadRank(){
+  var g=$('#rankGame').value, l=Number($('#rankLevel').value), out=$('#rankOut'), ttl=CFG[g].name+', level '+l;
+  out.innerHTML=''; setNote('#rankSum','Memuat ranking '+ttl+', mohon tunggu.');
+  flushOutbox();
+  api({aksi:'ranking',game:g,level:l}).then(function(r){
+    if(!r||!r.ok){setNote('#rankSum',(r&&r.pesan)||'Ranking tidak dapat dimuat.',true);return;}
+    var msg;
+    if(!r.jumlah)msg='Ranking '+ttl+': belum ada pemain yang lulus.';
+    else msg='Ranking '+ttl+': '+r.jumlah+' pemain. '+(r.saya?'Anda di peringkat '+r.saya.peringkat+' dari '+r.jumlah+' pemain.':'Anda belum punya peringkat di level ini karena belum lulus.');
+    r.daftar.forEach(function(x){
+      var li=document.createElement('li'); if(x.saya)li.className='me';
+      li.textContent='Peringkat '+x.peringkat+': '+x.nama+(x.saya?' (Anda)':'')+', '+(g==='kuis'?'nilai '+num(x.skor):'akurasi '+num(x.skor)+' persen')+', waktu '+fmtDur(x.waktuMs)+'.';
+      out.appendChild(li);
+    });
+    setNote('#rankSum',msg,false);
+  }).catch(function(){setNote('#rankSum','Tidak dapat terhubung ke server. Coba lagi nanti.',true);});
+}
+function startApp(){
+  applyAccountUI();
+  if(hasApi())show('login','#loginUser'); else goMenu();
+}
+function bindAccount(){
+  var gs=$('#rankGame'), ls=$('#rankLevel');
+  ['pemula','mahir','navigasi','kuis'].forEach(function(k){var o=document.createElement('option');o.value=k;o.textContent=CFG[k].name;gs.appendChild(o);});
+  for(var i=1;i<=10;i++){var o=document.createElement('option');o.value=String(i);o.textContent='Level '+i;ls.appendChild(o);}
+  $('#btnLogin').addEventListener('click',doLogin);
+  ['#loginUser','#loginPass'].forEach(function(sel){$(sel).addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();doLogin();}});});
+  $('#loginShow').addEventListener('change',function(){$('#loginPass').type=this.checked?'text':'password';});
+  $('#btnLogout').addEventListener('click',doLogout);
+  $('#btnResume').addEventListener('click',function(){if(lastGame&&CFG[lastGame])openIntro(lastGame,P[lastGame]);});
+  $('#btnRankGo').addEventListener('click',loadRank);
+}
+
 /* ================== PENGIKATAN TOMBOL ================== */
 function bindUI(){
   $$('[data-go]').forEach(function(b){b.addEventListener('click',function(){
     var t=b.getAttribute('data-go');
     if((t==='typing'||t==='kuis'||t==='navigasi')&&!PLAYER){askName();return;}   // nama wajib diisi dulu
     if(t==='menu')goMenu(); else if(t==='typing')show('typing'); else if(t==='kuis')buildLevels('kuis'); else if(t==='navigasi')buildLevels('navigasi');
-    else if(t==='settings')show('settings'); else if(t==='help')show('help'); else if(t==='zoom')show('zoom');
+    else if(t==='rank')openRank(); else if(t==='settings')show('settings'); else if(t==='help')show('help'); else if(t==='zoom')show('zoom');
   });});
   $$('[data-mode]').forEach(function(b){b.addEventListener('click',function(){buildLevels(b.getAttribute('data-mode'));});});
   $('#btnLevelsBack').addEventListener('click',goBack);
@@ -2150,7 +2293,7 @@ function bindUI(){
   function chk(id,key){var el=$('#'+id);el.checked=!!S[key];el.addEventListener('change',function(){S[key]=el.checked;saveAll();});}
   chk('setSound','sound'); chk('setSpoken','spoken');
   var un=$('#setUnlock'); un.checked=!!P.unlock; un.addEventListener('change',function(){P.unlock=un.checked;saveAll();});
-  bindName(); buildZoomList(); applyZoom();
+  bindName(); bindAccount(); buildZoomList(); applyZoom();
   $('#zMinus').addEventListener('click',function(){stepZoom(-1);});
   $('#zPlus').addEventListener('click',function(){stepZoom(1);});
   $('#zMore').addEventListener('click',function(){show('zoom');});
@@ -2159,7 +2302,7 @@ function bindUI(){
   });
 }
 
-loadAll(); bindUI(); goMenu();
+loadAll(); bindUI(); startApp();
 })();
 </script>
 
