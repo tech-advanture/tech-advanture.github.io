@@ -329,6 +329,19 @@ html{font-size:100%}
 .ranklist{list-style:none;padding:0;margin:1rem 0;display:grid;gap:.6rem}
 .ranklist li{border:3px solid var(--line);border-radius:.8rem;padding:.7rem 1rem;background:var(--surface)}
 .ranklist li.me{border-color:var(--accent);font-weight:800}
+input[type=password],input[type=search]{font:inherit;padding:.6rem .8rem;min-height:3rem;border:2px solid var(--line);border-radius:.7rem;background:var(--surface);color:var(--fg);width:100%;max-width:24rem}
+.fgrid{display:grid;gap:.8rem 1rem;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));margin:1rem 0}
+.fgrid label{margin:0 0 .3rem}
+.fgrid select,.fgrid input{width:100%;max-width:none}
+.tblwrap{overflow-x:auto;border:3px solid var(--line);border-radius:.8rem;margin:1rem 0}
+.tbl{border-collapse:collapse;width:100%;min-width:42rem}
+.tbl th,.tbl td{border-bottom:2px solid var(--line);padding:.55rem .7rem;text-align:left;vertical-align:top}
+.tbl th{background:var(--surface)}
+.pager{display:flex;flex-wrap:wrap;gap:.6rem;margin:.8rem 0}
+.pager .btn,.btnrow .btn,.tbl .btn{width:auto;min-width:9rem}
+.tbl .btn{min-height:2.5rem;padding:.3rem .8rem;font-size:1rem;box-shadow:none}
+.btnrow{display:flex;flex-wrap:wrap;gap:.6rem;margin:1rem 0}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .zpreview{border:3px dashed var(--line);border-radius:1rem;padding:1rem 1.2rem;margin:1rem 0;background:var(--surface);overflow-wrap:anywhere}
 .btn[aria-pressed="true"]::after{content:" (dipilih)";font-weight:400}
 </style>
@@ -359,8 +372,12 @@ html{font-size:100%}
     <input type="password" id="loginPass" maxlength="60" autocomplete="current-password" aria-describedby="loginMsg">
   </div>
   <label><input type="checkbox" id="loginShow"><span class="rowlab">Tampilkan kata sandi (agar bisa diperiksa dengan pembaca layar)</span></label>
-  <div class="stack"><button class="btn primary" id="btnLogin" type="button">Masuk</button></div>
+  <div class="stack">
+    <button class="btn primary" id="btnLogin" type="button">Masuk</button>
+    <button class="btn" id="btnToRegister" type="button">Belum punya akun? Daftar akun baru</button>
+  </div>
   <p class="note" id="loginMsg" role="status"></p>
+  <p class="note">Lupa kata sandi? Hubungi guru Anda untuk mereset kata sandi menjadi user123, lalu segera ganti di menu Profil.</p>
 </section>
 
 <section class="view" id="v-menu" hidden>
@@ -382,6 +399,8 @@ html{font-size:100%}
   </div>
   <p class="note" id="userInfo" role="status" hidden></p>
   <ul class="stack" aria-label="Menu utama">
+    <li hidden><button class="btn primary" id="btnRangkuman" data-go="rangkuman" type="button"><span class="ico" aria-hidden="true">📊</span><span>Rangkuman nilai siswa</span></button></li>
+    <li hidden><button class="btn" id="btnUsers" data-go="users" type="button"><span class="ico" aria-hidden="true">👥</span><span>Manajemen siswa</span></button></li>
     <li hidden><button class="btn primary" id="btnResume" type="button"><span class="ico" aria-hidden="true">▶️</span><span id="resumeText">Lanjutkan permainan</span></button></li>
     <li><button class="btn g1" data-go="typing"><span class="ico" aria-hidden="true">⌨️</span><span>Game 1: Belajar Mengetik</span></button></li>
     <li><button class="btn g3" data-go="navigasi"><span class="ico" aria-hidden="true">🧭</span><span>Game 2: Berlatih Cara Navigasi</span></button></li>
@@ -389,12 +408,124 @@ html{font-size:100%}
     <li><button class="btn" id="btnSave" type="button"><span class="ico" aria-hidden="true">💾</span><span>Simpan permainan ke file</span></button></li>
     <li><button class="btn" id="btnLoad" type="button"><span class="ico" aria-hidden="true">📂</span><span>Muat permainan dari file</span></button><input type="file" id="fileLoad" accept=".json,application/json" hidden></li>
     <li hidden><button class="btn" data-go="rank" id="btnRank"><span class="ico" aria-hidden="true">🏆</span><span>Ranking pemain</span></button></li>
+    <li hidden><button class="btn g2" id="btnBagikan" data-go="bagikan" type="button"><span class="ico" aria-hidden="true">📣</span><span>Bagikan skor dan ajak teman</span></button></li>
+    <li hidden><button class="btn" id="btnProfil" data-go="profil" type="button"><span class="ico" aria-hidden="true">👤</span><span>Profil saya</span></button></li>
     <li><button class="btn" data-go="zoom"><span class="ico" aria-hidden="true">🔎</span><span>Ukuran tulisan (untuk low vision)</span></button></li>
     <li><button class="btn" data-go="settings"><span class="ico" aria-hidden="true">🔊</span><span>Pengaturan suara dan waktu</span></button></li>
     <li hidden><button class="btn quiet" id="btnLogout" type="button"><span class="ico" aria-hidden="true">🚪</span><span>Keluar dari akun</span></button></li>
     <li><button class="btn" data-go="help"><span class="ico" aria-hidden="true">💡</span><span>Petunjuk penggunaan</span></button></li>
   </ul>
   <p class="note" id="saveMsg" role="status"></p>
+</section>
+
+<!-- DAFTAR AKUN -->
+<section class="view" id="v-register" hidden>
+  <h1 tabindex="-1">Daftar Akun Baru</h1>
+  <p class="lead">Isi data berikut untuk membuat akun siswa. Jenis kelamin dan jenjang pendidikan boleh dilengkapi nanti di menu Profil.</p>
+  <div class="namebox">
+    <label for="regNama">Nama lengkap</label>
+    <input type="text" id="regNama" maxlength="60" autocomplete="name">
+    <label for="regUser" style="margin-top:1rem">Nama pengguna (tanpa spasi, 3 sampai 30 karakter)</label>
+    <input type="text" id="regUser" maxlength="30" autocomplete="username" autocapitalize="none" spellcheck="false">
+    <label for="regPass" style="margin-top:1rem">Kata sandi (minimal 6 karakter)</label>
+    <input type="password" id="regPass" maxlength="60" autocomplete="new-password">
+    <label for="regPass2" style="margin-top:1rem">Ulangi kata sandi</label>
+    <input type="password" id="regPass2" maxlength="60" autocomplete="new-password">
+  </div>
+  <label><input type="checkbox" id="regShow"><span class="rowlab">Tampilkan kata sandi</span></label>
+  <div class="fgrid">
+    <div><label for="regJk">Jenis kelamin (boleh dikosongkan)</label><select id="regJk"></select></div>
+    <div><label for="regJenjang">Jenjang pendidikan (boleh dikosongkan)</label><select id="regJenjang"></select></div>
+  </div>
+  <div class="stack">
+    <button class="btn primary" id="btnRegister" type="button">Daftar dan masuk</button>
+    <button class="btn quiet" id="btnRegBack" type="button">Kembali ke halaman masuk</button>
+  </div>
+  <p class="note" id="regMsg" role="status"></p>
+</section>
+
+<!-- PROFIL -->
+<section class="view" id="v-profil" hidden>
+  <h1 tabindex="-1">Profil Saya</h1>
+  <p class="lead" id="pfWho"></p>
+  <h2>Data diri</h2>
+  <div class="namebox">
+    <label for="pfNama">Nama lengkap</label>
+    <input type="text" id="pfNama" maxlength="60" autocomplete="name">
+  </div>
+  <div class="fgrid">
+    <div><label for="pfJk">Jenis kelamin</label><select id="pfJk"></select></div>
+    <div><label for="pfJenjang">Jenjang pendidikan</label><select id="pfJenjang"></select></div>
+  </div>
+  <div class="stack"><button class="btn primary" id="btnPfSave" type="button">Simpan data diri</button></div>
+  <h2>Ganti kata sandi</h2>
+  <div class="namebox">
+    <label for="pfLama">Kata sandi lama</label>
+    <input type="password" id="pfLama" maxlength="60" autocomplete="current-password">
+    <label for="pfBaru" style="margin-top:1rem">Kata sandi baru (minimal 6 karakter)</label>
+    <input type="password" id="pfBaru" maxlength="60" autocomplete="new-password">
+    <label for="pfBaru2" style="margin-top:1rem">Ulangi kata sandi baru</label>
+    <input type="password" id="pfBaru2" maxlength="60" autocomplete="new-password">
+  </div>
+  <label><input type="checkbox" id="pfShow"><span class="rowlab">Tampilkan kata sandi</span></label>
+  <div class="stack"><button class="btn primary" id="btnPfPw" type="button">Ganti kata sandi</button></div>
+  <h2>Reset kata sandi</h2>
+  <p>Mengembalikan kata sandi Anda menjadi kata sandi bawaan, yaitu user123. Setelah itu segera ganti dengan kata sandi baru.</p>
+  <div class="stack"><button class="btn" id="btnPfReset" type="button">Reset kata sandi menjadi user123</button></div>
+  <p class="note" id="pfMsg" role="status"></p>
+  <div class="stack"><button class="btn quiet" data-go="menu">Kembali ke menu utama</button></div>
+</section>
+
+<!-- RANGKUMAN NILAI (GURU) -->
+<section class="view" id="v-rangkuman" hidden>
+  <h1 tabindex="-1">Rangkuman Nilai Siswa</h1>
+  <p class="lead">Nilai, progres level, tingkat kesalahan, dan kecepatan mengetik setiap siswa. Atur saringan lalu tekan Tampilkan.</p>
+  <div class="fgrid">
+    <div><label for="rsCari">Cari nama atau nama pengguna</label><input type="search" id="rsCari" maxlength="60" autocomplete="off"></div>
+    <div><label for="rsSiswa">Siswa</label><select id="rsSiswa"></select></div>
+    <div><label for="rsBulan">Bulan</label><select id="rsBulan"></select></div>
+    <div><label for="rsTahun">Tahun</label><select id="rsTahun"></select></div>
+    <div><label for="rsPer">Baris per halaman</label><select id="rsPer"><option value="50">50</option><option value="100">100</option><option value="0">Semua</option></select></div>
+  </div>
+  <div class="btnrow">
+    <button class="btn primary" id="btnRsGo" type="button">Tampilkan</button>
+    <button class="btn" id="btnRsXls" type="button">Unduh laporan Excel</button>
+  </div>
+  <p class="note" id="rsInfo" role="status"></p>
+  <div class="tblwrap" tabindex="0" role="region" aria-label="Tabel rangkuman nilai"><table class="tbl" id="rsTbl" data-cap="Rangkuman nilai siswa"></table></div>
+  <div class="pager"><button class="btn" id="rsPrev" type="button">Sebelumnya</button><button class="btn" id="rsNext" type="button">Selanjutnya</button></div>
+  <div class="stack"><button class="btn quiet" data-go="menu">Kembali ke menu utama</button></div>
+</section>
+
+<!-- MANAJEMEN SISWA (GURU) -->
+<section class="view" id="v-users" hidden>
+  <h1 tabindex="-1">Manajemen Siswa</h1>
+  <p class="lead">Daftar siswa yang terdaftar. Jika siswa lupa kata sandi, tekan Reset pada namanya untuk mengembalikan kata sandi menjadi user123.</p>
+  <div class="fgrid">
+    <div><label for="usCari">Cari nama atau nama pengguna</label><input type="search" id="usCari" maxlength="60" autocomplete="off"></div>
+    <div><label for="usPer">Baris per halaman</label><select id="usPer"><option value="50">50</option><option value="100">100</option><option value="0">Semua</option></select></div>
+  </div>
+  <div class="btnrow"><button class="btn primary" id="btnUsGo" type="button">Tampilkan</button></div>
+  <p class="note" id="usInfo" role="status"></p>
+  <div class="tblwrap" tabindex="0" role="region" aria-label="Tabel daftar siswa"><table class="tbl" id="usTbl" data-cap="Daftar siswa"></table></div>
+  <div class="pager"><button class="btn" id="usPrev" type="button">Sebelumnya</button><button class="btn" id="usNext" type="button">Selanjutnya</button></div>
+  <div class="stack"><button class="btn quiet" data-go="menu">Kembali ke menu utama</button></div>
+</section>
+
+<!-- BAGIKAN SKOR -->
+<section class="view" id="v-bagikan" hidden>
+  <h1 tabindex="-1">Bagikan Skor dan Ajak Teman</h1>
+  <p class="lead">Ini pesan yang akan dibagikan. Pilih cara membagikannya.</p>
+  <p class="result" id="shText"></p>
+  <div class="stack">
+    <ul class="stack" aria-label="Cara membagikan">
+      <li><button class="btn primary" id="btnShNative" type="button">Bagikan lewat aplikasi lain</button></li>
+      <li><button class="btn g1" id="btnShWa" type="button">Kirim lewat WhatsApp</button></li>
+      <li><button class="btn" id="btnShCopy" type="button">Salin teks</button></li>
+    </ul>
+  </div>
+  <p class="note" id="shMsg" role="status"></p>
+  <div class="stack"><button class="btn quiet" id="btnShBack" type="button">Kembali</button></div>
 </section>
 
 <!-- RANKING -->
@@ -408,6 +539,7 @@ html{font-size:100%}
   <div class="stack"><button class="btn primary" id="btnRankGo" type="button">Tampilkan ranking</button></div>
   <p class="note" id="rankSum" role="status"></p>
   <ul id="rankOut" class="ranklist" aria-label="Daftar peringkat"></ul>
+  <div class="stack"><button class="btn g2" id="btnShareRank" type="button" hidden>Bagikan peringkat saya ke teman</button></div>
   <div class="stack"><button class="btn quiet" data-go="menu">Kembali ke menu utama</button></div>
 </section>
 
@@ -484,6 +616,7 @@ html{font-size:100%}
   <div class="stack">
     <button class="btn primary" id="btnNext">Lanjut ke level berikutnya</button>
     <button class="btn" id="btnRetry">Ulangi level ini</button>
+    <button class="btn g2" id="btnShareReport" type="button" hidden>Bagikan skor ini ke teman</button>
     <button class="btn" id="btnSaveReport" type="button">Simpan permainan ke file</button>
     <p class="note" id="saveMsgReport" role="status"></p>
     <button class="btn quiet" id="btnReportLevels">Kembali ke daftar level</button>
@@ -1526,7 +1659,9 @@ function show(id,focusSel){
 function goBack(){
   if(cur==='levels') return show((curGame==='kuis'||curGame==='navigasi')?'menu':'typing');
   if(cur==='intro'||cur==='report') return buildLevels(curGame);
-  if(cur==='typing'||cur==='settings'||cur==='help'||cur==='zoom'||cur==='rank') return goMenu();
+  if(cur==='register') return show('login','#loginUser');
+  if(cur==='bagikan') return show(SHARE.back||'menu');
+  if(cur==='typing'||cur==='settings'||cur==='help'||cur==='zoom'||cur==='rank'||cur==='profil'||cur==='rangkuman'||cur==='users') return goMenu();
 }
 function goMenu(){
   show('menu');
@@ -2123,6 +2258,7 @@ function renderReport(info,summary){
   var nxt=$('#btnNext');
   if(info.passed&&info.level<10){nxt.hidden=false;nxt.textContent='Lanjut ke level '+(info.level+1);}
   else{nxt.hidden=true;}
+  LAST_INFO=info; $('#btnShareReport').hidden=!(info.passed&&ROLE!=='guru');
   curGame=game; curLevel=info.level;
 }
 
@@ -2172,49 +2308,294 @@ function api(body){
   var ctl=window.AbortController?new AbortController():null, tm=ctl?setTimeout(function(){ctl.abort();},20000):0;
   var b=Object.assign({},body,AUTH?{username:AUTH.u,password:AUTH.p}:{});
   return fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(b),signal:ctl?ctl.signal:undefined})
-    .then(function(r){clearTimeout(tm);return r.json();});
+    .then(function(r){clearTimeout(tm);return r.text();})
+    .then(function(t){try{return JSON.parse(t);}catch(e){throw {bad:true};}});
 }
+function errMsg(e,def){return (e&&e.bad)?'Server menjawab dengan format yang salah. Pastikan kode Apps Script terbaru sudah di-deploy sebagai versi baru.':def;}
 function lvOf(x){x=parseInt(x,10);return (x>=1&&x<=10)?x:1;}
 function setNote(sel,msg,err,speak){var n=$(sel); if(n){n.textContent=msg;n.className='note'+(err?' err':'');} if(speak!==false)say(msg);}
+/* ---- PERAN (ROLE) DAN AKSES MENU ----
+   Atur siapa boleh melihat menu apa di AKSES di bawah (nama menu mengikuti MENU_BTN). Server juga menolak aksi yang bukan hak perannya.
+   siswa = bermain, ranking, profil. guru = rangkuman nilai, manajemen siswa, ranking (lihat saja), profil; guru tidak bermain agar
+   hasilnya tidak masuk ke nilai dan ranking siswa. offline = tanpa login (API_URL kosong). */
+var ROLE='siswa', ME={nama:'',jk:'',jenjang:''};
+var MENU_BTN={resume:'#btnResume',typing:'[data-go="typing"]',navigasi:'[data-go="navigasi"]',kuis:'[data-go="kuis"]',save:'#btnSave',load:'#btnLoad',
+  rank:'#btnRank',bagikan:'#btnBagikan',profil:'#btnProfil',rangkuman:'#btnRangkuman',users:'#btnUsers',zoom:'[data-go="zoom"]',settings:'[data-go="settings"]',help:'[data-go="help"]',logout:'#btnLogout'};
+var AKSES={
+  siswa:['resume','typing','navigasi','kuis','rank','bagikan','profil','zoom','settings','help','logout'],
+  guru:['rangkuman','users','rank','profil','zoom','settings','help','logout'],
+  offline:['typing','navigasi','kuis','save','load','bagikan','zoom','settings','help']
+};
+var JK_OPT=['Laki-laki','Perempuan'], JJ_OPT=['TK/PAUD','SD/MI','SMP/MTs','SMA/SMK/MA','Perguruan Tinggi','Umum/Lainnya'];
+var BULAN=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+function fillSel(sel,pairs){var s=$(sel);s.innerHTML='';pairs.forEach(function(p){var o=document.createElement('option');o.value=p[0];o.textContent=p[1];s.appendChild(o);});}
 function applyAccountUI(){
-  var on=hasApi(), li=function(sel,hide){var e=$(sel); if(e&&e.parentNode)e.parentNode.hidden=hide;};
-  $('#nameBox').hidden=on;
-  li('#btnSave',on); li('#btnLoad',on); $('#btnSaveReport').hidden=on;
-  li('#btnRank',!on); li('#btnLogout',!on);
-  li('#btnResume',!(on&&AUTH&&lastGame&&CFG[lastGame]));
+  var on=hasApi(), allow=!on?AKSES.offline:(AUTH?AKSES[ROLE]:[]);
+  Object.keys(MENU_BTN).forEach(function(k){
+    var b=$(MENU_BTN[k],$('#v-menu')); if(!b||!b.parentNode)return;
+    var ok=allow.indexOf(k)>=0; if(k==='resume')ok=ok&&!!(lastGame&&CFG[lastGame]);
+    b.parentNode.hidden=!ok;
+  });
+  $('#nameBox').hidden=on; $('#btnSaveReport').hidden=on;
   var ui=$('#userInfo'); ui.hidden=!(on&&AUTH);
-  if(on&&AUTH){ui.textContent='Masuk sebagai '+PLAYER+'. '+saveSummary(P)+'.';}
-  if(on&&AUTH&&lastGame&&CFG[lastGame])$('#resumeText').textContent='Lanjutkan: '+CFG[lastGame].name+', level '+P[lastGame];
+  if(on&&AUTH)ui.textContent='Masuk sebagai '+(ME.nama||PLAYER)+(ROLE==='guru'?' (guru).':'. '+saveSummary(P)+'.');
+  if(on&&AUTH&&ROLE==='siswa'&&lastGame&&CFG[lastGame])$('#resumeText').textContent='Lanjutkan: '+CFG[lastGame].name+', level '+P[lastGame];
 }
-function doLogin(){
-  var u=$('#loginUser').value.trim(), p=$('#loginPass').value, btn=$('#btnLogin');
-  if(!u||!p){setNote('#loginMsg','Isi nama pengguna dan kata sandi dulu.',true);return;}
-  btn.disabled=true; setNote('#loginMsg','Sedang masuk, mohon tunggu.');
-  AUTH={u:u,p:p};
-  api({aksi:'login'}).then(function(r){
-    btn.disabled=false;
-    if(!r||!r.ok){AUTH=null; setNote('#loginMsg',(r&&r.pesan)||'Nama pengguna atau kata sandi salah.',true); $('#loginPass').focus(); return;}
-    var g=r.progres||{};
-    P=freshProgress(); P.pemula=lvOf(g.pemula); P.mahir=lvOf(g.mahir); P.navigasi=lvOf(g.navigasi); P.kuis=lvOf(g.kuis);
-    lastGame=CFG[g.terakhir]?g.terakhir:null;
-    PLAYER=cleanName(r.nama||u); $('#loginPass').value=''; setNote('#loginMsg','',false,false);
-    show('menu',lastGame?'#btnResume':'[data-go="typing"]');
-    setTimeout(function(){say('Halo, '+PLAYER+'. '+(lastGame?'Selamat datang kembali. ':'')+saveSummary(P)+'.'+(lastGame?' Tombol Lanjutkan permainan membawa Anda ke level terakhir.':''));},400);
-  }).catch(function(){
-    btn.disabled=false; AUTH=null;
-    setNote('#loginMsg','Tidak dapat terhubung ke server. Periksa sambungan internet Anda lalu coba lagi.',true);
+function masukSebagai(r,u,p){
+  AUTH={u:u,p:p}; ROLE=(r.role==='guru')?'guru':'siswa';
+  ME={nama:r.nama||u,jk:r.jk||'',jenjang:r.jenjang||''}; PLAYER=cleanName(ME.nama);
+  var g=r.progres||{}; P=freshProgress();
+  if(ROLE==='siswa'){P.pemula=lvOf(g.pemula);P.mahir=lvOf(g.mahir);P.navigasi=lvOf(g.navigasi);P.kuis=lvOf(g.kuis);}
+  lastGame=(ROLE==='siswa'&&CFG[g.terakhir])?g.terakhir:null;
+  ['#loginPass','#regPass','#regPass2'].forEach(function(x){$(x).value='';});
+  setNote('#loginMsg','',false,false); setNote('#regMsg','',false,false);
+  show('menu',ROLE==='guru'?'#btnRangkuman':(lastGame?'#btnResume':'[data-go="typing"]'));
+  setTimeout(function(){
+    say(ROLE==='guru'?'Halo, '+PLAYER+'. Anda masuk sebagai guru. Menu yang tersedia: rangkuman nilai siswa, manajemen siswa, ranking, dan profil.'
+      :'Halo, '+PLAYER+'. '+(lastGame?'Selamat datang kembali. ':'')+saveSummary(P)+'.'+(lastGame?' Tombol Lanjutkan permainan membawa Anda ke level terakhir.':''));
+  },400);
+}
+function loginApi(u,p,msgSel,btn){
+  if(btn)btn.disabled=true; AUTH={u:u,p:p};
+  return api({aksi:'login'}).then(function(r){
+    if(btn)btn.disabled=false;
+    if(!r||!r.ok){AUTH=null; setNote(msgSel,(r&&r.pesan)||'Nama pengguna atau kata sandi salah.',true); return false;}
+    masukSebagai(r,u,p); return true;
+  }).catch(function(e){
+    if(btn)btn.disabled=false; AUTH=null;
+    setNote(msgSel,errMsg(e,'Tidak dapat terhubung ke server. Periksa sambungan internet Anda lalu coba lagi.'),true); return false;
   });
 }
+function doLogin(){
+  var u=$('#loginUser').value.trim(), p=$('#loginPass').value;
+  if(!u||!p){setNote('#loginMsg','Isi nama pengguna dan kata sandi dulu.',true);return;}
+  setNote('#loginMsg','Sedang masuk, mohon tunggu.');
+  loginApi(u,p,'#loginMsg',$('#btnLogin')).then(function(ok){if(!ok)$('#loginPass').focus();});
+}
 function doLogout(){
-  AUTH=null; P=freshProgress(); PLAYER=''; lastGame=null; outbox=[];
-  $('#loginUser').value=''; $('#loginPass').value=''; setNote('#loginMsg','',false,false);
+  AUTH=null; ROLE='siswa'; ME={nama:'',jk:'',jenjang:''}; P=freshProgress(); PLAYER=''; lastGame=null; outbox=[];
+  ['#loginUser','#loginPass'].forEach(function(x){$(x).value='';}); setNote('#loginMsg','',false,false);
   show('login','#loginUser'); setTimeout(function(){say('Anda sudah keluar dari akun.');},400);
 }
+function doRegister(){
+  var nama=$('#regNama').value.trim(), u=$('#regUser').value.trim(), p=$('#regPass').value, p2=$('#regPass2').value, m='#regMsg', btn=$('#btnRegister');
+  var err=nama.length<2?'Isi nama lengkap, minimal 2 huruf.':!/^[A-Za-z0-9._-]{3,30}$/.test(u)?'Nama pengguna 3 sampai 30 karakter: huruf, angka, titik, garis bawah, atau strip, tanpa spasi.':
+    p.length<6?'Kata sandi minimal 6 karakter.':p!==p2?'Kata sandi dan ulangannya tidak sama.':'';
+  if(err){setNote(m,err,true);return;}
+  btn.disabled=true; setNote(m,'Sedang membuat akun, mohon tunggu.');
+  api({aksi:'daftar',nama:nama,username:u,password:p,jk:$('#regJk').value,jenjang:$('#regJenjang').value}).then(function(r){
+    btn.disabled=false;
+    if(!r||!r.ok){setNote(m,(r&&r.pesan)||'Pendaftaran gagal.',true);return;}
+    setNote(m,'Akun berhasil dibuat. Sedang masuk.');
+    return loginApi(u,p,m,btn);
+  }).catch(function(e){btn.disabled=false;setNote(m,errMsg(e,'Tidak dapat terhubung ke server. Periksa sambungan internet Anda lalu coba lagi.'),true);});
+}
+/* ---- PROFIL ---- */
+function openProfil(){
+  $('#pfWho').textContent='Nama pengguna: '+(AUTH?AUTH.u:'')+'. Peran: '+(ROLE==='guru'?'guru':'siswa')+'.';
+  $('#pfNama').value=ME.nama; $('#pfJk').value=ME.jk; $('#pfJenjang').value=ME.jenjang;
+  ['#pfLama','#pfBaru','#pfBaru2'].forEach(function(x){$(x).value='';}); setNote('#pfMsg','',false,false);
+  show('profil','#pfNama');
+}
+function simpanProfil(){
+  var nama=$('#pfNama').value.trim();
+  if(nama.length<2){setNote('#pfMsg','Isi nama lengkap, minimal 2 huruf.',true);return;}
+  api({aksi:'profil_simpan',nama:nama,jk:$('#pfJk').value,jenjang:$('#pfJenjang').value}).then(function(r){
+    if(!r||!r.ok){setNote('#pfMsg',(r&&r.pesan)||'Data diri belum tersimpan.',true);return;}
+    ME={nama:r.nama,jk:r.jk,jenjang:r.jenjang}; PLAYER=cleanName(r.nama); setNote('#pfMsg','Data diri sudah disimpan.');
+  }).catch(function(e){setNote('#pfMsg',errMsg(e,'Tidak dapat terhubung ke server.'),true);});
+}
+function gantiPassword(){
+  var a=$('#pfLama').value, b=$('#pfBaru').value, c=$('#pfBaru2').value;
+  var err=!a?'Isi kata sandi lama.':b.length<6?'Kata sandi baru minimal 6 karakter.':b!==c?'Kata sandi baru dan ulangannya tidak sama.':'';
+  if(err){setNote('#pfMsg',err,true);return;}
+  api({aksi:'ganti_password',lama:a,baru:b}).then(function(r){
+    if(!r||!r.ok){setNote('#pfMsg',(r&&r.pesan)||'Kata sandi belum diganti.',true);return;}
+    AUTH.p=b; ['#pfLama','#pfBaru','#pfBaru2'].forEach(function(x){$(x).value='';}); setNote('#pfMsg','Kata sandi berhasil diganti.');
+  }).catch(function(e){setNote('#pfMsg',errMsg(e,'Tidak dapat terhubung ke server.'),true);});
+}
+function resetPasswordSendiri(){
+  if(!window.confirm('Kata sandi Anda akan dikembalikan menjadi user123. Lanjutkan?'))return;
+  api({aksi:'reset_sendiri'}).then(function(r){
+    if(!r||!r.ok){setNote('#pfMsg',(r&&r.pesan)||'Kata sandi belum direset.',true);return;}
+    AUTH.p='user123'; setNote('#pfMsg','Kata sandi Anda sekarang user123. Segera ganti dengan kata sandi baru.');
+  }).catch(function(e){setNote('#pfMsg',errMsg(e,'Tidak dapat terhubung ke server.'),true);});
+}
+/* ---- TABEL, PAGINASI, DAN EXCEL (menu guru) ---- */
+var PG={rs:{hal:1,pages:1},us:{hal:1,pages:1}};
+function cellText(v){return (v===''||v===null||v===undefined)?'-':(typeof v==='number'&&v%1?num(v):String(v));}
+function buildTable(sel,head,rows){
+  var t=$(sel); t.innerHTML='';
+  var cap=document.createElement('caption'); cap.className='vh'; cap.textContent=t.getAttribute('data-cap')||''; t.appendChild(cap);
+  var thd=document.createElement('thead'), tr=document.createElement('tr');
+  head.forEach(function(h){var c=document.createElement('th'); c.scope='col'; c.textContent=h; tr.appendChild(c);}); thd.appendChild(tr); t.appendChild(thd);
+  var tb=document.createElement('tbody');
+  rows.forEach(function(r){var row=document.createElement('tr'); r.forEach(function(v){var c=document.createElement('td'); if(v&&v.nodeType)c.appendChild(v); else c.textContent=cellText(v); row.appendChild(c);}); tb.appendChild(row);});
+  t.appendChild(tb);
+}
+function pagerSet(pre,r,unit){
+  var total=r.total, pages=r.pages||1, hal=r.hal||1, msg; PG[pre]={hal:hal,pages:pages};
+  if(!total)msg='Tidak ada data yang cocok.';
+  else if(!r.per)msg='Menampilkan semua '+total+' '+unit+'.';
+  else msg='Menampilkan '+((hal-1)*r.per+1)+' sampai '+Math.min(total,hal*r.per)+' dari '+total+' '+unit+'. Halaman '+hal+' dari '+pages+'.';
+  setNote('#'+pre+'Info',msg,false);
+  $('#'+pre+'Prev').disabled=hal<=1; $('#'+pre+'Next').disabled=hal>=pages;
+}
+function rsFilter(){return {cari:$('#rsCari').value.trim(),siswa:$('#rsSiswa').value,bulan:Number($('#rsBulan').value),tahun:Number($('#rsTahun').value)};}
+var RS_COLS=[['Nama',1],['Nama pengguna',0],['Game',2],['Level terbuka',3],['Percobaan',5],['Lulus',6],['Akurasi (%)',7],['Kesalahan (%)',8],
+  ['Detik per soal',11],['Huruf benar per menit',12],['Nilai kuis terbaik',14],['Terakhir bermain',16]];
+function opsiRs(o){
+  var sv=$('#rsSiswa'), ty=$('#rsTahun'), a=sv.value, b=ty.value;
+  if(sv.options.length!==o.siswa.length+1){fillSel('#rsSiswa',[['','Semua siswa']].concat(o.siswa.map(function(x){return [x.u,x.n+' ('+x.u+')'];}))); sv.value=a;}
+  if(ty.options.length!==o.tahun.length+1){fillSel('#rsTahun',[['0','Semua tahun']].concat(o.tahun.map(function(y){return [String(y),String(y)];}))); ty.value=b||'0';}
+}
+function openRs(){show('rangkuman','#rsCari'); loadRs(1);}
+function loadRs(hal){
+  var f=rsFilter(); f.aksi='rangkuman'; f.per=Number($('#rsPer').value); f.hal=hal||1;
+  setNote('#rsInfo','Memuat data, mohon tunggu.');
+  api(f).then(function(r){
+    if(!r||!r.ok){setNote('#rsInfo',(r&&r.pesan)||'Data tidak dapat dimuat.',true);return;}
+    opsiRs(r.opsi);
+    buildTable('#rsTbl',RS_COLS.map(function(c){return c[0];}),r.rows.map(function(row){return RS_COLS.map(function(c){return row[c[1]];});}));
+    pagerSet('rs',r,'baris');
+  }).catch(function(e){setNote('#rsInfo',errMsg(e,'Tidak dapat terhubung ke server.'),true);});
+}
+function downloadRs(){
+  var f=rsFilter(); f.aksi='laporan'; setNote('#rsInfo','Menyiapkan laporan Excel, mohon tunggu.');
+  api(f).then(function(r){
+    if(!r||!r.ok){setNote('#rsInfo',(r&&r.pesan)||'Laporan tidak dapat dibuat.',true);return;}
+    var z=function(n){return (n<10?'0':'')+n;};
+    var name='laporan-tech-adventure-'+(f.siswa?f.siswa.toLowerCase().replace(/[^a-z0-9._-]+/g,'-'):'semua-siswa')+'-'+(f.tahun?f.tahun:'semua-tahun')+(f.bulan?'-'+z(f.bulan):'')+'.xlsx';
+    var bytes=makeXlsx([{name:'Rangkuman',head:r.rangkuman.head,rows:r.rangkuman.rows},{name:'Detail Percobaan',head:r.detail.head,rows:r.detail.rows}]);
+    var blob=new Blob([bytes],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}), url=URL.createObjectURL(blob), a=document.createElement('a');
+    a.href=url; a.download=name; a.style.display='none'; document.body.appendChild(a); a.click();
+    setTimeout(function(){document.body.removeChild(a);URL.revokeObjectURL(url);},1000);
+    setNote('#rsInfo','Laporan Excel diunduh: '+name+'. Isinya '+r.rangkuman.rows.length+' baris rangkuman dan '+r.detail.rows.length+' baris detail percobaan.');
+  }).catch(function(e){setNote('#rsInfo',errMsg(e,'Tidak dapat terhubung ke server.'),true);});
+}
+function openUs(){show('users','#usCari'); loadUs(1);}
+function loadUs(hal){
+  setNote('#usInfo','Memuat data, mohon tunggu.');
+  api({aksi:'siswa_daftar',cari:$('#usCari').value.trim(),per:Number($('#usPer').value),hal:hal||1}).then(function(r){
+    if(!r||!r.ok){setNote('#usInfo',(r&&r.pesan)||'Data tidak dapat dimuat.',true);return;}
+    buildTable('#usTbl',['Nama','Nama pengguna','Jenis kelamin','Jenjang pendidikan','Terdaftar','Aksi'],r.daftar.map(function(u){
+      var b=document.createElement('button'); b.type='button'; b.className='btn quiet'; b.textContent='Reset kata sandi';
+      b.setAttribute('aria-label','Reset kata sandi '+u.nama+', nama pengguna '+u.username+', menjadi user123');
+      b.addEventListener('click',function(){resetSiswa(u);});
+      return [u.nama,u.username,u.jk,u.jenjang,u.dibuat,b];
+    }));
+    pagerSet('us',r,'siswa');
+  }).catch(function(e){setNote('#usInfo',errMsg(e,'Tidak dapat terhubung ke server.'),true);});
+}
+function resetSiswa(u){
+  if(!window.confirm('Reset kata sandi '+u.nama+' ('+u.username+') menjadi user123?'))return;
+  api({aksi:'siswa_reset',target:u.username}).then(function(r){
+    if(!r||!r.ok){setNote('#usInfo',(r&&r.pesan)||'Kata sandi belum direset.',true);return;}
+    setNote('#usInfo','Kata sandi '+r.nama+' sudah direset menjadi user123. Minta siswa menggantinya di menu Profil.');
+  }).catch(function(e){setNote('#usInfo',errMsg(e,'Tidak dapat terhubung ke server.'),true);});
+}
+/* Pembuat file Excel (.xlsx) tanpa pustaka luar: ZIP tanpa kompresi + XML lembar kerja. */
+var CRC_T=null;
+function crc32(u){
+  if(!CRC_T){CRC_T=[];for(var n=0;n<256;n++){var c=n;for(var k=0;k<8;k++)c=(c&1)?(0xEDB88320^(c>>>1)):(c>>>1);CRC_T[n]=c>>>0;}}
+  var c=0xFFFFFFFF; for(var i=0;i<u.length;i++)c=CRC_T[(c^u[i])&255]^(c>>>8); return (c^0xFFFFFFFF)>>>0;
+}
+function zipStore(files){
+  var enc=new TextEncoder(), parts=[], cd=[], off=0, cdSize=0;
+  files.forEach(function(f){
+    var nm=enc.encode(f.name), data=enc.encode(f.text), crc=crc32(data), sz=data.length;
+    var lh=new DataView(new ArrayBuffer(30)); lh.setUint32(0,0x04034b50,true); lh.setUint16(4,20,true); lh.setUint16(6,0x0800,true); lh.setUint16(12,0x21,true);
+    lh.setUint32(14,crc,true); lh.setUint32(18,sz,true); lh.setUint32(22,sz,true); lh.setUint16(26,nm.length,true);
+    parts.push(new Uint8Array(lh.buffer),nm,data);
+    var ch=new DataView(new ArrayBuffer(46)); ch.setUint32(0,0x02014b50,true); ch.setUint16(4,20,true); ch.setUint16(6,20,true); ch.setUint16(8,0x0800,true); ch.setUint16(14,0x21,true);
+    ch.setUint32(16,crc,true); ch.setUint32(20,sz,true); ch.setUint32(24,sz,true); ch.setUint16(28,nm.length,true); ch.setUint32(42,off,true);
+    cd.push(new Uint8Array(ch.buffer),nm); cdSize+=46+nm.length; off+=30+nm.length+sz;
+  });
+  var end=new DataView(new ArrayBuffer(22)); end.setUint32(0,0x06054b50,true); end.setUint16(8,files.length,true); end.setUint16(10,files.length,true); end.setUint32(12,cdSize,true); end.setUint32(16,off,true);
+  var all=parts.concat(cd,[new Uint8Array(end.buffer)]), tot=0; all.forEach(function(a){tot+=a.length;});
+  var out=new Uint8Array(tot), p=0; all.forEach(function(a){out.set(a,p);p+=a.length;}); return out;
+}
+function xmlEsc(v){return String(v).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g,'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function colName(i){var s='';i++;while(i>0){var m=(i-1)%26;s=String.fromCharCode(65+m)+s;i=Math.floor((i-1)/26);}return s;}
+function xCell(r,c,v,hdr){
+  var ref=colName(c)+r;
+  if(typeof v==='number'&&isFinite(v))return '<c r="'+ref+'"><v>'+v+'</v></c>';
+  v=(v===null||v===undefined)?'':String(v); if(v==='')return '';
+  return '<c r="'+ref+'" t="inlineStr"'+(hdr?' s="1"':'')+'><is><t xml:space="preserve">'+xmlEsc(v)+'</t></is></c>';
+}
+function sheetXml(sh){
+  var nc=sh.head.length, w=sh.head.map(function(h){return String(h).length*0.7;});
+  sh.rows.forEach(function(r){r.forEach(function(v,i){var l=String(v===null||v===undefined?'':v).length; if(l>w[i])w[i]=l;});});
+  var x='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols>';
+  w.forEach(function(v,i){x+='<col min="'+(i+1)+'" max="'+(i+1)+'" width="'+Math.min(40,Math.max(10,Math.round(v+2)))+'" customWidth="1"/>';});
+  x+='</cols><sheetData><row r="1">'; sh.head.forEach(function(h,i){x+=xCell(1,i,h,true);}); x+='</row>';
+  sh.rows.forEach(function(r,ri){x+='<row r="'+(ri+2)+'">'; r.forEach(function(v,i){x+=xCell(ri+2,i,v,false);}); x+='</row>';});
+  x+='</sheetData>'; if(sh.rows.length)x+='<autoFilter ref="A1:'+colName(nc-1)+(sh.rows.length+1)+'"/>';
+  return x+'</worksheet>';
+}
+function makeXlsx(sheets){
+  var NS='http://schemas.openxmlformats.org/spreadsheetml/2006/main', RN='http://schemas.openxmlformats.org/officeDocument/2006/relationships', H='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';
+  var files=[], ct=H+'<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>';
+  var wb=H+'<workbook xmlns="'+NS+'" xmlns:r="'+RN+'"><sheets>', rels=H+'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">';
+  sheets.forEach(function(sh,i){
+    var n=i+1; ct+='<Override PartName="/xl/worksheets/sheet'+n+'.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>';
+    wb+='<sheet name="'+xmlEsc(sh.name.replace(/[\[\]:*?\/\\]/g,' ').slice(0,31))+'" sheetId="'+n+'" r:id="rId'+n+'"/>';
+    rels+='<Relationship Id="rId'+n+'" Type="'+RN+'/worksheet" Target="worksheets/sheet'+n+'.xml"/>';
+    files.push({name:'xl/worksheets/sheet'+n+'.xml',text:sheetXml(sh)});
+  });
+  rels+='<Relationship Id="rId'+(sheets.length+1)+'" Type="'+RN+'/styles" Target="styles.xml"/></Relationships>';
+  var styles=H+'<styleSheet xmlns="'+NS+'"><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font></fonts><fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="2"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>';
+  var all=[{name:'[Content_Types].xml',text:ct+'</Types>'},{name:'_rels/.rels',text:H+'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="'+RN+'/officeDocument" Target="xl/workbook.xml"/></Relationships>'},
+    {name:'xl/workbook.xml',text:wb+'</sheets></workbook>'},{name:'xl/_rels/workbook.xml.rels',text:rels},{name:'xl/styles.xml',text:styles}].concat(files);
+  return zipStore(all);
+}
+/* ---- BAGIKAN SKOR ----
+   SHARE_URL = alamat game yang dibagikan ke teman, isi dengan alamat GitHub Pages Anda, misalnya
+   'https://namaanda.github.io/tech-adventure/'. Jika dikosongkan, dipakai alamat halaman ini saat dibuka lewat internet (http atau https);
+   jika game dibuka dari file di komputer, pesan dibagikan tanpa alamat. Pesan tidak memuat nama siswa. */
+var SHARE_URL='';
+var SHARE={text:'',url:'',back:'menu'}, LAST_INFO=null, RANK_SHARE=null;
+function shareUrl(){return SHARE_URL||(/^https?:$/.test(location.protocol)?location.origin+location.pathname:'');}
+function shareTextHasil(info){
+  var gn=CFG[info.game].name, m;
+  if(info.game==='kuis')m='nilai '+info.score;
+  else{var mins=info.timeMs/60000; m='akurasi '+num(info.pct)+' persen'+((info.game!=='navigasi'&&mins>0)?' dan kecepatan '+Math.round(info.keys/mins)+' huruf per menit':'');}
+  return (info.level===10?'Aku berhasil menamatkan level 10 '+gn:'Aku lulus '+gn+' level '+info.level)+' di Tech Adventure dengan '+m+'! Ayo main juga dan kalahkan skorku.';
+}
+function shareTextRank(r){return 'Aku ada di peringkat '+r.peringkat+' dari '+r.jumlah+' pemain pada '+CFG[r.game].name+', level '+r.level+' di Tech Adventure. Berani menyaingi?';}
+function shareTextUmum(){return 'Aku sedang belajar mengetik dan komputer lewat game Tech Adventure. Progresku: '+saveSummary(P)+'. Yuk ikut main bareng aku!';}
+function shareFull(){return SHARE.text+(SHARE.url?' '+SHARE.url:'');}
+function openShare(text,back){
+  SHARE.text=text; SHARE.url=shareUrl(); SHARE.back=back||'menu';
+  $('#shText').textContent=shareFull(); $('#btnShNative').parentNode.hidden=!navigator.share; setNote('#shMsg','',false,false);
+  show('bagikan');
+}
+function shareNative(){
+  var d={title:'Tech Adventure',text:SHARE.text}; if(SHARE.url)d.url=SHARE.url;
+  navigator.share(d).then(function(){setNote('#shMsg','Terima kasih sudah membagikan!');})
+    .catch(function(e){setNote('#shMsg',(e&&e.name==='AbortError')?'Berbagi dibatalkan.':'Menu berbagi tidak dapat dibuka. Gunakan tombol Salin teks.',!(e&&e.name==='AbortError'));});
+}
+function shareWa(){
+  window.open('https://wa.me/?text='+encodeURIComponent(shareFull()),'_blank','noopener');
+  setNote('#shMsg','WhatsApp dibuka di tab baru. Pilih teman atau grup tujuan.');
+}
+function shareCopy(){
+  var t=shareFull();
+  function ok(){setNote('#shMsg','Teks disalin. Tempel di WhatsApp, Telegram, atau media sosial.');}
+  function fb(){
+    var ta=document.createElement('textarea'), good=false; ta.value=t; ta.style.cssText='position:fixed;opacity:0;top:0;left:0';
+    document.body.appendChild(ta); ta.select(); try{good=document.execCommand('copy');}catch(e){} document.body.removeChild(ta);
+    if(good)ok(); else setNote('#shMsg','Teks tidak dapat disalin otomatis. Salin manual dari teks di layar.',true);
+  }
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(ok,fb); else fb();
+}
 function syncResult(info){
-  if(!hasApi()||!AUTH)return;
+  if(!hasApi()||!AUTH||ROLE!=='siswa')return;
   lastGame=info.game;
   outbox.push({aksi:'simpan',game:info.game,level:info.level,passed:!!info.passed,skor:info.game==='kuis'?info.score:info.pct,
     benar:info.ok,total:info.total,persen:info.pct!=null?info.pct:Math.round(info.ok/info.total*1000)/10,waktuMs:info.timeMs,
+    dijawab:info.answered!=null?info.answered:(info.ok+info.wrong),salah:info.wrong||0,habis:info.timeouts||0,
+    hurufBenar:(info.game==='pemula'||info.game==='mahir')?(info.correctLetters||0):0,dihentikan:!!info.stopped,
     id:Date.now()+'-'+Math.random().toString(36).slice(2,8)});
   flushOutbox();
 }
@@ -2224,19 +2605,19 @@ function flushOutbox(){
     flushing=false;
     if(r&&r.ok){outbox.shift(); if(!outbox.length)setNote('#saveMsgReport','Hasil dan kemajuan Anda sudah tersimpan di server.',false); else flushOutbox();}
     else{setNote('#saveMsgReport',(r&&r.pesan)||'Hasil belum dapat disimpan ke server.',true);}
-  }).catch(function(){
-    flushing=false; setNote('#saveMsgReport','Hasil belum terkirim ke server karena tidak ada sambungan. Akan dicoba lagi setelah permainan berikutnya.',true);
+  }).catch(function(e){
+    flushing=false; setNote('#saveMsgReport',errMsg(e,'Hasil belum terkirim ke server karena tidak ada sambungan. Akan dicoba lagi setelah permainan berikutnya.'),true);
   });
 }
 function openRank(){
   var g=lastGame||'pemula'; $('#rankGame').value=g; $('#rankLevel').value=String(Math.max(1,P[g]-1));
-  $('#rankOut').innerHTML=''; setNote('#rankSum','',false,false);
+  $('#rankOut').innerHTML=''; setNote('#rankSum','',false,false); RANK_SHARE=null; $('#btnShareRank').hidden=true;
   show('rank','#rankGame');
 }
 function num(x){return String(Math.round(Number(x)*10)/10).replace('.',',');}
 function loadRank(){
   var g=$('#rankGame').value, l=Number($('#rankLevel').value), out=$('#rankOut'), ttl=CFG[g].name+', level '+l;
-  out.innerHTML=''; setNote('#rankSum','Memuat ranking '+ttl+', mohon tunggu.');
+  out.innerHTML=''; RANK_SHARE=null; $('#btnShareRank').hidden=true; setNote('#rankSum','Memuat ranking '+ttl+', mohon tunggu.');
   flushOutbox();
   api({aksi:'ranking',game:g,level:l}).then(function(r){
     if(!r||!r.ok){setNote('#rankSum',(r&&r.pesan)||'Ranking tidak dapat dimuat.',true);return;}
@@ -2249,7 +2630,8 @@ function loadRank(){
       out.appendChild(li);
     });
     setNote('#rankSum',msg,false);
-  }).catch(function(){setNote('#rankSum','Tidak dapat terhubung ke server. Coba lagi nanti.',true);});
+    RANK_SHARE=r.saya?{game:g,level:l,peringkat:r.saya.peringkat,jumlah:r.jumlah}:null; $('#btnShareRank').hidden=!RANK_SHARE;
+  }).catch(function(e){setNote('#rankSum',errMsg(e,'Tidak dapat terhubung ke server. Coba lagi nanti.'),true);});
 }
 function startApp(){
   applyAccountUI();
@@ -2265,6 +2647,34 @@ function bindAccount(){
   $('#btnLogout').addEventListener('click',doLogout);
   $('#btnResume').addEventListener('click',function(){if(lastGame&&CFG[lastGame])openIntro(lastGame,P[lastGame]);});
   $('#btnRankGo').addEventListener('click',loadRank);
+  $('#btnShareReport').addEventListener('click',function(){if(LAST_INFO)openShare(shareTextHasil(LAST_INFO),'report');});
+  $('#btnShareRank').addEventListener('click',function(){if(RANK_SHARE)openShare(shareTextRank(RANK_SHARE),'rank');});
+  $('#btnShNative').addEventListener('click',shareNative);
+  $('#btnShWa').addEventListener('click',shareWa);
+  $('#btnShCopy').addEventListener('click',shareCopy);
+  $('#btnShBack').addEventListener('click',function(){show(SHARE.back||'menu');});
+  var jkP=[['','Belum diisi']].concat(JK_OPT.map(function(x){return [x,x];})), jjP=[['','Belum diisi']].concat(JJ_OPT.map(function(x){return [x,x];}));
+  fillSel('#regJk',jkP); fillSel('#pfJk',jkP); fillSel('#regJenjang',jjP); fillSel('#pfJenjang',jjP);
+  fillSel('#rsBulan',[['0','Semua bulan']].concat(BULAN.map(function(b,i){return [String(i+1),b];})));
+  fillSel('#rsSiswa',[['','Semua siswa']]); fillSel('#rsTahun',[['0','Semua tahun']]);
+  $('#btnToRegister').addEventListener('click',function(){show('register','#regNama');});
+  $('#btnRegBack').addEventListener('click',function(){show('login','#loginUser');});
+  $('#btnRegister').addEventListener('click',doRegister);
+  ['#regNama','#regUser','#regPass','#regPass2'].forEach(function(sel){$(sel).addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();doRegister();}});});
+  $('#regShow').addEventListener('change',function(){var t=this.checked?'text':'password';$('#regPass').type=t;$('#regPass2').type=t;});
+  $('#pfShow').addEventListener('change',function(){var t=this.checked?'text':'password';['#pfLama','#pfBaru','#pfBaru2'].forEach(function(x){$(x).type=t;});});
+  $('#btnPfSave').addEventListener('click',simpanProfil);
+  $('#btnPfPw').addEventListener('click',gantiPassword);
+  $('#btnPfReset').addEventListener('click',resetPasswordSendiri);
+  $('#btnRsGo').addEventListener('click',function(){loadRs(1);});
+  $('#btnRsXls').addEventListener('click',downloadRs);
+  $('#rsPrev').addEventListener('click',function(){loadRs(PG.rs.hal-1);});
+  $('#rsNext').addEventListener('click',function(){loadRs(PG.rs.hal+1);});
+  $('#rsCari').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();loadRs(1);}});
+  $('#btnUsGo').addEventListener('click',function(){loadUs(1);});
+  $('#usPrev').addEventListener('click',function(){loadUs(PG.us.hal-1);});
+  $('#usNext').addEventListener('click',function(){loadUs(PG.us.hal+1);});
+  $('#usCari').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();loadUs(1);}});
 }
 
 /* ================== PENGIKATAN TOMBOL ================== */
@@ -2273,7 +2683,7 @@ function bindUI(){
     var t=b.getAttribute('data-go');
     if((t==='typing'||t==='kuis'||t==='navigasi')&&!PLAYER){askName();return;}   // nama wajib diisi dulu
     if(t==='menu')goMenu(); else if(t==='typing')show('typing'); else if(t==='kuis')buildLevels('kuis'); else if(t==='navigasi')buildLevels('navigasi');
-    else if(t==='rank')openRank(); else if(t==='settings')show('settings'); else if(t==='help')show('help'); else if(t==='zoom')show('zoom');
+    else if(t==='rank')openRank(); else if(t==='bagikan')openShare(shareTextUmum(),'menu'); else if(t==='profil')openProfil(); else if(t==='rangkuman')openRs(); else if(t==='users')openUs(); else if(t==='settings')show('settings'); else if(t==='help')show('help'); else if(t==='zoom')show('zoom');
   });});
   $$('[data-mode]').forEach(function(b){b.addEventListener('click',function(){buildLevels(b.getAttribute('data-mode'));});});
   $('#btnLevelsBack').addEventListener('click',goBack);
