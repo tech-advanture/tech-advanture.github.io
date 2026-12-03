@@ -344,6 +344,13 @@ input[type=password],input[type=search]{font:inherit;padding:.6rem .8rem;min-hei
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .zpreview{border:3px dashed var(--line);border-radius:1rem;padding:1rem 1.2rem;margin:1rem 0;background:var(--surface);overflow-wrap:anywhere}
 .btn[aria-pressed="true"]::after{content:" (dipilih)";font-weight:400}
+/* Kotak isian formulir: tulisan hitam di atas latar putih, juga pada mode gelap, agar selalu terbaca. */
+input[type=text],input[type=password],input[type=search],input[type=email],input[type=number],textarea,select,.namebox input,.fgrid input,.fgrid select{
+  color:#000!important; background-color:#fff!important; -webkit-text-fill-color:#000; caret-color:#000;
+}
+input::placeholder,textarea::placeholder{color:#444!important;opacity:1}
+select option{color:#000;background:#fff}
+input:-webkit-autofill,input:-webkit-autofill:focus{-webkit-text-fill-color:#000;box-shadow:0 0 0 1000px #fff inset}
 </style>
 
 <a class="skip" href="#main">Lompat ke konten utama</a>
@@ -500,7 +507,23 @@ input[type=password],input[type=search]{font:inherit;padding:.6rem .8rem;min-hei
 <!-- MANAJEMEN SISWA (GURU) -->
 <section class="view" id="v-users" hidden>
   <h1 tabindex="-1">Manajemen Siswa</h1>
-  <p class="lead">Daftar siswa yang terdaftar. Jika siswa lupa kata sandi, tekan Reset pada namanya untuk mengembalikan kata sandi menjadi user123.</p>
+  <p class="lead">Daftar siswa yang terdaftar. Guru dapat menambah siswa baru, mereset kata sandi menjadi user123, dan menghapus siswa lewat tombol pada barisnya.</p>
+  <h2>Tambah siswa</h2>
+  <div class="namebox">
+    <label for="usNama">Nama lengkap</label>
+    <input type="text" id="usNama" maxlength="60" autocomplete="off">
+    <label for="usUser" style="margin-top:1rem">Nama pengguna (tanpa spasi, 3 sampai 30 karakter)</label>
+    <input type="text" id="usUser" maxlength="30" autocomplete="off" autocapitalize="none" spellcheck="false">
+    <label for="usPass" style="margin-top:1rem">Kata sandi awal (minimal 6 karakter, kosongkan untuk user123)</label>
+    <input type="text" id="usPass" maxlength="60" autocomplete="off" aria-describedby="usAddMsg">
+  </div>
+  <div class="fgrid">
+    <div><label for="usJk">Jenis kelamin (boleh dikosongkan)</label><select id="usJk"></select></div>
+    <div><label for="usJenjang">Jenjang pendidikan (boleh dikosongkan)</label><select id="usJenjang"></select></div>
+  </div>
+  <div class="stack"><button class="btn primary" id="btnUsAdd" type="button">Tambah siswa</button></div>
+  <p class="note" id="usAddMsg" role="status"></p>
+  <h2>Daftar siswa</h2>
   <div class="fgrid">
     <div><label for="usCari">Cari nama atau nama pengguna</label><input type="search" id="usCari" maxlength="60" autocomplete="off"></div>
     <div><label for="usPer">Baris per halaman</label><select id="usPer"><option value="50">50</option><option value="100">100</option><option value="0">Semua</option></select></div>
@@ -1528,12 +1551,18 @@ function playBell(){
    BS_GAIN = kekerasan dasar tiap lagu pada volume 10 (sudah disamakan dan DIPELANKAN menjadi sekitar 40 persen dari sebelumnya agar tidak menutupi suara NVDA; sebelumnya bs1 .25, bs2 .44, bs3 .33).
    Volume akhir = BS_GAIN dikali Volume di Pengaturan. Ubah angka BS_GAIN jika ingin lebih pelan atau lebih keras. */
 var BS_GAIN={bs1:.10,bs2:.18,bs3:.13}, BS={key:null,el:{}};
+/* Jika peramban menahan pemutaran otomatis atau berkas belum selesai dimuat, coba lagi pada klik atau tombol berikutnya. */
+['click','keydown'].forEach(function(ev){document.addEventListener(ev,function(){
+  if(BS.retry&&BS.key&&S.sound){var a=BS.el[BS.key]; if(a&&a.paused){BS.retry=false; try{var p=a.play(); if(p&&p.catch)p.catch(function(){BS.retry=true;});}catch(e){}}}
+},true);});
 function bsEl(k){
   if(BS.el[k])return BS.el[k];
   var uri=window.MEDIA_BS&&window.MEDIA_BS[k]; if(!uri)return null;
   try{
     var url=/^data:/.test(uri)?URL.createObjectURL(new Blob([b64buf(uri)],{type:'audio/mpeg'})):uri;
-    var a=new Audio(url); a.loop=true; a.preload='auto'; BS.el[k]=a; return a;
+    var a=new Audio(); a.loop=true; a.preload='auto';
+    a.addEventListener('error',function(){try{console.warn('Musik latar gagal dimuat:',a.src,a.error&&a.error.code);}catch(x){}});
+    a.src=url; BS.el[k]=a; return a;
   }catch(e){return null;}
 }
 function bsVol(k){return Math.max(0,Math.min(1,(BS_GAIN[k]||.3)*(S.volume/10)));}
@@ -1544,7 +1573,7 @@ function bsPlay(k,fromStart){
   if(BS.key===k&&!a.paused&&!fromStart)return;      // sudah berbunyi: jangan diulang dari awal
   BS.key=k; a.volume=bsVol(k);
   if(fromStart){try{a.currentTime=0;}catch(e){}}
-  try{var p=a.play(); if(p&&p.catch)p.catch(function(){});}catch(e){}
+  try{var p=a.play(); if(p&&p.catch)p.catch(function(err){BS.retry=true;try{console.warn('Musik latar belum bisa diputar:',err&&err.name);}catch(x){}});}catch(e){}
 }
 function bsStop(){
   if(!BS.key)return; var a=BS.el[BS.key];
@@ -2302,7 +2331,7 @@ document.addEventListener('click',function(){ if(cur==='play'&&G&&!G.over){try{$
 /* ================== AKUN, RIWAYAT, DAN RANKING (Google Sheets lewat Apps Script) ==================
    API_URL = alamat Web App Apps Script (berakhiran /exec). Jika dikosongkan, game berjalan tanpa login seperti sebelumnya
    (nama diisi di menu, simpan lewat file). Kata sandi hanya disimpan di memori halaman, jadi muat ulang halaman = masuk lagi. */
-var API_URL='https://script.google.com/macros/s/AKfycbybnRhhp-3p9TchwQCY8cb2h3TrIM4nabNEXVM2UOMLZ8JaoiLSlL2I23UHtoRvzr2npw/exec';
+var API_URL='https://script.google.com/macros/s/AKfycbyrjGjrDeDloE5VxkDNrAzP06pDNjXWjkiQmnzlzJtIguS2oD0D3h5rsporaILkMDXFug/exec';
 var AUTH=null, lastGame=null, outbox=[], flushing=false;
 function hasApi(){return !!API_URL;}
 function saveHint(){return hasApi()?' Kemajuan Anda disimpan otomatis ke server.':' Tekan tombol Simpan permainan ke file di layar ini agar kemajuan tersimpan.';}
@@ -2484,9 +2513,35 @@ function loadUs(hal){
       var b=document.createElement('button'); b.type='button'; b.className='btn quiet'; b.textContent='Reset kata sandi';
       b.setAttribute('aria-label','Reset kata sandi '+u.nama+', nama pengguna '+u.username+', menjadi user123');
       b.addEventListener('click',function(){resetSiswa(u);});
-      return [u.nama,u.username,u.jk,u.jenjang,u.dibuat,b];
+      var h=document.createElement('button'); h.type='button'; h.className='btn quiet'; h.textContent='Hapus';
+      h.setAttribute('aria-label','Hapus siswa '+u.nama+', nama pengguna '+u.username);
+      h.addEventListener('click',function(){hapusSiswa(u);});
+      var box=document.createElement('span'); box.appendChild(b); box.appendChild(h);
+      return [u.nama,u.username,u.jk,u.jenjang,u.dibuat,box];
     }));
     pagerSet('us',r,'siswa');
+  }).catch(function(e){setNote('#usInfo',errMsg(e,'Tidak dapat terhubung ke server.'),true);});
+}
+function tambahSiswa(){
+  var nama=$('#usNama').value.trim(), u=$('#usUser').value.trim(), p=$('#usPass').value||'user123', m='#usAddMsg', btn=$('#btnUsAdd');
+  var err=nama.length<2?'Isi nama lengkap, minimal 2 huruf.':!/^[A-Za-z0-9._-]{3,30}$/.test(u)?'Nama pengguna 3 sampai 30 karakter: huruf, angka, titik, garis bawah, atau strip, tanpa spasi.':
+    p.length<6?'Kata sandi minimal 6 karakter.':'';
+  if(err){setNote(m,err,true);return;}
+  btn.disabled=true; setNote(m,'Sedang menambah siswa, mohon tunggu.');
+  api({aksi:'siswa_tambah',nama:nama,target:u,baru:p,jk:$('#usJk').value,jenjang:$('#usJenjang').value}).then(function(r){
+    btn.disabled=false;
+    if(!r||!r.ok){setNote(m,(r&&r.pesan)||'Siswa belum ditambahkan.',true);return;}
+    setNote(m,'Siswa '+nama+' dengan nama pengguna '+u+' berhasil ditambahkan. Kata sandi awalnya '+p+'.');
+    ['#usNama','#usUser','#usPass'].forEach(function(x){$(x).value='';}); $('#usJk').value=''; $('#usJenjang').value='';
+    loadUs(1);
+  }).catch(function(e){btn.disabled=false;setNote(m,errMsg(e,'Tidak dapat terhubung ke server.'),true);});
+}
+function hapusSiswa(u){
+  if(!window.confirm('Hapus siswa '+u.nama+' ('+u.username+')? Akun dan seluruh nilai siswa ini akan hilang dan tidak dapat dikembalikan.'))return;
+  api({aksi:'siswa_hapus',target:u.username}).then(function(r){
+    if(!r||!r.ok){setNote('#usInfo',(r&&r.pesan)||'Siswa belum dihapus.',true);return;}
+    setNote('#usInfo','Siswa '+(r.nama||u.nama)+' ('+u.username+') sudah dihapus.');
+    loadUs(PG.us.hal||1);
   }).catch(function(e){setNote('#usInfo',errMsg(e,'Tidak dapat terhubung ke server.'),true);});
 }
 function resetSiswa(u){
@@ -2656,12 +2711,14 @@ function bindAccount(){
   $('#btnShCopy').addEventListener('click',shareCopy);
   $('#btnShBack').addEventListener('click',function(){show(SHARE.back||'menu');});
   var jkP=[['','Belum diisi']].concat(JK_OPT.map(function(x){return [x,x];})), jjP=[['','Belum diisi']].concat(JJ_OPT.map(function(x){return [x,x];}));
-  fillSel('#regJk',jkP); fillSel('#pfJk',jkP); fillSel('#regJenjang',jjP); fillSel('#pfJenjang',jjP);
+  fillSel('#usJk',jkP); fillSel('#usJenjang',jjP); fillSel('#regJk',jkP); fillSel('#pfJk',jkP); fillSel('#regJenjang',jjP); fillSel('#pfJenjang',jjP);
   fillSel('#rsBulan',[['0','Semua bulan']].concat(BULAN.map(function(b,i){return [String(i+1),b];})));
   fillSel('#rsSiswa',[['','Semua siswa']]); fillSel('#rsTahun',[['0','Semua tahun']]);
   $('#btnToRegister').addEventListener('click',function(){show('register','#regNama');});
   $('#btnRegBack').addEventListener('click',function(){show('login','#loginUser');});
   $('#btnRegister').addEventListener('click',doRegister);
+  $('#btnUsAdd').addEventListener('click',tambahSiswa);
+  ['#usNama','#usUser','#usPass'].forEach(function(sel){$(sel).addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();tambahSiswa();}});});
   ['#regNama','#regUser','#regPass','#regPass2'].forEach(function(sel){$(sel).addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();doRegister();}});});
   $('#regShow').addEventListener('change',function(){var t=this.checked?'text':'password';$('#regPass').type=t;$('#regPass2').type=t;});
   $('#pfShow').addEventListener('change',function(){var t=this.checked?'text':'password';['#pfLama','#pfBaru','#pfBaru2'].forEach(function(x){$(x).type=t;});});
