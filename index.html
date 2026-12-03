@@ -2331,7 +2331,7 @@ document.addEventListener('click',function(){ if(cur==='play'&&G&&!G.over){try{$
 /* ================== AKUN, RIWAYAT, DAN RANKING (Google Sheets lewat Apps Script) ==================
    API_URL = alamat Web App Apps Script (berakhiran /exec). Jika dikosongkan, game berjalan tanpa login seperti sebelumnya
    (nama diisi di menu, simpan lewat file). Kata sandi hanya disimpan di memori halaman, jadi muat ulang halaman = masuk lagi. */
-var API_URL='https://script.google.com/macros/s/AKfycbyrjGjrDeDloE5VxkDNrAzP06pDNjXWjkiQmnzlzJtIguS2oD0D3h5rsporaILkMDXFug/exec';
+var API_URL='https://script.google.com/macros/s/AKfycbybnRhhp-3p9TchwQCY8cb2h3TrIM4nabNEXVM2UOMLZ8JaoiLSlL2I23UHtoRvzr2npw/exec';
 var AUTH=null, lastGame=null, outbox=[], flushing=false;
 function hasApi(){return !!API_URL;}
 function saveHint(){return hasApi()?' Kemajuan Anda disimpan otomatis ke server.':' Tekan tombol Simpan permainan ke file di layar ini agar kemajuan tersimpan.';}
