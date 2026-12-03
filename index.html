@@ -707,7 +707,7 @@ input[type=password],input[type=search]{font:inherit;padding:.6rem .8rem;min-hei
     <li>Level 1: karakter dan kata. Level 2 menambah baris. Level 3 menambah kalimat dan paragraf. Level 4 menambah awal baris, akhir baris, awal dokumen, dan akhir dokumen. Level 5 memakai soal yang sama dengan level 4. Level 6 menambah judul dan kotak edit. Level 7 menambah link dan tombol. Level 8 sampai 10 menambah kotak centang.</li>
     <li>Spasi: ulangi perintah. Enter: dengar status. Escape: jeda. Tombol lain dianggap sebagai jawaban.</li>
     <li>Jumlah soal level 1 adalah 20, lalu bertambah 5 soal di setiap level sampai 65 soal di level 10. Urutan soal diacak di setiap level.</li>
-    <li>Batas waktu per soal: level 1 dan 2 tujuh detik, level 3 lima detik, level 4 empat detik, level 5 lima detik, level 6 empat detik, level 7 dan 8 tiga detik, level 9 dan 10 dua detik.</li>
+    <li>Batas waktu per soal: level 1 sebelas detik, level 2 dan 3 delapan detik, level 4 enam detik, level 5 dan 6 lima detik, level 7 empat setengah detik, level 8 empat detik, level 9 tiga setengah detik, level 10 tiga detik.</li>
     <li>Syarat naik level sama dengan game mengetik: level 1 minimal 78 persen, level 2 83, level 3 86, level 4 88, level 5 90, level 6 91, level 7 92, level 8 93, level 9 95, dan level 10 minimal 96 persen.</li>
   </ul>
   <h2>Pengetahuan Komputer</h2>
@@ -1288,7 +1288,7 @@ window.__sahabat={QUIZ:QUIZ,WA:WA,WB:WB,WD:WD,WLEV:WLEV,bankFor:bankFor,syl:syl}
    Urutan angka pada secs berlaku untuk level 1 sampai 10. */
 var CFG={
   pemula:{name:'Mengetik Pemula',total:function(l){return 20+13*(l-1);},secs:function(l){return [10,8,8,7,6,5,4,4,3,2][l-1];}},
-  mahir:{name:'Mengetik Mahir',total:function(l){return 20+10*(l-1);},secs:function(l){return [11,8,8,6,5,5,4.5,4,3,2][l-1];}},
+  mahir:{name:'Mengetik Mahir',total:function(l){return 20+10*(l-1);},secs:function(l){return [11,8,8,6,5,5,4.5,4,3.5,3][l-1];}},
   // Navigasi: level 1 = 20 soal, lalu bertambah 5 soal tiap level (level 10 = 65 soal). Waktu per soal level 1 sampai 10.
   navigasi:{name:'Berlatih Cara Navigasi',total:function(l){return 20+5*(l-1);},secs:function(l){return [7,7,5,4,5,4,3,3,2,2][l-1];}},
   kuis:{name:'Pengetahuan Komputer',total:function(){return 15;},secs:function(){return 300;}}
@@ -1446,6 +1446,8 @@ function loadFromFile(file){
 }
 
 /* ================== SUARA ================== */
+/* SFX_SCALE = pengali kekerasan SEMUA efek suara (bukan musik latar). 1 = seperti semula, 0,5 = separuh. Ubah angka ini jika masih terlalu keras atau terlalu pelan. */
+var SFX_SCALE=0.5;
 var ac=null;
 function audio(){
   if(!ac){try{ac=new (window.AudioContext||window.webkitAudioContext)();}catch(e){ac=null;}}
@@ -1455,7 +1457,7 @@ function audio(){
 function tone(freq,start,dur,type,gain){
   if(!S.sound)return; var a=audio(); if(!a)return;
   try{
-    var t=a.currentTime+start, o=a.createOscillator(), g=a.createGain(), v=(gain||0.25)*(S.volume/10);
+    var t=a.currentTime+start, o=a.createOscillator(), g=a.createGain(), v=(gain||0.25)*(S.volume/10)*SFX_SCALE;
     o.type=type||'sine'; o.frequency.setValueAtTime(freq,t);
     g.gain.setValueAtTime(0.0001,t); g.gain.exponentialRampToValueAtTime(Math.max(v,0.0002),t+0.01); g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
     o.connect(g); g.connect(a.destination); o.start(t); o.stop(t+dur+0.03);
@@ -1489,7 +1491,7 @@ function playClip(k,gain,exclusive){
   var a=audio(); if(!a)return false; if(!clipsLoading)loadClips();
   var buf=clips[k]; if(!buf)return false;
   try{
-    var src=a.createBufferSource(), g=a.createGain(); src.buffer=buf; g.gain.value=gain*(S.volume/10);
+    var src=a.createBufferSource(), g=a.createGain(); src.buffer=buf; g.gain.value=gain*(S.volume/10)*SFX_SCALE;
     src.connect(g); g.connect(a.destination);
     if(exclusive){ if(lastRes){try{lastRes.stop();}catch(e){}} lastRes=src; }
     src.start(); return true;
@@ -1516,7 +1518,7 @@ function playBell(){
   var a=audio(); if(!a)return false; if(!clipsLoading)loadClips();
   var buf=clips.bell; if(!buf)return false;
   try{
-    var src=a.createBufferSource(), g=a.createGain(); src.buffer=buf; g.gain.value=.8*(S.volume/10);
+    var src=a.createBufferSource(), g=a.createGain(); src.buffer=buf; g.gain.value=.8*(S.volume/10)*SFX_SCALE;
     src.connect(g); g.connect(a.destination); stopBell(); bellSrc=src; src.start(); return true;
   }catch(e){return false;}
 }
