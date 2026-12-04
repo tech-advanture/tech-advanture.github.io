@@ -2769,15 +2769,21 @@ function shareWa(){
   waFallback();
 }
 function waFallback(){
-  window.open('https://wa.me/?text='+encodeURIComponent(shareFull()),'_blank','noopener');
-  var msg='WhatsApp dibuka di tab baru. ';
-  if(!SHARE.blob){setNote('#shMsg',msg+'Pilih teman atau grup tujuan.');return;}
-  shareDownloadImg(true);
-  var done=function(c){setNote('#shMsg',msg+(c?'Gambar sudah disalin: tekan Ctrl+V di kolom pesan WhatsApp untuk menempelkannya. Gambar juga diunduh sebagai tech-adventure-hasil.png.':'Gambar diunduh sebagai tech-adventure-hasil.png. Lampirkan lewat tombol klip kertas di WhatsApp.'));};
+  // Tanpa fitur berbagi file: kirim gambar saja (satu pesan). Teks dan alamat sudah tertulis di dalam gambar, jadi teks tidak dikirim terpisah.
+  if(!SHARE.blob){
+    window.open('https://wa.me/?text='+encodeURIComponent(shareFull()),'_blank','noopener');
+    setNote('#shMsg','WhatsApp dibuka di tab baru. Pilih teman atau grup tujuan.');
+    return;
+  }
+  function buka(salin){
+    shareDownloadImg(true);
+    window.open('https://wa.me/','_blank','noopener');
+    setNote('#shMsg','WhatsApp dibuka di tab baru. '+(salin?'Gambar sudah disalin: pilih teman atau grup, lalu tekan Ctrl+V di kolom pesan dan kirim.':'Gambar diunduh sebagai tech-adventure-hasil.png: pilih teman atau grup, lalu lampirkan gambar lewat tombol klip kertas.')+' Cukup satu pesan berisi gambar; alamat game sudah ada di dalam gambar.');
+  }
   try{
-    if(navigator.clipboard&&window.ClipboardItem)navigator.clipboard.write([new ClipboardItem({'image/png':SHARE.blob})]).then(function(){done(true);},function(){done(false);});
-    else done(false);
-  }catch(e){done(false);}
+    if(navigator.clipboard&&window.ClipboardItem)navigator.clipboard.write([new ClipboardItem({'image/png':SHARE.blob})]).then(function(){buka(true);},function(){buka(false);});
+    else buka(false);
+  }catch(e){buka(false);}
 }
 function shareCopy(){
   var t=shareFull();
