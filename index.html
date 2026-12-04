@@ -700,7 +700,6 @@ input:-webkit-autofill,input:-webkit-autofill:focus{-webkit-text-fill-color:#000
     <select id="setGrace">
       <option value="0">Tanpa tambahan (sesuai aturan)</option><option value="1">1 detik</option><option value="2">2 detik</option><option value="3">3 detik</option><option value="5">5 detik</option>
     </select>
-    <label><input type="checkbox" id="setUnlock"><span class="rowlab">Buka semua level untuk pemain ini (untuk guru atau percobaan)</span></label>
   </fieldset>
   <div class="stack">
     <button class="btn" id="btnTestSound">Uji suara dan efek</button>
@@ -1364,7 +1363,7 @@ function addStat(ul,k,v){var e=document.createElement('li');var a=document.creat
 var KEY_S='belajarkomputer.pengaturan';
 var DEF={sound:true,volume:7,voice:'nvda',rate:1,grace:0,spoken:true,zoom:1};
 var S=Object.assign({},DEF), P=freshProgress();
-function freshProgress(){return {pemula:1,mahir:1,navigasi:1,kuis:1,unlock:false};}
+function freshProgress(){return {pemula:1,mahir:1,navigasi:1,kuis:1};}
 function loadAll(){
   try{var s=JSON.parse(localStorage.getItem(KEY_S)||'null');if(s)S=Object.assign({},DEF,s);}catch(e){}
   if(ZOOMS.indexOf(Number(S.zoom))<0)S.zoom=1;
@@ -1726,7 +1725,7 @@ function buildLevels(game){
   for(var l=1;l<=10;l++){
     (function(l){
       var li=document.createElement('li'), b=document.createElement('button');
-      var open=(l<=P[game])||P.unlock, passed=l<P[game];
+      var open=(l<=P[game]), passed=l<P[game];
       var desc=game==='kuis'?'15 soal, waktu 5 menit':(CFG[game].total(l)+' soal, '+String(CFG[game].secs(l)).replace('.',',')+' detik per soal');
       b.className='btn'+(l===P[game]?' primary':'')+(passed?' passed':'');
       b.textContent='Level '+l+': '+desc+(passed?'. Sudah lulus.':'')+(open?'':'. Terkunci.');
@@ -2955,7 +2954,6 @@ function bindUI(){
   sel('setVol','volume'); sel('setRate','rate'); sel('setGrace','grace');
   function chk(id,key){var el=$('#'+id);el.checked=!!S[key];el.addEventListener('change',function(){S[key]=el.checked;saveAll();});}
   chk('setSound','sound'); chk('setSpoken','spoken');
-  var un=$('#setUnlock'); un.checked=!!P.unlock; un.addEventListener('change',function(){P.unlock=un.checked;saveAll();});
   bindName(); bindAccount(); buildZoomList(); applyZoom();
   $('#zMinus').addEventListener('click',function(){stepZoom(-1);});
   $('#zPlus').addEventListener('click',function(){stepZoom(1);});
