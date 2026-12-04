@@ -373,7 +373,7 @@ input:-webkit-autofill,input:-webkit-autofill:focus{-webkit-text-fill-color:#000
 <!-- MASUK (LOGIN) -->
 <section class="view" id="v-login" hidden>
   <h1 tabindex="-1">Masuk ke Tech Adventure</h1>
-  <p class="lead">Masukkan nama pengguna dan kata sandi dari instruktur Anda. Kemajuan permainan Anda tersimpan otomatis dan bisa dilanjutkan kapan saja.</p>
+  <p class="lead">Masukkan nama pengguna dan kata sandi yang telah Anda daftarkan. Kemajuan permainan Anda tersimpan otomatis dan bisa dilanjutkan kapan saja.</p>
   <div class="namebox">
     <label for="loginUser">Nama pengguna</label>
     <input type="text" id="loginUser" maxlength="40" autocomplete="username" autocapitalize="none" spellcheck="false">
@@ -388,7 +388,12 @@ input:-webkit-autofill,input:-webkit-autofill:focus{-webkit-text-fill-color:#000
   </div>
   <p class="note pwaMsg" role="status"></p>
   <p class="note" id="loginMsg" role="status"></p>
-  <p class="note">Lupa kata sandi? Hubungi guru Anda untuk mereset kata sandi menjadi user123, lalu segera ganti di menu Profil.</p>
+  <h2>Lupa kata sandi?</h2>
+  <p class="note">Silakan hubungi guru Anda. Tulis nama lengkap Anda, lalu tekan tombol di bawah untuk mengirim pesan permintaan reset lewat WhatsApp.</p>
+  <label for="lupaNama">Nama lengkap</label>
+  <input type="text" id="lupaNama" maxlength="60" autocomplete="name" aria-describedby="lupaMsg">
+  <div class="stack"><button class="btn g1" id="btnLupaWa" type="button"><span class="ico" aria-hidden="true">💬</span><span>Hubungi guru lewat WhatsApp</span></button></div>
+  <p class="note" id="lupaMsg" role="status"></p>
 </section>
 
 <section class="view" id="v-menu" hidden>
@@ -2359,6 +2364,15 @@ var pwaEvt=null;
 function pwaStandalone(){try{return (window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true;}catch(e){return false;}}
 function pwaMsg(t){document.querySelectorAll('.pwaMsg').forEach(function(n){n.textContent=t;}); if(t)say(t);}
 function pwaShowBtns(on){document.querySelectorAll('.pwaBtn').forEach(function(b){b.hidden=!on;});}
+/* ---- LUPA KATA SANDI: pesan WhatsApp ke guru ---- */
+var WA_GURU='6285175050568';
+function lupaWa(){
+  var nama=$('#lupaNama').value.trim(), un=$('#loginUser').value.trim();
+  if(nama.length<2){setNote('#lupaMsg','Tulis nama lengkap Anda dulu, lalu tekan tombol Hubungi guru lewat WhatsApp.',true);$('#lupaNama').focus();return;}
+  var teks='Assalamualaikum, Bapak/Ibu Guru. Saya '+nama+(un?' (nama pengguna: '+un+')':'')+' lupa kata sandi akun Tech Adventure. Mohon bantuan untuk mereset akun saya. Terima kasih.';
+  window.open('https://wa.me/'+WA_GURU+'?text='+encodeURIComponent(teks),'_blank','noopener');
+  setNote('#lupaMsg','WhatsApp dibuka di tab baru dengan pesan yang sudah terisi. Tekan kirim untuk meminta reset kata sandi.');
+}
 function pwaSiteUrl(){return location.origin+location.pathname.replace(/[^\/]*$/,'');}
 function pwaDownloadUrl(){
   var blob=new Blob(['[InternetShortcut]\r\nURL='+pwaSiteUrl()+'\r\n'],{type:'text/plain'}), a=document.createElement('a');
@@ -2869,6 +2883,7 @@ function bindAccount(){
   ['pemula','mahir','navigasi','kuis'].forEach(function(k){var o=document.createElement('option');o.value=k;o.textContent=CFG[k].name;gs.appendChild(o);});
   for(var i=1;i<=10;i++){var o=document.createElement('option');o.value=String(i);o.textContent='Level '+i;ls.appendChild(o);}
   $('#btnLogin').addEventListener('click',doLogin);
+  $('#btnLupaWa').addEventListener('click',lupaWa);
   ['#loginUser','#loginPass'].forEach(function(sel){$(sel).addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();doLogin();}});});
   $('#loginShow').addEventListener('change',function(){$('#loginPass').type=this.checked?'text':'password';});
   $('#btnLogout').addEventListener('click',doLogout);
