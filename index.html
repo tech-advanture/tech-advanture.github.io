@@ -544,7 +544,7 @@ input:-webkit-autofill,input:-webkit-autofill:focus{-webkit-text-fill-color:#000
 <!-- BAGIKAN SKOR -->
 <section class="view" id="v-bagikan" hidden>
   <h1 tabindex="-1">Bagikan Skor dan Ajak Teman</h1>
-  <p class="lead">Ini gambar dan pesan yang akan dibagikan. Pilih cara membagikannya.</p>
+  <p class="lead">Gambar ini akan dikirim sebagai satu pesan, tanpa teks terpisah. Alamat game sudah tertulis di dalam gambar. Teks di bawahnya hanya untuk disalin jika diperlukan.</p>
   <img id="shImg" alt="" style="display:block;width:100%;max-width:30rem;height:auto;border-radius:1rem;border:3px solid var(--line);margin:0 0 1rem" hidden>
   <p class="result" id="shText"></p>
   <div class="stack">
@@ -2359,11 +2359,33 @@ var pwaEvt=null;
 function pwaStandalone(){try{return (window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true;}catch(e){return false;}}
 function pwaMsg(t){document.querySelectorAll('.pwaMsg').forEach(function(n){n.textContent=t;}); if(t)say(t);}
 function pwaShowBtns(on){document.querySelectorAll('.pwaBtn').forEach(function(b){b.hidden=!on;});}
+function pwaSiteUrl(){return location.origin+location.pathname.replace(/[^\/]*$/,'');}
 function pwaDownloadUrl(){
-  var u=location.origin+location.pathname.replace(/[^\/]*$/,'');
-  var blob=new Blob(['[InternetShortcut]\r\nURL='+u+'\r\n'],{type:'text/plain'}), a=document.createElement('a');
+  var blob=new Blob(['[InternetShortcut]\r\nURL='+pwaSiteUrl()+'\r\n'],{type:'text/plain'}), a=document.createElement('a');
   a.href=URL.createObjectURL(blob); a.download='Tech Adventure.url'; a.style.display='none'; document.body.appendChild(a); a.click();
   setTimeout(function(){document.body.removeChild(a);URL.revokeObjectURL(a.href);},1000);
+}
+/* Menyimpan shortcut ke Desktop: jendela simpan dibuka langsung di folder Desktop, peserta cukup menekan Enter.
+   Peramban tidak mengizinkan halaman web menulis ke Desktop tanpa persetujuan peserta, jadi satu konfirmasi ini tidak bisa dihilangkan. */
+function pwaSaveDesktop(){
+  var u=pwaSiteUrl(), jenis=[
+    {name:'Tech Adventure.url',data:'[InternetShortcut]\r\nURL='+u+'\r\n',mime:'text/plain',ext:'.url',desc:'Pintasan Internet'},
+    {name:'Tech Adventure.html',data:'<!doctype html><meta charset="utf-8"><title>Tech Adventure</title><meta http-equiv="refresh" content="0;url='+u+'"><a href="'+u+'">Buka Tech Adventure</a>',mime:'text/html',ext:'.html',desc:'Pintasan Tech Adventure'}
+  ];
+  function coba(k){
+    if(k>=jenis.length){pwaDownloadUrl();pwaMsg('Peramban ini tidak dapat menyimpan langsung ke Desktop. File Tech Adventure titik url sudah diunduh ke folder Downloads. Buka folder itu, lalu seret file tersebut ke Desktop.');return;}
+    var j=jenis[k], acc={}; acc[j.mime]=[j.ext];
+    window.showSaveFilePicker({suggestedName:j.name,startIn:'desktop',types:[{description:j.desc,accept:acc}]}).then(function(h){
+      return h.createWritable().then(function(w){return w.write(j.data).then(function(){return w.close();});});
+    }).then(function(){
+      pwaMsg('Shortcut Tech Adventure sudah disimpan. Jika Anda memilih folder Desktop, ikonnya sekarang ada di Desktop. Klik dua kali untuk membuka game.');
+    }).catch(function(e){
+      if(e&&e.name==='AbortError'){pwaMsg('Penyimpanan dibatalkan. Tekan tombol Pasang di komputer lagi jika ingin mencoba.');return;}
+      coba(k+1);
+    });
+  }
+  if(window.showSaveFilePicker){pwaMsg('Jendela simpan akan terbuka di folder Desktop. Tekan Enter untuk menyimpan shortcut.'); coba(0);}
+  else{pwaDownloadUrl();pwaMsg('Peramban ini tidak dapat menyimpan langsung ke Desktop. File Tech Adventure titik url sudah diunduh ke folder Downloads. Buka folder itu, lalu seret file tersebut ke Desktop. Disarankan memakai Chrome atau Edge.');}
 }
 function pwaClick(){
   if(pwaEvt){
@@ -2374,8 +2396,7 @@ function pwaClick(){
     });
     return;
   }
-  pwaDownloadUrl();
-  pwaMsg('Peramban ini tidak menampilkan jendela pemasangan. File Tech Adventure titik url sudah diunduh. Buka folder Downloads, lalu seret file itu ke Desktop. Cara lain di Chrome atau Edge: buka menu titik tiga di pojok kanan atas, pilih Cast, save, and share lalu Install page as app, atau di Edge pilih Apps lalu Install this site as an app.');
+  pwaSaveDesktop();
 }
 window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();pwaEvt=e;if(!pwaStandalone())pwaShowBtns(true);});
 window.addEventListener('appinstalled',function(){pwaEvt=null;pwaShowBtns(false);pwaMsg('Tech Adventure sudah terpasang di komputer ini.');});
@@ -2747,7 +2768,7 @@ function openShare(text,back,card){
 }
 function shareNative(){
   var d={title:'Tech Adventure',text:SHARE.text}; if(SHARE.url)d.url=SHARE.url;
-  var f=cardFile(); if(f&&navigator.canShare&&navigator.canShare({files:[f]})){d.files=[f]; delete d.url; d.text=shareFull();}
+  var f=cardFile(); if(f&&navigator.canShare&&navigator.canShare({files:[f]})){d={files:[f]};}   // gambar saja: satu pesan, teks dan alamat sudah ada di dalam gambar
   navigator.share(d).then(function(){setNote('#shMsg','Terima kasih sudah membagikan!');})
     .catch(function(e){setNote('#shMsg',(e&&e.name==='AbortError')?'Berbagi dibatalkan.':'Menu berbagi tidak dapat dibuka. Gunakan tombol Unduh gambar atau Salin teks.',!(e&&e.name==='AbortError'));});
 }
@@ -2762,7 +2783,7 @@ function shareWa(){
   var f=cardFile();
   // Perangkat yang bisa membagikan gambar langsung (ponsel, Chrome dan Edge di Windows): pilih WhatsApp di menu berbagi, gambar ikut terkirim.
   if(f&&navigator.canShare&&navigator.canShare({files:[f]})){
-    navigator.share({files:[f],text:shareFull()}).then(function(){setNote('#shMsg','Terima kasih sudah membagikan!');})
+    navigator.share({files:[f]}).then(function(){setNote('#shMsg','Terima kasih sudah membagikan!');})
       .catch(function(e){ if(e&&e.name==='AbortError'){setNote('#shMsg','Berbagi dibatalkan.');return;} waFallback(); });
     return;
   }
