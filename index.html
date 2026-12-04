@@ -729,6 +729,7 @@ input:-webkit-autofill,input:-webkit-autofill:focus{-webkit-text-fill-color:#000
     <li>Komputer menyebut sebuah huruf atau angka. Tekan tombol yang sama. Level 1 hanya berisi huruf baris tengah keyboard (A S D F G H J K L), level 2 menambah baris atas dan baris bawah, dan level 3 menambah angka.</li>
     <li>Mulai level 4 ada juga simbol, misalnya tanda seru, at, pagar, dolar, titik, dan lebih besar. Komputer menyebut namanya, misalnya Simbol tanda seru. Untuk simbol di atas angka seperti tanda seru, tekan Shift bersama angkanya. Simbol baru ditambahkan di level 5, 6, dan 7.</li>
     <li>Spasi: ulangi perintah. Enter: dengar status. Escape: jeda.</li>
+    <li>Batas waktu per soal: level 1 lima belas detik, level 2 dua belas detik, level 3 sepuluh detik, level 4 sembilan detik, level 5 delapan detik, level 6 tujuh detik, level 7 enam detik, level 8 lima detik, level 9 empat detik, level 10 tiga detik.</li>
     <li>Syarat naik level berbeda di tiap level: level 1 minimal 78 persen, level 2 83, level 3 86, level 4 88, level 5 90, level 6 91, level 7 92, level 8 93, level 9 95, dan level 10 minimal 96 persen. Jumlah soal level 1 adalah 20, lalu bertambah 13 soal di setiap level berikutnya.</li>
   </ul>
   <h2>Mengetik Mahir</h2>
@@ -742,6 +743,7 @@ input:-webkit-autofill,input:-webkit-autofill:focus{-webkit-text-fill-color:#000
     <li>Komputer menyebut perintah navigasi, misalnya Navigasi karakter selanjutnya. Tekan tombol atau kombinasi tombol yang sesuai, seperti saat memakai NVDA di dokumen atau halaman web. Untuk kombinasi seperti Ctrl plus panah kanan, tahan Ctrl lalu tekan panah kanan.</li>
     <li>Level 1: karakter dan kata. Level 2 menambah baris. Level 3 menambah kalimat dan paragraf. Level 4 menambah awal baris, akhir baris, awal dokumen, dan akhir dokumen. Level 5 memakai soal yang sama dengan level 4. Level 6 menambah judul dan kotak edit. Level 7 menambah link dan tombol. Level 8 sampai 10 menambah kotak centang.</li>
     <li>Spasi: ulangi perintah. Enter: dengar status. Escape: jeda. Tombol lain dianggap sebagai jawaban.</li>
+    <li>Batas waktu per soal: level 1 lima belas detik, level 2 dua belas detik, level 3 sepuluh detik, level 4 delapan detik, level 5 enam detik, level 6 lima detik, level 7 empat detik, level 8 tiga detik, level 9 dua setengah detik, level 10 dua detik.</li>
     <li>Jumlah soal level 1 adalah 20, lalu bertambah 5 soal di setiap level sampai 65 soal di level 10. Urutan soal diacak di setiap level.</li>
     <li>Batas waktu per soal: level 1 sebelas detik, level 2 dan 3 delapan detik, level 4 enam detik, level 5 dan 6 lima detik, level 7 empat setengah detik, level 8 empat detik, level 9 tiga setengah detik, level 10 tiga detik.</li>
     <li>Syarat naik level sama dengan game mengetik: level 1 minimal 78 persen, level 2 83, level 3 86, level 4 88, level 5 90, level 6 91, level 7 92, level 8 93, level 9 95, dan level 10 minimal 96 persen.</li>
@@ -1304,6 +1306,9 @@ var WD=uniqWords(
  // kata 3 suku kata yang lebih sulit
  'pengganti pembangun penjahit pengrajin pengemis pesisir penerbit penyair pemirsa pemburu pesanan pelaku pelanggar kenangan kehendak terjemah sempurna sejarah kreatif efektif organik pasien proyektor arsitek psikolog investor'
 );
+// Kata tambahan permintaan guru: WB_PLUS selalu ikut di level 3 sampai 5, WD_PLUS selalu ikut di level 6 sampai 10 (tanpa saringan panjang kata).
+var WB_PLUS=uniqWords('intensif konsensus kredibel objektif substansi urgensi aktual');
+var WD_PLUS=uniqWords('ketuhanan kesejahteraan pelarian konspirasi kedaulatan penyesuaian keragaman perbandingan pernyataan kecemasan penyetaraan penyederhanaan keberlangsungan kerakyatan perbendaharaan persiapan perdamaian akomodasi antisipasi birokrasi diskriminasi eksistensi infrastruktur');
 var WLEV=[null,
  {p:'A',min:3,max:5},{p:'A',min:4,max:6},
  {p:'B',min:5,max:7},{p:'B',min:6,max:8},{p:'B',min:6,max:10},
@@ -1312,9 +1317,12 @@ var WLEV=[null,
 function syl(w){var m=w.match(/[aeiou]/g),n=m?m.length:0;if(/[^aeiou](ai|au|oi)$/.test(w))n--;return n;}
 function bankFor(l){
   var r=WLEV[l], pool=r.p==='A'?WA:(r.p==='B'?WB:(r.p==='D'?WD:uniqWords(WB.concat(WD).join(' '))));
-  return pool.filter(function(w){return w.length>=r.min&&w.length<=r.max&&(!r.syl||syl(w)===r.syl);});
+  var out=pool.filter(function(w){return w.length>=r.min&&w.length<=r.max&&(!r.syl||syl(w)===r.syl);});
+  if(l>=3&&l<=5)out=uniqWords(out.concat(WB_PLUS).join(' '));
+  else if(l>=6)out=uniqWords(out.concat(WD_PLUS).join(' '));
+  return out;
 }
-window.__sahabat={QUIZ:QUIZ,WA:WA,WB:WB,WD:WD,WLEV:WLEV,bankFor:bankFor,syl:syl};
+window.__sahabat={QUIZ:QUIZ,WA:WA,WB:WB,WD:WD,WB_PLUS:WB_PLUS,WD_PLUS:WD_PLUS,WLEV:WLEV,bankFor:bankFor,syl:syl};
 
 /* ================== KONFIGURASI ==================
    UBAH DI SINI jumlah soal dan batas waktu setiap game.
@@ -1323,10 +1331,10 @@ window.__sahabat={QUIZ:QUIZ,WA:WA,WB:WB,WD:WD,WLEV:WLEV,bankFor:bankFor,syl:syl}
    Mahir level 1 = 20 soal, level 2 = 30 soal, level 3 = 40 soal, dan seterusnya (naik 10 per level) sampai level 10 = 110 soal.
    Urutan angka pada secs berlaku untuk level 1 sampai 10. */
 var CFG={
-  pemula:{name:'Mengetik Pemula',total:function(l){return 20+13*(l-1);},secs:function(l){return [10,8,8,7,6,5,4,4,3,2][l-1];}},
+  pemula:{name:'Mengetik Pemula',total:function(l){return 20+13*(l-1);},secs:function(l){return [15,12,10,9,8,7,6,5,4,3][l-1];}},
   mahir:{name:'Mengetik Mahir',total:function(l){return 20+10*(l-1);},secs:function(l){return [11,8,8,6,5,5,4.5,4,3.5,3][l-1];}},
   // Navigasi: level 1 = 20 soal, lalu bertambah 5 soal tiap level (level 10 = 65 soal). Waktu per soal level 1 sampai 10.
-  navigasi:{name:'Berlatih Cara Navigasi',total:function(l){return 20+5*(l-1);},secs:function(l){return [7,7,5,4,5,4,3,3,2,2][l-1];}},
+  navigasi:{name:'Berlatih Cara Navigasi',total:function(l){return 20+5*(l-1);},secs:function(l){return [15,12,10,8,6,5,4,3,2.5,2][l-1];}},
   kuis:{name:'Pengetahuan Komputer',total:function(){return 15;},secs:function(){return 300;}}
 };
 var QUIZ_PASS=100;
