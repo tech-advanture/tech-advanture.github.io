@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <title>Tech Adventure</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#2F3FD0">
 </head>
 <body>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -382,7 +384,9 @@ input:-webkit-autofill,input:-webkit-autofill:focus{-webkit-text-fill-color:#000
   <div class="stack">
     <button class="btn primary" id="btnLogin" type="button">Masuk</button>
     <button class="btn" id="btnToRegister" type="button">Belum punya akun? Daftar akun baru</button>
+    <button class="btn pwaBtn" type="button" hidden><span class="ico" aria-hidden="true">🖥️</span><span>Pasang di komputer (shortcut di desktop)</span></button>
   </div>
+  <p class="note pwaMsg" role="status"></p>
   <p class="note" id="loginMsg" role="status"></p>
   <p class="note">Lupa kata sandi? Hubungi guru Anda untuk mereset kata sandi menjadi user123, lalu segera ganti di menu Profil.</p>
 </section>
@@ -420,8 +424,10 @@ input:-webkit-autofill,input:-webkit-autofill:focus{-webkit-text-fill-color:#000
     <li><button class="btn" data-go="zoom"><span class="ico" aria-hidden="true">🔎</span><span>Ukuran tulisan (untuk low vision)</span></button></li>
     <li><button class="btn" data-go="settings"><span class="ico" aria-hidden="true">🔊</span><span>Pengaturan suara dan waktu</span></button></li>
     <li hidden><button class="btn quiet" id="btnLogout" type="button"><span class="ico" aria-hidden="true">🚪</span><span>Keluar dari akun</span></button></li>
+    <li><button class="btn pwaBtn" type="button" hidden><span class="ico" aria-hidden="true">🖥️</span><span>Pasang di komputer (shortcut di desktop)</span></button></li>
     <li><button class="btn" data-go="help"><span class="ico" aria-hidden="true">💡</span><span>Petunjuk penggunaan</span></button></li>
   </ul>
+  <p class="note pwaMsg" role="status"></p>
   <p class="note" id="saveMsg" role="status"></p>
 </section>
 
@@ -538,12 +544,14 @@ input:-webkit-autofill,input:-webkit-autofill:focus{-webkit-text-fill-color:#000
 <!-- BAGIKAN SKOR -->
 <section class="view" id="v-bagikan" hidden>
   <h1 tabindex="-1">Bagikan Skor dan Ajak Teman</h1>
-  <p class="lead">Ini pesan yang akan dibagikan. Pilih cara membagikannya.</p>
+  <p class="lead">Ini gambar dan pesan yang akan dibagikan. Pilih cara membagikannya.</p>
+  <img id="shImg" alt="" style="display:block;width:100%;max-width:30rem;height:auto;border-radius:1rem;border:3px solid var(--line);margin:0 0 1rem" hidden>
   <p class="result" id="shText"></p>
   <div class="stack">
     <ul class="stack" aria-label="Cara membagikan">
       <li><button class="btn primary" id="btnShNative" type="button">Bagikan lewat aplikasi lain</button></li>
       <li><button class="btn g1" id="btnShWa" type="button">Kirim lewat WhatsApp</button></li>
+      <li><button class="btn" id="btnShImg" type="button">Unduh gambar</button></li>
       <li><button class="btn" id="btnShCopy" type="button">Salin teks</button></li>
     </ul>
   </div>
@@ -2342,6 +2350,38 @@ function api(body){
     .then(function(r){clearTimeout(tm);return r.text();})
     .then(function(t){try{return JSON.parse(t);}catch(e){throw {bad:true};}});
 }
+
+/* ================== PASANG DI KOMPUTER (shortcut desktop) ==================
+   Peramban tidak mengizinkan halaman web membuat shortcut sendiri. Jalan yang resmi adalah memasang game sebagai aplikasi (PWA):
+   Chrome dan Edge menawarkan shortcut di Desktop dan menu Start. Tombol ini memanggil jendela pemasangan itu. Jika peramban tidak
+   mendukung, tombol memberi petunjuk dan mengunduh file shortcut internet (.url) yang bisa dipindahkan ke Desktop. */
+var pwaEvt=null;
+function pwaStandalone(){try{return (window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true;}catch(e){return false;}}
+function pwaMsg(t){document.querySelectorAll('.pwaMsg').forEach(function(n){n.textContent=t;}); if(t)say(t);}
+function pwaShowBtns(on){document.querySelectorAll('.pwaBtn').forEach(function(b){b.hidden=!on;});}
+function pwaDownloadUrl(){
+  var u=location.origin+location.pathname.replace(/[^\/]*$/,'');
+  var blob=new Blob(['[InternetShortcut]\r\nURL='+u+'\r\n'],{type:'text/plain'}), a=document.createElement('a');
+  a.href=URL.createObjectURL(blob); a.download='Tech Adventure.url'; a.style.display='none'; document.body.appendChild(a); a.click();
+  setTimeout(function(){document.body.removeChild(a);URL.revokeObjectURL(a.href);},1000);
+}
+function pwaClick(){
+  if(pwaEvt){
+    var e=pwaEvt; pwaEvt=null;
+    e.prompt(); e.userChoice.then(function(c){
+      if(c&&c.outcome==='accepted')pwaMsg('Tech Adventure sedang dipasang. Setelah selesai, shortcut muncul di Desktop atau menu Start. Jika belum ada di Desktop, cari Tech Adventure di menu Start.');
+      else pwaMsg('Pemasangan dibatalkan. Tekan tombol Pasang di komputer lagi jika ingin mencoba.');
+    });
+    return;
+  }
+  pwaDownloadUrl();
+  pwaMsg('Peramban ini tidak menampilkan jendela pemasangan. File Tech Adventure titik url sudah diunduh. Buka folder Downloads, lalu seret file itu ke Desktop. Cara lain di Chrome atau Edge: buka menu titik tiga di pojok kanan atas, pilih Cast, save, and share lalu Install page as app, atau di Edge pilih Apps lalu Install this site as an app.');
+}
+window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();pwaEvt=e;if(!pwaStandalone())pwaShowBtns(true);});
+window.addEventListener('appinstalled',function(){pwaEvt=null;pwaShowBtns(false);pwaMsg('Tech Adventure sudah terpasang di komputer ini.');});
+document.querySelectorAll('.pwaBtn').forEach(function(b){b.addEventListener('click',pwaClick);});
+if(!pwaStandalone()&&!/Android|iPhone|iPad|iPod/i.test(navigator.userAgent))pwaShowBtns(true);
+if('serviceWorker' in navigator&&location.protocol==='https:'){window.addEventListener('load',function(){try{navigator.serviceWorker.register('sw.js').catch(function(){});}catch(e){}});}
 function errMsg(e,def){return (e&&e.bad)?'Server menjawab dengan format yang salah. Pastikan kode Apps Script terbaru sudah di-deploy sebagai versi baru.':def;}
 function lvOf(x){x=parseInt(x,10);return (x>=1&&x<=10)?x:1;}
 function setNote(sel,msg,err,speak){var n=$(sel); if(n){n.textContent=msg;n.className='note'+(err?' err':'');} if(speak!==false)say(msg);}
@@ -2610,8 +2650,8 @@ function makeXlsx(sheets){
    SHARE_URL = alamat game yang dibagikan ke teman, isi dengan alamat GitHub Pages Anda, misalnya
    'https://namaanda.github.io/tech-adventure/'. Jika dikosongkan, dipakai alamat halaman ini saat dibuka lewat internet (http atau https);
    jika game dibuka dari file di komputer, pesan dibagikan tanpa alamat. Pesan tidak memuat nama siswa. */
-var SHARE_URL='';
-var SHARE={text:'',url:'',back:'menu'}, LAST_INFO=null, RANK_SHARE=null;
+var SHARE_URL='https://tech-advanture.github.io/';
+var SHARE={text:'',url:'',back:'menu',card:null,blob:null,imgUrl:'',alt:''}, LAST_INFO=null, RANK_SHARE=null;
 function shareUrl(){return SHARE_URL||(/^https?:$/.test(location.protocol)?location.origin+location.pathname:'');}
 function shareTextHasil(info){
   var gn=CFG[info.game].name, m;
@@ -2622,19 +2662,122 @@ function shareTextHasil(info){
 function shareTextRank(r){return 'Aku ada di peringkat '+r.peringkat+' dari '+r.jumlah+' pemain pada '+CFG[r.game].name+', level '+r.level+' di Tech Adventure. Berani menyaingi?';}
 function shareTextUmum(){return 'Aku sedang belajar mengetik dan komputer lewat game Tech Adventure. Progresku: '+saveSummary(P)+'. Yuk ikut main bareng aku!';}
 function shareFull(){return SHARE.text+(SHARE.url?' '+SHARE.url:'');}
-function openShare(text,back){
-  SHARE.text=text; SHARE.url=shareUrl(); SHARE.back=back||'menu';
+/* ---- GAMBAR KARTU HASIL (tema tech) ----
+   Dibuat di kanvas (tanpa server) berisi nama pengguna, game, level, dan keberhasilan. Footer memuat alamat situs. */
+var CARD_SITE='tech-advanture.github.io';
+function cardUser(){return (AUTH&&AUTH.u)||PLAYER||'peserta';}
+function cardSpec(c){
+  var gn,lv,badge,stats=[],bars=null,alt;
+  if(c.type==='hasil'){
+    var i=c.info, mins=i.timeMs/60000; gn=CFG[i.game].name; lv=i.level; badge=(i.level===10)?'TAMAT':'LULUS';
+    if(i.game==='kuis')stats.push(['NILAI',String(i.score)]);
+    else{stats.push(['AKURASI',num(i.pct)+'%']); if(i.game!=='navigasi'&&mins>0)stats.push(['KECEPATAN',Math.round(i.keys/mins)+' huruf/menit']);}
+    alt='Kartu hasil Tech Adventure. Pengguna '+cardUser()+'. '+gn+', level '+lv+', '+(badge==='TAMAT'?'berhasil menamatkan semua level':'lulus')+'. '+stats.map(function(x){return x[0].toLowerCase()+' '+x[1];}).join(', ')+'.';
+  }else if(c.type==='rank'){
+    var r=c.r; gn=CFG[r.game].name; lv=r.level; badge='PERINGKAT '+r.peringkat; stats=[['PERINGKAT','#'+r.peringkat],['DARI',r.jumlah+' pemain']];
+    alt='Kartu peringkat Tech Adventure. Pengguna '+cardUser()+'. Peringkat '+r.peringkat+' dari '+r.jumlah+' pemain pada '+gn+', level '+lv+'.';
+  }else{
+    var p=c.P; gn='Progres belajar'; lv=null; badge='TERUS BELAJAR';
+    bars=[['Mengetik Pemula',p.pemula],['Mengetik Mahir',p.mahir],['Navigasi',p.navigasi],['Pengetahuan Komputer',p.kuis]];
+    alt='Kartu progres Tech Adventure. Pengguna '+cardUser()+'. '+bars.map(function(b){return b[0]+' level '+b[1];}).join(', ')+'.';
+  }
+  return {gn:gn,lv:lv,badge:badge,stats:stats,bars:bars,alt:alt};
+}
+function rr(x,a,y,w,h,r){x.beginPath();x.moveTo(a+r,y);x.arcTo(a+w,y,a+w,y+h,r);x.arcTo(a+w,y+h,a,y+h,r);x.arcTo(a,y+h,a,y,r);x.arcTo(a,y,a+w,y,r);x.closePath();}
+function drawCard(cv,sp){
+  var W=1080,H=1080,x=cv.getContext('2d'),M='"Consolas","Courier New",monospace',S='"Segoe UI",Arial,sans-serif',CY='#35E8FF',GR='#5CFFA8',YE='#FFD54A';
+  cv.width=W; cv.height=H;
+  var g=x.createLinearGradient(0,0,W,H); g.addColorStop(0,'#040A1A'); g.addColorStop(.55,'#0A1A3A'); g.addColorStop(1,'#07122B'); x.fillStyle=g; x.fillRect(0,0,W,H);
+  x.strokeStyle='rgba(53,232,255,.07)'; x.lineWidth=1; for(var k=0;k<=W;k+=40){x.beginPath();x.moveTo(k,0);x.lineTo(k,H);x.stroke();x.beginPath();x.moveTo(0,k);x.lineTo(W,k);x.stroke();}
+  [[880,160,320,'rgba(122,47,208,.35)'],[120,900,360,'rgba(53,232,255,.22)']].forEach(function(o){var rg=x.createRadialGradient(o[0],o[1],0,o[0],o[1],o[2]);rg.addColorStop(0,o[3]);rg.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=rg;x.fillRect(0,0,W,H);});
+  // jalur sirkuit
+  x.strokeStyle='rgba(92,255,168,.35)'; x.lineWidth=3; x.fillStyle='rgba(92,255,168,.8)';
+  [[[0,250],[90,250],[130,290],[130,420]],[[1080,700],[990,700],[950,740],[950,880]],[[0,820],[70,820],[110,780],[110,640]],[[1080,300],[1000,300],[960,340],[960,430]]].forEach(function(pt){
+    x.beginPath(); x.moveTo(pt[0][0],pt[0][1]); for(var q=1;q<pt.length;q++)x.lineTo(pt[q][0],pt[q][1]); x.stroke();
+    var e=pt[pt.length-1]; x.beginPath(); x.arc(e[0],e[1],7,0,6.3); x.fill();
+  });
+  // jendela terminal
+  x.fillStyle='rgba(8,16,38,.88)'; rr(x,60,60,W-120,H-250,28); x.fill(); x.strokeStyle='rgba(53,232,255,.7)'; x.lineWidth=3; x.shadowColor=CY; x.shadowBlur=24; rr(x,60,60,W-120,H-250,28); x.stroke(); x.shadowBlur=0;
+  ['#FF5F57','#FEBC2E','#28C840'].forEach(function(c,i){x.fillStyle=c;x.beginPath();x.arc(104+i*36,106,11,0,6.3);x.fill();});
+  x.fillStyle='rgba(53,232,255,.85)'; x.font='500 26px '+M; x.textAlign='right'; x.fillText('tech-adventure.exe',W-100,114); x.textAlign='left';
+  x.strokeStyle='rgba(53,232,255,.25)'; x.lineWidth=2; x.beginPath(); x.moveTo(60,146); x.lineTo(W-60,146); x.stroke();
+  // judul
+  x.fillStyle=CY; x.shadowColor=CY; x.shadowBlur=26; x.font='bold 74px '+M; x.textAlign='center'; x.fillText('TECH ADVENTURE',W/2,246); x.shadowBlur=0;
+  x.font='500 30px '+M; x.fillStyle=GR; x.fillText('> pemain: @'+cardUser().slice(0,24),W/2,306); x.textAlign='left';
+  // game
+  x.fillStyle='#E8F1FF'; x.font='bold 46px '+S; x.textAlign='center'; x.fillText(sp.gn,W/2,392);
+  if(sp.lv!==null){
+    x.fillStyle='rgba(53,232,255,.9)'; x.font='500 30px '+M; x.fillText('L E V E L',W/2,448);
+    x.fillStyle=YE; x.shadowColor=YE; x.shadowBlur=34; x.font='bold 230px '+M; x.fillText(String(sp.lv),W/2,640); x.shadowBlur=0;
+    // lencana
+    var bw=Math.max(300,sp.badge.length*30+90), bx=(W-bw)/2; x.fillStyle='rgba(92,255,168,.14)'; rr(x,bx,676,bw,74,37); x.fill(); x.strokeStyle=GR; x.lineWidth=3; x.shadowColor=GR; x.shadowBlur=16; rr(x,bx,676,bw,74,37); x.stroke(); x.shadowBlur=0;
+    x.fillStyle=GR; x.font='bold 40px '+M; x.fillText('✔ '+sp.badge,W/2,728);
+    // statistik
+    var n=sp.stats.length, cw=(W-220)/Math.max(n,1);
+    sp.stats.forEach(function(st,i){var cx=110+cw*i+cw/2; x.fillStyle=CY; x.font='500 24px '+M; x.fillText(st[0],cx,812); x.fillStyle='#fff'; x.font='bold 44px '+M; x.fillText(st[1],cx,866);});
+  }else{
+    x.fillStyle=GR; x.font='bold 36px '+M; x.fillText(sp.badge,W/2,450); x.textAlign='left';
+    sp.bars.forEach(function(b,i){var y=500+i*94, pct=Math.min(1,b[1]/10);
+      x.fillStyle='#E8F1FF'; x.font='500 28px '+S; x.fillText(b[0],130,y); x.textAlign='right'; x.fillStyle=YE; x.font='bold 30px '+M; x.fillText('Level '+b[1],W-130,y); x.textAlign='left';
+      x.fillStyle='rgba(53,232,255,.15)'; rr(x,130,y+14,W-260,22,11); x.fill();
+      var gg=x.createLinearGradient(130,0,W-130,0); gg.addColorStop(0,CY); gg.addColorStop(1,GR); x.fillStyle=gg; rr(x,130,y+14,Math.max(22,(W-260)*pct),22,11); x.fill();});
+  }
+  x.textAlign='left';
+  // footer
+  x.fillStyle='rgba(8,16,38,.9)'; rr(x,60,H-165,W-120,105,28); x.fill(); x.strokeStyle='rgba(92,255,168,.7)'; x.lineWidth=3; rr(x,60,H-165,W-120,105,28); x.stroke();
+  x.textAlign='center'; x.fillStyle='#BFD4F5'; x.font='500 24px '+S; x.fillText('Ayo main dan kalahkan skorku di',W/2,H-118);
+  x.fillStyle=CY; x.shadowColor=CY; x.shadowBlur=14; x.font='bold 44px '+M; x.fillText(CARD_SITE,W/2,H-76); x.shadowBlur=0; x.textAlign='left';
+}
+function makeCardBlob(card){
+  return new Promise(function(res,rej){
+    try{var cv=document.createElement('canvas'), sp=cardSpec(card); drawCard(cv,sp); SHARE.alt=sp.alt;
+      cv.toBlob(function(b){b?res(b):rej(new Error('gagal'));},'image/png');}catch(e){rej(e);}
+  });
+}
+function cardFile(){return SHARE.blob?new File([SHARE.blob],'tech-adventure-hasil.png',{type:'image/png'}):null;}
+function openShare(text,back,card){
+  SHARE.text=text; SHARE.url=shareUrl(); SHARE.back=back||'menu'; SHARE.card=card||null; SHARE.blob=null;
   $('#shText').textContent=shareFull(); $('#btnShNative').parentNode.hidden=!navigator.share; setNote('#shMsg','',false,false);
+  var im=$('#shImg'); im.hidden=true; $('#btnShImg').parentNode.hidden=!card;
+  if(card)makeCardBlob(card).then(function(b){
+    SHARE.blob=b; if(SHARE.imgUrl){try{URL.revokeObjectURL(SHARE.imgUrl);}catch(e){}} SHARE.imgUrl=URL.createObjectURL(b);
+    im.src=SHARE.imgUrl; im.alt=SHARE.alt; im.hidden=false;
+  }).catch(function(){});
   show('bagikan');
 }
 function shareNative(){
   var d={title:'Tech Adventure',text:SHARE.text}; if(SHARE.url)d.url=SHARE.url;
+  var f=cardFile(); if(f&&navigator.canShare&&navigator.canShare({files:[f]})){d.files=[f]; delete d.url; d.text=shareFull();}
   navigator.share(d).then(function(){setNote('#shMsg','Terima kasih sudah membagikan!');})
-    .catch(function(e){setNote('#shMsg',(e&&e.name==='AbortError')?'Berbagi dibatalkan.':'Menu berbagi tidak dapat dibuka. Gunakan tombol Salin teks.',!(e&&e.name==='AbortError'));});
+    .catch(function(e){setNote('#shMsg',(e&&e.name==='AbortError')?'Berbagi dibatalkan.':'Menu berbagi tidak dapat dibuka. Gunakan tombol Unduh gambar atau Salin teks.',!(e&&e.name==='AbortError'));});
+}
+function shareDownloadImg(quiet){
+  if(!SHARE.blob){setNote('#shMsg','Gambar belum siap, coba lagi sebentar lagi.',true);return false;}
+  var a=document.createElement('a'); a.href=SHARE.imgUrl; a.download='tech-adventure-hasil.png'; a.style.display='none'; document.body.appendChild(a); a.click();
+  setTimeout(function(){document.body.removeChild(a);},500);
+  if(!quiet)setNote('#shMsg','Gambar diunduh dengan nama tech-adventure-hasil.png. Lampirkan di WhatsApp lewat tombol klip kertas.');
+  return true;
 }
 function shareWa(){
+  var f=cardFile();
+  // Perangkat yang bisa membagikan gambar langsung (ponsel, Chrome dan Edge di Windows): pilih WhatsApp di menu berbagi, gambar ikut terkirim.
+  if(f&&navigator.canShare&&navigator.canShare({files:[f]})){
+    navigator.share({files:[f],text:shareFull()}).then(function(){setNote('#shMsg','Terima kasih sudah membagikan!');})
+      .catch(function(e){ if(e&&e.name==='AbortError'){setNote('#shMsg','Berbagi dibatalkan.');return;} waFallback(); });
+    return;
+  }
+  waFallback();
+}
+function waFallback(){
   window.open('https://wa.me/?text='+encodeURIComponent(shareFull()),'_blank','noopener');
-  setNote('#shMsg','WhatsApp dibuka di tab baru. Pilih teman atau grup tujuan.');
+  var msg='WhatsApp dibuka di tab baru. ';
+  if(!SHARE.blob){setNote('#shMsg',msg+'Pilih teman atau grup tujuan.');return;}
+  shareDownloadImg(true);
+  var done=function(c){setNote('#shMsg',msg+(c?'Gambar sudah disalin: tekan Ctrl+V di kolom pesan WhatsApp untuk menempelkannya. Gambar juga diunduh sebagai tech-adventure-hasil.png.':'Gambar diunduh sebagai tech-adventure-hasil.png. Lampirkan lewat tombol klip kertas di WhatsApp.'));};
+  try{
+    if(navigator.clipboard&&window.ClipboardItem)navigator.clipboard.write([new ClipboardItem({'image/png':SHARE.blob})]).then(function(){done(true);},function(){done(false);});
+    else done(false);
+  }catch(e){done(false);}
 }
 function shareCopy(){
   var t=shareFull();
@@ -2704,11 +2847,12 @@ function bindAccount(){
   $('#btnLogout').addEventListener('click',doLogout);
   $('#btnResume').addEventListener('click',function(){if(lastGame&&CFG[lastGame])openIntro(lastGame,P[lastGame]);});
   $('#btnRankGo').addEventListener('click',loadRank);
-  $('#btnShareReport').addEventListener('click',function(){if(LAST_INFO)openShare(shareTextHasil(LAST_INFO),'report');});
-  $('#btnShareRank').addEventListener('click',function(){if(RANK_SHARE)openShare(shareTextRank(RANK_SHARE),'rank');});
+  $('#btnShareReport').addEventListener('click',function(){if(LAST_INFO)openShare(shareTextHasil(LAST_INFO),'report',{type:'hasil',info:LAST_INFO});});
+  $('#btnShareRank').addEventListener('click',function(){if(RANK_SHARE)openShare(shareTextRank(RANK_SHARE),'rank',{type:'rank',r:RANK_SHARE});});
   $('#btnShNative').addEventListener('click',shareNative);
   $('#btnShWa').addEventListener('click',shareWa);
   $('#btnShCopy').addEventListener('click',shareCopy);
+  $('#btnShImg').addEventListener('click',function(){shareDownloadImg(false);});
   $('#btnShBack').addEventListener('click',function(){show(SHARE.back||'menu');});
   var jkP=[['','Belum diisi']].concat(JK_OPT.map(function(x){return [x,x];})), jjP=[['','Belum diisi']].concat(JJ_OPT.map(function(x){return [x,x];}));
   fillSel('#usJk',jkP); fillSel('#usJenjang',jjP); fillSel('#regJk',jkP); fillSel('#pfJk',jkP); fillSel('#regJenjang',jjP); fillSel('#pfJenjang',jjP);
@@ -2742,7 +2886,7 @@ function bindUI(){
     var t=b.getAttribute('data-go');
     if((t==='typing'||t==='kuis'||t==='navigasi')&&!PLAYER){askName();return;}   // nama wajib diisi dulu
     if(t==='menu')goMenu(); else if(t==='typing')show('typing'); else if(t==='kuis')buildLevels('kuis'); else if(t==='navigasi')buildLevels('navigasi');
-    else if(t==='rank')openRank(); else if(t==='bagikan')openShare(shareTextUmum(),'menu'); else if(t==='profil')openProfil(); else if(t==='rangkuman')openRs(); else if(t==='users')openUs(); else if(t==='settings')show('settings'); else if(t==='help')show('help'); else if(t==='zoom')show('zoom');
+    else if(t==='rank')openRank(); else if(t==='bagikan')openShare(shareTextUmum(),'menu',{type:'umum',P:P}); else if(t==='profil')openProfil(); else if(t==='rangkuman')openRs(); else if(t==='users')openUs(); else if(t==='settings')show('settings'); else if(t==='help')show('help'); else if(t==='zoom')show('zoom');
   });});
   $$('[data-mode]').forEach(function(b){b.addEventListener('click',function(){buildLevels(b.getAttribute('data-mode'));});});
   $('#btnLevelsBack').addEventListener('click',goBack);
