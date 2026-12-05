@@ -353,6 +353,11 @@ input[type=text],input[type=password],input[type=search],input[type=email],input
 input::placeholder,textarea::placeholder{color:#444!important;opacity:1}
 select option{color:#000;background:#fff}
 input:-webkit-autofill,input:-webkit-autofill:focus{-webkit-text-fill-color:#000;box-shadow:0 0 0 1000px #fff inset}
+
+#edDoc{background:#fff;color:#000;border:4px solid var(--line);border-radius:.8rem;padding:1rem 1.2rem;font-family:Georgia,'Times New Roman',serif;font-size:1.35rem;line-height:1.7;min-height:9rem;margin:.6rem 0 1rem}
+#edDoc:focus{outline:4px solid var(--focus);outline-offset:3px}
+#edDoc p{margin:0 0 .8rem}
+#edFb{font-weight:700;min-height:1.5rem}
 </style>
 
 <a class="skip" href="#main">Lompat ke konten utama</a>
@@ -421,6 +426,7 @@ input:-webkit-autofill,input:-webkit-autofill:focus{-webkit-text-fill-color:#000
     <li><button class="btn g1" data-go="typing"><span class="ico" aria-hidden="true">⌨️</span><span>Game 1: Belajar Mengetik</span></button></li>
     <li><button class="btn g3" data-go="navigasi"><span class="ico" aria-hidden="true">🧭</span><span>Game 2: Berlatih Cara Navigasi</span></button></li>
     <li><button class="btn g2" data-go="kuis"><span class="ico" aria-hidden="true">🧠</span><span>Game 3: Pengetahuan Komputer</span></button></li>
+    <li><button class="btn g1" data-go="edit"><span class="ico" aria-hidden="true">📝</span><span>Game 4: Mengedit Dokumen</span></button></li>
     <li><button class="btn" id="btnSave" type="button"><span class="ico" aria-hidden="true">💾</span><span>Simpan permainan ke file</span></button></li>
     <li><button class="btn" id="btnLoad" type="button"><span class="ico" aria-hidden="true">📂</span><span>Muat permainan dari file</span></button><input type="file" id="fileLoad" accept=".json,application/json" hidden></li>
     <li hidden><button class="btn" data-go="rank" id="btnRank"><span class="ico" aria-hidden="true">🏆</span><span>Ranking pemain</span></button></li>
@@ -598,6 +604,29 @@ input:-webkit-autofill,input:-webkit-autofill:focus{-webkit-text-fill-color:#000
   <button class="btn quiet" id="btnLevelsBack">Kembali</button>
 </section>
 
+<!-- LAYAR GAME MENGEDIT DOKUMEN -->
+<section class="view" id="v-edit" hidden>
+<div id="edApp" role="application" aria-label="Area mengedit dokumen. Semua tombol keyboard dipakai untuk bermain. Tekan Escape untuk menjeda.">
+  <h1 tabindex="-1" id="edTitle">Mengedit Dokumen</h1>
+  <div class="hud-row"><span id="edProg"></span><span id="edScore"></span></div>
+  <div class="timer" aria-hidden="true"><span id="edTimeBar" style="display:block;height:100%;width:100%;background:var(--focus)"></span></div>
+  <p id="edTimeText" aria-hidden="true"></p>
+  <h2>Instruksi</h2>
+  <ol id="edInstr"></ol>
+  <p id="edDocLabel"><strong>Dokumen. Sunting di sini, lalu tekan Enter.</strong></p>
+  <div id="edDoc" contenteditable="false" role="textbox" aria-multiline="true" aria-labelledby="edDocLabel" spellcheck="false" autocapitalize="off" autocorrect="off" translate="no"></div>
+  <p id="edFb" role="status"></p>
+  <div class="stack">
+    <button class="btn primary" id="btnEdSubmit">Kirim jawaban (Enter)</button>
+    <button class="btn" id="btnEdInstr">Ulangi instruksi (F2)</button>
+    <button class="btn" id="btnEdGoal">Dengar hasil yang benar (Tab)</button>
+    <button class="btn" id="btnEdRead">Baca dokumen saya (F4)</button>
+    <button class="btn quiet" id="btnEdPause">Jeda (Escape)</button>
+  </div>
+  <div class="pause" id="pauseBoxEd" tabindex="-1" hidden>Permainan dijeda. Enter: lanjutkan. Escape: keluar ke daftar level.</div>
+</div>
+</section>
+
 <!-- PENGANTAR LEVEL -->
 <section class="view" id="v-intro" hidden>
   <h1 tabindex="-1" id="introTitle">Level</h1>
@@ -754,6 +783,15 @@ input:-webkit-autofill,input:-webkit-autofill:focus{-webkit-text-fill-color:#000
     <li>R: ulangi soal dan pilihan. W: sisa waktu. S: status dan skor. Enter: soal berikutnya setelah umpan balik. Escape: jeda.</li>
     <li>Waktu 5 menit untuk seluruh level. Waktu berhenti saat umpan balik dibacakan.</li>
     <li>Jawaban benar plus 10, jawaban salah minus 5. Naik level jika nilai minimal 100, artinya salah paling banyak 3 soal.</li>
+  </ul>
+  <h2>Mengedit Dokumen</h2>
+  <ul class="kbd-list">
+    <li>Game praktik menyunting dokumen. Komputer membacakan instruksi, lalu Anda menyunting teks di editor dan menekan Enter untuk mengirim.</li>
+    <li>Setiap level berisi 5 soal yang diambil acak dari bank 50 soal. Level 1: menyisipkan huruf yang hilang pada kata. Level 2: menghapus huruf dan kata yang salah. Level 3: menyisipkan dan menghapus. Level 4: memindahkan dan menyalin teks. Level 5: cetak tebal dan miring. Level 6: judul rata tengah, isi rata kiri dan kanan, serta tebal, garis bawah, miring. Level 7 sampai 10: gabungan yang makin sulit.</li>
+    <li>F2: ulangi instruksi. Tab: dengar hasil yang benar (dihitung sebagai bantuan). F4: baca dokumen Anda. F8: status dan sisa waktu. Escape: jeda.</li>
+    <li>Format: Ctrl+B tebal, Ctrl+I miring (mulai level 5). Ctrl+U garis bawah, Ctrl+E rata tengah, Ctrl+J rata kiri dan kanan, Ctrl+L rata kiri, Ctrl+R rata kanan (mulai level 6).</li>
+    <li>Waktu per soal: level 1 dan 2 satu setengah menit, level 3 sampai 5 dua menit, level 6 tiga menit, level 7 tiga setengah menit, level 8 sampai 10 empat menit.</li>
+    <li>Salah atau waktu habis paling banyak 2 kali per level. Jika belum lulus, di akhir level Anda diajari langkah mengerjakan soal yang salah.</li>
   </ul>
   <div class="stack"><button class="btn quiet" data-go="menu">Kembali ke menu utama</button></div>
 </section>
@@ -1334,7 +1372,8 @@ var CFG={
   mahir:{name:'Mengetik Mahir',total:function(l){return 20+10*(l-1);},secs:function(l){return [11,8,8,6,5,5,4.5,4,3.5,3][l-1];}},
   // Navigasi: level 1 = 20 soal, lalu bertambah 5 soal tiap level (level 10 = 65 soal). Waktu per soal level 1 sampai 10.
   navigasi:{name:'Berlatih Cara Navigasi',total:function(l){return 20+5*(l-1);},secs:function(l){return [15,12,10,8,6,5,4,3,2.5,2][l-1];}},
-  kuis:{name:'Pengetahuan Komputer',total:function(){return 15;},secs:function(){return 300;}}
+  kuis:{name:'Pengetahuan Komputer',total:function(){return 15;},secs:function(){return 300;}},
+  edit:{name:'Mengedit Dokumen',total:function(){return ED_TOTAL;},secs:function(l){return ED_SECS[l-1];}}
 };
 var QUIZ_PASS=100;
 // Syarat lulus mengetik (persen benar) untuk level 1 sampai 10. Berlaku untuk Pemula dan Mahir.
@@ -1363,7 +1402,7 @@ function addStat(ul,k,v){var e=document.createElement('li');var a=document.creat
 var KEY_S='belajarkomputer.pengaturan';
 var DEF={sound:true,volume:7,voice:'nvda',rate:1,grace:0,spoken:true,zoom:1};
 var S=Object.assign({},DEF), P=freshProgress();
-function freshProgress(){return {pemula:1,mahir:1,navigasi:1,kuis:1};}
+function freshProgress(){return {pemula:1,mahir:1,navigasi:1,kuis:1,edit:1};}
 function loadAll(){
   try{var s=JSON.parse(localStorage.getItem(KEY_S)||'null');if(s)S=Object.assign({},DEF,s);}catch(e){}
   if(ZOOMS.indexOf(Number(S.zoom))<0)S.zoom=1;
@@ -1406,7 +1445,7 @@ function bindName(){
     if(e.key==='Enter'){
       e.preventDefault(); PLAYER=cleanName(i.value);
       if(!PLAYER){askName();return;}
-      var m='Halo, '+PLAYER+'! Silakan pilih Game 1, Game 2, atau Game 3.';
+      var m='Halo, '+PLAYER+'! Silakan pilih Game 1, Game 2, Game 3, atau Game 4.';
       n.textContent=m; n.className='note'; say(m);
       var b=$('[data-go="typing"]'); if(b)try{b.focus();}catch(err){}
     }
@@ -1438,13 +1477,13 @@ function buildZoomList(){
    Isi file: level tertinggi yang terbuka pada Pemula, Mahir, dan Kuis (teks JSON, bisa dibuka di Notepad).
    Untuk melanjutkan, peserta memilih Muat permainan dari file lalu memilih file tersebut. */
 var SAVE_APP='tech-adventure';
-function saveSummary(d){return 'Mengetik Pemula level '+d.pemula+', Mengetik Mahir level '+d.mahir+', Berlatih Cara Navigasi level '+d.navigasi+', Pengetahuan Komputer level '+d.kuis;}
+function saveSummary(d){return 'Mengetik Pemula level '+d.pemula+', Mengetik Mahir level '+d.mahir+', Berlatih Cara Navigasi level '+d.navigasi+', Pengetahuan Komputer level '+d.kuis+', Mengedit Dokumen level '+d.edit;}
 function saveNote(msg,report){
   var el=$(report?'#saveMsgReport':'#saveMsg'); if(el)el.textContent=msg;
   say(msg);
 }
 function saveFileText(){
-  return JSON.stringify({app:SAVE_APP,versi:1,disimpan:new Date().toISOString(),nama:PLAYER,pemula:P.pemula,mahir:P.mahir,navigasi:P.navigasi,kuis:P.kuis},null,2);
+  return JSON.stringify({app:SAVE_APP,versi:1,disimpan:new Date().toISOString(),nama:PLAYER,pemula:P.pemula,mahir:P.mahir,navigasi:P.navigasi,kuis:P.kuis,edit:P.edit},null,2);
 }
 function saveFileName(){
   var d=new Date(),z=function(n){return (n<10?'0':'')+n;};
@@ -1480,9 +1519,9 @@ function loadFromFile(file){
       saveNote('File ini bukan file simpanan Tech Adventure, atau isinya rusak. Pilih file tech-adventure-simpanan yang Anda simpan sebelumnya.');
       return;
     }
-    P.pemula=lv(d.pemula); P.mahir=lv(d.mahir); P.kuis=lv(d.kuis); P.navigasi=lv(d.navigasi)||1;   // file simpanan lama tanpa navigasi: mulai level 1
+    P.pemula=lv(d.pemula); P.mahir=lv(d.mahir); P.kuis=lv(d.kuis); P.navigasi=lv(d.navigasi)||1; P.edit=lv(d.edit)||1;   // file simpanan lama tanpa navigasi: mulai level 1
     if(d.nama){setPlayer(d.nama);var pi=$('#playerName');if(pi)pi.value=PLAYER;}   // nama ikut dipulihkan dari file simpanan
-    saveNote('Permainan dimuat. '+saveSummary(P)+'. Pilih Game 1, Game 2, atau Game 3 untuk melanjutkan.');
+    saveNote('Permainan dimuat. '+saveSummary(P)+'. Pilih game untuk melanjutkan.');
   };
   r.onerror=function(){saveNote('File tidak dapat dibaca. Coba pilih file lain.');};
   r.readAsText(file);
@@ -1700,7 +1739,7 @@ function show(id,focusSel){
   // (Backsound 2 dan 3 dimulai oleh startCountdown setelah lonceng, bukan di sini.)
   if(id==='typing'||id==='levels'||id==='intro')bsPlay('bs1'); else bsStop();
   $$('.view').forEach(function(v){v.hidden=(v.id!=='v-'+id);});
-  var zt=$('#zTools'); if(zt)zt.hidden=(id==='play');   // bilah ukuran tulisan disembunyikan saat bermain agar tidak mengganggu
+  var zt=$('#zTools'); if(zt)zt.hidden=(id==='play'||id==='edit');   // bilah ukuran tulisan disembunyikan saat bermain agar tidak mengganggu
   var v=$('#v-'+id), h=$('h1',v);
   document.title=(id==='menu'||!h)?'Tech Adventure':(h.textContent+' - Tech Adventure');
   var t=focusSel?$(focusSel,v):(id==='play'?$('#stage'):h);
@@ -1708,7 +1747,7 @@ function show(id,focusSel){
   setTimeout(function(){ if(t){try{t.focus();}catch(e){}} },30);
 }
 function goBack(){
-  if(cur==='levels') return show((curGame==='kuis'||curGame==='navigasi')?'menu':'typing');
+  if(cur==='levels') return show((curGame==='kuis'||curGame==='navigasi'||curGame==='edit')?'menu':'typing');
   if(cur==='intro'||cur==='report') return buildLevels(curGame);
   if(cur==='register') return show('login','#loginUser');
   if(cur==='bagikan') return show(SHARE.back||'menu');
@@ -1726,7 +1765,7 @@ function buildLevels(game){
     (function(l){
       var li=document.createElement('li'), b=document.createElement('button');
       var open=(l<=P[game]), passed=l<P[game];
-      var desc=game==='kuis'?'15 soal, waktu 5 menit':(CFG[game].total(l)+' soal, '+String(CFG[game].secs(l)).replace('.',',')+' detik per soal');
+      var desc=game==='kuis'?'15 soal, waktu 5 menit':game==='edit'?(ED_TOTAL+' soal, '+edFmtSec(ED_SECS[l-1])+' per soal'):(CFG[game].total(l)+' soal, '+String(CFG[game].secs(l)).replace('.',',')+' detik per soal');
       b.className='btn'+(l===P[game]?' primary':'')+(passed?' passed':'');
       b.textContent='Level '+l+': '+desc+(passed?'. Sudah lulus.':'')+(open?'':'. Terkunci.');
       b.disabled=!open;
@@ -1757,6 +1796,7 @@ function openIntro(game,l){
   curGame=game; curLevel=l;
   var n=CFG[game].total(l), s=CFG[game].secs(l), ul=$('#introRules'); ul.innerHTML='';
   $('#introTitle').textContent=CFG[game].name+', Level '+l;
+  if(game==='edit'){edIntro(l,ul);return;}
   if(game==='pemula'){
     addLi(ul,'Jumlah soal: '+n+'.');
     addLi(ul,'Batas waktu setiap soal: '+String(s).replace('.',',')+' detik.');
@@ -1957,6 +1997,7 @@ function keyNavigasi(e){
 }
 
 function begin(){
+  if(curGame==='edit')return edBegin();
   audio();
   var g=curGame,l=curLevel;
   G={game:g,level:l,total:CFG[g].total(l),secs:CFG[g].secs(l),idx:0,res:[],paused:false,locked:true,over:false,
@@ -2265,7 +2306,8 @@ function renderReport(info,summary){
   ri.src=finalWin?MEDIA_IMG.perayaan:(info.passed?MEDIA_IMG.berhasil:MEDIA_IMG.tidak);
   addStat(ul,'Nama pemain',PLAYER||'-');
   addStat(ul,'Hasil',info.passed?'Lulus':'Belum lulus');
-  if(game==='kuis'){
+  if(game==='edit'){edReportBody(info,ul,wl);}
+  else if(game==='kuis'){
     addStat(ul,'Nilai (syarat minimal '+QUIZ_PASS+')',String(info.score));
     addStat(ul,'Jawaban benar (plus 10 tiap soal)',String(info.ok));
     addStat(ul,'Jawaban salah (minus 5 tiap soal)',String(info.wrong));
@@ -2324,6 +2366,7 @@ setInterval(function(){
 
 /* ================== PAPAN KETIK GLOBAL ================== */
 document.addEventListener('keydown',function(e){
+  if(cur==='edit'){edGlobalKey(e);return;}
   if(cur!=='play'||!G){
     if(e.key==='Escape'&&cur!=='menu'&&cur!=='play'&&!(e.target&&e.target.tagName==='SELECT')){e.preventDefault();goBack();}
     return;
@@ -2344,7 +2387,7 @@ document.addEventListener('keydown',function(e){
   if(k==='Tab'){e.preventDefault();return;}
   if(G.game==='pemula')keyPemula(e);else if(G.game==='mahir')keyMahir(e);else if(G.game==='navigasi')keyNavigasi(e);else keyKuis(e);
 });
-document.addEventListener('visibilitychange',function(){ if(document.hidden&&G&&cur==='play'&&!G.paused&&!G.over)pauseGame(); });
+document.addEventListener('visibilitychange',function(){ if(document.hidden&&E&&cur==='edit'&&!E.paused&&!E.over)edPause(); if(document.hidden&&G&&cur==='play'&&!G.paused&&!G.over)pauseGame(); });
 $('#stage').addEventListener('blur',function(){ if(cur==='play'&&G&&!G.over){setTimeout(function(){if(cur==='play'&&G&&document.activeElement===document.body){try{$('#stage').focus();}catch(e){}}},50);} });
 document.addEventListener('click',function(){ if(cur==='play'&&G&&!G.over){try{$('#stage').focus();}catch(e){}} });
 
@@ -2432,12 +2475,12 @@ function setNote(sel,msg,err,speak){var n=$(sel); if(n){n.textContent=msg;n.clas
    siswa = bermain, ranking, profil. guru = rangkuman nilai, manajemen siswa, ranking (lihat saja), profil; guru tidak bermain agar
    hasilnya tidak masuk ke nilai dan ranking siswa. offline = tanpa login (API_URL kosong). */
 var ROLE='siswa', ME={nama:'',jk:'',jenjang:''};
-var MENU_BTN={resume:'#btnResume',typing:'[data-go="typing"]',navigasi:'[data-go="navigasi"]',kuis:'[data-go="kuis"]',save:'#btnSave',load:'#btnLoad',
+var MENU_BTN={resume:'#btnResume',typing:'[data-go="typing"]',navigasi:'[data-go="navigasi"]',kuis:'[data-go="kuis"]',edit:'[data-go="edit"]',save:'#btnSave',load:'#btnLoad',
   rank:'#btnRank',bagikan:'#btnBagikan',profil:'#btnProfil',rangkuman:'#btnRangkuman',users:'#btnUsers',zoom:'[data-go="zoom"]',settings:'[data-go="settings"]',help:'[data-go="help"]',logout:'#btnLogout'};
 var AKSES={
-  siswa:['resume','typing','navigasi','kuis','rank','bagikan','profil','zoom','settings','help','logout'],
+  siswa:['resume','typing','navigasi','kuis','edit','rank','bagikan','profil','zoom','settings','help','logout'],
   guru:['rangkuman','users','rank','profil','zoom','settings','help','logout'],
-  offline:['typing','navigasi','kuis','save','load','bagikan','zoom','settings','help']
+  offline:['typing','navigasi','kuis','edit','save','load','bagikan','zoom','settings','help']
 };
 var JK_OPT=['Laki-laki','Perempuan'], JJ_OPT=['TK/PAUD','SD/MI','SMP/MTs','SMA/SMK/MA','Perguruan Tinggi','Umum/Lainnya'];
 var BULAN=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
@@ -2458,7 +2501,7 @@ function masukSebagai(r,u,p){
   AUTH={u:u,p:p}; ROLE=(r.role==='guru')?'guru':'siswa';
   ME={nama:r.nama||u,jk:r.jk||'',jenjang:r.jenjang||''}; PLAYER=cleanName(ME.nama);
   var g=r.progres||{}; P=freshProgress();
-  if(ROLE==='siswa'){P.pemula=lvOf(g.pemula);P.mahir=lvOf(g.mahir);P.navigasi=lvOf(g.navigasi);P.kuis=lvOf(g.kuis);}
+  if(ROLE==='siswa'){P.pemula=lvOf(g.pemula);P.mahir=lvOf(g.mahir);P.navigasi=lvOf(g.navigasi);P.kuis=lvOf(g.kuis);P.edit=lvOf(g.edit);}
   lastGame=(ROLE==='siswa'&&CFG[g.terakhir])?g.terakhir:null;
   ['#loginPass','#regPass','#regPass2'].forEach(function(x){$(x).value='';});
   setNote('#loginMsg','',false,false); setNote('#regMsg','',false,false);
@@ -2698,7 +2741,7 @@ function shareUrl(){return SHARE_URL||(/^https?:$/.test(location.protocol)?locat
 function shareTextHasil(info){
   var gn=CFG[info.game].name, m;
   if(info.game==='kuis')m='nilai '+info.score;
-  else{var mins=info.timeMs/60000; m='akurasi '+num(info.pct)+' persen'+((info.game!=='navigasi'&&mins>0)?' dan kecepatan '+Math.round(info.keys/mins)+' huruf per menit':'');}
+  else{var mins=info.timeMs/60000; m='akurasi '+num(info.pct)+' persen'+(((info.game==='pemula'||info.game==='mahir')&&mins>0)?' dan kecepatan '+Math.round(info.keys/mins)+' huruf per menit':'');}
   return (info.level===10?'Aku berhasil menamatkan level 10 '+gn:'Aku lulus '+gn+' level '+info.level)+' di Tech Adventure dengan '+m+'! Ayo main juga dan kalahkan skorku.';
 }
 function shareTextRank(r){return 'Aku ada di peringkat '+r.peringkat+' dari '+r.jumlah+' pemain pada '+CFG[r.game].name+', level '+r.level+' di Tech Adventure. Berani menyaingi?';}
@@ -2720,7 +2763,7 @@ function cardSpec(c){
     alt='Kartu peringkat Tech Adventure. Pengguna '+cardUser()+'. Peringkat '+r.peringkat+' dari '+r.jumlah+' pemain pada '+gn+', level '+lv+'.';
   }else{
     var p=c.P; gn='Progres belajar'; lv=null; badge='TERUS BELAJAR';
-    bars=[['Mengetik Pemula',p.pemula],['Mengetik Mahir',p.mahir],['Navigasi',p.navigasi],['Pengetahuan Komputer',p.kuis]];
+    bars=[['Mengetik Pemula',p.pemula],['Mengetik Mahir',p.mahir],['Navigasi',p.navigasi],['Pengetahuan Komputer',p.kuis],['Mengedit Dokumen',p.edit]];
     alt='Kartu progres Tech Adventure. Pengguna '+cardUser()+'. '+bars.map(function(b){return b[0]+' level '+b[1];}).join(', ')+'.';
   }
   return {gn:gn,lv:lv,badge:badge,stats:stats,bars:bars,alt:alt};
@@ -2759,7 +2802,7 @@ function drawCard(cv,sp){
     sp.stats.forEach(function(st,i){var cx=110+cw*i+cw/2; x.fillStyle=CY; x.font='500 24px '+M; x.fillText(st[0],cx,812); x.fillStyle='#fff'; x.font='bold 44px '+M; x.fillText(st[1],cx,866);});
   }else{
     x.fillStyle=GR; x.font='bold 36px '+M; x.fillText(sp.badge,W/2,450); x.textAlign='left';
-    sp.bars.forEach(function(b,i){var y=500+i*94, pct=Math.min(1,b[1]/10);
+    sp.bars.forEach(function(b,i){var y=490+i*74, pct=Math.min(1,b[1]/10);
       x.fillStyle='#E8F1FF'; x.font='500 28px '+S; x.fillText(b[0],130,y); x.textAlign='right'; x.fillStyle=YE; x.font='bold 30px '+M; x.fillText('Level '+b[1],W-130,y); x.textAlign='left';
       x.fillStyle='rgba(53,232,255,.15)'; rr(x,130,y+14,W-260,22,11); x.fill();
       var gg=x.createLinearGradient(130,0,W-130,0); gg.addColorStop(0,CY); gg.addColorStop(1,GR); x.fillStyle=gg; rr(x,130,y+14,Math.max(22,(W-260)*pct),22,11); x.fill();});
@@ -2887,7 +2930,7 @@ function startApp(){
 }
 function bindAccount(){
   var gs=$('#rankGame'), ls=$('#rankLevel');
-  ['pemula','mahir','navigasi','kuis'].forEach(function(k){var o=document.createElement('option');o.value=k;o.textContent=CFG[k].name;gs.appendChild(o);});
+  ['pemula','mahir','navigasi','kuis','edit'].forEach(function(k){var o=document.createElement('option');o.value=k;o.textContent=CFG[k].name;gs.appendChild(o);});
   for(var i=1;i<=10;i++){var o=document.createElement('option');o.value=String(i);o.textContent='Level '+i;ls.appendChild(o);}
   $('#btnLogin').addEventListener('click',doLogin);
   $('#btnLupaWa').addEventListener('click',lupaWa);
@@ -2929,18 +2972,728 @@ function bindAccount(){
   $('#usCari').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();loadUs(1);}});
 }
 
+/* ===== MENGEDIT DOKUMEN: DATA KALIMAT (murni teks, tanpa < > & ) ===== */
+var ED_S1=[
+'Saya mau makan nasi goreng.','Ibu membeli sayur di pasar.','Adik bermain bola di lapangan.','Ayah pergi ke kantor pagi.','Kami belajar komputer bersama.',
+'Buku itu ada di meja.','Hari ini cuaca sangat cerah.','Kucing tidur di atas kursi.','Dia membaca buku cerita.','Kakak menulis surat untuk nenek.',
+'Saya minum air putih setiap pagi.','Murid duduk rapi di kelas.','Guru menjelaskan pelajaran ekonomi.','Kami makan siang bersama teman.','Burung terbang di langit biru.',
+'Nenek memasak sup ayam hangat.','Aku suka belajar hal baru.','Rumah kami dekat dengan sekolah.','Mereka bermain musik di halaman.','Toko itu menjual buah segar.',
+'Bapak membaca koran di teras.','Kereta datang tepat waktu.','Saya mencuci piring setelah makan.','Anak itu menggambar pemandangan indah.','Kami berjalan menuju taman kota.',
+'Pedagang menjual sayur murah.','Hujan turun sejak tadi malam.','Paman membawa buah dari kampung.','Dia menabung uang setiap bulan.','Saya membeli tiket untuk besok.',
+'Teman saya pandai berhitung.','Perpustakaan buka pada hari Senin.','Kami menanam bunga di kebun.','Ayam bertelur di dalam kandang.','Sepeda baru itu sangat bagus.',
+'Aku berangkat sekolah naik bus.','Lampu kamar menyala terang.','Kakek duduk santai di beranda.','Dia menjawab pertanyaan dengan benar.','Pasar ramai pada hari Minggu.',
+'Ibu menyiram tanaman setiap sore.','Saya menyimpan file di komputer.','Teman kami menang lomba menulis.','Guru memberi tugas kepada murid.','Kopi hangat enak diminum pagi.',
+'Kami menonton film di rumah.','Dia membayar belanjaan di kasir.','Anak kecil itu tertawa riang.','Laut tenang sekali hari ini.','Saya membersihkan meja belajar.',
+'Mereka membangun rumah baru.','Petani menanam padi di sawah.','Kami mendengar berita di radio.','Dokter memeriksa pasien dengan teliti.','Matahari terbit dari arah timur.',
+'Siswa menulis catatan penting.','Kita harus menjaga kebersihan.','Bus berhenti di depan sekolah.','Saya mencatat jadwal pelajaran.','Tas biru itu milik adik.'];
+var ED_S2=[
+'Pagi ini kami sarapan bubur ayam.','Pak Budi mengajar matematika di kelas enam.','Murid kelas lima belajar menggambar bunga.','Toko buku di dekat rumah sudah buka.','Nenek menyiapkan teh hangat untuk tamu.',
+'Kami berangkat ke sekolah sebelum jam tujuh.','Adik membantu ibu menyapu halaman depan.','Setiap sore ayah berolahraga di taman.','Perusahaan itu membuka lowongan kerja baru.','Harga beras naik sedikit minggu ini.',
+'Pedagang pasar menata sayur dengan rapi.','Saya menabung sebagian uang jajan setiap hari.','Koperasi sekolah menjual alat tulis murah.','Para siswa mengikuti lomba cerdas cermat.','Dia belajar mengetik sepuluh jari dengan tekun.',
+'Pembeli menawar harga sepatu di toko.','Komputer di laboratorium sudah menyala semua.','Kami membuat tabel di aplikasi lembar kerja.','Pelajaran ekonomi membahas kebutuhan dan keinginan.','Banyak orang menyimpan uang di bank.',
+'Pemilik warung menghitung uang di kasir.','Guru meminta kami mengumpulkan tugas hari ini.','Listrik di desa kami menyala sepanjang malam.','Kakak membaca berita ekonomi di internet.','Petani menjual hasil panen ke kota.',
+'Perpustakaan menyediakan buku bacaan untuk semua siswa.','Mereka berdiskusi tentang rencana liburan sekolah.','Murid baru itu cepat mendapat teman.','Pengusaha muda membuka toko makanan sehat.','Kami menonton pertunjukan musik di balai desa.',
+'Saya belajar menulis surat dengan baik.','Lampu lalu lintas berubah menjadi hijau.','Ibu menaruh belanjaan di atas meja.','Dia mengatur jadwal belajar dengan teliti.','Para pekerja pulang setelah matahari terbenam.',
+'Sekolah kami mengadakan bazar setiap tahun.','Dia menyimpan catatan penting di buku kecil.','Hujan deras membuat jalan menjadi licin.','Kami menunggu bus di halte depan.','Pelayan membawa makanan ke meja pelanggan.',
+'Siswa kelas sepuluh mengerjakan ujian ekonomi.','Udara pagi terasa segar dan sejuk.','Mereka menghitung keuntungan penjualan bulan ini.','Dia menulis laporan tentang kegiatan sekolah.','Tetangga kami membuka usaha kue basah.',
+'Kami berbelanja kebutuhan bulanan di pasar swalayan.','Gelas kaca itu jatuh dari meja.','Bunga mawar tumbuh subur di halaman.','Anak itu belajar bersepeda bersama kakaknya.','Petugas perpustakaan merapikan buku di rak.'];
+var ED_S3=[
+'Setiap pagi saya berjalan kaki menuju sekolah bersama adik dan teman.','Ibu pergi ke pasar tradisional untuk membeli sayur dan buah segar.','Para siswa belajar mengedit dokumen di laboratorium komputer setiap hari Rabu.','Harga barang di toko itu lebih murah dibandingkan toko di seberang jalan.','Pemerintah desa mengadakan pelatihan usaha kecil untuk warga yang ingin berjualan.',
+'Dengan membaca buku setiap hari, kita dapat menambah pengetahuan dan wawasan baru.','Ketika hujan turun deras, kami menunggu di teras sambil minum teh hangat.','Guru meminta setiap murid mengumpulkan tugas ekonomi sebelum jam istirahat berbunyi.','Pedagang kecil membutuhkan modal yang cukup agar usahanya dapat berkembang dengan baik.','Kami menyimpan semua berkas penting di folder khusus pada komputer sekolah.',
+'Saat liburan tiba, keluarga kami biasa berkunjung ke rumah kakek di desa.','Seorang pembeli yang bijak selalu membandingkan harga sebelum memutuskan untuk membeli barang.','Siswa yang rajin berlatih mengetik akan bekerja lebih cepat di depan komputer.','Perpustakaan sekolah menyediakan ruang baca yang tenang dan nyaman bagi seluruh siswa.','Setelah selesai makan malam, ayah membantu adik mengerjakan pekerjaan rumah matematika.',
+'Para petani bangun sebelum matahari terbit agar bisa merawat sawah dengan baik.','Kegiatan ekonomi terjadi ketika orang membuat, menjual, dan membeli barang atau jasa.','Pengguna pembaca layar dapat menulis dan menyunting dokumen dengan bantuan papan ketik.','Kami berlatih menggunakan pintasan keyboard supaya pekerjaan di komputer terasa lebih cepat.','Banyak toko mulai menjual barang secara daring agar pelanggan mudah berbelanja dari rumah.',
+'Koperasi sekolah membantu siswa memperoleh peralatan belajar dengan harga yang terjangkau.','Setiap bulan ibu mencatat pemasukan dan pengeluaran keluarga di buku keuangan.','Dengan menabung sedikit demi sedikit, kita dapat membeli barang impian suatu hari nanti.','Teman sekelas saya sangat pandai berhitung dan selalu membantu orang lain belajar.','Pagi ini matahari bersinar cerah sehingga para nelayan berangkat melaut lebih awal.',
+'Pelajaran hari ini membahas cara kerja pasar dan terbentuknya harga barang.','Kami mengikuti kegiatan pramuka di lapangan sekolah setiap hari Sabtu sore.','Sebelum mengirim surat, periksa kembali setiap kata agar tidak ada kesalahan ketik.','Warung kecil di ujung gang selalu ramai dikunjungi pembeli saat sore hari.','Peserta pelatihan komputer diminta datang tepat waktu dan membawa alat tulis sendiri.',
+'Kota kami memiliki taman luas yang biasa dipakai warga untuk berolahraga bersama.','Seorang pengusaha harus berani mengambil keputusan dan siap menghadapi berbagai risiko usaha.','Anak kecil di desa itu senang bermain layang layang di sawah.','Lembar kerja digunakan untuk menghitung anggaran belanja dengan lebih cepat dan teliti.','Nenek menceritakan dongeng lama kepada cucunya setiap malam sebelum mereka tidur.',
+'Para pekerja pabrik menerima gaji setiap akhir bulan sesuai dengan jam kerja.','Jika permintaan naik sedangkan barang sedikit, biasanya harga barang akan ikut naik.','Saya selalu menyimpan salinan tugas sekolah di tempat lain agar tidak hilang.','Dengan latihan yang rutin, kemampuan mengetik sepuluh jari akan meningkat dari waktu ke waktu.','Pedagang buah menata dagangannya di depan toko sejak pagi hari.',
+'Perusahaan besar biasanya memiliki banyak karyawan yang bekerja di berbagai bagian berbeda.','Sebelum berangkat ke sekolah, adik memeriksa tas dan memastikan buku pelajaran lengkap.','Pasar malam di dekat alun alun menjual aneka makanan dan permainan anak.','Kami membuat daftar belanja agar tidak membeli barang yang sebenarnya tidak dibutuhkan.','Guru bahasa Indonesia mengajarkan cara menyusun paragraf dengan kalimat utama yang jelas.',
+'Warga bergotong royong membersihkan selokan agar air hujan tidak menggenang di jalan.','Toko roti di sudut jalan membuka cabang baru di dekat stasiun.','Ketika menulis dokumen, gunakan huruf besar di awal kalimat dan tanda titik di akhir.','Setiap peserta berhak mendapatkan kesempatan yang sama untuk belajar dan berlatih.','Dengan niat yang kuat dan latihan yang tekun, semua keterampilan baru dapat dikuasai.'];
+var ED_TITLES=[
+'Belajar Komputer Bersama','Manfaat Menabung Sejak Dini','Pasar Tradisional di Desa Kami','Pentingnya Membaca Setiap Hari','Kegiatan Ekonomi dalam Keluarga',
+'Mengenal Pembaca Layar','Tips Mengetik Sepuluh Jari','Cara Mengatur Uang Saku','Liburan di Rumah Kakek','Peran Koperasi Sekolah',
+'Hemat Listrik di Rumah','Memilih Barang yang Tepat','Pagi yang Sibuk','Dunia Kerja Masa Kini','Menjaga Kebersihan Lingkungan',
+'Belajar Lewat Latihan','Mengelola Usaha Kecil','Teknologi untuk Semua','Pentingnya Disiplin Waktu','Berbelanja dengan Bijak',
+'Rutinitas Belajar Harian','Kerja Sama dalam Kelompok','Perpustakaan Kita','Harga Barang dan Permintaan','Mengenal Papan Ketik',
+'Menyusun Daftar Belanja','Semangat Belajar di Sekolah','Kebiasaan Baik Setiap Hari','Menulis Surat yang Baik','Mengatur Jadwal Belajar',
+'Warung di Ujung Gang','Mengenal Jenis Usaha','Keluarga dan Keuangan','Aplikasi Lembar Kerja','Belajar Sambil Bermain',
+'Peluang Usaha di Desa','Menyimpan Berkas dengan Rapi','Hari Pertama Pelatihan','Menghitung Pemasukan dan Pengeluaran','Gotong Royong Warga',
+'Rencana Liburan Sekolah','Menjadi Pembeli Cerdas','Kemajuan Lewat Latihan','Menghargai Waktu Belajar','Kegiatan Pramuka Kami',
+'Toko Roti Baru','Menabung untuk Masa Depan','Mengedit Dokumen dengan Mudah','Kisah Seorang Pedagang','Pelatihan Komputer Dasar'];
+/* [subjek, kata keterangan, predikat]: kata keterangan boleh di tengah atau di akhir kalimat (untuk soal pindah kata) */
+var ED_MOVE=[
+['Kami','besok','akan pergi ke pasar'],['Saya','kemarin','membeli buku baru di toko'],['Ibu','tadi','menyiram bunga di halaman'],['Adik','sekarang','belajar membaca dengan lancar'],['Kita','nanti','bermain bola di lapangan sekolah'],
+['Hujan','semalam','turun dengan sangat deras'],['Sekolah','segera','mengadakan lomba menulis cerita'],['Ayah','selalu','berolahraga di taman sore hari'],['Kami','lusa','berkunjung ke rumah nenek'],['Saya','rutin','berlatih mengetik di rumah'],
+['Toko itu','kemarin','membuka cabang baru'],['Pasar','biasanya','ramai pembeli pada hari Minggu'],['Pelajaran','segera','dimulai di ruang kelas'],['Kakak','nanti','masuk perguruan tinggi'],['Guru','tadi','membagikan hasil ujian kepada murid'],
+['Ibu','selalu','mencatat pengeluaran keluarga'],['Dia','pelan','membuka pintu kamar'],['Kami','kemudian','mencuci piring bersama'],['Teman saya','kemarin','datang berkunjung ke rumah'],['Warga','serentak','membersihkan selokan desa'],
+['Murid baru','cepat','mendapat banyak teman'],['Petani','biasanya','bangun sebelum matahari terbit'],['Pedagang','tadi','menata buah di depan toko'],['Mereka','kemarin','menonton film di bioskop'],['Saya','besok','menyimpan berkas di komputer sekolah']];
+var ED_TOPIK=['ekonomi','koperasi','tabungan','pasar','anggaran','produksi','distribusi','konsumsi','inflasi','investasi','perdagangan','kewirausahaan','pembukuan','laporan','jadwal'];
+var ED_ALAT=['komputer','keyboard','printer','aplikasi','internet','scanner','proyektor','kalkulator','mouse','laptop'];
+var ED_TPL=[['Pelajaran hari ini membahas','.'],['Kami akan belajar tentang','.'],['Tugas kami adalah menulis laporan mengenai','.'],['Guru menjelaskan cara memakai','.']];
+var ED_JUNK=['gajah','kursi','hujan','biru','batu','jendela','kucing','payung','awan','sepatu','lemari','bulan','garam','kopi','pintu','bola'];
+
+/* ===== MENGEDIT DOKUMEN: PEMBANGKIT SOAL ===== */
+/* Setiap soal: {lv,n,start:[{a,x}],target:[{a,x}],ops:[...],instr:[teks...],steps:[{t,l:[...]}]}
+   a = perataan paragraf (l kiri, c tengah, j kiri-kanan, r kanan); x = teks dengan penanda <b> <i> <u>.
+   ops = daftar perubahan yang harus dilakukan peserta (dipakai untuk instruksi dan pembahasan). */
+var ED_SECS=[90,90,120,120,120,180,210,240,240,240];   // batas waktu per soal (detik) untuk level 1 sampai 10
+var ED_MAXWRONG=2, ED_TOTAL=5, ED_BANK_SIZE=50;
+function edRng(seed){var a=seed>>>0;return function(){a=(a+0x6D2B79F5)|0;var t=Math.imul(a^(a>>>15),1|a);t=(t+Math.imul(t^(t>>>7),61|t))^t;return((t^(t>>>14))>>>0)/4294967296;};}
+function edPick(r,n){return Math.floor(r()*n);}
+function edShuf(r,a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(r()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function edSplit(t){var m=/^([A-Za-z]+)([^A-Za-z]*)$/.exec(t);return m?{w:m[1],p:m[2]}:null;}
+function edClean(t){var s=edSplit(t);return s&&s.p===''?s.w:null;}
+function edWords(s){return s.split(' ');}
+/* salah ketik: del = huruf hilang, swap = dua huruf tertukar, ldup = huruf berlebih */
+function edMutate(w,r,kind){
+  var n=w.length,i,m;
+  if(kind==='del'){if(n<3)return null;i=1+edPick(r,n-2);m=w.slice(0,i)+w.slice(i+1);}
+  else if(kind==='swap'){if(n<4)return null;for(var k=0;k<8;k++){i=1+edPick(r,n-3);if(w[i]!==w[i+1])break;}if(w[i]===w[i+1])return null;m=w.slice(0,i)+w[i+1]+w[i]+w.slice(i+2);}
+  else{if(n<3)return null;i=1+edPick(r,n-1);if(w[i]===w[i-1])return null;m=w.slice(0,i+1)+w[i]+w.slice(i+1);}
+  return m===w?null:m;
+}
+/* rencana kesalahan pada satu kalimat. spec: {typo:[jenis...], miss:n, junk:n, dup:n}. Mengembalikan {start,ops} atau null. */
+function edCorrupt(base,r,spec,pi){
+  var toks=edWords(base),n=toks.length,used={},plan={},ops=[],idx=[],i,j,x,typos=spec.typo||[];
+  for(i=0;i<n;i++)idx.push(i);
+  function take(test){var c=edShuf(r,idx);for(var q=0;q<c.length;q++){var y=c[q];if(!used[y]&&test(y)){used[y]=1;return y;}}return -1;}
+  for(j=0;j<(spec.miss||0);j++){x=take(function(k){var c=edClean(toks[k]);return k>0&&k<n-1&&c&&c.length>=3&&plan[k-1]!=='miss'&&plan[k+1]!=='miss';});if(x<0)return null;plan[x]='miss';}
+  for(j=0;j<typos.length;j++){x=take(function(k){var c=edClean(toks[k]);return c&&c.length>=(typos[j]==='swap'?4:3)&&plan[k-1]!=='miss'&&plan[k+1]!=='miss';});if(x<0)return null;plan[x]=typos[j];}
+  for(j=0;j<(spec.junk||0);j++){x=take(function(k){return k>0&&k<n-1&&plan[k]===undefined&&plan[k+1]!=='miss'&&plan[k-1]!=='junk'&&plan[k-1]!=='dup';});if(x<0)return null;plan[x]='junk';}
+  for(j=0;j<(spec.dup||0);j++){x=take(function(k){var c=edClean(toks[k]);return c&&c.length>=3&&k<n-1&&plan[k]===undefined&&plan[k+1]!=='miss'&&plan[k-1]!=='junk';});if(x<0)return null;plan[x]='dup';}
+  var out=[],junks=edShuf(r,ED_JUNK.filter(function(w){return base.toLowerCase().indexOf(w)<0;}));
+  for(i=0;i<n;i++){
+    var p=plan[i],t=toks[i],s;
+    if(p==='miss'){var a=edSplit(toks[i-1]),b=edSplit(toks[i+1]);ops.push({k:'ins',word:t,after:a?a.w:toks[i-1],before:b?b.w:toks[i+1]});continue;}
+    if(p==='del'||p==='swap'||p==='ldup'){s=edSplit(t);var m=edMutate(s.w,r,p);if(!m)return null;out.push(m+s.p);ops.push({k:'typo',from:m,to:s.w});continue;}
+    out.push(t);
+    if(p==='junk'){var jw=junks.pop();out.push(jw);ops.push({k:'del',word:jw,why:'junk',prev:edSplit(t)?edSplit(t).w:t});}
+    if(p==='dup'){out.push(t);ops.push({k:'del',word:t,why:'dup'});}
+  }
+  return {start:out.join(' '),ops:ops};
+}
+/* kata yang boleh diberi format: huruf saja, minimal 5 huruf, hanya muncul sekali di seluruh dokumen, tidak disentuh perintah lain */
+function edFmtCandidates(texts,pis,avoid,minLen){
+  var all=texts.join(' ').toLowerCase().replace(/[^a-z ]/g,' ').split(/\s+/),freq={},out=[];
+  all.forEach(function(w){if(w)freq[w]=(freq[w]||0)+1;});
+  pis.forEach(function(pi){edWords(texts[pi]).forEach(function(t){var c=edClean(t);if(c&&c.length>=minLen&&freq[c.toLowerCase()]===1&&!avoid[c.toLowerCase()])out.push({w:c,pi:pi});});});
+  return out;
+}
+function edMark(text,flags){   // flags: {kata(huruf kecil): gabungan 'b','i','u'}
+  return edWords(text).map(function(t){var s=edSplit(t);if(!s)return t;var f=flags[s.w.toLowerCase()];if(!f)return t;
+    var o=s.w;if(f.indexOf('u')>=0)o='<u>'+o+'</u>';if(f.indexOf('i')>=0)o='<i>'+o+'</i>';if(f.indexOf('b')>=0)o='<b>'+o+'</b>';return o+s.p;}).join(' ');
+}
+/* parts = [{role,text,startText,ops}]; fmt = [{w,f,pi}]; roles: title|body|key|sig */
+function edAssemble(lv,n,parts,fmt,align){
+  var flags=parts.map(function(){return {};}),target=[],start=[],ops=[];
+  fmt.forEach(function(x){flags[x.pi][x.w.toLowerCase()]=x.f;});
+  parts.forEach(function(p,pi){
+    target.push({a:align[p.role]||'l',x:edMark(p.text,flags[pi])});
+    start.push({a:'l',x:p.startText===undefined?p.text:p.startText});
+    (p.ops||[]).forEach(function(o){o.pi=pi;ops.push(o);});
+  });
+  parts.forEach(function(p,pi){if(align[p.role]&&align[p.role]!=='l')ops.push({k:'align',a:align[p.role],pi:pi});});
+  fmt.forEach(function(x){ops.push({k:'fmt',w:x.w,f:x.f,pi:x.pi});});
+  return {lv:lv,n:n,start:start,target:target,ops:ops};
+}
+function edTouched(parts){var t={};parts.forEach(function(p){(p.ops||[]).forEach(function(o){[o.word,o.to,o.anchor].forEach(function(w){if(w)edWords(String(w)).forEach(function(z){t[z.toLowerCase().replace(/[^a-z]/g,'')]=1;});});});});return t;}
+function edPickFmt(r,texts,pis,avoid,spec){   // spec: ['b','i','u','bi','bu'...] satu kata per elemen
+  for(var minLen=5;minLen>=4;minLen--){
+    var c=edShuf(r,edFmtCandidates(texts,pis,avoid,minLen)),out=[],used={},ok=true;
+    for(var j=0;j<spec.length;j++){var k=-1;for(var q=0;q<c.length;q++){if(!used[c[q].w.toLowerCase()]){k=q;break;}}if(k<0){ok=false;break;}used[c[k].w.toLowerCase()]=1;out.push({w:c[k].w,pi:c[k].pi,f:spec[j]});}
+    if(ok)return out;
+  }
+  return null;
+}
+function edMovePart(tri,dir,role){
+  var subj=tri[0],adv=tri[1],pred=tri[2],mid=subj+' '+adv+' '+pred+'.',end=subj+' '+pred+' '+adv+'.';
+  return dir==='end'?{role:role||'body',text:end,startText:mid,ops:[{k:'move',word:adv,dir:'end',anchor:subj}]}
+                    :{role:role||'body',text:mid,startText:end,ops:[{k:'move',word:adv,dir:'after',anchor:subj}]};
+}
+function edTitleWord(t){var best='';edWords(t).forEach(function(w){if(/^[A-Za-z]+$/.test(w)&&w.length>best.length)best=w;});return best;}
+
+/* ---- pembangun per level ---- */
+function edBuild(lv,i){
+  var r=edRng(7000+lv*977+i*131),S1=ED_S1,S2=ED_S2,S3=ED_S3,q,spec,res,parts,fmt,tries;
+  function wc(s){return s.split(' ').length;}
+  for(tries=0;tries<60;tries++){
+    q=null;
+    if(lv===1){
+      var base=S1[i],n=wc(base),k=n>=5?3:2;
+      var kinds=[];for(var a=0;a<k;a++)kinds.push('del');
+      res=edCorrupt(base,r,{typo:kinds},0);
+      if(res&&wc(res.start)<=6){q=edAssemble(1,i,[{role:'body',text:base,startText:res.start,ops:res.ops}],[],{});}
+    }else if(lv===2){
+      var b2=S2[i];spec={typo:['ldup'],dup:(i%3===0||i%3===1)?1:0,junk:(i%3===0||i%3===2)?1:0};
+      res=edCorrupt(b2,r,spec,0);
+      if(res&&wc(res.start)>=5&&wc(res.start)<=9){q=edAssemble(2,i,[{role:'body',text:b2,startText:res.start,ops:res.ops}],[],{});}
+    }else if(lv===3){
+      var b3=S3[i];res=edCorrupt(b3,r,{typo:['del','ldup'],miss:1,junk:1},0);
+      if(res&&wc(res.start)>=9){q=edAssemble(3,i,[{role:'body',text:b3,startText:res.start,ops:res.ops}],[],{});}
+    }else if(lv===4){
+      if(i<25){var dir=(i%2===0)?'end':'after';q=edAssemble(4,i,[edMovePart(ED_MOVE[i],dir)],[],{});}
+      else{
+        var j=i-25,word=j<15?ED_TOPIK[j]:ED_ALAT[j-15],tpl=j<15?ED_TPL[j%3]:ED_TPL[3],pre=tpl[0],anchorW=pre.split(' ').pop();
+        q=edAssemble(4,i,[{role:'body',text:'Topik: '+word},{role:'body',text:pre+' '+word+tpl[1],startText:pre+' '+tpl[1],ops:[{k:'copy',word:word,anchor:anchorW,fromPi:0}]}],[],{});
+      }
+    }else if(lv===5){
+      var b5=S3[i],spec5=[['b','i'],['b','b','i'],['b','i','i']][i%3];
+      fmt=edPickFmt(r,[b5],[0],{},spec5);
+      if(fmt)q=edAssemble(5,i,[{role:'body',text:b5}],fmt,{});
+    }else if(lv===6){
+      var title=ED_TITLES[i],body=S3[i]+' '+S2[(i+13)%50];
+      fmt=edPickFmt(r,[title,body],[1],{},['b','u','i']);
+      if(fmt)q=edAssemble(6,i,[{role:'title',text:title},{role:'body',text:body}],fmt,{title:'c',body:'j'});
+    }else if(lv===7){
+      var t7=ED_TITLES[(i+7)%50],b7=S3[(i+5)%50];
+      res=edCorrupt(b7,r,{typo:['del'],miss:1,junk:1},1);
+      if(res){
+        var mv=edMovePart(ED_MOVE[(i+3)%25],i%2===0?'end':'after');
+        var p7=[{role:'title',text:t7},{role:'body',text:b7,startText:res.start,ops:res.ops},mv];
+        fmt=edPickFmt(r,[t7,b7,mv.text],[1],edTouched(p7),['b','i','u']);
+        if(fmt)q=edAssemble(7,i,p7,fmt,{title:'c',body:'j'});
+      }
+    }else{ // level 8 sampai 10
+      var t8=ED_TITLES[(i*3+lv)%50],a8=S3[(i+lv*7)%50],c8=S3[(i+lv*11+20)%50];
+      var specA=lv===8?{typo:['del','swap'],miss:1,junk:1}:(lv===9?{typo:['del','swap'],miss:1,junk:1}:{typo:['del','swap','ldup'],miss:1,junk:1});
+      var rA=edCorrupt(a8,r,specA,1);
+      var specB=lv===8?null:(lv===9?{typo:['ldup'],miss:1,junk:1}:{typo:['del','ldup'],miss:1,dup:1});
+      var rB=specB?edCorrupt(c8,r,specB,2):null;
+      if(!rA||(specB&&!rB))continue;
+      var mvp=edMovePart(ED_MOVE[(i*2+lv)%25],(i+lv)%2===0?'end':'after');
+      var tw=edTitleWord(t8),parts8=[{role:'title',text:t8},{role:'body',text:a8,startText:rA.start,ops:rA.ops}];
+      if(specB)parts8.push({role:'body',text:c8,startText:rB.start,ops:rB.ops});
+      parts8.push(mvp);
+      parts8.push({role:'key',text:'Kata kunci: '+tw+'.',startText:'Kata kunci: .',ops:[{k:'copy',word:tw,anchor:'kunci',fromPi:0}]});
+      if(lv>=9)parts8.push({role:'sig',text:'Disusun oleh peserta pelatihan.'});
+      var bodyPis=[];parts8.forEach(function(p,pi){if(p.role==='body'&&p.text.length>40)bodyPis.push(pi);});
+      var specF=lv===8?['b','i','u']:(lv===9?['bi','b','i','u']:['bu','b','i','i','u','u']);
+      var texts8=parts8.map(function(p){return p.text;});
+      var av=edTouched(parts8);av[tw.toLowerCase()]=1;
+      fmt=edPickFmt(r,texts8,bodyPis,av,specF);
+      if(fmt)q=edAssemble(lv,i,parts8,fmt,{title:'c',body:'j',sig:'r'});
+    }
+    if(q)break;
+  }
+  if(!q)throw new Error('Gagal membangun soal level '+lv+' nomor '+i);
+  return edFinalize(q);
+}
+var ED_CACHE={};
+function edBank(lv){
+  if(!ED_CACHE[lv]){var a=[];for(var i=0;i<ED_BANK_SIZE;i++)a.push(edBuild(lv,i));ED_CACHE[lv]=a;}
+  return ED_CACHE[lv];
+}
+
+/* ===== MENGEDIT DOKUMEN: MODEL DOKUMEN, PENILAIAN, INSTRUKSI, PEMBAHASAN ===== */
+var ED_ALIGN_NAME={l:'rata kiri',c:'rata tengah',j:'rata kiri dan kanan',r:'rata kanan'};
+/* teks bertanda -> larik {c,b,i,u} */
+function edParse(x){
+  var re=/<(\/?)([biu])>|([^<]+)/g,m,st={b:0,i:0,u:0},out=[];
+  while((m=re.exec(x))){
+    if(m[2]){st[m[2]]+=(m[1]?-1:1);}
+    else{for(var k=0;k<m[3].length;k++)out.push({c:m[3].charAt(k),b:st.b>0,i:st.i>0,u:st.u>0});}
+  }
+  return out;
+}
+function edModelOf(paras){return paras.map(function(p){return {a:p.a,ch:edParse(p.x)};});}
+/* rapikan: ganti spasi khusus, gabung spasi ganda, buang spasi di ujung paragraf, buang paragraf kosong di akhir */
+function edNorm(model){
+  var out=model.map(function(p){
+    var ch=[],prevSp=true;
+    p.ch.forEach(function(x){
+      var c=(x.c===' '||x.c==='\t'||x.c==='​')?' ':x.c;
+      if(c==='​')return;
+      if(c===' '){if(prevSp)return;prevSp=true;ch.push({c:' ',b:false,i:false,u:false});}
+      else{prevSp=false;ch.push({c:c,b:x.b,i:x.i,u:x.u});}
+    });
+    while(ch.length&&ch[ch.length-1].c===' ')ch.pop();
+    return {a:p.a,ch:ch};
+  });
+  while(out.length&&!out[out.length-1].ch.length)out.pop();
+  return out;
+}
+function edText(p){return p.ch.map(function(x){return x.c;}).join('');}
+/* bandingkan jawaban dengan target. Mengembalikan {ok, why} */
+function edCompare(ans,tgt){
+  var A=edNorm(ans),T=edNorm(tgt);
+  if(A.length!==T.length)return {ok:false,why:'jumlah paragraf berbeda'};
+  for(var i=0;i<T.length;i++){
+    var a=A[i],t=T[i];
+    if(edText(a)!==edText(t))return {ok:false,why:'teks paragraf '+(i+1)+' belum sesuai',pi:i};
+    if(a.a!==t.a)return {ok:false,why:'perataan paragraf '+(i+1)+' belum sesuai',pi:i};
+    for(var k=0;k<t.ch.length;k++){
+      if(t.ch[k].c===' ')continue;
+      if(a.ch[k].b!==t.ch[k].b||a.ch[k].i!==t.ch[k].i||a.ch[k].u!==t.ch[k].u)return {ok:false,why:'format paragraf '+(i+1)+' belum sesuai',pi:i};
+    }
+  }
+  return {ok:true};
+}
+/* bacakan dokumen: paragraf, perataan, dan kata yang berformat */
+function edDescribe(model){
+  var M=edNorm(model);
+  if(!M.length)return 'Dokumen kosong.';
+  return M.map(function(p,pi){
+    var out=[],cur=null,buf='';
+    function flush(){if(!buf)return;var f=[];if(cur&&cur.b)f.push('tebal');if(cur&&cur.i)f.push('miring');if(cur&&cur.u)f.push('garis bawah');
+      out.push(f.length?(buf.trim()+' ('+f.join(' dan ')+')'):buf);buf='';}
+    p.ch.forEach(function(x){
+      var fm={b:x.b,i:x.i,u:x.u};
+      if(x.c===' '){buf+=' ';return;}
+      if(!cur||cur.b!==fm.b||cur.i!==fm.i||cur.u!==fm.u){flush();cur=fm;}
+      buf+=x.c;
+    });
+    flush();
+    return 'Paragraf '+(pi+1)+', '+ED_ALIGN_NAME[p.a]+': '+out.join(' ').replace(/\s+/g,' ').trim();
+  }).join(' ');
+}
+function edPlain(paras){return edNorm(edModelOf(paras)).map(edText).join(' ');}
+
+/* ---- instruksi ---- */
+function edQ(w){return '"'+w+'"';}
+function edLocWord(q,pi){
+  if(q.lv<=5)return '';
+  if(q.lv===6)return pi===0?' pada judul':' pada isi artikel';
+  return ' pada paragraf ke-'+(pi+1);
+}
+function edFmtName(f){var o=[];if(f.indexOf('b')>=0)o.push('tebal');if(f.indexOf('i')>=0)o.push('miring');if(f.indexOf('u')>=0)o.push('garis bawah');return o;}
+function edInstrOf(q){
+  var lv=q.lv,L=[],ops=q.ops;
+  if(lv===1){L.push('Sisipkan huruf yang hilang pada kata-kata yang salah ketik di dokumen, sehingga kalimatnya benar. Tidak ada huruf yang perlu dihapus.');}
+  else if(lv===2){L.push('Hapus huruf yang berlebih dan kata yang tidak sesuai atau ganda pada kalimat di dokumen, sehingga kalimatnya benar.');}
+  else if(lv===3){L.push('Sisipkan huruf atau kata yang hilang, dan hapus huruf atau kata yang berlebih pada kalimat di dokumen, sehingga kalimatnya benar.');}
+  if(lv<=3){L.push('Tekan Tab untuk mendengar kalimat yang benar.');return L;}
+  var text=[],align=[],fmt=[];
+  ops.forEach(function(o){
+    var loc=edLocWord(q,o.pi),s='';
+    if(o.k==='typo'){
+      if(o.from.length>o.to.length)s='Hapus huruf yang berlebih pada kata '+edQ(o.from)+' agar menjadi '+edQ(o.to)+loc+'.';
+      else if(o.from.length<o.to.length)s='Tambahkan huruf yang kurang pada kata '+edQ(o.from)+' agar menjadi '+edQ(o.to)+loc+'.';
+      else s='Perbaiki urutan huruf pada kata '+edQ(o.from)+' agar menjadi '+edQ(o.to)+loc+'.';
+      text.push(s);
+    }else if(o.k==='del'){
+      text.push(o.why==='dup'?('Hapus salah satu kata ganda '+edQ(o.word)+loc+'.'):('Hapus kata '+edQ(o.word)+' yang tidak sesuai dengan kalimat'+loc+'.'));
+    }else if(o.k==='ins'){
+      text.push('Sisipkan kata '+edQ(o.word)+' di antara kata '+edQ(o.after)+' dan '+edQ(o.before)+loc+'.');
+    }else if(o.k==='move'){
+      text.push(o.dir==='end'?('Pindahkan kata '+edQ(o.word)+' ke akhir kalimat, sebelum tanda titik'+(lv<=4?'':loc)+'.'):
+        ('Pindahkan kata '+edQ(o.word)+' ke tepat setelah '+edQ(o.anchor)+(lv<=4?'':loc)+'.'));
+    }else if(o.k==='copy'){
+      if(lv===4)text.push('Salin kata '+edQ(o.word)+' dari baris pertama, lalu tempel di baris kedua, tepat setelah kata '+edQ(o.anchor)+'.');
+      else text.push('Salin kata '+edQ(o.word)+' dari judul, lalu tempel pada baris Kata kunci, setelah tanda titik dua dan spasi.');
+    }else if(o.k==='align'){
+      var who=(o.a==='c')?'judul':((o.a==='j'&&lv===6)?'isi artikel':'paragraf ke-'+(o.pi+1));
+      align.push('Ratakan '+who+' dengan '+ED_ALIGN_NAME[o.a]+'.');
+    }else if(o.k==='fmt'){
+      var nm=edFmtName(o.f);
+      fmt.push('Beri format '+nm.join(' dan ')+' pada kata '+edQ(o.w)+(lv===5?'':loc)+'.');
+    }
+  });
+  return L.concat(text,align,fmt);
+}
+
+/* ---- pembahasan: langkah menyelesaikan tiap perintah ---- */
+function edDiff(from,to){
+  var p=0,m=Math.min(from.length,to.length);
+  while(p<m&&from.charAt(p)===to.charAt(p))p++;
+  var s=0;while(s<m-p&&from.charAt(from.length-1-s)===to.charAt(to.length-1-s))s++;
+  return {p:p,pre:from.slice(0,p),wrong:from.slice(p,from.length-s),right:to.slice(p,to.length-s)};
+}
+function edNav(pi,word){
+  var l=['Tekan Ctrl+Home untuk pergi ke awal dokumen.'];
+  if(pi>0)l.push('Tekan Panah Bawah sampai NVDA membaca paragraf ke-'+(pi+1)+', lalu tekan Home agar kursor di awal baris.');
+  if(word)l.push('Tekan Ctrl+Panah Kanan berulang kali sampai NVDA membaca kata '+edQ(word)+'. Jika terlewat, tekan Ctrl+Panah Kiri.');
+  return l;
+}
+var ED_SELECT='Tekan Ctrl+Shift+Panah Kanan untuk memilih kata itu. Jika spasi ikut terpilih, tekan Shift+Panah Kiri satu kali untuk melepasnya.';
+function edStepsOf(q){
+  var S=[];
+  q.ops.forEach(function(o){
+    var l,t;
+    if(o.k==='typo'){
+      var d=edDiff(o.from,o.to);
+      t='Perbaiki kata '+edQ(o.from)+' menjadi '+edQ(o.to);
+      l=edNav(o.pi,o.from);
+      if(d.p>0)l.push('Kursor sekarang di awal kata. Tekan Panah Kanan '+d.p+' kali agar kursor berada setelah huruf '+edQ(d.pre)+'.');
+      if(d.wrong)l.push('Tekan Delete '+d.wrong.length+' kali untuk menghapus huruf '+edQ(d.wrong)+'.');
+      if(d.right)l.push('Ketik '+edQ(d.right)+'.');
+      l.push('Kata itu sekarang harus terbaca '+edQ(o.to)+'.');
+    }else if(o.k==='del'){
+      t='Hapus kata '+edQ(o.word);
+      l=edNav(o.pi,o.word);
+      if(o.why==='dup')l.push('Kata ini muncul dua kali berturut-turut. Hapus salah satunya saja.');
+      l.push(ED_SELECT);
+      l.push('Tekan Delete. Jika di antara kata tersisa dua spasi, tekan Delete sekali lagi agar tinggal satu spasi.');
+    }else if(o.k==='ins'){
+      t='Sisipkan kata '+edQ(o.word);
+      l=edNav(o.pi,o.before);
+      l.push('Kursor sekarang di awal kata '+edQ(o.before)+', yaitu kata sesudah tempat penyisipan, tepat setelah kata '+edQ(o.after)+'.');
+      l.push('Ketik '+edQ(o.word)+' lalu tekan Spasi.');
+    }else if(o.k==='move'){
+      t='Pindahkan kata '+edQ(o.word);
+      if(o.dir==='end'){
+        l=edNav(o.pi,o.word);
+        l.push(ED_SELECT);
+        l.push('Tekan Ctrl+X untuk memotong kata itu.');
+        l.push('Tekan End untuk ke akhir baris, lalu Panah Kiri satu kali agar kursor tepat sebelum tanda titik.');
+        l.push('Tekan Spasi, lalu Ctrl+V untuk menempel. Jika ada spasi di antara kata dan tanda titik, tekan Backspace satu kali.');
+      }else{
+        var n=o.anchor.split(' ').length;
+        l=edNav(o.pi,null);
+        l.push('Tekan End untuk ke akhir baris, lalu Panah Kiri satu kali agar kursor tepat sebelum tanda titik.');
+        l.push('Tekan Ctrl+Shift+Panah Kiri untuk memilih kata '+edQ(o.word)+', lalu Ctrl+X untuk memotong.');
+        l.push('Tekan Backspace satu kali untuk menghapus spasi yang tersisa sebelum tanda titik.');
+        l.push('Tekan Home untuk ke awal baris, lalu Ctrl+Panah Kanan '+n+' kali agar kursor berada tepat setelah '+edQ(o.anchor)+'.');
+        l.push('Tekan Ctrl+V untuk menempel, lalu tekan Spasi.');
+      }
+    }else if(o.k==='copy'){
+      t='Salin kata '+edQ(o.word);
+      l=edNav(0,q.lv===4?null:o.word);
+      if(q.lv===4)l.push('Tekan End untuk ke akhir baris pertama, lalu Ctrl+Shift+Panah Kiri untuk memilih kata terakhir '+edQ(o.word)+'.');
+      else l.push(ED_SELECT);
+      l.push('Tekan Ctrl+C untuk menyalin.');
+      l.push('Tekan Panah Bawah sampai ke paragraf ke-'+(o.pi+1)+', lalu End untuk ke akhir baris.');
+      l.push('Tekan Panah Kiri satu kali agar kursor berada setelah spasi dan sebelum tanda titik.');
+      l.push('Tekan Ctrl+V untuk menempel kata '+edQ(o.word)+'.');
+    }else if(o.k==='align'){
+      t='Atur perataan paragraf ke-'+(o.pi+1)+': '+ED_ALIGN_NAME[o.a];
+      l=edNav(o.pi,null);
+      l.push('Tekan '+(o.a==='c'?'Ctrl+E':(o.a==='j'?'Ctrl+J':(o.a==='r'?'Ctrl+R':'Ctrl+L')))+' untuk '+ED_ALIGN_NAME[o.a]+'. NVDA akan mengumumkan perataannya.');
+    }else{
+      var nm=edFmtName(o.f);
+      t='Beri format '+nm.join(' dan ')+' pada kata '+edQ(o.w);
+      l=edNav(o.pi,o.w);
+      l.push(ED_SELECT);
+      if(o.f.indexOf('b')>=0)l.push('Tekan Ctrl+B untuk cetak tebal.');
+      if(o.f.indexOf('i')>=0)l.push('Tekan Ctrl+I untuk cetak miring.');
+      if(o.f.indexOf('u')>=0)l.push('Tekan Ctrl+U untuk garis bawah.');
+      l.push('Tekan Panah Kanan untuk melepas pilihan. NVDA mengumumkan format yang aktif saat tombol ditekan.');
+    }
+    S.push({t:t,l:l});
+  });
+  S.push({t:'Periksa dan kirim jawaban',l:['Tekan F4 untuk membacakan seluruh dokumen beserta format dan perataannya.','Jika sudah sesuai dengan instruksi, tekan Enter untuk mengirim jawaban.']});
+  return S;
+}
+function edFinalize(q){q.instr=edInstrOf(q);q.steps=edStepsOf(q);q.say=q.instr.join(' ');q.goal=edDescribe(edModelOf(q.target));return q;}
+
+/* ================== GAME 3: MENGEDIT DOKUMEN ==================
+   Peserta menyunting dokumen di editor teks (contenteditable) mengikuti instruksi, lalu mengirim jawaban dengan Enter.
+   Jawaban dinilai dengan membandingkan isi, perataan, dan format dokumen dengan target (lihat edCompare di edit_text.js).
+   Soal: edBank(level) = 50 soal per level, tiap permainan memilih 5 soal acak. Batas salah: ED_MAXWRONG.
+   Papan ketik: F2 ulang instruksi, Tab dengar hasil yang benar, F4 baca dokumen, F8 status, Enter kirim, Escape jeda.
+   Format (dibolehkan sesuai level): Ctrl+B tebal, Ctrl+I miring (level 5 ke atas), Ctrl+U garis bawah, Ctrl+E tengah, Ctrl+J kiri-kanan,
+   Ctrl+L kiri, Ctrl+R kanan (level 6 ke atas). */
+var E=null;
+var ED_LEVEL_DESC=[null,
+ 'Menyisipkan huruf yang hilang pada kata yang salah ketik dalam satu kalimat pendek (paling banyak 6 kata).',
+ 'Menghapus huruf yang berlebih dan kata yang tidak sesuai atau ganda pada satu kalimat (5 sampai 9 kata).',
+ 'Menyisipkan huruf dan kata yang hilang, sekaligus menghapus huruf dan kata yang berlebih, pada satu kalimat panjang (minimal 9 kata).',
+ 'Memindahkan kata dalam kalimat, dan menyalin kata dari satu baris lalu menempelkannya di baris lain.',
+ 'Memberi cetak tebal dan cetak miring pada kata tertentu.',
+ 'Judul artikel rata tengah, isi artikel rata kiri dan kanan, serta cetak tebal, garis bawah, dan cetak miring pada kata tertentu.',
+ 'Gabungan semuanya: memperbaiki, menyisipkan, menghapus, memindahkan, perataan paragraf, dan format kata.',
+ 'Gabungan yang lebih sulit: dua paragraf yang harus disunting, menyalin kata ke baris Kata kunci, perataan, dan tiga format kata.',
+ 'Lebih sulit lagi: tiga paragraf isi, baris Kata kunci, baris penutup rata kanan, serta format gabungan tebal dan miring.',
+ 'Level tertinggi: banyak kesalahan di tiga paragraf isi, salin ke Kata kunci, rata kanan, dan format gabungan tebal dan garis bawah.'];
+function edFmtSec(sec){var m=Math.floor(sec/60),s=sec%60;return (m?m+' menit':'')+(m&&s?' ':'')+(s?s+' detik':'');}
+function edKeysNote(l){
+  var t='Enter mengirim jawaban. F2 mengulang instruksi. Tab membacakan hasil yang benar. F4 membacakan dokumen Anda. F8 menyebut status dan sisa waktu. Escape menjeda.';
+  if(l>=5)t+=' Format: Ctrl+B cetak tebal, Ctrl+I cetak miring.';
+  if(l>=6)t+=' Ctrl+U garis bawah, Ctrl+E rata tengah, Ctrl+J rata kiri dan kanan, Ctrl+L rata kiri, Ctrl+R rata kanan.';
+  if(l>=4)t+=' Ctrl+X potong, Ctrl+C salin, Ctrl+V tempel.';
+  return t;
+}
+/* ---- model dokumen dari DOM editor ---- */
+var ED_BLOCK={P:1,DIV:1,H1:1,H2:1,H3:1,H4:1,H5:1,H6:1,LI:1,BLOCKQUOTE:1,UL:1,OL:1,PRE:1};
+function edAlignOf(el){
+  var ta=(el.style&&el.style.textAlign)||'';
+  if(!ta){try{ta=getComputedStyle(el).textAlign;}catch(e){}}
+  return ta==='center'?'c':(ta==='justify'?'j':((ta==='right'||ta==='end')?'r':'l'));
+}
+function edFlags(el,st){
+  var f={b:st.b,i:st.i,u:st.u},t=el.tagName;
+  if(t==='B'||t==='STRONG')f.b=true; if(t==='I'||t==='EM')f.i=true; if(t==='U')f.u=true;
+  var s=el.style;
+  if(s){
+    if(s.fontWeight){f.b=(s.fontWeight==='bold'||s.fontWeight==='bolder'||parseInt(s.fontWeight,10)>=600);}
+    if(s.fontStyle){f.i=(s.fontStyle==='italic'||s.fontStyle==='oblique');}
+    var td=(s.textDecorationLine||s.textDecoration||'');if(td.indexOf('underline')>=0)f.u=true;
+  }
+  return f;
+}
+function edDomModel(root){
+  var paras=[],curp=null;
+  function np(a){curp={a:a,ch:[]};paras.push(curp);return curp;}
+  function walk(n,st,align){
+    for(var c=n.firstChild;c;c=c.nextSibling){
+      if(c.nodeType===3){
+        if(!curp)np(align);
+        var tx=c.nodeValue;for(var k=0;k<tx.length;k++)curp.ch.push({c:tx.charAt(k),b:st.b,i:st.i,u:st.u});
+      }else if(c.nodeType===1){
+        if(c.tagName==='BR')continue;
+        if(ED_BLOCK[c.tagName]){curp=null;var a=edAlignOf(c);np(a);walk(c,edFlags(c,st),a);curp=null;}
+        else walk(c,edFlags(c,st),align);
+      }
+    }
+  }
+  walk(root,{b:false,i:false,u:false},'l');
+  return paras;
+}
+/* ---- tampilan ---- */
+function edRender(paras){
+  var d=$('#edDoc'),css={l:'left',c:'center',j:'justify',r:'right'};
+  d.innerHTML=paras.map(function(p){return '<p style="text-align:'+css[p.a]+'">'+(p.x||'<br>')+'</p>';}).join('');
+}
+function edCaretStart(){
+  var d=$('#edDoc'),sel=window.getSelection();
+  try{var r=document.createRange();var f=d.querySelector('p')||d;r.setStart(f.firstChild||f,0);r.collapse(true);sel.removeAllRanges();sel.addRange(r);}catch(e){}
+}
+function edEditable(on){var d=$('#edDoc');d.setAttribute('contenteditable',on?'true':'false');d.setAttribute('aria-readonly',on?'false':'true');}
+function edHud(){
+  if(!E)return;
+  $('#edProg').textContent='Soal '+Math.min(E.idx+1,E.total)+' dari '+E.total;
+  $('#edScore').textContent='Salah '+E.wrong+' dari batas '+ED_MAXWRONG;
+}
+function edClockText(){
+  var left=clockLeft(),tot=clock.total||1,run=!!(clock.id||clock.paused);
+  $('#edTimeBar').style.width=(run?Math.max(0,Math.min(100,left/tot*100)):0)+'%';
+  $('#edTimeText').textContent=run?('Sisa waktu '+fmtDur(left)):'';
+}
+setInterval(function(){if(cur==='edit'&&E)edClockText();},200);
+/* ---- alur permainan ---- */
+function edBegin(){
+  audio();
+  var l=curLevel,items=shuffle(edBank(l)).slice(0,ED_TOTAL);
+  E={lv:l,total:ED_TOTAL,idx:0,items:items,res:[],wrong:0,paused:false,locked:true,over:false,keys:0,hints:0,repeats:0,qStart:0,gap:null,phase:'idle',secs:ED_SECS[l-1]};
+  $('#edTitle').textContent='Mengedit Dokumen - Level '+l;
+  $('#edFb').textContent=''; $('#pauseBoxEd').hidden=true; $('#edDoc').innerHTML=''; $('#edInstr').innerHTML='';
+  edEditable(false); edHud(); $('#edTimeBar').style.width='100%'; $('#edTimeText').textContent='';
+  show('edit','#edTitle');
+  edCountdown();
+}
+function edCountdown(){
+  clearTimeout(E.gap); stopBell(); bsStop(); E.phase='idle'; E.locked=true;
+  say('Level '+E.lv+'. Bersiap.');
+  E.gap=setTimeout(function(){
+    if(!E||E.paused||E.over)return;
+    sfx.mulai();
+    E.gap=setTimeout(function(){
+      if(!E||E.paused||E.over)return;
+      bsPlay('bs3',true);
+      E.gap=setTimeout(edNext,400);
+    },Math.round(bellDur()*1000)+80);
+  },3000);
+}
+function edNext(){
+  if(!E||E.paused||E.over)return;
+  if(E.idx>=E.total)return edFinish();
+  var q=E.items[E.idx]; E.cur=q; E.phase='ask'; E.locked=false; E.qStart=performance.now();
+  edRender(q.start);
+  var ol=$('#edInstr'); ol.innerHTML=''; q.instr.forEach(function(t){addLi(ol,t);});
+  $('#edFb').textContent=''; edHud(); edEditable(true);
+  var d=$('#edDoc'); try{d.focus();}catch(e){} edCaretStart();
+  say('Soal '+(E.idx+1)+' dari '+E.total+'. Waktu '+edFmtSec(E.secs)+'. '+q.say);
+  clearTimeout(E.listenT);
+  E.listenT=setTimeout(function(){
+    if(!E||E.paused||E.locked||E.over)return;
+    if(clock.paused)clockResume(); else clockStart((E.secs+Number(S.grace))*1000,edTimeout);
+  },600);
+}
+function edAnswerInfo(){var m=edDomModel($('#edDoc'));return {model:m,desc:edDescribe(m)};}
+function edEndItem(r){
+  clearTimeout(E.listenT); clockStop(); E.locked=true; E.phase='gap'; edEditable(false);
+  E.res.push(r); E.idx++; if(!r.ok)E.wrong++;
+  edHud();
+  if(E.wrong>ED_MAXWRONG&&E.idx<E.total){
+    E.failEarly=true; $('#edFb').textContent='Batas kesalahan terlampaui. Permainan dihentikan.'; edFinish(); return;
+  }
+  if(r.ok)sfx.benar(); else if(r.timeout)sfx.waktu(); else sfx.salah();
+  var msg=r.ok?'Benar':(r.timeout?'Waktu habis':'Salah, '+r.why);
+  $('#edFb').textContent=msg; say(msg+'.');
+  E.gap=setTimeout(edNext,r.ok?900:1800);
+}
+function edSubmit(){
+  if(!E||E.locked||E.paused||E.over)return;
+  var a=edAnswerInfo(),c=edCompare(a.model,edModelOf(E.cur.target));
+  edEndItem({q:E.cur,n:E.idx+1,ok:c.ok,why:c.ok?'':c.why,timeout:false,ans:a.desc,ms:performance.now()-E.qStart});
+}
+function edTimeout(){
+  if(!E||E.locked)return;
+  var a=edAnswerInfo();
+  edEndItem({q:E.cur,n:E.idx+1,ok:false,why:'waktu habis',timeout:true,ans:a.desc,ms:performance.now()-E.qStart});
+}
+function edStatus(){
+  if(!E)return;
+  say('Soal '+Math.min(E.idx+1,E.total)+' dari '+E.total+'. Salah '+E.wrong+' dari batas '+ED_MAXWRONG+'.'+(E.locked?'':' Sisa waktu '+fmtDur(clockLeft())+'.'));
+}
+function edFinish(){
+  bsStop(); stopBell(); clockStop(); clearTimeout(E.gap); clearTimeout(E.listenT); E.over=true; E.phase='done'; edEditable(false);
+  var r=E.res,n=E.total,ok=r.filter(function(x){return x.ok;}).length,answered=r.length,stopped=answered<n;
+  var timeouts=r.filter(function(x){return x.timeout;}).length,wrong=answered-ok-timeouts;
+  var passed=(answered-ok)<=ED_MAXWRONG&&!stopped&&ok>=n-ED_MAXWRONG;
+  var pct=Math.round(ok/n*1000)/10,timeMs=sum(r,function(x){return x.ms;});
+  var info={game:'edit',level:E.lv,passed:passed,total:n,answered:answered,stopped:stopped,ok:ok,wrong:wrong,timeouts:timeouts,pct:pct,timeMs:timeMs,keys:E.keys,
+            correctLetters:0,repeats:E.repeats,hints:E.hints,backs:0,wrongItems:r.filter(function(x){return !x.ok;}),score:null};
+  if(passed&&E.lv<10&&P.edit<E.lv+1){P.edit=E.lv+1;saveAll();}
+  if(passed&&E.lv===10&&P.edit<10){P.edit=10;saveAll();}
+  var savedNote=passed?saveHint():''; syncResult(info);
+  if(passed&&E.lv===10)sfx.kembangapi(); else if(passed)sfx.naik(); else sfx.gagal();
+  var summary='Laporan level '+E.lv+'. '+(passed?'Lulus. ':'Belum lulus. ')+(stopped?'Permainan dihentikan karena batas kesalahan terlampaui setelah '+answered+' soal. ':'')+
+    'Benar '+ok+' dari '+n+' soal. Salah atau waktu habis: '+(answered-ok)+', batas yang diizinkan '+ED_MAXWRONG+'. '+
+    (passed?(E.lv<10?'Level '+(E.lv+1)+' terbuka.':'Semua level selesai.'):'Pelajari pembahasan cara mengerjakan soal yang salah di bawah, lalu coba lagi.')+savedNote;
+  E=null; curGame='edit';
+  setTimeout(function(){renderReport(info,summary);show('report');setTimeout(function(){say(summary);},350);},stopped?0:1000);
+}
+function edPause(){
+  if(!E||E.paused||E.over)return;
+  E.pausedAt=performance.now(); E.paused=true; E.wasListening=!!E.listenT;
+  clearTimeout(E.listenT); clearTimeout(E.gap); clockPause(); bsPause(); stopBell(); edEditable(false);
+  $('#pauseBoxEd').hidden=false; try{$('#pauseBoxEd').focus();}catch(e){}
+  sfx.jeda(); say('Permainan dijeda. Tekan Enter untuk melanjutkan. Tekan Escape untuk keluar ke daftar level.');
+}
+function edResume(){
+  if(!E||!E.paused)return;
+  E.paused=false; $('#pauseBoxEd').hidden=true;
+  var d=performance.now()-E.pausedAt; if(E.qStart)E.qStart+=d;
+  if(E.phase==='idle'){edCountdown();return;}
+  bsResume();
+  if(E.phase==='gap'){E.gap=setTimeout(E.failEarly?edFinish:edNext,600);say('Lanjut.');return;}
+  if(E.phase==='ask'){
+    edEditable(true); try{$('#edDoc').focus();}catch(e){}
+    say('Lanjut. Sisa waktu '+fmtDur(clockLeft())+'.');
+    if(clock.paused)clockResume(); else if(!clock.id)clockStart((E.secs+Number(S.grace))*1000,edTimeout);
+  }
+}
+function edExit(){
+  clockStop(); if(E){clearTimeout(E.gap);clearTimeout(E.listenT);} E=null; stopSpeech(); bsStop(); stopBell();
+  buildLevels('edit');
+}
+/* ---- papan ketik ---- */
+function edFormat(cmd,msg){
+  document.execCommand('styleWithCSS',false,false);
+  document.execCommand(cmd,false,null);
+  var st='';
+  if(cmd==='bold')st='Cetak tebal '+(document.queryCommandState('bold')?'aktif':'mati');
+  else if(cmd==='italic')st='Cetak miring '+(document.queryCommandState('italic')?'aktif':'mati');
+  else if(cmd==='underline')st='Garis bawah '+(document.queryCommandState('underline')?'aktif':'mati');
+  else st=msg;
+  say(st+'.');
+}
+function edGlobalKey(e){
+  if(!E||E.over)return;
+  var k=e.key,doc=$('#edDoc'),inDoc=(e.target===doc||(doc&&doc.contains(e.target)));
+  if(k==='Shift'||k==='Control'||k==='Alt'||k==='Meta'||k==='CapsLock'||k==='Dead'||k==='Process')return;
+  if(E.paused){
+    if(k==='Enter'){e.preventDefault();edResume();}
+    else if(k==='Escape'){e.preventDefault();edExit();}
+    else if(k===' '||k==='Tab'||k.indexOf('Arrow')===0){e.preventDefault();}
+    return;
+  }
+  if(k==='Escape'){e.preventDefault();edPause();return;}
+  if(k==='F2'){e.preventDefault();if(E.cur){E.repeats++;say(E.cur.say);}return;}
+  if(k==='Tab'&&inDoc){e.preventDefault();if(E.cur&&!E.locked){E.hints++;say('Hasil yang benar: '+E.cur.goal);}return;}
+  if(k==='F4'){e.preventDefault();if(!E.locked)say(edDescribe(edDomModel(doc)));return;}
+  if(k==='F8'){e.preventDefault();edStatus();return;}
+  if(/^F\d+$/.test(k)&&k!=='F12'){e.preventDefault();return;}
+  if(E.locked){if(inDoc&&!e.ctrlKey&&!e.metaKey)e.preventDefault();return;}
+  if(!inDoc)return;
+  if(e.metaKey)return;
+  if(k==='Enter'){
+    e.preventDefault();
+    edSubmit();
+    return;
+  }
+  if(e.ctrlKey&&!e.altKey){
+    var lk=k.toLowerCase(),lv=E.lv;
+    if(lk==='b'||lk==='i'||lk==='u'){
+      e.preventDefault();
+            E.keys++; edFormat(lk==='b'?'bold':(lk==='i'?'italic':'underline'));return;
+    }
+    if(lk==='e'||lk==='j'||lk==='l'||lk==='r'){
+      e.preventDefault();
+      E.keys++;
+      if(lk==='e')edFormat('justifyCenter','Rata tengah');
+      else if(lk==='j')edFormat('justifyFull','Rata kiri dan kanan');
+      else if(lk==='l')edFormat('justifyLeft','Rata kiri');
+      else edFormat('justifyRight','Rata kanan');
+      return;
+    }
+    if(lk==='s'||lk==='p'||lk==='o'||lk==='d'||lk==='f'||lk==='h'||lk==='k'){e.preventDefault();return;}
+    return;
+  }
+  if(k.length===1||k==='Backspace'||k==='Delete')E.keys++;
+}
+function edBindUI(){
+  var d=$('#edDoc');
+  d.addEventListener('paste',function(e){
+    e.preventDefault();
+    var t=(e.clipboardData||window.clipboardData).getData('text/plain')||'';
+    t=t.replace(/[\r\n]+/g,' ');
+    if(t)document.execCommand('insertText',false,t);
+  });
+  d.addEventListener('drop',function(e){e.preventDefault();});
+  d.addEventListener('dragover',function(e){e.preventDefault();});
+  d.addEventListener('beforeinput',function(e){if(e.inputType==='insertParagraph'||e.inputType==='insertLineBreak')e.preventDefault();});
+  $('#btnEdSubmit').addEventListener('click',edSubmit);
+  $('#btnEdInstr').addEventListener('click',function(){if(E&&E.cur){E.repeats++;say(E.cur.say);try{d.focus();}catch(e){}}});
+  $('#btnEdGoal').addEventListener('click',function(){if(E&&E.cur&&!E.locked){E.hints++;say('Hasil yang benar: '+E.cur.goal);try{d.focus();}catch(e){}}});
+  $('#btnEdRead').addEventListener('click',function(){if(E&&!E.locked){say(edDescribe(edDomModel(d)));try{d.focus();}catch(e){}}});
+  $('#btnEdPause').addEventListener('click',edPause);
+}
+/* ---- laporan dan pembahasan ---- */
+function edReportBody(info,ul,wl){
+  addStat(ul,'Jumlah soal',String(info.total));
+  if(info.stopped)addStat(ul,'Keterangan','Permainan dihentikan karena batas kesalahan terlampaui, soal yang sempat dikerjakan '+info.answered);
+  addStat(ul,'Jawaban benar',info.ok+' ('+String(info.pct).replace('.',',')+' persen)');
+  addStat(ul,'Jawaban salah',String(info.wrong));
+  addStat(ul,'Waktu habis',String(info.timeouts));
+  addStat(ul,'Batas salah yang diizinkan',String(ED_MAXWRONG));
+  addStat(ul,'Tombol yang ditekan saat menyunting',String(info.keys));
+  addStat(ul,'Perintah diulang (F2)',info.repeats+' kali');
+  addStat(ul,'Bantuan hasil yang benar (Tab)',info.hints+' kali');
+  addStat(ul,'Total waktu yang dihabiskan',fmtDur(info.timeMs));
+  addStat(ul,'Rata-rata waktu per soal',fmtSec(info.timeMs/Math.max(1,info.answered))+' detik');
+  $('#reportWrongHead').textContent=info.passed?'Soal yang masih salah, beserta caranya':'Pembahasan: cara mengerjakan soal yang salah';
+  info.wrongItems.forEach(function(x){
+    var li=document.createElement('li'),h=document.createElement('strong');
+    h.textContent='Soal '+x.n+'. ';li.appendChild(h);
+    var p=document.createElement('span');
+    p.textContent='Instruksi: '+x.q.instr.join(' ')+' Dokumen awal: '+edPlainSafe(x.q.start)+' '+(x.timeout?'Waktu habis sebelum jawaban dikirim. ':'Jawaban Anda: '+x.ans+'. Yang belum sesuai: '+x.why+'. ')+'Hasil yang benar: '+x.q.goal;
+    li.appendChild(p);
+    var hd=document.createElement('p');hd.textContent='Cara mengerjakan:';hd.style.fontWeight='700';hd.style.margin='.6rem 0 .2rem';li.appendChild(hd);
+    var ol=document.createElement('ol');
+    x.q.steps.forEach(function(s){var si=document.createElement('li'),b=document.createElement('strong');b.textContent=s.t+'. ';si.appendChild(b);si.appendChild(document.createTextNode(s.l.join(' ')));ol.appendChild(si);});
+    li.appendChild(ol);wl.appendChild(li);
+  });
+  if(!wl.children.length)addLi(wl,'Semua soal dijawab dengan benar.');
+}
+function edPlainSafe(paras){return paras.map(function(p){return p.x.replace(/<[^>]+>/g,'');}).join(' | ');}
+
+function edIntro(l,ul){
+  addLi(ul,'Jumlah soal: '+ED_TOTAL+'. Soal dipilih acak dari bank '+ED_BANK_SIZE+' soal pada level ini.');
+  addLi(ul,'Batas waktu setiap soal: '+edFmtSec(ED_SECS[l-1])+'.');
+  addLi(ul,'Tugas level ini: '+ED_LEVEL_DESC[l]);
+  addLi(ul,'Cara bermain: komputer membacakan instruksi, lalu kursor berada di dalam dokumen. Sunting dokumen sesuai instruksi, lalu tekan Enter untuk mengirim jawaban.');
+  addLi(ul,'Tombol: '+edKeysNote(l));
+  addLi(ul,'Penilaian: isi, perataan, dan format dokumen dibandingkan dengan hasil yang benar. Spasi ganda dan format pada spasi tidak dihitung.');
+  addLi(ul,'Batas kesalahan: salah atau waktu habis paling banyak '+ED_MAXWRONG+' kali. Kesalahan ketiga menghentikan level dan Anda dinyatakan belum lulus.');
+  addLi(ul,'Jika belum lulus, di akhir level Anda diajari langkah demi langkah cara menyelesaikan soal yang salah.');
+  addLi(ul,'Sebelum soal pertama ada hitungan tiga detik dan lonceng. NVDA otomatis berada di mode fokus selama level berlangsung, jadi semua tombol langsung sampai ke dokumen. Menggunakan Tab untuk mendengar hasil yang benar dicatat sebagai bantuan.');
+  show('intro','#introTitle');
+}
+
+
 /* ================== PENGIKATAN TOMBOL ================== */
 function bindUI(){
   $$('[data-go]').forEach(function(b){b.addEventListener('click',function(){
     var t=b.getAttribute('data-go');
-    if((t==='typing'||t==='kuis'||t==='navigasi')&&!PLAYER){askName();return;}   // nama wajib diisi dulu
-    if(t==='menu')goMenu(); else if(t==='typing')show('typing'); else if(t==='kuis')buildLevels('kuis'); else if(t==='navigasi')buildLevels('navigasi');
+    if((t==='typing'||t==='kuis'||t==='navigasi'||t==='edit')&&!PLAYER){askName();return;}   // nama wajib diisi dulu
+    if(t==='menu')goMenu(); else if(t==='typing')show('typing'); else if(t==='kuis')buildLevels('kuis'); else if(t==='navigasi')buildLevels('navigasi'); else if(t==='edit')buildLevels('edit');
     else if(t==='rank')openRank(); else if(t==='bagikan')openShare(shareTextUmum(),'menu',{type:'umum',P:P}); else if(t==='profil')openProfil(); else if(t==='rangkuman')openRs(); else if(t==='users')openUs(); else if(t==='settings')show('settings'); else if(t==='help')show('help'); else if(t==='zoom')show('zoom');
   });});
   $$('[data-mode]').forEach(function(b){b.addEventListener('click',function(){buildLevels(b.getAttribute('data-mode'));});});
   $('#btnLevelsBack').addEventListener('click',goBack);
   $('#btnIntroBack').addEventListener('click',function(){buildLevels(curGame);});
   $('#btnStart').addEventListener('click',begin);
+  edBindUI();
   $('#btnRetry').addEventListener('click',begin);
   $('#btnNext').addEventListener('click',function(){openIntro(curGame,curLevel+1);});
   $('#btnSave').addEventListener('click',function(){savePlay(false);});
