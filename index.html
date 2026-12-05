@@ -2511,11 +2511,18 @@ function masukSebagai(r,u,p){
       :'Halo, '+PLAYER+'. '+(lastGame?'Selamat datang kembali. ':'')+saveSummary(P)+'.'+(lastGame?' Tombol Lanjutkan permainan membawa Anda ke level terakhir.':''));
   },400);
 }
+/* Masuk otomatis: hanya jika aplikasi dibuka sebagai aplikasi terpasang (jendela sendiri / pintasan desktop).
+   Di tab peramban biasa tidak ada yang disimpan, jadi tetap wajib login. */
+var KEY_AUTO='techadventure.auto';
+function autoSimpan(u,p){try{localStorage.setItem(KEY_AUTO,JSON.stringify({u:u,p:p}));}catch(e){}}
+function autoHapus(){try{localStorage.removeItem(KEY_AUTO);}catch(e){}}
+function autoBaca(){try{var a=JSON.parse(localStorage.getItem(KEY_AUTO)||'null');return (a&&a.u&&a.p)?a:null;}catch(e){return null;}}
 function loginApi(u,p,msgSel,btn){
   if(btn)btn.disabled=true; AUTH={u:u,p:p};
   return api({aksi:'login'}).then(function(r){
     if(btn)btn.disabled=false;
-    if(!r||!r.ok){AUTH=null; setNote(msgSel,(r&&r.pesan)||'Nama pengguna atau kata sandi salah.',true); return false;}
+    if(!r||!r.ok){AUTH=null; var ab=autoBaca(); if(ab&&ab.u===u)autoHapus(); setNote(msgSel,(r&&r.pesan)||'Nama pengguna atau kata sandi salah.',true); return false;}
+    if(pwaStandalone())autoSimpan(u,p);   // hanya aplikasi desktop terpasang yang mengingat login
     masukSebagai(r,u,p); return true;
   }).catch(function(e){
     if(btn)btn.disabled=false; AUTH=null;
@@ -2529,7 +2536,7 @@ function doLogin(){
   loginApi(u,p,'#loginMsg',$('#btnLogin')).then(function(ok){if(!ok)$('#loginPass').focus();});
 }
 function doLogout(){
-  AUTH=null; ROLE='siswa'; ME={nama:'',jk:'',jenjang:''}; P=freshProgress(); PLAYER=''; lastGame=null; outbox=[];
+  autoHapus(); AUTH=null; ROLE='siswa'; ME={nama:'',jk:'',jenjang:''}; P=freshProgress(); PLAYER=''; lastGame=null; outbox=[];
   ['#loginUser','#loginPass'].forEach(function(x){$(x).value='';}); setNote('#loginMsg','',false,false);
   show('login','#loginUser'); setTimeout(function(){say('Anda sudah keluar dari akun.');},400);
 }
@@ -2926,7 +2933,14 @@ function loadRank(){
 }
 function startApp(){
   applyAccountUI();
-  if(hasApi())show('login','#loginUser'); else goMenu();
+  if(hasApi()){
+    show('login','#loginUser');
+    var a=pwaStandalone()?autoBaca():null;
+    if(a){
+      setNote('#loginMsg','Masuk otomatis, mohon tunggu.');
+      loginApi(a.u,a.p,'#loginMsg',$('#btnLogin')).then(function(ok){if(!ok){$('#loginUser').value=a.u;$('#loginPass').focus();}});
+    }
+  }else goMenu();
 }
 function bindAccount(){
   var gs=$('#rankGame'), ls=$('#rankLevel');
