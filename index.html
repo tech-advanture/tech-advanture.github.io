@@ -850,10 +850,7 @@ input:-webkit-autofill,input:-webkit-autofill:focus{-webkit-text-fill-color:#000
   </fieldset>
   <fieldset>
     <legend>Waktu dan level</legend>
-    <label for="setGrace">Tambahan waktu mendengar perintah, di luar batas waktu aturan</label>
-    <select id="setGrace">
-      <option value="0">Tanpa tambahan (sesuai aturan)</option><option value="1">1 detik</option><option value="2">2 detik</option><option value="3">3 detik</option><option value="5">5 detik</option>
-    </select>
+    <p class="hint">Batas waktu setiap soal mengikuti aturan permainan dan tidak dapat diubah.</p>
   </fieldset>
   <div class="stack">
     <button class="btn" id="btnTestSound">Uji suara dan efek</button>
@@ -899,7 +896,7 @@ input:-webkit-autofill,input:-webkit-autofill:focus{-webkit-text-fill-color:#000
     <li>Batas waktu per soal: level 1 lima belas detik, level 2 dua belas detik, level 3 sepuluh detik, level 4 delapan detik, level 5 enam detik, level 6 lima detik, level 7 empat detik, level 8 dua setengah detik, level 9 dua detik, level 10 satu setengah detik.</li>
     <li>Jumlah soal level 1 adalah 20, lalu bertambah 5 soal di setiap level sampai 65 soal di level 10. Urutan soal diacak di setiap level.</li>
     <li>Batas waktu per soal: level 1 sebelas detik, level 2 dan 3 delapan detik, level 4 enam detik, level 5 dan 6 lima detik, level 7 empat setengah detik, level 8 empat detik, level 9 tiga setengah detik, level 10 tiga detik.</li>
-    <li>Syarat naik level sama dengan game mengetik: level 1 minimal 78 persen, level 2 83, level 3 86, level 4 88, level 5 90, level 6 91, level 7 92, level 8 93, level 9 95, dan level 10 minimal 96 persen.</li>
+    <li>Syarat naik level: level 1 sampai 3 minimal 85 persen, level 4 sampai 7 minimal 90 persen, dan level 8 sampai 10 minimal 93 persen.</li>
   </ul>
   <h2>Pengetahuan Komputer</h2>
   <ul class="kbd-list">
@@ -1510,7 +1507,8 @@ var CFG={
 var QUIZ_PASS=100;
 // Syarat lulus mengetik (persen benar) untuk level 1 sampai 10. Berlaku untuk Pemula dan Mahir.
 var TYPING_PASS_LEVEL=[78,83,86,88,90,91,92,93,95,96];
-function typingPass(l){return TYPING_PASS_LEVEL[l-1];}
+var NAV_PASS_LEVEL=[85,85,85,90,90,90,90,93,93,93];
+function typingPass(l){return (curGame==='navigasi'?NAV_PASS_LEVEL:TYPING_PASS_LEVEL)[l-1];}
 // Batas kesalahan: begitu nilai lulus tidak mungkin lagi dicapai, permainan langsung dihentikan dan peserta dinyatakan belum lulus.
 function typingNeed(n,l){return Math.ceil(typingPass(l)*n/100-1e-9);}        // jumlah benar minimal agar lulus
 function typingMaxWrong(n,l){return n-typingNeed(n,l);}                      // salah atau waktu habis yang masih boleh
@@ -1537,6 +1535,7 @@ var S=Object.assign({},DEF), P=freshProgress();
 function freshProgress(){return {pemula:1,mahir:1,navigasi:1,kuis:1,edit:1};}
 function loadAll(){
   try{var s=JSON.parse(localStorage.getItem(KEY_S)||'null');if(s)S=Object.assign({},DEF,s);}catch(e){}
+  S.grace=0;   // pengaturan tambahan waktu sudah dihapus
   if(ZOOMS.indexOf(Number(S.zoom))<0)S.zoom=1;
   // Bersihkan sisa progres dan nama pemain dari versi lama agar semua mulai dari nol.
   try{Object.keys(localStorage).forEach(function(k){if(k.indexOf('belajarkomputer.progres.')===0||k==='belajarkomputer.pemain')localStorage.removeItem(k);});}catch(e){}
@@ -4307,7 +4306,7 @@ function bindUI(){
 
   $$('input[name=voice]').forEach(function(r){r.checked=(r.value===S.voice);r.addEventListener('change',function(){if(r.checked){S.voice=r.value;saveAll();}});});
   function sel(id,key){var el=$('#'+id);el.value=String(S[key]);el.addEventListener('change',function(){S[key]=Number(el.value);saveAll();});}
-  sel('setVol','volume'); sel('setRate','rate'); sel('setGrace','grace'); sel('setBsVol','bsMul');
+  sel('setVol','volume'); sel('setRate','rate'); sel('setBsVol','bsMul');
   $('#setBsVol').addEventListener('change',function(){var a=BS.key&&BS.el[BS.key];if(a)a.volume=bsVol(BS.key);});
   $('#btnBsDown').addEventListener('click',function(){bsAdjust(-1);}); $('#btnBsUp').addEventListener('click',function(){bsAdjust(1);});
   function chk(id,key){var el=$('#'+id);el.checked=!!S[key];el.addEventListener('change',function(){S[key]=el.checked;saveAll();});}
