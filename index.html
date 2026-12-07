@@ -363,6 +363,11 @@ input:-webkit-autofill,input:-webkit-autofill:focus{-webkit-text-fill-color:#000
 #edDoc p{margin:0 0 .8rem}
 #edFb{font-weight:700;min-height:1.5rem}
 
+.chlist{list-style:none;margin:0 0 1rem;padding:0;max-height:45vh;overflow:auto;border:3px solid var(--line);border-radius:1rem;background:var(--surface)}
+.chlist:empty::before{content:'Belum ada pesan.';display:block;padding:1rem}
+.chlist li{padding:.7rem 1rem;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+.chlist li.mine{font-weight:600}
+.chlist:focus{outline:4px solid var(--focus);outline-offset:3px}
 .lbtyped{min-height:3rem;font-size:1.5rem;font-weight:600}
 .bigcode{font-size:2.6rem;font-weight:800;letter-spacing:.35rem;margin:.2rem 0 .8rem}
 .lbtarget{font-size:2rem;font-weight:700;margin:.4rem 0 .8rem;padding:.8rem 1rem;border:4px solid var(--line);border-radius:.8rem;background:var(--surface)}
@@ -452,6 +457,8 @@ input:-webkit-autofill,input:-webkit-autofill:focus{-webkit-text-fill-color:#000
     <li><button class="btn g2" data-go="multi"><span class="ico" aria-hidden="true">👥</span><span>Multi Player Game</span></button></li>
     <li><button class="btn" id="btnSave" type="button"><span class="ico" aria-hidden="true">💾</span><span>Simpan permainan ke file</span></button></li>
     <li><button class="btn" id="btnLoad" type="button"><span class="ico" aria-hidden="true">📂</span><span>Muat permainan dari file</span></button><input type="file" id="fileLoad" accept=".json,application/json" hidden></li>
+    <li hidden><button class="btn" id="btnChat" data-go="chat" type="button"><span class="ico" aria-hidden="true">💬</span><span>Obrolan umum</span></button></li>
+    <li hidden><button class="btn" id="btnPemain" data-go="pemain" type="button"><span class="ico" aria-hidden="true">🔎</span><span>Cari pemain aktif dan kirim pesan</span></button></li>
     <li hidden><button class="btn" data-go="rank" id="btnRank"><span class="ico" aria-hidden="true">🏆</span><span>Ranking pemain</span></button></li>
     <li hidden><button class="btn g2" id="btnBagikan" data-go="bagikan" type="button"><span class="ico" aria-hidden="true">📣</span><span>Bagikan skor dan ajak teman</span></button></li>
     <li hidden><button class="btn" id="btnProfil" data-go="profil" type="button"><span class="ico" aria-hidden="true">👤</span><span>Profil saya</span></button></li>
@@ -578,7 +585,7 @@ input:-webkit-autofill,input:-webkit-autofill:focus{-webkit-text-fill-color:#000
 <!-- BAGIKAN SKOR -->
 <section class="view" id="v-bagikan" hidden>
   <h1 tabindex="-1">Bagikan Skor dan Ajak Teman</h1>
-  <p class="lead">Gambar ini akan dikirim sebagai satu pesan, tanpa teks terpisah. Alamat game sudah tertulis di dalam gambar. Teks di bawahnya hanya untuk disalin jika diperlukan.</p>
+  <p class="lead">Hasil Anda dibagikan sebagai teks saja, jadi WhatsApp mengirimnya sebagai satu pesan lengkap dengan alamat game. Teks yang akan dikirim tertulis di bawah ini.</p>
   <img id="shImg" alt="" style="display:block;width:100%;max-width:30rem;height:auto;border-radius:1rem;border:3px solid var(--line);margin:0 0 1rem" hidden>
   <p class="result" id="shText"></p>
   <div class="stack">
@@ -706,6 +713,7 @@ input:-webkit-autofill,input:-webkit-autofill:focus{-webkit-text-fill-color:#000
   <div class="stack">
     <button class="btn primary" id="btnLbMulai" type="button" hidden>Mulai lomba</button>
     <button class="btn" id="btnLbSalin" type="button">Salin kode ruang</button>
+    <button class="btn" id="btnLbChat" type="button">Obrolan ruang</button>
     <button class="btn quiet" id="btnLbKeluar" type="button">Keluar dari ruang</button>
   </div>
 </section>
@@ -737,7 +745,7 @@ input:-webkit-autofill,input:-webkit-autofill:focus{-webkit-text-fill-color:#000
   <canvas id="lbChart" class="lbchart" role="img" aria-label="Grafik garis jumlah huruf benar setiap peserta terhadap waktu. Ringkasan posisi dibacakan setiap 30 detik, atau tekan F8."></canvas>
   <div id="lbLegend" class="lblegend" aria-hidden="true"></div>
   <p class="hint">F8: dengar posisi saat ini. Ringkasan posisi dibacakan otomatis setiap 30 detik.</p>
-  <div class="stack"><button class="btn quiet" id="btnLbKeluarJ" type="button">Tinggalkan layar juri</button></div>
+  <div class="stack"><button class="btn" id="btnLbChat3" type="button">Obrolan ruang</button><button class="btn quiet" id="btnLbKeluarJ" type="button">Tinggalkan layar juri</button></div>
 </section>
 
 <section class="view" id="v-hasil" hidden>
@@ -762,7 +770,31 @@ input:-webkit-autofill,input:-webkit-autofill:focus{-webkit-text-fill-color:#000
   </div>
   <p id="lbUlangWait" hidden>Jika server membuka ronde baru, layar ini otomatis kembali ke lobi ruang yang sama.</p>
   <div class="stack"><button class="btn" id="btnLbBagikan" type="button">Bagikan hasil</button>
+  <button class="btn" id="btnLbChat2" type="button">Obrolan ruang</button>
   <button class="btn quiet" id="btnLbPulang" type="button">Keluar ke menu utama</button></div>
+</section>
+
+<section class="view" id="v-chat" hidden>
+  <h1 tabindex="-1" id="chTitle">Obrolan umum</h1>
+  <p class="lead" id="chLead"></p>
+  <ul id="chList" class="chlist" role="log" aria-live="off" aria-label="Daftar pesan obrolan" tabindex="0"></ul>
+  <form id="chForm" autocomplete="off">
+    <label for="chInput">Tulis pesan, lalu tekan Enter untuk mengirim</label>
+    <input type="text" id="chInput" maxlength="300" autocomplete="off">
+    <div class="stack"><button class="btn primary" id="btnChKirim" type="submit">Kirim pesan</button></div>
+  </form>
+  <p class="note" id="chMsg" role="status"></p>
+  <div class="stack"><button class="btn quiet" id="btnChBack" type="button">Kembali</button></div>
+</section>
+
+<section class="view" id="v-pemain" hidden>
+  <h1 tabindex="-1">Cari pemain aktif</h1>
+  <p class="lead">Daftar pemain yang sedang membuka game ini. Pilih satu nama untuk mengirim pesan pribadi.</p>
+  <label for="pmCari">Cari nama pemain</label>
+  <input type="text" id="pmCari" autocomplete="off" maxlength="40">
+  <p class="note" id="pmMsg" role="status"></p>
+  <ul class="stack" id="pmList" aria-label="Pemain aktif"></ul>
+  <div class="stack"><button class="btn" id="btnPmSegar" type="button">Muat ulang daftar</button><button class="btn quiet" id="btnPmBack" type="button">Kembali ke menu utama</button></div>
 </section>
 
 <!-- PENGANTAR LEVEL -->
@@ -1915,6 +1947,8 @@ function show(id,focusSel){
   setTimeout(function(){ if(t){try{t.focus();}catch(e){}} },30);
 }
 function goBack(){
+  if(cur==='pemain')return $('#btnPmBack').click();
+  if(cur==='chat')return $('#btnChBack').click();
   if(cur==='lomba')return show('multi');
   if(cur==='hasil')return lbPulang();
   if(cur==='lobi'||cur==='juri'||cur==='balap')return;
@@ -2665,10 +2699,10 @@ function setNote(sel,msg,err,speak){var n=$(sel); if(n){n.textContent=msg;n.clas
    hasilnya tidak masuk ke nilai dan ranking siswa. offline = tanpa login (API_URL kosong). */
 var ROLE='siswa', ME={nama:'',jk:'',jenjang:''};
 var MENU_BTN={resume:'#btnResume',latihan:'[data-go="latihan"]',multi:'[data-go="multi"]',save:'#btnSave',load:'#btnLoad',
-  rank:'#btnRank',bagikan:'#btnBagikan',profil:'#btnProfil',rangkuman:'#btnRangkuman',users:'#btnUsers',zoom:'[data-go="zoom"]',settings:'[data-go="settings"]',help:'[data-go="help"]',logout:'#btnLogout'};
+  rank:'#btnRank',bagikan:'#btnBagikan',profil:'#btnProfil',rangkuman:'#btnRangkuman',users:'#btnUsers',chat:'#btnChat',pemain:'#btnPemain',zoom:'[data-go="zoom"]',settings:'[data-go="settings"]',help:'[data-go="help"]',logout:'#btnLogout'};
 var AKSES={
-  siswa:['resume','latihan','multi','rank','bagikan','profil','zoom','settings','help','logout'],
-  guru:['rangkuman','users','multi','rank','profil','zoom','settings','help','logout'],
+  siswa:['resume','latihan','multi','chat','pemain','rank','bagikan','profil','zoom','settings','help','logout'],
+  guru:['rangkuman','users','multi','chat','pemain','rank','profil','zoom','settings','help','logout'],
   offline:['latihan','save','load','bagikan','zoom','settings','help']
 };
 var JK_OPT=['Laki-laki','Perempuan'], JJ_OPT=['TK/PAUD','SD/MI','SMP/MTs','SMA/SMK/MA','Perguruan Tinggi','Umum/Lainnya'];
@@ -3021,6 +3055,7 @@ function makeCardBlob(card){
 }
 function cardFile(){return SHARE.blob?new File([SHARE.blob],'tech-adventure-hasil.png',{type:'image/png'}):null;}
 function openShare(text,back,card){
+  card=null;   // dibagikan sebagai teks saja agar WhatsApp mengirim satu pesan (gambar dan teks tidak terpisah)
   SHARE.text=text; SHARE.url=shareUrl(); SHARE.back=back||'menu'; SHARE.card=card||null; SHARE.blob=null;
   $('#shText').textContent=shareFull(); $('#btnShNative').parentNode.hidden=!navigator.share; setNote('#shMsg','',false,false);
   var im=$('#shImg'); im.hidden=true; $('#btnShImg').parentNode.hidden=!card;
@@ -3031,7 +3066,7 @@ function openShare(text,back,card){
   show('bagikan');
 }
 function shareNative(){
-  var d={title:'Tech Adventure',text:SHARE.text}; if(SHARE.url)d.url=SHARE.url;
+  var d={text:shareFull()};   // satu teks berisi hasil dan alamat game
   var f=cardFile(); if(f&&navigator.canShare&&navigator.canShare({files:[f]})){d={files:[f]};}   // gambar saja: satu pesan, teks dan alamat sudah ada di dalam gambar
   navigator.share(d).then(function(){setNote('#shMsg','Terima kasih sudah membagikan!');})
     .catch(function(e){setNote('#shMsg',(e&&e.name==='AbortError')?'Berbagi dibatalkan.':'Menu berbagi tidak dapat dibuka. Gunakan tombol Unduh gambar atau Salin teks.',!(e&&e.name==='AbortError'));});
@@ -4304,19 +4339,119 @@ function lbBindUI(){
 }
 
 
+/* ================== OBROLAN (CHAT) ================== */
+var CH={room:'umum',ke:'',back:'menu',last:0,timer:null,gen:0,unread:{},on:[],pt:null};
+function chOpen(room,back,judul,ke){
+  if(!hasApi()||!AUTH){ say('Obrolan hanya tersedia setelah masuk dengan akun.'); return; }
+  CH.room=room; CH.ke=ke||''; if(ke)delete CH.unread[ke]; CH.back=back||'menu'; CH.last=0; CH.gen++; clearTimeout(CH.timer);
+  $('#chTitle').textContent=judul||'Obrolan umum';
+  $('#chLead').textContent=(room==='umum')
+    ?'Obrolan ini dapat dibaca semua pengguna yang sedang membuka obrolan. Pesan lama hilang sendiri setelah beberapa jam. Jaga kesopanan.'
+    :(room==='dm'?'Pesan pribadi: hanya Anda dan lawan bicara yang dapat membacanya. Lawan bicara akan diberi tahu saat ia membuka game. Pesan lama hilang sendiri setelah beberapa jam.'
+    :'Obrolan ini hanya untuk peserta ruang lomba ini. Pesan lama hilang sendiri setelah beberapa jam. Jaga kesopanan.');
+  $('#chList').innerHTML=''; setNote('#chMsg','',false,false); $('#chInput').value='';
+  show('chat','#chInput'); chPoll(true);
+}
+function chTime(ts){var d=new Date(ts);return ('0'+d.getHours()).slice(-2)+'.'+('0'+d.getMinutes()).slice(-2);}
+function chRender(arr,first){
+  var ul=$('#chList'), baru=[];
+  arr.forEach(function(m){
+    if(m.i<=CH.last)return; CH.last=m.i;
+    var li=document.createElement('li'), mine=(AUTH&&m.u===AUTH.u);
+    var who=mine?'Anda':(m.nm+(m.g?' (guru)':''));
+    li.textContent=who+', '+chTime(m.ts)+': '+m.t; if(mine)li.className='mine';
+    ul.appendChild(li); if(!mine)baru.push(who+': '+m.t);
+  });
+  if(arr.length)ul.scrollTop=ul.scrollHeight;
+  if(first){ say('Obrolan dibuka. '+(ul.children.length?ul.children.length+' pesan terakhir ditampilkan. Tekan Tab untuk membaca daftar pesan.':'Belum ada pesan.')+' Ketik pesan lalu tekan Enter untuk mengirim.'); }
+  else if(baru.length){ say(baru.slice(-3).join('. ')); if(typeof sfx!=='undefined'&&sfx.klik)try{sfx.klik();}catch(e){} }
+}
+function chPoll(first){
+  if(cur!=='chat')return; var g=CH.gen;
+  api({aksi:'chat_ambil',ruang:CH.room,ke:CH.ke,sejak:CH.last}).then(function(r){
+    if(g!==CH.gen||cur!=='chat'||!r||!r.ok)return;
+    if(r.n<CH.last){CH.last=0;$('#chList').innerHTML='';}
+    chRender(r.pesan||[],first);
+  }).catch(function(){}).then(function(){
+    if(g===CH.gen&&cur==='chat'){clearTimeout(CH.timer);CH.timer=setTimeout(function(){chPoll(false);},3000);}
+  });
+}
+function chSend(e){
+  if(e)e.preventDefault();
+  var inp=$('#chInput'), t=inp.value.trim(); if(!t)return;
+  var g=CH.gen; inp.value='';
+  api({aksi:'chat_kirim',ruang:CH.room,ke:CH.ke,teks:t}).then(function(r){
+    if(g!==CH.gen)return;
+    if(!r||!r.ok){inp.value=t;setNote('#chMsg',(r&&r.pesan)||'Pesan belum terkirim. Coba lagi.',true);return;}
+    setNote('#chMsg','Terkirim.'); chPoll(false);
+  }).catch(function(){ if(g===CH.gen){inp.value=t;setNote('#chMsg','Tidak dapat terhubung ke server. Pesan belum terkirim.',true);} });
+}
+function chBindUI(){
+  pmBindUI();
+  $('#chForm').addEventListener('submit',chSend);
+  $('#btnChBack').addEventListener('click',function(){clearTimeout(CH.timer);CH.gen++; if(CH.back==='pemain')pmOpen(); else show(CH.back);});
+  var b=$('#btnLbChat'); if(b)b.addEventListener('click',function(){ if(LB&&LB.kode)chOpen('lb_'+LB.kode,'lobi','Obrolan ruang '+LB.kode); });
+  var b2=$('#btnLbChat2'); if(b2)b2.addEventListener('click',function(){ if(LB&&LB.kode)chOpen('lb_'+LB.kode,'hasil','Obrolan ruang '+LB.kode); });
+}
+
+/* ---- PEMAIN AKTIF dan PESAN PRIBADI ---- */
+var CH_TAMPIL=['menu','latihan','multi','pemain','chat','lobi','hasil','levels','intro','report','rank','profil'];
+function chPing(){
+  if(!hasApi()||!AUTH||document.hidden||cur==='balap'||cur==='play'||cur==='edit')return Promise.resolve();
+  return api({aksi:'chat_aktif'}).then(function(r){
+    if(!r||!r.ok)return;
+    CH.on=r.aktif||[];
+    (r.masuk||[]).forEach(function(m){
+      var baca=(cur==='chat'&&CH.room==='dm'&&CH.ke===m.u);
+      if(!baca){ var o=CH.unread[m.u]||(CH.unread[m.u]={nm:m.nm,n:0}); o.n++; }
+      if(!baca&&CH_TAMPIL.indexOf(cur)>=0){ say('Pesan pribadi dari '+m.nm+': '+m.t+'. Buka menu Cari pemain aktif untuk membalas.'); try{if(sfx.klik)sfx.klik();}catch(e){} }
+    });
+    if(cur==='pemain')pmRender();
+  }).catch(function(){});
+}
+function pmOpen(){
+  if(!hasApi()||!AUTH){ say('Fitur ini hanya tersedia setelah masuk dengan akun.'); return; }
+  $('#pmCari').value=''; show('pemain','#pmCari'); setNote('#pmMsg','Mencari pemain aktif.',false,false);
+  chPing().then(function(){ if(cur==='pemain'){ setNote('#pmMsg',CH.on.length?CH.on.length+' pemain aktif. Ketik nama untuk menyaring.':'Belum ada pemain lain yang aktif.'); pmRender(); } });
+  clearInterval(CH.pt); CH.pt=setInterval(function(){ if(cur!=='pemain'){clearInterval(CH.pt);return;} chPing(); },10000);
+}
+function pmRender(){
+  var q=($('#pmCari').value||'').trim().toLowerCase(), ul=$('#pmList'); ul.innerHTML='';
+  var items=CH.on.filter(function(p){return !q||p.nm.toLowerCase().indexOf(q)>=0||p.u.toLowerCase().indexOf(q)>=0;});
+  // pengirim pesan yang belum dibaca selalu tampil di paling atas, walau sudah tidak aktif
+  Object.keys(CH.unread).forEach(function(u){ if(!items.some(function(p){return p.u===u;})&&(!q||CH.unread[u].nm.toLowerCase().indexOf(q)>=0)) items.unshift({u:u,nm:CH.unread[u].nm,g:0,off:1}); });
+  items.sort(function(a,b){return (CH.unread[b.u]?1:0)-(CH.unread[a.u]?1:0);});
+  items.forEach(function(p){
+    var li=document.createElement('li'), b=document.createElement('button'), un=CH.unread[p.u];
+    b.type='button'; b.className='btn'+(un?' primary':'');
+    b.textContent=p.nm+(p.g?' (guru)':'')+(un?', '+un.n+' pesan baru':'')+(p.off?', sedang tidak aktif':'')+'. Kirim pesan.';
+    b.addEventListener('click',function(){ clearInterval(CH.pt); chOpen('dm','pemain','Pesan pribadi dengan '+p.nm,p.u); });
+    li.appendChild(b); ul.appendChild(li);
+  });
+  if(!items.length){var li=document.createElement('li');li.textContent=q?'Tidak ada pemain aktif dengan nama itu.':'Belum ada pemain lain yang aktif.';ul.appendChild(li);}
+}
+function pmBindUI(){
+  $('#pmCari').addEventListener('input',function(){pmRender();});
+  $('#btnPmSegar').addEventListener('click',function(){setNote('#pmMsg','Memuat ulang.',false,false);chPing().then(function(){setNote('#pmMsg',CH.on.length+' pemain aktif.');});});
+  $('#btnPmBack').addEventListener('click',function(){clearInterval(CH.pt);goMenu();});
+  var b3=$('#btnLbChat3'); if(b3)b3.addEventListener('click',function(){ if(LB&&LB.kode)chOpen('lb_'+LB.kode,'juri','Obrolan ruang '+LB.kode); });
+  setInterval(chPing,40000); setTimeout(chPing,3000);
+}
+
+
 /* ================== PENGIKATAN TOMBOL ================== */
 function bindUI(){
   $$('[data-go]').forEach(function(b){b.addEventListener('click',function(){
     var t=b.getAttribute('data-go');
     if((t==='latihan'||t==='multi'||t==='typing'||t==='kuis'||t==='navigasi'||t==='edit'||t==='lomba')&&!PLAYER){askName();return;}   // nama wajib diisi dulu
-    if(t==='menu')goMenu(); else if(t==='latihan')show('latihan'); else if(t==='multi')show('multi'); else if(t==='typing')show('typing'); else if(t==='kuis')buildLevels('kuis'); else if(t==='navigasi')buildLevels('navigasi'); else if(t==='edit')buildLevels('edit'); else if(t==='lomba')lbOpenMenu();
+    if(t==='menu')goMenu(); else if(t==='latihan')show('latihan'); else if(t==='multi')show('multi'); else if(t==='typing')show('typing'); else if(t==='kuis')buildLevels('kuis'); else if(t==='navigasi')buildLevels('navigasi'); else if(t==='edit')buildLevels('edit'); else if(t==='lomba')lbOpenMenu(); else if(t==='chat')chOpen('umum','menu','Obrolan umum'); else if(t==='pemain')pmOpen();
     else if(t==='rank')openRank(); else if(t==='bagikan')openShare(shareTextUmum(),'menu',{type:'umum',P:P}); else if(t==='profil')openProfil(); else if(t==='rangkuman')openRs(); else if(t==='users')openUs(); else if(t==='settings')show('settings'); else if(t==='help')show('help'); else if(t==='zoom')show('zoom');
   });});
   $$('[data-mode]').forEach(function(b){b.addEventListener('click',function(){buildLevels(b.getAttribute('data-mode'));});});
   $('#btnLevelsBack').addEventListener('click',goBack);
   $('#btnIntroBack').addEventListener('click',function(){buildLevels(curGame);});
   $('#btnStart').addEventListener('click',begin);
-  edBindUI(); lbBindUI();
+  edBindUI(); lbBindUI(); chBindUI();
   $('#btnRetry').addEventListener('click',begin);
   $('#btnNext').addEventListener('click',function(){openIntro(curGame,curLevel+1);});
   $('#btnSave').addEventListener('click',function(){savePlay(false);});
