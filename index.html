@@ -634,6 +634,7 @@ input:-webkit-autofill,input:-webkit-autofill:focus{-webkit-text-fill-color:#000
   <p>Permainan yang dimainkan bersama peserta lain lewat internet.</p>
   <ul class="stack">
     <li><button class="btn g1" data-go="lomba"><span class="ico" aria-hidden="true">🏁</span><span>Lomba Mengetik Cepat Online</span></button></li>
+    <li><button class="btn g3" data-go="lombanav"><span class="ico" aria-hidden="true">🧭</span><span>Latihan Kecepatan Navigasi</span></button></li>
     <li><button class="btn quiet" data-go="menu"><span class="ico" aria-hidden="true">↩️</span><span>Kembali ke menu utama</span></button></li>
   </ul>
 </section>
@@ -681,14 +682,14 @@ input:-webkit-autofill,input:-webkit-autofill:focus{-webkit-text-fill-color:#000
 
 <!-- GAME 5: LOMBA MENGETIK ONLINE -->
 <section class="view" id="v-lomba" hidden>
-  <h1 tabindex="-1">Lomba Mengetik Cepat Online</h1>
-  <p class="lead">Berlomba mengetik bersama teman di ruang yang sama, paling banyak 20 peserta. Satu orang menjadi server dan membuat ruang, peserta lain masuk memakai kode 6 huruf dan angka dari server. Lomba bisa dimulai jika ada minimal 2 peserta. Pemenang adalah peserta dengan huruf benar terbanyak.</p>
+  <h1 tabindex="-1" id="lbMenuH">Lomba Mengetik Cepat Online</h1>
+  <p class="lead" id="lbLead">Berlomba mengetik bersama teman di ruang yang sama, paling banyak 20 peserta. Satu orang menjadi server dan membuat ruang, peserta lain masuk memakai kode 6 huruf dan angka dari server. Lomba bisa dimulai jika ada minimal 2 peserta. Pemenang adalah peserta dengan huruf benar terbanyak.</p>
   <h2>Buat ruang lomba (menjadi server)</h2>
   <div class="namebox">
     <label for="lbDur">Waktu lomba</label>
     <select id="lbDur"><option value="2">2 menit</option><option value="3">3 menit</option><option value="5" selected>5 menit</option><option value="7">7 menit</option><option value="10">10 menit</option></select>
   </div>
-  <label><input type="checkbox" id="lbJuri"><span class="rowlab">Saya hanya menjadi juri dan tidak ikut mengetik (proses lomba tampil langsung beserta grafik)</span></label>
+  <label><input type="checkbox" id="lbJuri"><span class="rowlab">Saya hanya menjadi juri dan tidak ikut bermain (proses lomba tampil langsung beserta grafik)</span></label>
   <div class="stack"><button class="btn primary" id="btnLbBuat" type="button">Buat ruang lomba</button></div>
   <h2>Gabung ke ruang lomba</h2>
   <div class="namebox">
@@ -724,12 +725,12 @@ input:-webkit-autofill,input:-webkit-autofill:focus{-webkit-text-fill-color:#000
   <div class="timer" aria-hidden="true"><span id="lbBar" style="display:block;height:100%;width:100%;background:var(--focus)"></span></div>
   <p class="hud-row" aria-hidden="true"><span id="lbTime"></span><span id="lbRank"></span></p>
   <p class="bigcode" id="lbCount" aria-hidden="true"></p>
-  <p>Ketik kalimat berikut. Tekan spasi setelah kata terakhir untuk mengirim jawaban:</p>
+  <p id="lbIntro">Ketik kalimat berikut. Tekan spasi setelah kata terakhir untuk mengirim jawaban:</p>
   <p class="lbtarget" id="lbTarget"></p>
   <p class="lbtarget lbtyped" id="lbTyped" aria-hidden="true"></p>
   <p id="lbStat" aria-hidden="true"></p>
   <ol id="lbMini" aria-hidden="true"></ol>
-  <p class="hint">Enter ulangi kalimat. Panah bawah eja kalimat. Panah atas baca yang sudah diketik. Panah kiri atau F8 status dan posisi. Backspace hapus huruf. Jawaban dikirim dengan spasi setelah kata terakhir. Jika salah, langsung pindah ke kalimat baru. Escape dua kali untuk keluar.</p>
+  <p class="hint" id="lbHint">Enter ulangi kalimat. Panah bawah eja kalimat. Panah atas baca yang sudah diketik. Panah kiri atau F8 status dan posisi. Backspace hapus huruf. Jawaban dikirim dengan spasi setelah kata terakhir. Jika salah, langsung pindah ke kalimat baru. Escape dua kali untuk keluar.</p>
   <div class="stack"><button class="btn quiet" id="btnLbKeluarB" type="button">Keluar dari lomba</button></div>
 </div>
 </section>
@@ -965,6 +966,12 @@ input:-webkit-autofill,input:-webkit-autofill:focus{-webkit-text-fill-color:#000
     <li>Format: Ctrl+B tebal, Ctrl+I miring (mulai level 5). Ctrl+U garis bawah, Ctrl+E rata tengah, Ctrl+J rata kiri dan kanan, Ctrl+L rata kiri, Ctrl+R rata kanan (mulai level 6).</li>
     <li>Waktu per soal: level 1 tiga menit, level 2 sampai 4 dua setengah menit, level 5 tiga menit, level 6 empat menit, level 7 empat setengah menit, level 8 sampai 10 lima menit.</li>
     <li>Salah atau waktu habis paling banyak 2 kali per level. Jika belum lulus, di akhir level Anda diajari langkah mengerjakan soal yang salah.</li>
+  </ul>
+  <h2>Latihan Kecepatan Navigasi (Multi Player Game)</h2>
+  <ul class="kbd-list">
+    <li>Cara membuat ruang, kode, juri, waktu 2 sampai 10 menit, dan peringkat sama seperti Lomba Mengetik Cepat Online. Semua peserta mendapat soal navigasi yang sama, misalnya "Karakter selanjutnya", dan menjawabnya dengan menekan tombol keyboard yang sesuai.</li>
+    <li>Batas waktu tiap soal acak antara 1 sampai 4 detik, dihitung setelah soal selesai dibacakan, dan sama untuk semua peserta. Jawaban benar, salah, atau waktu habis langsung berganti ke perintah baru. Spasi atau F2 mengulang perintah, Enter atau F8 menyebut status dan posisi Anda, Escape dua kali untuk keluar.</li>
+    <li>Pemenang adalah peserta dengan jawaban benar terbanyak. Jika jumlah benar sama, yang salahnya lebih sedikit menang.</li>
   </ul>
   <h2>Lomba Mengetik Cepat Online</h2>
   <ul class="kbd-list">
@@ -3938,7 +3945,11 @@ window.MEDIA_BS.bs5='audio/backsound_saat_lomba.mp3';
 /* ================== GAME 5: LOMBA MENGETIK CEPAT ONLINE ==================
    Satu pemain menjadi server (membuat ruang), peserta lain masuk dengan kode 6 angka. Semua pemain mengetik daftar kalimat yang sama
    (urutan diacak dari satu benih). Kemajuan dikirim ke Apps Script tiap ~1,5 detik dan dibaca kembali oleh semua pemain dan juri. */
-var LB=null, lbOff=0, LB_COLORS=['#e6194b','#3cb44b','#4363d8','#f58231','#911eb4','#0aa6c2','#f032e6','#9a6324','#808000','#008080','#800000','#2b3a8c','#d2691e','#2e8b57','#c71585','#ff6347','#4682b4','#6b8e23','#b8860b','#708090'];
+var LB=null, LB_JENIS='ketik', LB_DEF=null, lbOff=0, LB_COLORS=['#e6194b','#3cb44b','#4363d8','#f58231','#911eb4','#0aa6c2','#f032e6','#9a6324','#808000','#008080','#800000','#2b3a8c','#d2691e','#2e8b57','#c71585','#ff6347','#4682b4','#6b8e23','#b8860b','#708090'];
+var LB_NAMA={ketik:'Lomba Mengetik Cepat Online',nav:'Latihan Kecepatan Navigasi'};
+function lbNav(){return !!(LB&&LB.room&&LB.room.jenis==='nav');}
+function lbJudul(){return LB_NAMA[(LB&&LB.room&&LB.room.jenis)||LB_JENIS]||LB_NAMA.ketik;}
+function lbBenar(x){return lbNav()?(x+' benar'):(x+' huruf');}
 function lbSrv(){return Date.now()+lbOff;}
 function lbCall(body){
   var t0=Date.now();
@@ -3955,13 +3966,19 @@ function lbSpellCode(k){return String(k).split('').join(', ');}
 function lbNama(u){var p=(LB&&LB.room.pemain||[]).filter(function(x){return x.u===u;})[0];return p?cleanName(p.nm):u;}
 
 /* ---------- menu lomba ---------- */
-function lbOpenMenu(){
+function lbOpenMenu(j){
   if(!hasApi()||!AUTH){say('Lomba online memerlukan akun. Silakan masuk dulu.');return;}
-  show('lomba','#lbDur'); say('Lomba Mengetik Cepat Online. Pilih waktu dan peran lalu buat ruang, atau masukkan kode dari juri untuk bergabung.');
+  LB_JENIS=(j==='nav')?'nav':'ketik';
+  if(!LB_DEF)LB_DEF={lead:$('#lbLead').textContent,intro:$('#lbIntro').textContent,hint:$('#lbHint').textContent};
+  $('#lbMenuH').textContent=LB_NAMA[LB_JENIS];
+  $('#lbLead').textContent=(LB_JENIS==='nav')
+    ?'Berlomba menjawab soal navigasi bersama teman di ruang yang sama, paling banyak 20 peserta. Satu orang menjadi server dan membuat ruang, peserta lain masuk memakai kode 6 huruf dan angka dari server. Lomba bisa dimulai jika ada minimal 2 peserta. Soal berupa perintah navigasi, misalnya "Karakter selanjutnya", yang dijawab dengan menekan tombol keyboard yang sesuai. Setiap soal punya batas waktu acak antara 1 sampai 4 detik, sama untuk semua peserta. Pemenang adalah peserta dengan jawaban benar terbanyak.'
+    :LB_DEF.lead;
+  show('lomba','#lbDur'); say(LB_NAMA[LB_JENIS]+'. Pilih waktu dan peran lalu buat ruang, atau masukkan kode dari juri untuk bergabung.');
 }
 function lbBuat(){
   var btn=$('#btnLbBuat'); btn.disabled=true; setNote('#lbMsg','Sedang membuat ruang, mohon tunggu.');
-  lbCall({aksi:'lomba_buat',durasi:Number($('#lbDur').value),juri:$('#lbJuri').checked}).then(function(r){
+  lbCall({aksi:'lomba_buat',jenis:LB_JENIS,durasi:Number($('#lbDur').value),juri:$('#lbJuri').checked}).then(function(r){
     btn.disabled=false;
     if(!r||!r.ok){setNote('#lbMsg',(r&&r.pesan)||'Gagal membuat ruang.',true);return;}
     lbEnter(r,true);
@@ -3984,6 +4001,7 @@ function lbEnter(r,baru){
   var rm=r.room;
   LB={kode:rm.kode,room:rm,prog:r.prog||{},me:r.anda,isHost:rm.host===r.anda,juri:rm.juri&&rm.host===r.anda,phase:'lobi',fails:0,ronde:rm.ronde||1,
       seq:lbSeq(rm.seed),idx:0,c:0,w:0,e:0,keys:0,backs:0,hints:0,repeats:0,log:[],buf:'',hist:[],marks:{},escAt:0,lastNames:null,lastLeader:'',lastSum:0,timers:[]};
+  lbNavReset();
   show('lobi','#lbKode');
   lbRenderLobi(true);
   say(baru?('Ruang lomba dibuat. Kode ruang: '+lbSpellCode(rm.kode)+'. Bagikan kode ini kepada peserta. Lomba bisa dimulai jika ada minimal 2 peserta.')
@@ -3991,7 +4009,7 @@ function lbEnter(r,baru){
   lbApply(r); lbPollLoop();
 }
 function lbStop(){
-  if(LB){LB.dead=true;LB.timers.forEach(function(t){clearInterval(t);clearTimeout(t);});}
+  if(LB){clearTimeout(LB.itT);LB.dead=true;LB.timers.forEach(function(t){clearInterval(t);clearTimeout(t);});}
   LB=null; stopBell(); bsStop();
 }
 function lbPollLoop(){
@@ -4023,7 +4041,7 @@ function lbApply(r){
 }
 function lbNewRound(rm){
   LB.phase='lobi'; LB.ronde=rm.ronde||1; LB.seq=lbSeq(rm.seed); LB.idx=0; LB.c=0; LB.w=0; LB.e=0; LB.hist=[]; LB.marks={}; LB.log=[]; LB.buf='';
-  LB.keys=0; LB.backs=0; LB.hints=0; LB.repeats=0; LB.lastNames=null; LB.lastLeader=''; LB.lastSum=0; LB.prog={}; LB.target='';
+  LB.keys=0; LB.backs=0; LB.hints=0; LB.repeats=0; LB.lastNames=null; LB.lastLeader=''; LB.lastSum=0; LB.prog={}; LB.target=''; lbNavReset();
   if(LB.winAudio){try{LB.winAudio.pause();}catch(e){}}
   show('lobi','#lbKode'); lbRenderLobi(true);
   say('Ronde baru dibuka oleh server. Kode ruang tetap '+lbSpellCode(rm.kode)+'. Menunggu lomba dimulai.');
@@ -4032,7 +4050,7 @@ function lbNewRound(rm){
 function lbRenderLobi(first){
   var rm=LB.room, ul=$('#lbList'), names=rm.pemain.map(function(p){return cleanName(p.nm);});
   $('#lbKode').textContent=rm.kode; $('#lbKode').setAttribute('aria-label','Kode ruang: '+lbSpellCode(rm.kode));
-  $('#lbInfo').textContent='Waktu lomba '+rm.durasi+' menit. Server: '+cleanName(rm.hostNama)+(rm.juri?' (juri, tidak ikut mengetik).':' (ikut bermain).');
+  $('#lbInfo').textContent=(rm.jenis==='nav'?'Latihan Kecepatan Navigasi. ':'')+'Waktu lomba '+rm.durasi+' menit. Server: '+cleanName(rm.hostNama)+(rm.juri?(rm.jenis==='nav'?' (juri, tidak ikut menjawab).':' (juri, tidak ikut mengetik).'):' (ikut bermain).');
   $('#lbJumlah').textContent='Peserta ('+rm.pemain.length+' dari 20)';
   ul.innerHTML=''; rm.pemain.forEach(function(p,i){var li=document.createElement('li');li.textContent=cleanName(p.nm)+(p.u===rm.host?' (server)':'')+(p.u===LB.me?' (Anda)':'');ul.appendChild(li);});
   if(!rm.pemain.length){var li=document.createElement('li');li.textContent='Belum ada peserta.';ul.appendChild(li);}
@@ -4069,7 +4087,11 @@ function lbKeluar(){
 /* ---------- hitung mundur dan mulai ---------- */
 function lbPrepare(){
   var rm=LB.room; LB.phase='hitung'; LB.seq=lbSeq(rm.seed);
-  LB.awal=rm.awal||3000;
+  LB.awal=rm.awal||3000; lbNavReset();
+  if(!LB_DEF)LB_DEF={lead:'',intro:$('#lbIntro').textContent,hint:$('#lbHint').textContent};
+  $('#lbBalapH').textContent=lbJudul();
+  $('#lbIntro').textContent=lbNav()?'Tekan tombol keyboard yang sesuai dengan perintah navigasi berikut. Batas waktu tiap soal acak antara 1 sampai 4 detik:':LB_DEF.intro;
+  $('#lbHint').textContent=lbNav()?'Spasi atau F2 ulangi perintah. Enter atau F8 status dan posisi. Jika salah atau waktu habis, langsung pindah ke perintah baru. Escape dua kali untuk keluar.':LB_DEF.hint;
   if(LB.juri){ show('juri','#lbJuriH'); lbBuildJuri(); } else { show('balap','#lbBalapH'); }
   $('#lbTarget').textContent='Bersiaplah! Permainan akan segera dimulai!'; $('#lbTyped').textContent=''; LB.buf='';
   say('Bersiaplah! Permainan akan segera dimulai!');
@@ -4093,7 +4115,7 @@ function lbGo(){
     var tShow=Math.max(300,bellDur()*1000+150)-(lbSrv()-rm.startAt);
     LB.timers.push(setTimeout(function(){ if(LB&&LB.phase==='jeda'){LB.idx=0;lbShowPhrase('');} },Math.max(0,tShow)));
     var tGo=Math.max(0,rm.startAt+awal-lbSrv());
-    LB.timers.push(setTimeout(function(){ if(LB&&LB.phase==='jeda'){LB.phase='lomba'; if(!LB.target)lbShowPhrase(''); LB.shownAt=performance.now();} },tGo));
+    LB.timers.push(setTimeout(function(){ if(LB&&LB.phase==='jeda'){LB.phase='lomba'; if(!LB.target)lbShowPhrase(''); LB.shownAt=performance.now(); if(lbNav())lbNavArm(300);} },tGo));
   }
   var t=setInterval(lbTick,250); LB.timers.push(t); lbTick();
 }
@@ -4116,17 +4138,68 @@ function lbTick(){
 }
 function lbEndRace(){
   if(!LB||LB.phase!=='lomba')return;
-  LB.phase='tunggu'; bsStop(); sfx.waktu(); LB.buf=''; $('#lbTyped').textContent='';
+  LB.phase='tunggu'; clearTimeout(LB.itT); LB.locked=true; bsStop(); sfx.waktu(); LB.buf=''; $('#lbTyped').textContent='';
   say('Waktu habis. Menunggu hasil akhir dari server.');
   $('#lbTarget').textContent='Waktu habis. Menunggu hasil.';
 }
 /* ---------- peserta mengetik ---------- */
 function lbWords(s){return s.split(' ').length;}
 function lbShowPhrase(pre){
+  if(lbNav())return lbNavShow();
   var t=LB.seq[LB.idx%LB.seq.length]; LB.target=t; LB.buf=''; LB.shownAt=performance.now();
   $('#lbTarget').textContent=t; $('#lbTyped').textContent='';
   $('#lbStat').textContent='Selesai: '+LB.w+' kata, '+LB.c+' huruf.';
   say((pre||'')+t);
+}
+/* ---------- Latihan Kecepatan Navigasi (jenis 'nav') ----------
+   Semua peserta mendapat urutan soal dan batas waktu yang sama (dari benih ruang). Batas waktu tiap soal acak 1 sampai 4 detik (langkah 0,5 detik),
+   dihitung setelah soal selesai dibacakan (jeda 0,5 detik). Benar, salah, atau waktu habis: soal langsung berganti. */
+function lbNavReset(){
+  if(!LB)return; clearTimeout(LB.itT);
+  LB.nseq=[]; LB.nrng=lbRng((LB.room.seed^0x5bd1e995)|0); LB.nlast=null; LB.cur=null; LB.locked=true;
+}
+function lbNavGet(i){
+  while(LB.nseq.length<=i){
+    var pool=NAV_ITEMS.slice(), rg=LB.nrng;
+    for(var a=pool.length-1;a>0;a--){var j=Math.floor(rg()*(a+1)),t=pool[a];pool[a]=pool[j];pool[j]=t;}
+    if(LB.nlast&&pool[0]===LB.nlast){var t2=pool[0];pool[0]=pool[1];pool[1]=t2;}
+    pool.forEach(function(it){LB.nseq.push({it:it,d:1+Math.floor(rg()*7)*0.5});});
+    LB.nlast=pool[pool.length-1];
+  }
+  return LB.nseq[i];
+}
+function lbNavSay(t,n){
+  if(!LB||LB.phase==='selesai'||LB.dead)return;
+  if(typeof HELD!=='undefined'&&Object.keys(HELD).length&&n<20){setTimeout(function(){lbNavSay(t,n+1);},50);return;}
+  say(t);
+}
+function lbNavShow(){
+  var o=lbNavGet(LB.idx); LB.cur=o; LB.target=o.it.q; LB.locked=false; LB.shownAt=performance.now();
+  $('#lbTarget').textContent=o.it.q; $('#lbTyped').textContent='';
+  $('#lbStat').textContent='Benar: '+LB.c+', salah: '+LB.e+'.';
+  lbNavSay(o.it.q,0);
+  if(LB.phase==='lomba')lbNavArm(500);
+}
+function lbNavArm(grace){
+  clearTimeout(LB.itT); var me=LB, idx=LB.idx;
+  LB.itT=setTimeout(function(){ if(LB!==me||LB.phase!=='lomba'||LB.idx!==idx||LB.locked)return; lbNavEnd('timeout',null); },grace+LB.cur.d*1000);
+}
+function lbNavEnd(kind,e){
+  var o=LB.cur, ok=(kind==='ok'); clearTimeout(LB.itT); LB.locked=true;
+  LB.log.push({prompt:o.it.q,typed:(kind==='timeout'?'tidak menjawab':(e?navPressed(e):'')),expect:navLabel(o.it),ok:ok,timeout:kind==='timeout',ms:performance.now()-LB.shownAt});
+  if(ok){LB.c++;LB.w=LB.c;sfx.benar();}else{LB.e++; if(kind==='timeout')sfx.waktu(); else sfx.salah();}
+  LB.idx++; lbRenderMini();
+  var me=LB; setTimeout(function(){ if(LB!==me||LB.phase!=='lomba')return; lbNavShow(); },ok?250:(kind==='timeout'?500:400));
+}
+function lbNavKey(e){
+  var k=e.key;
+  if(k===' '&&!e.ctrlKey&&!e.altKey&&!e.shiftKey){e.preventDefault(); if(LB.phase==='lomba'&&LB.cur){LB.repeats++;say(LB.target);} return;}
+  if(k==='Enter'){e.preventDefault(); if(LB.phase==='lomba'||LB.phase==='tunggu')say(lbStatusText()); return;}
+  if(k==='Tab'){e.preventDefault();return;}
+  if(!isNavAnswerKey(k))return;
+  e.preventDefault();
+  if(LB.phase!=='lomba'||LB.locked||!LB.cur)return;
+  LB.keys++; lbNavEnd(navMatch(LB.cur.it,e)?'ok':'salah',e);
 }
 function lbSpellPhrase(t){return t.split(' ').map(function(w){return spell(w);}).join(', spasi, ');}
 function lbSubmit(){
@@ -4169,11 +4242,15 @@ function lbRanking(){
 function lbMyRank(){var a=lbRanking(),m=a.filter(function(x){return x.u===LB.me;})[0];return m?{p:m.p,n:a.length,c:m.c,w:m.w}:null;}
 function lbRenderMini(){
   if(!LB||LB.juri)return; var a=lbRanking(), el=$('#lbMini'); el.innerHTML='';
-  a.slice(0,5).forEach(function(x){var li=document.createElement('li');li.textContent=x.p+'. '+x.nm+(x.u===LB.me?' (Anda)':'')+' — '+x.c+' huruf';el.appendChild(li);});
+  a.slice(0,5).forEach(function(x){var li=document.createElement('li');li.textContent=x.p+'. '+x.nm+(x.u===LB.me?' (Anda)':'')+' — '+lbBenar(x.c);el.appendChild(li);});
   var rk=lbMyRank(); $('#lbRank').textContent=rk?('Posisi '+rk.p+' dari '+rk.n):'';
 }
 function lbStatusText(){
   var rm=LB.room, sisa=lbFmt(rm.endAt-lbSrv()), a=lbRanking();
+  if(lbNav()){
+    if(LB.juri)return 'Sisa waktu '+sisa+'. '+a.slice(0,5).map(function(x){return 'Posisi '+x.p+', '+x.nm+', '+x.c+' benar, '+x.e+' salah';}).join('. ')+'.';
+    var rn=lbMyRank(); return 'Sisa waktu '+sisa+'. Posisi Anda ke '+(rn?rn.p:'-')+' dari '+a.length+'. '+LB.c+' benar, '+LB.e+' salah. Pemimpin: '+(a[0]?a[0].nm+' dengan '+a[0].c+' benar':'belum ada')+'.';
+  }
   if(LB.juri){return 'Sisa waktu '+sisa+'. '+a.slice(0,5).map(function(x){return 'Posisi '+x.p+', '+x.nm+', '+x.c+' huruf, '+x.w+' kata';}).join('. ')+'.';}
   var rk=lbMyRank(); return 'Sisa waktu '+sisa+'. Posisi Anda ke '+(rk?rk.p:'-')+' dari '+a.length+'. '+LB.w+' kata, '+LB.c+' huruf, '+LB.e+' salah. Pemimpin: '+(a[0]?a[0].nm+' dengan '+a[0].c+' huruf':'belum ada')+'.';
 }
@@ -4187,7 +4264,7 @@ function lbGlobalKey(e){
     if(n-LB.escAt<2500){lbKeluar();return;}
     LB.escAt=n; say('Tekan Escape sekali lagi untuk keluar dari lomba.'); return;
   }
-  if(cur==='balap'&&!LB.juri)lbKey(e);
+  if(cur==='balap'&&!LB.juri){ if(lbNav())lbNavKey(e); else lbKey(e); }
 }
 
 /* ---------- layar juri ---------- */
@@ -4215,7 +4292,7 @@ function lbRenderJuri(){
     d.style.transform='translateY('+((x.p-1)*54)+'px)';
     d.querySelector('.lname').textContent=x.p+'. '+x.nm;
     var pct=Math.min(100,x.c/max*100); d.querySelector('.lfill').style.width=pct+'%'; d.querySelector('.lcar').style.left='calc('+pct+'% - 1rem)';
-    d.querySelector('.lval').textContent=x.c+' huruf · '+x.w+' kata'+(x.e?' · '+x.e+' salah':'');
+    d.querySelector('.lval').textContent=lbNav()?(x.c+' benar'+(x.e?' · '+x.e+' salah':'')):(x.c+' huruf · '+x.w+' kata'+(x.e?' · '+x.e+' salah':''));
     d.classList.toggle('lead',x.p===1&&x.c>0);
   });
   lbDrawChart(a);
@@ -4255,10 +4332,10 @@ function lbShowResult(){
   if(!LB||LB.phase==='selesai')return; var me=LB;
   me.phase='selesai'; me.timers.forEach(function(t){clearInterval(t);clearTimeout(t);}); me.timers=[];
   bsStop(); var rm=me.room, h=rm.hasil||[], n=h.length, maxWin=n>=5?3:1; me.ronde=rm.ronde||1;
-  me.resultNote=null;
-  show('hasil','#lbHasilH');
+  me.resultNote=null; var NV=(rm.jenis==='nav');
+  show('hasil','#lbHasilH'); $('#lbHasilH').textContent='Hasil '+(NV?'latihan kecepatan navigasi':'lomba mengetik');
   var ol=$('#lbHasilList'); ol.innerHTML='';
-  h.forEach(function(x){addLi(ol,'Peringkat '+x.p+': '+cleanName(x.nm)+(x.u===me.me?' (Anda)':'')+', '+x.c+' huruf, '+x.w+' kata, '+x.e+' salah, kecepatan '+Math.round(x.c/rm.durasi)+' huruf per menit.');});
+  h.forEach(function(x){addLi(ol,'Peringkat '+x.p+': '+cleanName(x.nm)+(x.u===me.me?' (Anda)':'')+', '+(NV?(x.c+' benar, '+x.e+' salah, kecepatan '+Math.round(x.c/rm.durasi*10)/10+' benar per menit.'):(x.c+' huruf, '+x.w+' kata, '+x.e+' salah, kecepatan '+Math.round(x.c/rm.durasi)+' huruf per menit.')));});
   var imgs=$('#lbPodium'); imgs.innerHTML=''; var img=$('#lbHasilImg'), txt='';
   var mine=h.filter(function(x){return x.u===me.me;})[0];
   function winner(x){return x.p<=maxWin&&x.c>0;}
@@ -4268,11 +4345,11 @@ function lbShowResult(){
   if(me.juri){
     img.hidden=true;
     var ws=h.filter(winner);
-    ws.forEach(function(x){var f=document.createElement('figure');f.className='pod';var im=document.createElement('img');im.src=LB_IMG['juara'+x.p];im.alt='Juara '+x.p+': '+cleanName(x.nm);im.className='reportImg';var c=document.createElement('figcaption');c.textContent='Juara '+x.p+': '+cleanName(x.nm)+', '+x.c+' huruf';f.appendChild(im);f.appendChild(c);imgs.appendChild(f);});
-    txt=ws.length?('Lomba selesai. '+ws.map(function(x){return 'Juara '+x.p+', '+cleanName(x.nm)+', '+x.c+' huruf';}).join('. ')+'.'):'Lomba selesai. Belum ada pemenang karena tidak ada huruf yang berhasil diketik.';
+    ws.forEach(function(x){var f=document.createElement('figure');f.className='pod';var im=document.createElement('img');im.src=LB_IMG['juara'+x.p];im.alt='Juara '+x.p+': '+cleanName(x.nm);im.className='reportImg';var c=document.createElement('figcaption');c.textContent='Juara '+x.p+': '+cleanName(x.nm)+', '+(NV?x.c+' benar':x.c+' huruf');f.appendChild(im);f.appendChild(c);imgs.appendChild(f);});
+    txt=ws.length?('Lomba selesai. '+ws.map(function(x){return 'Juara '+x.p+', '+cleanName(x.nm)+', '+(NV?x.c+' benar':x.c+' huruf');}).join('. ')+'.'):('Lomba selesai. Belum ada pemenang karena '+(NV?'tidak ada jawaban yang benar.':'tidak ada huruf yang berhasil diketik.'));
     if(ws.length)lbPlayWinner();
     card={type:'lomba',badge:'JURI',rank:0,n:n,huruf:ws[0]?ws[0].c:0,juara:ws[0]?cleanName(ws[0].nm):'-',durasi:rm.durasi};
-    shareTxt='Saya menjadi juri Lomba Mengetik Cepat Online di Tech Adventure. '+(ws[0]?'Juara 1: '+cleanName(ws[0].nm)+' dengan '+ws[0].c+' huruf benar dari '+n+' peserta.':'Lomba diikuti '+n+' peserta.');
+    shareTxt='Saya menjadi juri '+lbJudul()+' di Tech Adventure. '+(ws[0]?'Juara 1: '+cleanName(ws[0].nm)+' dengan '+ws[0].c+(NV?' jawaban benar':' huruf benar')+' dari '+n+' peserta.':'Lomba diikuti '+n+' peserta.');
   }else{
     var log=me.log||[], ok=log.filter(function(x){return x.ok;}).length, salah=log.length-ok, ms=log.reduce(function(a,x){return a+x.ms;},0);
     var c=mine?mine.c:me.c, w=mine?mine.w:me.w;
@@ -4281,6 +4358,14 @@ function lbShowResult(){
     addStat(stats,'Soal dijawab',String(log.length));
     addStat(stats,'Jawaban benar',ok+' ('+String(log.length?Math.round(ok/log.length*1000)/10:0).replace('.',',')+' persen)');
     addStat(stats,'Jawaban salah',String(salah));
+    if(NV){
+      var tmo=log.filter(function(x){return x.timeout;}).length, okms=log.filter(function(x){return x.ok;}).reduce(function(q,x){return q+x.ms;},0);
+      addStat(stats,'Waktu habis (tidak menjawab)',String(tmo));
+      addStat(stats,'Tombol yang ditekan',String(me.keys));
+      addStat(stats,'Perintah diulang dengan spasi',me.repeats+' kali');
+      addStat(stats,'Rata-rata waktu menjawab benar',fmtSec(okms/Math.max(1,ok))+' detik');
+      addStat(stats,'Kecepatan',(Math.round(c/rm.durasi*10)/10)+' jawaban benar per menit');
+    }else{
     addStat(stats,'Huruf benar',String(c));
     addStat(stats,'Kata benar',String(w));
     addStat(stats,'Jumlah huruf yang diketik',String(me.keys));
@@ -4289,22 +4374,23 @@ function lbShowResult(){
     addStat(stats,'Soal diulang dengan Enter',me.repeats+' kali');
     addStat(stats,'Rata-rata waktu per soal',fmtSec(ms/Math.max(1,log.length))+' detik');
     addStat(stats,'Kecepatan mengetik',Math.round(c/rm.durasi)+' huruf per menit');
+    }
     var bad=log.filter(function(x){return !x.ok;});
-    bad.forEach(function(x){addLi(wl,'Soal: '+x.prompt+'. Ketikan Anda: '+(x.typed||'kosong')+'.');});
+    bad.forEach(function(x){addLi(wl,NV?('Soal: '+x.prompt+'. Jawaban yang benar: '+x.expect+'. Anda: '+(x.typed||'kosong')+'.'):('Soal: '+x.prompt+'. Ketikan Anda: '+(x.typed||'kosong')+'.'));});
     if(!bad.length)addLi(wl,'Tidak ada jawaban yang salah.');
-    var badTxt=bad.length?(' Anda salah '+bad.length+' soal. '+bad.slice(0,3).map(function(x){return 'Soal '+x.prompt+', ketikan Anda '+(x.typed||'kosong');}).join('. ')+(bad.length>3?'. Selebihnya ada di daftar jawaban yang salah.':'.')):' Tidak ada jawaban yang salah.';
+    var badTxt=bad.length?(' Anda salah '+bad.length+' soal. '+bad.slice(0,3).map(function(x){return (NV?('Soal '+x.prompt+', jawaban yang benar '+x.expect):('Soal '+x.prompt+', ketikan Anda '+(x.typed||'kosong')));}).join('. ')+(bad.length>3?'. Selebihnya ada di daftar jawaban yang salah.':'.')):' Tidak ada jawaban yang salah.';
     if(mine&&winner(mine)){
       img.hidden=false; img.src=LB_IMG['juara'+mine.p]; img.alt='Juara '+mine.p;
-      txt='Selamat! Anda juara '+mine.p+' dari '+n+' peserta, dengan '+mine.c+' huruf dan '+mine.w+' kata.'; lbPlayWinner();
+      txt='Selamat! Anda juara '+mine.p+' dari '+n+' peserta, dengan '+(NV?mine.c+' jawaban benar.':mine.c+' huruf dan '+mine.w+' kata.'); lbPlayWinner();
     }else{
       img.hidden=false; img.src=MEDIA_IMG.tidak; img.alt='Belum berhasil menjadi juara';
-      txt='Lomba selesai. Anda peringkat '+(mine?mine.p:'-')+' dari '+n+' peserta'+(mine?', dengan '+mine.c+' huruf dan '+mine.w+' kata':'')+'. '+(n>=5?'Anda belum masuk tiga besar.':'Karena peserta kurang dari 5, hanya juara 1 yang mendapat musik pemenang.');
+      txt='Lomba selesai. Anda peringkat '+(mine?mine.p:'-')+' dari '+n+' peserta'+(mine?(NV?', dengan '+mine.c+' jawaban benar':', dengan '+mine.c+' huruf dan '+mine.w+' kata'):'')+'. '+(n>=5?'Anda belum masuk tiga besar.':'Karena peserta kurang dari 5, hanya juara 1 yang mendapat musik pemenang.');
       try{sfx.gagal();}catch(e){}
     }
     txt+=badTxt;
     var jw=mine&&winner(mine);
     card={type:'lomba',badge:jw?('JUARA '+mine.p):'PESERTA',rank:mine?mine.p:0,n:n,huruf:c,kpm:Math.round(c/rm.durasi),durasi:rm.durasi};
-    shareTxt='Saya '+(jw?'juara '+mine.p:'peringkat '+(mine?mine.p:'-'))+' dari '+n+' peserta di Lomba Mengetik Cepat Online Tech Adventure, '+c+' huruf benar dalam '+rm.durasi+' menit.';
+    shareTxt='Saya '+(jw?'juara '+mine.p:'peringkat '+(mine?mine.p:'-'))+' dari '+n+' peserta di '+lbJudul()+' Tech Adventure, '+c+(NV?' jawaban benar':' huruf benar')+' dalam '+rm.durasi+' menit.';
   }
   me.shareTxt=shareTxt; me.shareCard=card;
   $('#lbHasilTeks').textContent=txt;
@@ -4443,8 +4529,8 @@ function pmBindUI(){
 function bindUI(){
   $$('[data-go]').forEach(function(b){b.addEventListener('click',function(){
     var t=b.getAttribute('data-go');
-    if((t==='latihan'||t==='multi'||t==='typing'||t==='kuis'||t==='navigasi'||t==='edit'||t==='lomba')&&!PLAYER){askName();return;}   // nama wajib diisi dulu
-    if(t==='menu')goMenu(); else if(t==='latihan')show('latihan'); else if(t==='multi')show('multi'); else if(t==='typing')show('typing'); else if(t==='kuis')buildLevels('kuis'); else if(t==='navigasi')buildLevels('navigasi'); else if(t==='edit')buildLevels('edit'); else if(t==='lomba')lbOpenMenu(); else if(t==='chat')chOpen('umum','menu','Obrolan umum'); else if(t==='pemain')pmOpen();
+    if((t==='latihan'||t==='multi'||t==='typing'||t==='kuis'||t==='navigasi'||t==='edit'||t==='lomba'||t==='lombanav')&&!PLAYER){askName();return;}   // nama wajib diisi dulu
+    if(t==='menu')goMenu(); else if(t==='latihan')show('latihan'); else if(t==='multi')show('multi'); else if(t==='typing')show('typing'); else if(t==='kuis')buildLevels('kuis'); else if(t==='navigasi')buildLevels('navigasi'); else if(t==='edit')buildLevels('edit'); else if(t==='lomba')lbOpenMenu('ketik'); else if(t==='lombanav')lbOpenMenu('nav'); else if(t==='chat')chOpen('umum','menu','Obrolan umum'); else if(t==='pemain')pmOpen();
     else if(t==='rank')openRank(); else if(t==='bagikan')openShare(shareTextUmum(),'menu',{type:'umum',P:P}); else if(t==='profil')openProfil(); else if(t==='rangkuman')openRs(); else if(t==='users')openUs(); else if(t==='settings')show('settings'); else if(t==='help')show('help'); else if(t==='zoom')show('zoom');
   });});
   $$('[data-mode]').forEach(function(b){b.addEventListener('click',function(){buildLevels(b.getAttribute('data-mode'));});});
