@@ -8,6 +8,8 @@
 <meta name="theme-color" content="#2F3FD0">
 </head>
 <body>
+<div id="blokHP" hidden role="alert"><h1>Game ini hanya untuk komputer atau laptop</h1><p>Tech Adventure dirancang untuk dimainkan dengan keyboard komputer atau laptop dan pembaca layar NVDA. Tampilan di ponsel dan tablet dinonaktifkan.</p><p>Silakan buka alamat game ini dari komputer atau laptop.</p></div>
+<style>#blokHP{padding:2rem 1.2rem;font-family:sans-serif;font-size:1.25rem;line-height:1.5;max-width:40rem;margin:0 auto}#blokHP h1{font-size:1.7rem}body.blokhp>*:not(#blokHP):not(style):not(script){display:none!important}</style>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap">
 <style>
@@ -457,8 +459,8 @@ input:-webkit-autofill,input:-webkit-autofill:focus{-webkit-text-fill-color:#000
     <li><button class="btn g2" data-go="multi"><span class="ico" aria-hidden="true">👥</span><span>Multi Player Game</span></button></li>
     <li><button class="btn" id="btnSave" type="button"><span class="ico" aria-hidden="true">💾</span><span>Simpan permainan ke file</span></button></li>
     <li><button class="btn" id="btnLoad" type="button"><span class="ico" aria-hidden="true">📂</span><span>Muat permainan dari file</span></button><input type="file" id="fileLoad" accept=".json,application/json" hidden></li>
-    <li hidden><button class="btn" id="btnChat" data-go="chat" type="button"><span class="ico" aria-hidden="true">💬</span><span>Obrolan umum</span></button></li>
-    <li hidden><button class="btn" id="btnPemain" data-go="pemain" type="button"><span class="ico" aria-hidden="true">🔎</span><span>Cari pemain aktif dan kirim pesan</span></button></li>
+    <li hidden><button class="btn" id="btnChat" data-go="chat" type="button"><span class="ico" aria-hidden="true">💬</span><span>Obrolan umum (Ctrl+Alt+O)</span></button></li>
+    <li hidden><button class="btn" id="btnPemain" data-go="pemain" type="button"><span class="ico" aria-hidden="true">🔎</span><span>Cari pemain aktif dan kirim pesan (Ctrl+Alt+P)</span></button></li>
     <li hidden><button class="btn" data-go="rank" id="btnRank"><span class="ico" aria-hidden="true">🏆</span><span>Ranking pemain</span></button></li>
     <li hidden><button class="btn g2" id="btnBagikan" data-go="bagikan" type="button"><span class="ico" aria-hidden="true">📣</span><span>Bagikan skor dan ajak teman</span></button></li>
     <li hidden><button class="btn" id="btnProfil" data-go="profil" type="button"><span class="ico" aria-hidden="true">👤</span><span>Profil saya</span></button></li>
@@ -714,7 +716,8 @@ input:-webkit-autofill,input:-webkit-autofill:focus{-webkit-text-fill-color:#000
   <div class="stack">
     <button class="btn primary" id="btnLbMulai" type="button" hidden>Mulai lomba</button>
     <button class="btn" id="btnLbSalin" type="button">Salin kode ruang</button>
-    <button class="btn" id="btnLbChat" type="button">Obrolan ruang</button>
+    <button class="btn" id="btnLbChat" type="button">Obrolan ruang (Ctrl+Alt+O)</button>
+    <button class="btn" id="btnLbUndang" type="button">Undang pemain aktif (Ctrl+Alt+U)</button>
     <button class="btn quiet" id="btnLbKeluar" type="button">Keluar dari ruang</button>
   </div>
 </section>
@@ -746,7 +749,7 @@ input:-webkit-autofill,input:-webkit-autofill:focus{-webkit-text-fill-color:#000
   <canvas id="lbChart" class="lbchart" role="img" aria-label="Grafik garis jumlah huruf benar setiap peserta terhadap waktu. Ringkasan posisi dibacakan setiap 30 detik, atau tekan F8."></canvas>
   <div id="lbLegend" class="lblegend" aria-hidden="true"></div>
   <p class="hint">F8: dengar posisi saat ini. Ringkasan posisi dibacakan otomatis setiap 30 detik.</p>
-  <div class="stack"><button class="btn" id="btnLbChat3" type="button">Obrolan ruang</button><button class="btn quiet" id="btnLbKeluarJ" type="button">Tinggalkan layar juri</button></div>
+  <div class="stack"><button class="btn" id="btnLbChat3" type="button">Obrolan ruang (Ctrl+Alt+O)</button><button class="btn quiet" id="btnLbKeluarJ" type="button">Tinggalkan layar juri</button></div>
 </section>
 
 <section class="view" id="v-hasil" hidden>
@@ -771,7 +774,7 @@ input:-webkit-autofill,input:-webkit-autofill:focus{-webkit-text-fill-color:#000
   </div>
   <p id="lbUlangWait" hidden>Jika server membuka ronde baru, layar ini otomatis kembali ke lobi ruang yang sama.</p>
   <div class="stack"><button class="btn" id="btnLbBagikan" type="button">Bagikan hasil</button>
-  <button class="btn" id="btnLbChat2" type="button">Obrolan ruang</button>
+  <button class="btn" id="btnLbChat2" type="button">Obrolan ruang (Ctrl+Alt+O)</button>
   <button class="btn quiet" id="btnLbPulang" type="button">Keluar ke menu utama</button></div>
 </section>
 
@@ -785,12 +788,13 @@ input:-webkit-autofill,input:-webkit-autofill:focus{-webkit-text-fill-color:#000
     <div class="stack"><button class="btn primary" id="btnChKirim" type="submit">Kirim pesan</button></div>
   </form>
   <p class="note" id="chMsg" role="status"></p>
+  <p class="hint">Pintasan: Ctrl+PageDown pesan berikutnya, Ctrl+PageUp pesan sebelumnya (Alt+PageDown dan Alt+PageUp sebagai cadangan jika peramban memakai Ctrl+PageUp dan Ctrl+PageDown untuk pindah tab). Ctrl+Alt+O: di ruang lomba, berpindah antara obrolan ruang dan obrolan umum. Escape kembali.</p>
   <div class="stack"><button class="btn quiet" id="btnChBack" type="button">Kembali</button></div>
 </section>
 
 <section class="view" id="v-pemain" hidden>
-  <h1 tabindex="-1">Cari pemain aktif</h1>
-  <p class="lead">Daftar pemain yang sedang membuka game ini. Pilih satu nama untuk mengirim pesan pribadi.</p>
+  <h1 tabindex="-1" id="pmH">Cari pemain aktif</h1>
+  <p class="lead" id="pmLead">Daftar pemain yang sedang membuka game ini. Pilih satu nama untuk mengirim pesan pribadi.</p>
   <label for="pmCari">Cari nama pemain</label>
   <input type="text" id="pmCari" autocomplete="off" maxlength="40">
   <p class="note" id="pmMsg" role="status"></p>
@@ -943,8 +947,8 @@ input:-webkit-autofill,input:-webkit-autofill:focus{-webkit-text-fill-color:#000
   <h2>Berlatih Cara Navigasi</h2>
   <ul class="kbd-list">
     <li>Komputer menyebut perintah navigasi, misalnya Karakter selanjutnya. Tekan tombol atau kombinasi tombol yang sesuai, seperti saat memakai NVDA di dokumen atau halaman web. Untuk kombinasi seperti Ctrl plus panah kanan, tahan Ctrl lalu tekan panah kanan.</li>
-    <li>Level 1: karakter dan kata. Level 2 menambah baris. Level 3 menambah kalimat dan paragraf. Level 4 menambah awal baris, akhir baris, awal dokumen, dan akhir dokumen. Level 5 memakai soal yang sama dengan level 4. Level 6 menambah judul dan kotak edit. Level 7 menambah link dan tombol. Level 8 sampai 10 menambah kotak centang.</li>
-    <li>Spasi: ulangi perintah. Enter: dengar status. Escape: jeda. Tombol lain dianggap sebagai jawaban.</li>
+    <li>Level 1: karakter dan kata. Level 2 menambah baris. Level 3 menambah kalimat dan paragraf. Level 4 menambah awal baris, akhir baris, awal dokumen, dan akhir dokumen. Level 5 menambah grafik (G dan Shift+G) dan tabel (T dan Shift+T). Level 6 menambah judul dan kotak edit. Level 7 menambah link dan tombol. Level 8 sampai 10 menambah kotak centang.</li>
+    <li>Enter: ulangi perintah. F8: dengar status. Escape: jeda. Tombol lain dianggap sebagai jawaban.</li>
     <li>Batas waktu per soal: level 1 lima belas detik, level 2 dua belas detik, level 3 sepuluh detik, level 4 delapan detik, level 5 enam detik, level 6 lima detik, level 7 empat detik, level 8 dua setengah detik, level 9 dua detik, level 10 satu setengah detik.</li>
     <li>Jumlah soal level 1 adalah 20, lalu bertambah 5 soal di setiap level sampai 65 soal di level 10. Urutan soal diacak di setiap level.</li>
     <li>Batas waktu per soal: level 1 sebelas detik, level 2 dan 3 delapan detik, level 4 enam detik, level 5 dan 6 lima detik, level 7 empat setengah detik, level 8 empat detik, level 9 tiga setengah detik, level 10 tiga detik.</li>
@@ -967,10 +971,16 @@ input:-webkit-autofill,input:-webkit-autofill:focus{-webkit-text-fill-color:#000
     <li>Waktu per soal: level 1 tiga menit, level 2 sampai 4 dua setengah menit, level 5 tiga menit, level 6 empat menit, level 7 empat setengah menit, level 8 sampai 10 lima menit.</li>
     <li>Salah atau waktu habis paling banyak 2 kali per level. Jika belum lulus, di akhir level Anda diajari langkah mengerjakan soal yang salah.</li>
   </ul>
+  <h2>Obrolan, pemain aktif, dan undangan</h2>
+  <ul class="kbd-list">
+    <li>Ctrl+Alt+O: obrolan. Jika Anda berada di ruang lomba (lobi, layar juri, atau layar hasil) yang terbuka adalah obrolan ruang, yaitu hanya untuk peserta ruang itu. Di tempat lain yang terbuka adalah obrolan umum untuk semua pemain. Saat sudah berada di obrolan, tekan Ctrl+Alt+O lagi untuk berpindah antara obrolan ruang dan obrolan umum. Ctrl+Alt+P: cari pemain aktif lalu kirim pesan pribadi. Ctrl+Alt+U: undang pemain aktif ke ruang lomba Anda (di lobi). Pintasan ini bisa dipakai dari menu dan layar pilihan, tidak saat bermain.</li>
+    <li>Pemain yang diundang mendengar pemberitahuan, lalu menekan Ctrl+Alt+Y untuk langsung bergabung tanpa memasukkan kode. Ctrl+Alt+Y juga untuk membalas pesan pribadi, dan Ctrl+Alt+X untuk menghapus notifikasi.</li>
+    <li>Ctrl+PageDown dan Ctrl+PageUp: di layar obrolan berpindah ke pesan berikutnya atau sebelumnya dan membacakannya, di layar lain berpindah antar notifikasi (undangan dan pesan pribadi). Jika peramban Anda memakai tombol ini untuk pindah tab, pakai Alt+PageDown dan Alt+PageUp.</li>
+  </ul>
   <h2>Latihan Kecepatan Navigasi (Multi Player Game)</h2>
   <ul class="kbd-list">
     <li>Cara membuat ruang, kode, juri, waktu 2 sampai 10 menit, dan peringkat sama seperti Lomba Mengetik Cepat Online. Semua peserta mendapat soal navigasi yang sama, misalnya "Karakter selanjutnya", dan menjawabnya dengan menekan tombol keyboard yang sesuai.</li>
-    <li>Batas waktu tiap soal acak antara 1 sampai 4 detik, dihitung setelah soal selesai dibacakan, dan sama untuk semua peserta. Jawaban benar, salah, atau waktu habis langsung berganti ke perintah baru. Spasi atau F2 mengulang perintah, Enter atau F8 menyebut status dan posisi Anda, Escape dua kali untuk keluar.</li>
+    <li>Batas waktu tiap soal acak antara 1,6 sampai 3,5 detik, dihitung setelah soal selesai dibacakan, dan sama untuk semua peserta. Jawaban benar, salah, atau waktu habis langsung berganti ke perintah baru. Enter atau F2 mengulang perintah, F8 menyebut status dan posisi Anda, Escape dua kali untuk keluar.</li>
     <li>Pemenang adalah peserta dengan jawaban benar terbanyak. Jika jumlah benar sama, yang salahnya lebih sedikit menang.</li>
   </ul>
   <h2>Lomba Mengetik Cepat Online</h2>
@@ -1027,6 +1037,9 @@ bs3:'audio/backsound_3.mp3'};
 <script>
 (function(){
 'use strict';
+/* Game ini khusus komputer atau laptop dengan keyboard: tampilan diblokir di ponsel dan tablet. */
+var __hp=(function(){var ua=navigator.userAgent||'';return /Android|iPhone|iPod|iPad|Windows Phone|Mobile|Opera Mini/i.test(ua)||(navigator.maxTouchPoints>1&&/Macintosh/.test(ua))||(window.matchMedia&&matchMedia('(pointer:coarse)').matches&&Math.min(screen.width,screen.height)<700);})();
+if(__hp){document.body.classList.add('blokhp');var __b=document.getElementById('blokHP');if(__b){__b.hidden=false;__b.tabIndex=-1;try{__b.focus();}catch(e){}}document.title='Tech Adventure - hanya untuk komputer';return;}
 document.documentElement.lang='id';
 
 /* ================== DATA ================== */
@@ -2044,7 +2057,7 @@ function openIntro(game,l){
     addLi(ul,'Bunyi naik berarti benar. Bunyi rendah berarti salah atau waktu habis.');
     addLi(ul,'Syarat naik level: benar minimal '+typingPass(l)+' persen, yaitu '+typingNeed(n,l)+' dari '+n+' soal.');
     addLi(ul,'Batas kesalahan: salah atau waktu habis paling banyak '+typingMaxWrong(n,l)+' kali. Pada kesalahan berikutnya permainan langsung dihentikan dan Anda dinyatakan belum lulus.');
-    addLi(ul,'Spasi mengulang perintah. Enter menyebut status. Escape menjeda permainan. Tombol lain dianggap jawaban.');
+    addLi(ul,'Enter mengulang perintah. F8 menyebut status. Escape menjeda permainan. Tombol lain dianggap jawaban.');
   }else{
     addLi(ul,'15 soal pilihan ganda tentang '+KUIS_INFO[l]+'.');
     if(l>=6)addLi(ul,'Soal kode memakai bahasa Python dan dibacakan baris demi baris.');
@@ -2143,6 +2156,10 @@ var NAV_ITEMS=[
   {q:'Awal baris',lv:4,g:'awal baris',key:'home'},
   {q:'Akhir dokumen',lv:4,g:'akhir dokumen',key:'end',ctrl:1},
   {q:'Awal dokumen',lv:4,g:'awal dokumen',key:'home',ctrl:1},
+  {q:'Grafik berikutnya',lv:5,g:'grafik',key:'g'},
+  {q:'Grafik sebelumnya',lv:5,g:'grafik',key:'g',shift:1},
+  {q:'Tabel berikutnya',lv:5,g:'tabel',key:'t'},
+  {q:'Tabel sebelumnya',lv:5,g:'tabel',key:'t',shift:1},
   {q:'Judul selanjutnya',lv:6,g:'judul',key:'h'},
   {q:'Judul sebelumnya',lv:6,g:'judul',key:'h',shift:1},
   {q:'Kotak edit selanjutnya',lv:6,g:'kotak edit',key:'e'},
@@ -2200,8 +2217,9 @@ function sayNavWhenFree(txt,tries){
 }
 function keyNavigasi(e){
   var k=e.key, mod=e.ctrlKey||e.altKey||e.shiftKey;
-  if(k===' '&&!mod){e.preventDefault();if(!G.locked){G.repeats++;say(G.cur.q);}return;}
-  if(k==='Enter'&&!mod){e.preventDefault();typingStatus();return;}
+  if(k==='Enter'&&!mod){e.preventDefault();if(!G.locked){G.repeats++;say(G.cur.q);}return;}   // Enter mengulang perintah
+  if(k==='F8'){e.preventDefault();typingStatus();return;}                                     // F8 menyebut status
+  if(k===' '&&!mod){e.preventDefault();return;}                                               // spasi diabaikan, bukan jawaban
   if(!isNavAnswerKey(k))return;          // tombol fungsi dan sejenisnya dibiarkan
   e.preventDefault();                    // cegah gulir halaman, kembali halaman, dan sejenisnya
   if(G.locked)return;
@@ -3972,7 +3990,7 @@ function lbOpenMenu(j){
   if(!LB_DEF)LB_DEF={lead:$('#lbLead').textContent,intro:$('#lbIntro').textContent,hint:$('#lbHint').textContent};
   $('#lbMenuH').textContent=LB_NAMA[LB_JENIS];
   $('#lbLead').textContent=(LB_JENIS==='nav')
-    ?'Berlomba menjawab soal navigasi bersama teman di ruang yang sama, paling banyak 20 peserta. Satu orang menjadi server dan membuat ruang, peserta lain masuk memakai kode 6 huruf dan angka dari server. Lomba bisa dimulai jika ada minimal 2 peserta. Soal berupa perintah navigasi, misalnya "Karakter selanjutnya", yang dijawab dengan menekan tombol keyboard yang sesuai. Setiap soal punya batas waktu acak antara 1 sampai 4 detik, sama untuk semua peserta. Pemenang adalah peserta dengan jawaban benar terbanyak.'
+    ?'Berlomba menjawab soal navigasi bersama teman di ruang yang sama, paling banyak 20 peserta. Satu orang menjadi server dan membuat ruang, peserta lain masuk memakai kode 6 huruf dan angka dari server. Lomba bisa dimulai jika ada minimal 2 peserta. Soal berupa perintah navigasi, misalnya "Karakter selanjutnya", yang dijawab dengan menekan tombol keyboard yang sesuai. Setiap soal punya batas waktu acak antara 1,6 sampai 3,5 detik, sama untuk semua peserta. Pemenang adalah peserta dengan jawaban benar terbanyak.'
     :LB_DEF.lead;
   show('lomba','#lbDur'); say(LB_NAMA[LB_JENIS]+'. Pilih waktu dan peran lalu buat ruang, atau masukkan kode dari juri untuk bergabung.');
 }
@@ -4090,8 +4108,8 @@ function lbPrepare(){
   LB.awal=rm.awal||3000; lbNavReset();
   if(!LB_DEF)LB_DEF={lead:'',intro:$('#lbIntro').textContent,hint:$('#lbHint').textContent};
   $('#lbBalapH').textContent=lbJudul();
-  $('#lbIntro').textContent=lbNav()?'Tekan tombol keyboard yang sesuai dengan perintah navigasi berikut. Batas waktu tiap soal acak antara 1 sampai 4 detik:':LB_DEF.intro;
-  $('#lbHint').textContent=lbNav()?'Spasi atau F2 ulangi perintah. Enter atau F8 status dan posisi. Jika salah atau waktu habis, langsung pindah ke perintah baru. Escape dua kali untuk keluar.':LB_DEF.hint;
+  $('#lbIntro').textContent=lbNav()?'Tekan tombol keyboard yang sesuai dengan perintah navigasi berikut. Batas waktu tiap soal acak antara 1,6 sampai 3,5 detik:':LB_DEF.intro;
+  $('#lbHint').textContent=lbNav()?'Enter atau F2 ulangi perintah. F8 status dan posisi. Jika salah atau waktu habis, langsung pindah ke perintah baru. Escape dua kali untuk keluar.':LB_DEF.hint;
   if(LB.juri){ show('juri','#lbJuriH'); lbBuildJuri(); } else { show('balap','#lbBalapH'); }
   $('#lbTarget').textContent='Bersiaplah! Permainan akan segera dimulai!'; $('#lbTyped').textContent=''; LB.buf='';
   say('Bersiaplah! Permainan akan segera dimulai!');
@@ -4163,7 +4181,7 @@ function lbNavGet(i){
     var pool=NAV_ITEMS.slice(), rg=LB.nrng;
     for(var a=pool.length-1;a>0;a--){var j=Math.floor(rg()*(a+1)),t=pool[a];pool[a]=pool[j];pool[j]=t;}
     if(LB.nlast&&pool[0]===LB.nlast){var t2=pool[0];pool[0]=pool[1];pool[1]=t2;}
-    pool.forEach(function(it){LB.nseq.push({it:it,d:1+Math.floor(rg()*7)*0.5});});
+    pool.forEach(function(it){LB.nseq.push({it:it,d:(16+Math.floor(rg()*20))/10});});   // 1,6 sampai 3,5 detik (langkah 0,1)
     LB.nlast=pool[pool.length-1];
   }
   return LB.nseq[i];
@@ -4189,18 +4207,20 @@ function lbNavEnd(kind,e){
   LB.log.push({prompt:o.it.q,typed:(kind==='timeout'?'tidak menjawab':(e?navPressed(e):'')),expect:navLabel(o.it),ok:ok,timeout:kind==='timeout',ms:performance.now()-LB.shownAt});
   if(ok){LB.c++;LB.w=LB.c;sfx.benar();}else{LB.e++; if(kind==='timeout')sfx.waktu(); else sfx.salah();}
   LB.idx++; lbRenderMini();
-  var me=LB; setTimeout(function(){ if(LB!==me||LB.phase!=='lomba')return; lbNavShow(); },ok?250:(kind==='timeout'?500:400));
+  var me=LB; setTimeout(function(){ if(LB!==me||!lbAct())return; lbNavShow(); },ok?250:(kind==='timeout'?500:400));
 }
 function lbNavKey(e){
   var k=e.key;
-  if(k===' '&&!e.ctrlKey&&!e.altKey&&!e.shiftKey){e.preventDefault(); if(LB.phase==='lomba'&&LB.cur){LB.repeats++;say(LB.target);} return;}
-  if(k==='Enter'){e.preventDefault(); if(LB.phase==='lomba'||LB.phase==='tunggu')say(lbStatusText()); return;}
+  if(k==='Enter'){e.preventDefault(); if(lbAct()&&LB.cur){LB.repeats++;say(LB.target);} return;}   // Enter mengulang perintah
+  if(k===' '&&!e.ctrlKey&&!e.altKey&&!e.shiftKey){e.preventDefault();return;}                       // spasi diabaikan
+
   if(k==='Tab'){e.preventDefault();return;}
   if(!isNavAnswerKey(k))return;
   e.preventDefault();
-  if(LB.phase!=='lomba'||LB.locked||!LB.cur)return;
+  if(!lbAct()||LB.locked||!LB.cur)return;
   LB.keys++; lbNavEnd(navMatch(LB.cur.it,e)?'ok':'salah',e);
 }
+function lbAct(){return !!LB&&(LB.phase==='lomba'||(LB.phase==='jeda'&&!!LB.target));}   // soal pertama sudah tampil: peserta boleh langsung beraksi, tanpa menunggu jeda selesai
 function lbSpellPhrase(t){return t.split(' ').map(function(w){return spell(w);}).join(', spasi, ');}
 function lbSubmit(){
   var ok=(LB.buf.trim()===LB.target), ms=performance.now()-(LB.shownAt||performance.now());
@@ -4213,19 +4233,19 @@ function lbSubmit(){
 function lbKey(e){
   var k=e.key;
   if(e.ctrlKey||e.altKey||e.metaKey)return;
-  if(k==='Enter'){e.preventDefault();if(LB.phase==='lomba'){LB.repeats++;say(LB.target);}return;}
-  if(k==='ArrowDown'){e.preventDefault();if(LB.phase==='lomba'){LB.hints++;say(lbSpellPhrase(LB.target));}return;}
-  if(k==='ArrowUp'){e.preventDefault();if(LB.phase==='lomba')say(LB.buf?'Yang sudah diketik: '+lbSpellPhrase(LB.buf):'Belum ada huruf yang diketik.');return;}
+  if(k==='Enter'){e.preventDefault();if(lbAct()){LB.repeats++;say(LB.target);}return;}
+  if(k==='ArrowDown'){e.preventDefault();if(lbAct()){LB.hints++;say(lbSpellPhrase(LB.target));}return;}
+  if(k==='ArrowUp'){e.preventDefault();if(lbAct())say(LB.buf?'Yang sudah diketik: '+lbSpellPhrase(LB.buf):'Belum ada huruf yang diketik.');return;}
   if(k==='ArrowLeft'){e.preventDefault();if(LB.phase==='lomba'||LB.phase==='tunggu')say(lbStatusText());return;}
   if(k==='ArrowRight'||k==='PageUp'||k==='PageDown'||k==='Home'||k==='End'||k==='Tab'){e.preventDefault();return;}
   if(k==='Backspace'){
     e.preventDefault();
-    if(LB.phase==='lomba'&&LB.buf){var r=LB.buf.slice(-1);LB.buf=LB.buf.slice(0,-1);LB.backs++;$('#lbTyped').textContent=LB.buf;say('hapus '+(r===' '?'spasi':r));}
+    if(lbAct()&&LB.buf){var r=LB.buf.slice(-1);LB.buf=LB.buf.slice(0,-1);LB.backs++;$('#lbTyped').textContent=LB.buf;say('hapus '+(r===' '?'spasi':r));}
     return;
   }
   if(k.length===1){
     e.preventDefault();
-    if(LB.phase!=='lomba')return;
+    if(!lbAct())return;
     if(k===' '){ if(!LB.buf)return; LB.buf+=' '; $('#lbTyped').textContent=LB.buf; LB.keys++;
       if(LB.buf.split(' ').length-1>=lbWords(LB.target))lbSubmit(); else sfx.tik();   // spasi ke-N (N = jumlah kata soal) mengirim jawaban
       return; }
@@ -4257,7 +4277,7 @@ function lbStatusText(){
 function lbGlobalKey(e){
   if(!LB){return;}
   var k=e.key;
-  if(k==='F2'){e.preventDefault();if(LB.phase==='lomba'&&LB.target)say(LB.target);return;}
+  if(k==='F2'){e.preventDefault();if(lbAct()&&LB.target)say(LB.target);return;}
   if(k==='F8'){e.preventDefault();if(LB.phase==='lomba'||LB.phase==='tunggu')say(lbStatusText());return;}
   if(k==='Escape'){
     e.preventDefault(); var n=Date.now();
@@ -4362,7 +4382,7 @@ function lbShowResult(){
       var tmo=log.filter(function(x){return x.timeout;}).length, okms=log.filter(function(x){return x.ok;}).reduce(function(q,x){return q+x.ms;},0);
       addStat(stats,'Waktu habis (tidak menjawab)',String(tmo));
       addStat(stats,'Tombol yang ditekan',String(me.keys));
-      addStat(stats,'Perintah diulang dengan spasi',me.repeats+' kali');
+      addStat(stats,'Perintah diulang dengan Enter',me.repeats+' kali');
       addStat(stats,'Rata-rata waktu menjawab benar',fmtSec(okms/Math.max(1,ok))+' detik');
       addStat(stats,'Kecepatan',(Math.round(c/rm.durasi*10)/10)+' jawaban benar per menit');
     }else{
@@ -4426,10 +4446,10 @@ function lbBindUI(){
 
 
 /* ================== OBROLAN (CHAT) ================== */
-var CH={room:'umum',ke:'',back:'menu',last:0,timer:null,gen:0,unread:{},on:[],pt:null};
+var CH={room:'umum',ke:'',back:'menu',last:0,timer:null,gen:0,unread:{},on:[],pt:null,mode:'dm',notif:[],np:-1,mp:-1};
 function chOpen(room,back,judul,ke){
   if(!hasApi()||!AUTH){ say('Obrolan hanya tersedia setelah masuk dengan akun.'); return; }
-  CH.room=room; CH.ke=ke||''; if(ke)delete CH.unread[ke]; CH.back=back||'menu'; CH.last=0; CH.gen++; clearTimeout(CH.timer);
+  CH.room=room; CH.mp=-1; CH.ke=ke||''; if(ke)delete CH.unread[ke]; CH.back=back||'menu'; CH.last=0; CH.gen++; clearTimeout(CH.timer);
   $('#chTitle').textContent=judul||'Obrolan umum';
   $('#chLead').textContent=(room==='umum')
     ?'Obrolan ini dapat dibaca semua pengguna yang sedang membuka obrolan. Pesan lama hilang sendiri setelah beberapa jam. Jaga kesopanan.'
@@ -4440,7 +4460,7 @@ function chOpen(room,back,judul,ke){
 }
 function chTime(ts){var d=new Date(ts);return ('0'+d.getHours()).slice(-2)+'.'+('0'+d.getMinutes()).slice(-2);}
 function chRender(arr,first){
-  var ul=$('#chList'), baru=[];
+  var ul=$('#chList'), baru=[]; if(arr.length)CH.mp=-1;
   arr.forEach(function(m){
     if(m.i<=CH.last)return; CH.last=m.i;
     var li=document.createElement('li'), mine=(AUTH&&m.u===AUTH.u);
@@ -4481,37 +4501,48 @@ function chBindUI(){
 }
 
 /* ---- PEMAIN AKTIF dan PESAN PRIBADI ---- */
-var CH_TAMPIL=['menu','latihan','multi','pemain','chat','lobi','hasil','levels','intro','report','rank','profil'];
+var CH_TAMPIL=['menu','latihan','multi','pemain','chat','lobi','hasil','levels','intro','report','rank','profil','lomba'];
 function chPing(){
   if(!hasApi()||!AUTH||document.hidden||cur==='balap'||cur==='play'||cur==='edit')return Promise.resolve();
   return api({aksi:'chat_aktif'}).then(function(r){
     if(!r||!r.ok)return;
     CH.on=r.aktif||[];
     (r.masuk||[]).forEach(function(m){
+      if(m.k==='inv'){
+        CH.notif.push({k:'inv',u:m.u,nm:m.nm,kode:m.kode,jenis:m.jenis});
+        if(CH_TAMPIL.indexOf(cur)>=0){ try{sfx.masuk();}catch(e){} say('Undangan dari '+m.nm+' untuk bermain '+(LB_NAMA[m.jenis]||'multiplayer')+'. Tekan Control Alt Y untuk menerima, atau Control Page Down untuk melihat notifikasi.'); }
+        return;
+      }
       var baca=(cur==='chat'&&CH.room==='dm'&&CH.ke===m.u);
-      if(!baca){ var o=CH.unread[m.u]||(CH.unread[m.u]={nm:m.nm,n:0}); o.n++; }
-      if(!baca&&CH_TAMPIL.indexOf(cur)>=0){ say('Pesan pribadi dari '+m.nm+': '+m.t+'. Buka menu Cari pemain aktif untuk membalas.'); try{if(sfx.klik)sfx.klik();}catch(e){} }
+      if(!baca){ var o=CH.unread[m.u]||(CH.unread[m.u]={nm:m.nm,n:0}); o.n++; CH.notif.push({k:'dm',u:m.u,nm:m.nm,t:m.t}); }
+      if(!baca&&CH_TAMPIL.indexOf(cur)>=0){ say('Pesan pribadi dari '+m.nm+': '+m.t+'. Tekan Control Alt Y untuk membalas, atau Control Page Down untuk melihat notifikasi.'); try{if(sfx.klik)sfx.klik();}catch(e){} }
     });
     if(cur==='pemain')pmRender();
   }).catch(function(){});
 }
-function pmOpen(){
+function pmOpen(mode){
+  CH.mode=(mode==='undang'&&LB&&LB.kode)?'undang':'dm';
   if(!hasApi()||!AUTH){ say('Fitur ini hanya tersedia setelah masuk dengan akun.'); return; }
-  $('#pmCari').value=''; show('pemain','#pmCari'); setNote('#pmMsg','Mencari pemain aktif.',false,false);
+  $('#pmCari').value=''; $('#pmH').textContent=CH.mode==='undang'?'Undang pemain aktif ke ruang '+LB.kode:'Cari pemain aktif'; $('#pmLead').textContent=CH.mode==='undang'?'Pilih nama pemain yang sedang aktif untuk mengirim undangan. Pemain yang diundang bisa bergabung ke ruang ini tanpa memasukkan kode.':'Daftar pemain yang sedang membuka game ini. Pilih satu nama untuk mengirim pesan pribadi.';
+  show('pemain','#pmCari'); setNote('#pmMsg','Mencari pemain aktif.',false,false);
   chPing().then(function(){ if(cur==='pemain'){ setNote('#pmMsg',CH.on.length?CH.on.length+' pemain aktif. Ketik nama untuk menyaring.':'Belum ada pemain lain yang aktif.'); pmRender(); } });
   clearInterval(CH.pt); CH.pt=setInterval(function(){ if(cur!=='pemain'){clearInterval(CH.pt);return;} chPing(); },10000);
 }
 function pmRender(){
   var q=($('#pmCari').value||'').trim().toLowerCase(), ul=$('#pmList'); ul.innerHTML='';
-  var items=CH.on.filter(function(p){return !q||p.nm.toLowerCase().indexOf(q)>=0||p.u.toLowerCase().indexOf(q)>=0;});
+  var items=CH.on.filter(function(p){ if(CH.mode==='undang'&&LB&&LB.room&&LB.room.pemain.some(function(x){return x.u===p.u;}))return false; return !q||p.nm.toLowerCase().indexOf(q)>=0||p.u.toLowerCase().indexOf(q)>=0;});
   // pengirim pesan yang belum dibaca selalu tampil di paling atas, walau sudah tidak aktif
-  Object.keys(CH.unread).forEach(function(u){ if(!items.some(function(p){return p.u===u;})&&(!q||CH.unread[u].nm.toLowerCase().indexOf(q)>=0)) items.unshift({u:u,nm:CH.unread[u].nm,g:0,off:1}); });
+  if(CH.mode!=='undang')Object.keys(CH.unread).forEach(function(u){ if(!items.some(function(p){return p.u===u;})&&(!q||CH.unread[u].nm.toLowerCase().indexOf(q)>=0)) items.unshift({u:u,nm:CH.unread[u].nm,g:0,off:1}); });
   items.sort(function(a,b){return (CH.unread[b.u]?1:0)-(CH.unread[a.u]?1:0);});
   items.forEach(function(p){
     var li=document.createElement('li'), b=document.createElement('button'), un=CH.unread[p.u];
     b.type='button'; b.className='btn'+(un?' primary':'');
-    b.textContent=p.nm+(p.g?' (guru)':'')+(un?', '+un.n+' pesan baru':'')+(p.off?', sedang tidak aktif':'')+'. Kirim pesan.';
-    b.addEventListener('click',function(){ clearInterval(CH.pt); chOpen('dm','pemain','Pesan pribadi dengan '+p.nm,p.u); });
+    b.textContent=p.nm+(p.g?' (guru)':'')+(CH.mode==='undang'?'. Undang ke ruang.':((un?', '+un.n+' pesan baru':'')+(p.off?', sedang tidak aktif':'')+'. Kirim pesan.'));
+    b.addEventListener('click',function(){
+      if(CH.mode==='undang'){ if(!LB||!LB.kode)return; setNote('#pmMsg','Mengirim undangan kepada '+p.nm+'.',false,false);
+        api({aksi:'chat_undang',ke:p.u,kode:LB.kode}).then(function(r){ setNote('#pmMsg',(r&&r.ok)?('Undangan terkirim kepada '+p.nm+'. Ia akan mendengar pemberitahuan dalam beberapa detik.'):((r&&r.pesan)||'Undangan belum terkirim.'),!(r&&r.ok)); }).catch(function(){setNote('#pmMsg','Tidak dapat terhubung ke server.',true);});
+        return; }
+      clearInterval(CH.pt); chOpen('dm','pemain','Pesan pribadi dengan '+p.nm,p.u); });
     li.appendChild(b); ul.appendChild(li);
   });
   if(!items.length){var li=document.createElement('li');li.textContent=q?'Tidak ada pemain aktif dengan nama itu.':'Belum ada pemain lain yang aktif.';ul.appendChild(li);}
@@ -4519,10 +4550,73 @@ function pmRender(){
 function pmBindUI(){
   $('#pmCari').addEventListener('input',function(){pmRender();});
   $('#btnPmSegar').addEventListener('click',function(){setNote('#pmMsg','Memuat ulang.',false,false);chPing().then(function(){setNote('#pmMsg',CH.on.length+' pemain aktif.');});});
-  $('#btnPmBack').addEventListener('click',function(){clearInterval(CH.pt);goMenu();});
+  $('#btnPmBack').addEventListener('click',function(){clearInterval(CH.pt); if(CH.mode==='undang'&&LB&&LB.kode)show('lobi'); else goMenu();});
+  var bu=$('#btnLbUndang'); if(bu)bu.addEventListener('click',function(){pmOpen('undang');});
   var b3=$('#btnLbChat3'); if(b3)b3.addEventListener('click',function(){ if(LB&&LB.kode)chOpen('lb_'+LB.kode,'juri','Obrolan ruang '+LB.kode); });
   setInterval(chPing,40000); setTimeout(chPing,3000);
 }
+
+/* ---- PINTASAN, NOTIFIKASI, dan UNDANGAN ----
+   Ctrl+Alt+O obrolan (ruang bila di ruang lomba, selain itu umum; tekan lagi di obrolan untuk berpindah) | Ctrl+Alt+P cari pemain aktif | Ctrl+Alt+U undang pemain (di lobi)
+   Ctrl+Alt+Y terima undangan atau balas pesan | Ctrl+Alt+X hapus notifikasi
+   Ctrl+PageDown / Ctrl+PageUp: pesan berikutnya / sebelumnya (di obrolan) atau notifikasi berikutnya / sebelumnya (di layar lain). Alt+PageDown / Alt+PageUp: cadangan jika peramban memakai Ctrl+PageUp/PageDown untuk pindah tab. */
+/* Ctrl+Alt+O satu pintasan untuk semua obrolan: di ruang lomba membuka obrolan ruang, di luar ruang membuka obrolan umum.
+   Saat sudah berada di obrolan, menekannya lagi berpindah antara obrolan ruang dan obrolan umum. */
+function chToggle(){
+  var back=(cur==='chat')?CH.back:cur, ruang=!!(LB&&LB.kode&&['lobi','hasil','juri'].indexOf(back)>=0);
+  if(cur==='chat'){
+    if(ruang&&CH.room==='umum')chOpen('lb_'+LB.kode,back,'Obrolan ruang '+LB.kode);
+    else chOpen('umum',back,'Obrolan umum');
+  }else if(ruang)chOpen('lb_'+LB.kode,back,'Obrolan ruang '+LB.kode);
+  else chOpen('umum',back,'Obrolan umum');
+}
+var CH_PINTAS=['juri','menu','latihan','multi','pemain','chat','lobi','hasil','levels','intro','report','rank','profil','lomba'];
+function chNotifText(n){
+  return n.k==='inv'?('Undangan dari '+n.nm+' untuk bermain '+(LB_NAMA[n.jenis]||'multiplayer')+'. Tekan Control Alt Y untuk menerima, Control Alt X untuk menghapus.')
+                    :('Pesan pribadi dari '+n.nm+': '+n.t+'. Tekan Control Alt Y untuk membalas, Control Alt X untuk menghapus.');
+}
+function chNotifMove(d){
+  if(!CH.notif.length){ say('Tidak ada notifikasi.'); return; }
+  CH.np=Math.max(0,Math.min(CH.notif.length-1,(CH.np<0?(d>0?-1:CH.notif.length):CH.np)+d));
+  say('Notifikasi '+(CH.np+1)+' dari '+CH.notif.length+'. '+chNotifText(CH.notif[CH.np]));
+}
+function chMsgMove(d){
+  var L=$$('#chList li'); if(!L.length){ say('Belum ada pesan.'); return; }
+  var i=CH.mp<0?L.length:CH.mp; var ni=Math.max(0,Math.min(L.length-1,i+d));
+  if(ni===i&&CH.mp>=0){ say(d>0?'Ini pesan terbaru.':'Ini pesan paling lama.'); return; }
+  CH.mp=ni; L.forEach(function(x){x.classList.remove('sel');}); L[ni].classList.add('sel'); L[ni].scrollIntoView({block:'nearest'});
+  say('Pesan '+(ni+1)+' dari '+L.length+'. '+L[ni].textContent);
+}
+function chNotifAct(){
+  if(!CH.notif.length){ say('Tidak ada notifikasi untuk diproses.'); return; }
+  var i=CH.np>=0?CH.np:CH.notif.length-1, n=CH.notif.splice(i,1)[0]; CH.np=-1;
+  if(n.k==='dm'){ delete CH.unread[n.u]; chOpen('dm',(cur==='chat'?CH.back:cur),'Pesan pribadi dengan '+n.nm,n.u); return; }
+  say('Menghubungkan ke ruang '+n.nm+'.');
+  if(LB&&LB.phase==='lobi'&&LB.kode!==n.kode)lbCall({aksi:'lomba_keluar',kode:LB.kode}).catch(function(){});
+  lbCall({aksi:'lomba_gabung',kode:n.kode}).then(function(r){
+    if(!r||!r.ok){ say((r&&r.pesan)||'Tidak bisa bergabung. Undangan mungkin sudah tidak berlaku.'); return; }
+    clearTimeout(CH.timer); CH.gen++; clearInterval(CH.pt); lbEnter(r,false);
+  }).catch(function(){ say('Tidak dapat terhubung ke server.'); });
+}
+function chNotifDel(){
+  if(!CH.notif.length){ say('Tidak ada notifikasi.'); return; }
+  var i=CH.np>=0?CH.np:CH.notif.length-1, n=CH.notif.splice(i,1)[0]; CH.np=-1; if(n.k==='dm'&&!CH.notif.some(function(x){return x.k==='dm'&&x.u===n.u;}))delete CH.unread[n.u];
+  say('Notifikasi dari '+n.nm+' dihapus. Sisa '+CH.notif.length+' notifikasi.');
+}
+window.addEventListener('keydown',function(e){
+  if(!hasApi()||!AUTH||CH_PINTAS.indexOf(cur)<0)return;
+  var k=e.key, lk=String(k).toLowerCase(), used=false;
+  if(e.ctrlKey&&e.altKey&&!e.shiftKey&&!e.metaKey){
+    if(lk==='o'){ chToggle(); used=true; }
+    else if(lk==='p'){ pmOpen(); used=true; }
+    else if(lk==='u'){ if(LB&&LB.kode&&cur==='lobi')pmOpen('undang'); else say('Undang pemain hanya tersedia di ruang lomba sebelum lomba dimulai.'); used=true; }
+    else if(lk==='y'){ chNotifAct(); used=true; }
+    else if(lk==='x'){ chNotifDel(); used=true; }
+  }else if((e.ctrlKey||e.altKey)&&!(e.ctrlKey&&e.altKey)&&!e.shiftKey&&!e.metaKey&&(k==='PageDown'||k==='PageUp')){
+    var d=(k==='PageDown')?1:-1; if(cur==='chat')chMsgMove(d); else chNotifMove(d); used=true;
+  }
+  if(used){ e.preventDefault(); e.stopPropagation(); }
+},true);
 
 
 /* ================== PENGIKATAN TOMBOL ================== */
