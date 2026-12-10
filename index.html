@@ -704,6 +704,7 @@ input:-webkit-autofill,input:-webkit-autofill:focus{-webkit-text-fill-color:#000
     <label for="lbDur">Waktu lomba</label>
     <select id="lbDur"><option value="2">2 menit</option><option value="3">3 menit</option><option value="5" selected>5 menit</option><option value="7">7 menit</option><option value="10">10 menit</option></select>
   </div>
+  <label><input type="checkbox" id="lbSuara" checked><span class="rowlab">Izinkan obrolan suara di ruang ini (peserta bisa berbicara langsung lewat mikrofon)</span></label>
   <label><input type="checkbox" id="lbJuri"><span class="rowlab">Saya hanya menjadi juri dan tidak ikut bermain (proses lomba tampil langsung beserta grafik)</span></label>
   <div class="stack"><button class="btn primary" id="btnLbBuat" type="button">Buat ruang lomba</button><button class="btn quiet" id="btnLbBackS" type="button">Kembali memilih peran</button></div>
   <p id="lbMsgS" class="note" role="status"></p>
@@ -730,6 +731,7 @@ input:-webkit-autofill,input:-webkit-autofill:focus{-webkit-text-fill-color:#000
   <p id="lbHostHint" role="status"></p>
   <p id="lbWait" hidden>Menunggu server memulai lomba. Tetap di layar ini.</p>
   <p id="lbMsg2" class="note" role="status"></p>
+  <div class="vcBox" hidden><h2>Obrolan suara</h2><p class="vcInfo" role="status" aria-live="off"></p><div class="stack"><button class="btn vcBtn" type="button">Gabung obrolan suara (Ctrl+Alt+V)</button><button class="btn vcMic" type="button" hidden>Bisukan mikrofon (Ctrl+Alt+M)</button></div></div>
   <div class="stack">
     <button class="btn primary" id="btnLbMulai" type="button" hidden>Mulai lomba</button>
     <button class="btn" id="btnLbSalin" type="button">Salin kode ruang</button>
@@ -769,6 +771,7 @@ input:-webkit-autofill,input:-webkit-autofill:focus{-webkit-text-fill-color:#000
   <h2>Kelola peserta</h2>
   <p class="hint">Tekan tombol Keluarkan dua kali untuk mengeluarkan peserta dari lomba. Peserta yang dikeluarkan tidak bisa masuk lagi ke ruang ini.</p>
   <ul class="stack" id="lbKickJ"></ul>
+  <div class="vcBox" hidden><h2>Obrolan suara</h2><p class="vcInfo" role="status" aria-live="off"></p><div class="stack"><button class="btn vcBtn" type="button">Gabung obrolan suara (Ctrl+Alt+V)</button><button class="btn vcMic" type="button" hidden>Bisukan mikrofon (Ctrl+Alt+M)</button></div></div>
   <div class="stack"><button class="btn" id="btnLbChat3" type="button">Obrolan ruang (Ctrl+Alt+O)</button><button class="btn quiet" id="btnLbKeluarJ" type="button">Tinggalkan layar juri</button></div>
 </section>
 
@@ -794,6 +797,7 @@ input:-webkit-autofill,input:-webkit-autofill:focus{-webkit-text-fill-color:#000
   </div>
   <p id="lbUlangWait" hidden>Jika server membuka ronde baru, layar ini otomatis kembali ke lobi ruang yang sama.</p>
   <div class="stack"><button class="btn" id="btnLbBagikan" type="button">Bagikan hasil</button>
+  <div class="vcBox" hidden><h2>Obrolan suara</h2><p class="vcInfo" role="status" aria-live="off"></p><div class="stack"><button class="btn vcBtn" type="button">Gabung obrolan suara (Ctrl+Alt+V)</button><button class="btn vcMic" type="button" hidden>Bisukan mikrofon (Ctrl+Alt+M)</button></div></div>
   <button class="btn" id="btnLbChat2" type="button">Obrolan ruang (Ctrl+Alt+O)</button>
   <button class="btn quiet" id="btnLbPulang" type="button">Keluar ke menu utama</button></div>
 </section>
@@ -1009,6 +1013,13 @@ input:-webkit-autofill,input:-webkit-autofill:focus{-webkit-text-fill-color:#000
     <li>Tidak ada batas waktu per soal, hanya waktu lomba. Soal pertama serupa level 3, soal kedua serupa level 5, lalu terus meningkat sampai level 10. Setiap tahap punya 100 soal serupa. Jawaban benar diberi poin sesuai level soalnya, jadi soal yang lebih sulit bernilai lebih besar.</li>
     <li>Tombolnya sama seperti latihan: Enter kirim jawaban, F2 membuka soal per baris (panah bawah dan atas pindah baris, Spasi mengeja, Escape kembali ke lembar jawaban), Tab dengar hasil yang benar, F4 baca dokumen. F3 atau F8 menyebut posisi, poin, dan sisa waktu. Tidak ada jeda. Escape dua kali untuk keluar dari lomba.</li>
     <li>Salah tidak menghentikan lomba. Peserta yang macet bisa menekan Enter untuk mengirim jawabannya dan pindah ke soal berikutnya. Pemenang adalah peserta dengan poin terbanyak. Jika poin sama, yang salahnya lebih sedikit menang.</li>
+  </ul>
+  <h2>Obrolan suara di ruang multiplayer</h2>
+  <ul class="kbd-list">
+    <li>Peserta di satu ruang bisa mengobrol lewat suara, seperti panggilan grup, sambil menunggu, bermain, dan melihat hasil. Suara dikirim langsung antar komputer peserta (bukan lewat server), paling banyak 8 orang sekaligus. Server bisa mematikan fitur ini dengan menghapus centang "Izinkan obrolan suara" saat membuat ruang.</li>
+    <li>Ctrl+Alt+V: bergabung atau keluar dari obrolan suara. Saat pertama kali, peramban meminta izin mikrofon, pilih izinkan. Ctrl+Alt+M: membisukan atau menghidupkan mikrofon. Ctrl+Alt+B: menyebut siapa yang ada di suara. Pintasan ini bisa dipakai di lobi, saat lomba, dan di layar hasil.</li>
+    <li>Pakai headset, bukan speaker, supaya suara pembaca layar dan musik latar tidak ikut terdengar teman. Saat lomba, orang yang masuk atau keluar suara hanya ditandai dengan bunyi singkat, tidak diucapkan. Bisukan mikrofon saat mengetik cepat kalau bunyi keyboard mengganggu.</li>
+    <li>Jika suara tidak tersambung, kemungkinan jaringan (misalnya jaringan sekolah) menghalangi sambungan langsung. Coba pindah jaringan, misalnya memakai hotspot ponsel.</li>
   </ul>
   <h2>Lomba Mengetik Cepat Online</h2>
   <ul class="kbd-list">
@@ -4176,7 +4187,7 @@ function lbOpenMenu(j){
 }
 function lbBuat(){
   var btn=$('#btnLbBuat'); btn.disabled=true; setNote('#lbMsgS','Sedang membuat ruang, mohon tunggu.');
-  lbCall({aksi:'lomba_buat',jenis:LB_JENIS,durasi:Number($('#lbDur').value),juri:$('#lbJuri').checked}).then(function(r){
+  lbCall({aksi:'lomba_buat',jenis:LB_JENIS,durasi:Number($('#lbDur').value),juri:$('#lbJuri').checked,suara:$('#lbSuara').checked}).then(function(r){
     btn.disabled=false;
     if(!r||!r.ok){setNote('#lbMsgS',(r&&r.pesan)||'Gagal membuat ruang.',true);return;}
     lbEnter(r,true);
@@ -4208,20 +4219,25 @@ function lbEnter(r,baru){
 }
 function lbStop(){
   lbEdStop();
+  try{vcLeave(false);}catch(e){}
   if(LB){clearTimeout(LB.itT);LB.dead=true;LB.timers.forEach(function(t){clearInterval(t);clearTimeout(t);});}
   LB=null; stopBell(); bsStop();
 }
+function lbPollSoon(){ if(!LB||LB.dead||LB.inflight)return; clearTimeout(LB.pollT); lbPollLoop(); }
 function lbPollLoop(){
   var me=LB; if(!me||me.dead)return;
   var body={aksi:'lomba_status',kode:me.kode};
+  if(VC.on)body.vc={j:VC.j,cur:VC.cur}; else if(VC.offReq){body.vcoff=1;VC.offReq=false;}
   if((me.phase==='lomba'||me.phase==='tunggu'||me.phase==='jeda')&&!me.juri)body.lapor={c:me.c,w:me.w,e:me.e};
   var gap=me.phase==='lobi'?2000:(me.phase==='selesai'?3000:(me.juri?1200:1500));
+  if(VC.on)gap=Math.min(gap,VC.busy?700:1500);
+  me.inflight=true;
   lbCall(body).then(function(r){
     if(LB!==me)return;
     if(!r||!r.ok){me.fails++; if(me.fails===4)say('Koneksi ke server terganggu. Mencoba lagi.'); if(r&&r.pesan&&/tidak ditemukan/.test(r.pesan)){ if(me.phase==='selesai'){me.dead=true;return;} lbBubar(r.pesan);return;}}
     else{me.fails=0; lbApply(r);}
   }).catch(function(){ if(LB!==me)return; me.fails++; if(me.fails===4)say('Koneksi ke server terganggu. Mencoba lagi.'); })
-  .then(function(){ if(LB===me&&!me.dead)me.timers.push(setTimeout(lbPollLoop,gap)); });
+  .then(function(){ me.inflight=false; if(LB===me&&!me.dead){me.pollT=setTimeout(lbPollLoop,gap);me.timers.push(me.pollT);} });
 }
 function lbBubar(msg){
   lbStop(); show('lomba','#btnLbPeranS'); setNote('#lbMsg',msg||'Ruang lomba sudah tidak ada.',true);
@@ -4230,6 +4246,7 @@ function lbApply(r){
   if(!LB)return;
   if(r.ditendang){ var kb=LB; lbStop(); show('multi'); try{sfx.salah();}catch(e){} say('Anda dikeluarkan dari ruang oleh server.'); return; }
   var rm=LB.room=r.room; if(r.prog)LB.prog=r.prog;
+  try{vcSync(r.vc);}catch(e){}
   if(LB.phase==='selesai'){
     if(rm.status==='batal'){ if(!LB.dead){LB.dead=true;say('Server meninggalkan ruang. Tidak ada ronde berikutnya.');} return; }
     if((rm.ronde||1)>LB.ronde){ lbNewRound(rm); } else return;
@@ -4885,6 +4902,160 @@ function edQKey(e){
   if(k==='Enter'||k==='F2'){say('Baris '+(E.qi+1)+' dari '+n+': '+E.ql[E.qi]);return;}
   if(k==='F3'){edStatus();return;}
 }
+
+/* ---------- Obrolan suara di ruang multiplayer (WebRTC, peer to peer) ----------
+   Suara dikirim langsung antar peserta, tidak lewat server. Server Apps Script hanya meneruskan pesan penyambungan (offer, answer, bye)
+   dan mencatat siapa yang sedang di suara, lewat pemeriksaan status ruang yang sudah berjalan.
+   Pintasan: Ctrl+Alt+V gabung atau keluar suara, Ctrl+Alt+M bisukan atau hidupkan mikrofon, Ctrl+Alt+B sebut siapa yang ada di suara. */
+var VC_ICE=[{urls:'stun:stun.l.google.com:19302'},{urls:'stun:stun1.l.google.com:19302'}];
+/* Jika di jaringan tertentu (misalnya jaringan sekolah) suara tidak mau tersambung, tambahkan server TURN ke daftar di atas, misalnya
+   {urls:'turn:alamat.server:443?transport=tcp',username:'nama',credential:'sandi'} */
+var VC_MAKS_ORANG=8;
+var VC={on:false,joining:false,stream:null,mic:true,peers:{},cur:{},members:[],known:{},j:0,seq:0,busy:false,offReq:false,fail:{}};
+function vcOk(){return !!(LB&&LB.kode&&!LB.dead&&LB.room&&LB.room.suara!==false);}
+function vcRacing(){return !!(LB&&(LB.phase==='hitung'||LB.phase==='jeda'||LB.phase==='lomba'||LB.phase==='tunggu')&&!LB.juri);}
+function vcNote(t){ if(vcRacing()){ try{sfx.tik();}catch(e){} } else say(t); }
+function vcNama(u){ var m=VC.members.filter(function(x){return x.u===u;})[0]; return cleanName((m&&m.nm)||(VC.known[u])||u); }
+function vcUi(){
+  var ok=vcOk(), n=VC.members.length, names=VC.members.map(function(m){return m.u===(LB&&LB.me)?'Anda':cleanName(m.nm);});
+  $$('.vcBox').forEach(function(b){b.hidden=!ok;});
+  $$('.vcBtn').forEach(function(b){b.textContent=VC.on?'Keluar dari obrolan suara (Ctrl+Alt+V)':'Gabung obrolan suara (Ctrl+Alt+V)';});
+  $$('.vcMic').forEach(function(b){b.hidden=!VC.on; b.textContent=VC.mic?'Bisukan mikrofon (Ctrl+Alt+M)':'Hidupkan mikrofon (Ctrl+Alt+M)';});
+  $$('.vcInfo').forEach(function(b){b.textContent=n?('Obrolan suara: '+n+' orang ('+names.join(', ')+').'+(VC.on?(VC.mic?' Mikrofon hidup.':' Mikrofon dibisukan.'):'')):'Obrolan suara: belum ada yang bergabung.';});
+}
+function vcId(){ VC.seq=Math.max(VC.seq+1,Date.now()); return VC.seq; }
+function vcSend(to,k,data,r){
+  if(!LB||!LB.kode)return Promise.resolve();
+  return lbCall({aksi:'voice_kirim',kode:LB.kode,ke:to,k:k,d:data||'',id:vcId(),s:VC.j,r:r||0}).catch(function(){});
+}
+function vcGather(pc){
+  return new Promise(function(res){
+    if(pc.iceGatheringState==='complete'){res();return;}
+    var t=setTimeout(done,3500);
+    function done(){clearTimeout(t);pc.removeEventListener('icegatheringstatechange',chk);res();}
+    function chk(){if(pc.iceGatheringState==='complete')done();}
+    pc.addEventListener('icegatheringstatechange',chk);
+  });
+}
+function vcDrop(u,sendBye){
+  var p=VC.peers[u]; if(!p)return;
+  delete VC.peers[u];
+  if(sendBye)vcSend(u,'bye','',p.rj);
+  try{p.pc.onconnectionstatechange=null;p.pc.close();}catch(e){}
+  try{p.au.srcObject=null;p.au.remove();}catch(e){}
+}
+function vcPeer(u,rj,initiator){
+  vcDrop(u,false);
+  var pc=new RTCPeerConnection({iceServers:VC_ICE});
+  var au=document.createElement('audio'); au.autoplay=true; au.style.display='none'; au.setAttribute('aria-hidden','true'); document.body.appendChild(au);
+  var p={pc:pc,au:au,rj:rj,init:initiator,state:'new',said:false,at:Date.now()};
+  VC.peers[u]=p;
+  VC.stream.getTracks().forEach(function(t){pc.addTrack(t,VC.stream);});
+  pc.ontrack=function(e){
+    au.srcObject=(e.streams&&e.streams[0])||new MediaStream([e.track]);
+    var pr=au.play(); if(pr&&pr.catch)pr.catch(function(){});
+  };
+  pc.onconnectionstatechange=function(){
+    if(VC.peers[u]!==p)return;
+    p.state=pc.connectionState;
+    if(p.state==='connected'&&!p.said){ p.said=true; VC.fail[u]=0; vcNote('Suara terhubung dengan '+vcNama(u)+'.'); }
+    else if(p.state==='failed'){ VC.fail[u]=(VC.fail[u]||0)+1; vcNote('Suara ke '+vcNama(u)+' gagal tersambung. Jaringan mungkin menghalangi.'); vcDrop(u,false); p.failedAt=Date.now(); VC.peers[u]=null; delete VC.peers[u]; VC.retry=VC.retry||{}; VC.retry[u]=Date.now()+5000; }
+  };
+  return p;
+}
+function vcOffer(m){
+  var p=vcPeer(m.u,m.j,true);
+  p.pc.createOffer({offerToReceiveAudio:true}).then(function(o){return p.pc.setLocalDescription(o);}).then(function(){return vcGather(p.pc);}).then(function(){
+    if(VC.peers[m.u]!==p)return;
+    return vcSend(m.u,'offer',p.pc.localDescription.sdp,m.j);
+  }).catch(function(){ vcDrop(m.u,false); });
+}
+function vcHandle(s,names){
+  var m=names[s.f]; if(!m||s.s!==m.j||s.r!==VC.j)return;    // pesan dari sesi lama diabaikan
+  if(s.k==='bye'){ vcDrop(s.f,false); return; }
+  if(s.k==='offer'){
+    var p=vcPeer(s.f,m.j,false);
+    p.pc.setRemoteDescription({type:'offer',sdp:s.d}).then(function(){return p.pc.createAnswer();}).then(function(a){return p.pc.setLocalDescription(a);}).then(function(){return vcGather(p.pc);}).then(function(){
+      if(VC.peers[s.f]!==p)return;
+      return vcSend(s.f,'answer',p.pc.localDescription.sdp,m.j);
+    }).catch(function(){ vcDrop(s.f,false); });
+  }else if(s.k==='answer'){
+    var q=VC.peers[s.f]; if(!q||q.pc.signalingState!=='have-local-offer')return;
+    q.pc.setRemoteDescription({type:'answer',sdp:s.d}).catch(function(){ vcDrop(s.f,false); });
+  }
+}
+function vcSync(v){
+  if(!v||!LB)return;
+  var me=LB.me, mem=v.m||[], names={};
+  VC.members=mem; mem.forEach(function(m){names[m.u]=m;});
+  if(!VC.on){ vcUi(); return; }
+  if(v.penuh){ say('Ruang suara penuh. Maksimal '+VC_MAKS_ORANG+' orang.'); vcLeave(false); return; }
+  Object.keys(VC.known).forEach(function(u){ if(!names[u]){ vcNote(cleanName(VC.known[u])+' keluar dari suara.'); delete VC.known[u]; vcDrop(u,false); } });
+  mem.forEach(function(m){ if(m.u!==me&&!VC.known[m.u]){ VC.known[m.u]=m.nm; vcNote(cleanName(m.nm)+' bergabung ke suara.'); } });
+  (v.sig||[]).forEach(function(s){ if(s.id>(VC.cur[s.f]||0))VC.cur[s.f]=s.id; vcHandle(s,names); });
+  var sibuk=false, now=Date.now();
+  mem.forEach(function(m){
+    if(m.u===me)return;
+    var p=VC.peers[m.u], sayaMulai=(VC.j>m.j)||(VC.j===m.j&&me>m.u);
+    if(p&&p.rj!==m.j){ vcDrop(m.u,false); p=null; }                                                   // orang itu bergabung ulang
+    if(!p&&sayaMulai&&!(VC.retry&&VC.retry[m.u]>now)&&(VC.fail[m.u]||0)<3)vcOffer(m);
+    p=VC.peers[m.u];
+    if(p&&p.state!=='connected'&&now-p.at<30000)sibuk=true;
+    if(p&&p.state!=='connected'&&now-p.at>=30000&&p.init){ vcDrop(m.u,false); }                        // terlalu lama menunggu: coba ulang
+  });
+  VC.busy=sibuk||mem.length<2;
+  vcUi();
+}
+function vcJoin(){
+  if(!vcOk()){ say(LB&&LB.kode?'Obrolan suara dimatikan oleh server untuk ruang ini.':'Obrolan suara hanya ada di dalam ruang multiplayer.'); return; }
+  if(VC.on){ vcLeave(true); return; }
+  if(VC.joining)return;
+  if(!window.RTCPeerConnection||!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){ say('Peramban ini belum mendukung obrolan suara. Gunakan Chrome atau Edge versi terbaru.'); return; }
+  VC.joining=true; say('Menyambungkan mikrofon. Jika muncul pertanyaan izin mikrofon, pilih izinkan.');
+  navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true},video:false}).then(function(st){
+    VC.joining=false;
+    if(!vcOk()){ st.getTracks().forEach(function(t){t.stop();}); return; }
+    VC.stream=st; VC.on=true; VC.mic=true; VC.j=Date.now(); VC.cur={}; VC.known={}; VC.fail={}; VC.retry={}; VC.busy=true;
+    say('Obrolan suara aktif dan mikrofon hidup. Disarankan memakai headset supaya suara pembaca layar tidak ikut terdengar teman. Control Alt M membisukan mikrofon. Control Alt V keluar dari suara. Control Alt B menyebut siapa yang ada di suara.');
+    vcUi(); lbPollSoon();
+  }).catch(function(err){
+    VC.joining=false;
+    var n=err&&err.name;
+    say(n==='NotAllowedError'||n==='SecurityError'?'Izin mikrofon ditolak. Izinkan mikrofon untuk situs ini di pengaturan peramban, lalu coba lagi.':(n==='NotFoundError'||n==='OverconstrainedError'?'Mikrofon tidak ditemukan. Sambungkan mikrofon atau headset, lalu coba lagi.':'Mikrofon tidak bisa dipakai. Coba lagi.'));
+  });
+}
+function vcLeave(speak){
+  var kode=LB&&LB.kode, was=VC.on;
+  Object.keys(VC.peers).forEach(function(u){ vcDrop(u,true); });
+  if(VC.stream){ VC.stream.getTracks().forEach(function(t){try{t.stop();}catch(e){}}); VC.stream=null; }
+  VC.on=false; VC.joining=false; VC.peers={}; VC.known={}; VC.cur={}; VC.busy=false; VC.offReq=true;
+  if(was&&kode)lbCall({aksi:'voice_keluar',kode:kode}).catch(function(){});
+  VC.members=VC.members.filter(function(m){return LB&&m.u!==LB.me;});
+  try{vcUi();}catch(e){}
+  if(speak&&was)say('Anda keluar dari obrolan suara.');
+}
+function vcMute(){
+  if(!VC.on){ say('Anda belum bergabung ke obrolan suara. Tekan Control Alt V untuk bergabung.'); return; }
+  VC.mic=!VC.mic; VC.stream.getAudioTracks().forEach(function(t){t.enabled=VC.mic;});
+  vcUi(); say(VC.mic?'Mikrofon hidup.':'Mikrofon dibisukan.');
+}
+function vcInfo(){
+  if(!vcOk())return;
+  var others=VC.members.filter(function(m){return m.u!==LB.me;}).map(function(m){return cleanName(m.nm);});
+  if(!VC.on){ say(VC.members.length?('Di obrolan suara ada '+VC.members.length+' orang: '+VC.members.map(function(m){return cleanName(m.nm);}).join(', ')+'. Tekan Control Alt V untuk bergabung.'):'Belum ada yang di obrolan suara. Tekan Control Alt V untuk bergabung.'); return; }
+  say('Anda di obrolan suara, mikrofon '+(VC.mic?'hidup':'dibisukan')+'. '+(others.length?('Orang lain: '+others.join(', ')+'.'):'Belum ada orang lain.'));
+}
+(function(){
+  $$('.vcBtn').forEach(function(b){b.addEventListener('click',vcJoin);});
+  $$('.vcMic').forEach(function(b){b.addEventListener('click',vcMute);});
+  window.addEventListener('keydown',function(e){
+    if(!(e.ctrlKey&&e.altKey&&!e.shiftKey&&!e.metaKey))return;
+    var lk=String(e.key).toLowerCase(); if(lk!=='v'&&lk!=='m'&&lk!=='b')return;
+    if(!LB||!LB.kode||LB.dead)return;
+    e.preventDefault(); e.stopPropagation();
+    if(lk==='v')vcJoin(); else if(lk==='m')vcMute(); else vcInfo();
+  },true);
+})();
 
 
 /* ================== PENGIKATAN TOMBOL ================== */
