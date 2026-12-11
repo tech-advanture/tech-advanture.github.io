@@ -669,7 +669,7 @@ input:-webkit-autofill,input:-webkit-autofill:focus{-webkit-text-fill-color:#000
   <p id="edTimeText" aria-hidden="true"></p>
   <h2>Instruksi</h2>
   <ol id="edInstr"></ol>
-  <div id="edQ" hidden><h2>Soal per baris</h2><ul id="edQList"></ul><p>Panah bawah atau atas pindah baris. Spasi mengeja baris. Escape kembali ke lembar jawaban.</p></div>
+  <div id="edQ" role="application" tabindex="-1" aria-label="Soal" hidden><h2 aria-hidden="true">Soal per baris</h2><ul id="edQList" aria-hidden="true"></ul><p aria-hidden="true">Panah atas dan bawah pindah baris. Ctrl+panah kiri atau kanan pindah kata. Panah kiri atau kanan pindah huruf. Spasi mengeja kata, Shift+Spasi mengeja baris. Escape kembali ke lembar jawaban.</p></div>
   <p id="edDocLabel"><strong>Dokumen. Sunting di sini, lalu tekan Enter.</strong></p>
   <div id="edDoc" contenteditable="false" role="textbox" aria-multiline="true" aria-labelledby="edDocLabel" spellcheck="false" autocapitalize="off" autocorrect="off" translate="no"></div>
   <p id="edFb" role="status"></p>
@@ -990,7 +990,7 @@ input:-webkit-autofill,input:-webkit-autofill:focus{-webkit-text-fill-color:#000
   <ul class="kbd-list">
     <li>Game praktik menyunting dokumen. Komputer membacakan instruksi, lalu Anda menyunting teks di editor dan menekan Enter untuk mengirim.</li>
     <li>Setiap level berisi 5 soal yang diambil acak dari bank 50 soal. Level 1: menyisipkan huruf yang hilang pada kata. Level 2: menghapus huruf dan kata yang salah. Level 3: menyisipkan dan menghapus. Level 4: memindahkan dan menyalin teks. Level 5: cetak tebal dan miring. Level 6: judul rata tengah, isi rata kiri dan kanan, serta tebal, garis bawah, miring. Level 7 sampai 10: gabungan yang makin sulit.</li>
-    <li>F2: buka soal per baris. Panah bawah dan atas pindah baris, Spasi mengeja baris, Escape kembali ke lembar jawaban. Tab: dengar hasil yang benar (dihitung sebagai bantuan). F4: baca dokumen Anda. F3: status dan sisa waktu. Escape: jeda.</li>
+    <li>F2: buka soal per baris. Panah atas dan bawah pindah baris, Ctrl+panah kiri atau kanan pindah kata, panah kiri atau kanan pindah huruf, Spasi mengeja kata, Shift+Spasi mengeja baris, Escape kembali ke lembar jawaban. Selama soal dibaca, lembar jawaban tidak ikut terbaca. Tab: dengar hasil yang benar (dihitung sebagai bantuan). F4: baca dokumen Anda. F3: status dan sisa waktu. Escape: jeda.</li>
     <li>Format: Ctrl+B tebal, Ctrl+I miring (mulai level 5). Ctrl+U garis bawah, Ctrl+E rata tengah, Ctrl+J rata kiri dan kanan, Ctrl+L rata kiri, Ctrl+R rata kanan (mulai level 6).</li>
     <li>Waktu per soal: level 1 tiga menit, level 2 sampai 4 dua setengah menit, level 5 tiga menit, level 6 empat menit, level 7 empat setengah menit, level 8 sampai 10 lima menit.</li>
     <li>Salah atau waktu habis paling banyak 2 kali per level. Jika belum lulus, di akhir level Anda diajari langkah mengerjakan soal yang salah.</li>
@@ -1011,11 +1011,12 @@ input:-webkit-autofill,input:-webkit-autofill:focus{-webkit-text-fill-color:#000
   <ul class="kbd-list">
     <li>Cara membuat ruang, kode, juri, dan peringkat sama seperti lomba lainnya. Waktu lomba 3, 5, 7, 10, atau 15 menit. Semua peserta mendapat soal yang sama.</li>
     <li>Tidak ada batas waktu per soal, hanya waktu lomba. Soal pertama serupa level 3, soal kedua serupa level 5, lalu terus meningkat sampai level 10. Setiap tahap punya 100 soal serupa. Jawaban benar diberi poin sesuai level soalnya, jadi soal yang lebih sulit bernilai lebih besar.</li>
-    <li>Tombolnya sama seperti latihan: Enter kirim jawaban, F2 membuka soal per baris (panah bawah dan atas pindah baris, Spasi mengeja, Escape kembali ke lembar jawaban), Tab dengar hasil yang benar, F4 baca dokumen. F3 atau F8 menyebut posisi, poin, dan sisa waktu. Tidak ada jeda. Escape dua kali untuk keluar dari lomba.</li>
+    <li>Tombolnya sama seperti latihan: Enter kirim jawaban, F2 membuka soal per baris (panah atas dan bawah pindah baris, Ctrl+panah kiri atau kanan pindah kata, panah kiri atau kanan pindah huruf, Spasi mengeja kata, Escape kembali ke lembar jawaban), Tab dengar hasil yang benar, F4 baca dokumen. F3 atau F8 menyebut posisi, poin, dan sisa waktu. Tidak ada jeda. Escape dua kali untuk keluar dari lomba.</li>
     <li>Salah tidak menghentikan lomba. Peserta yang macet bisa menekan Enter untuk mengirim jawabannya dan pindah ke soal berikutnya. Pemenang adalah peserta dengan poin terbanyak. Jika poin sama, yang salahnya lebih sedikit menang.</li>
   </ul>
   <h2>Obrolan suara di ruang multiplayer</h2>
   <ul class="kbd-list">
+    <li>Jika pintasan suara tidak bereaksi sama sekali, kemungkinan berkas index.html terbaru belum terpasang di peramban. Tutup game lalu buka lagi dengan menekan Ctrl+F5. Obrolan suara juga hanya jalan jika Code.gs di Apps Script sudah diganti dengan versi terbaru, dan hanya di dalam ruang multiplayer.</li>
     <li>Peserta di satu ruang bisa mengobrol lewat suara, seperti panggilan grup, sambil menunggu, bermain, dan melihat hasil. Suara dikirim langsung antar komputer peserta (bukan lewat server), paling banyak 8 orang sekaligus. Server bisa mematikan fitur ini dengan menghapus centang "Izinkan obrolan suara" saat membuat ruang.</li>
     <li>Ctrl+Alt+V: bergabung atau keluar dari obrolan suara. Saat pertama kali, peramban meminta izin mikrofon, pilih izinkan. Ctrl+Alt+M: membisukan atau menghidupkan mikrofon. Ctrl+Alt+B: menyebut siapa yang ada di suara. Pintasan ini bisa dipakai di lobi, saat lomba, dan di layar hasil.</li>
     <li>Pakai headset, bukan speaker, supaya suara pembaca layar dan musik latar tidak ikut terdengar teman. Saat lomba, orang yang masuk atau keluar suara hanya ditandai dengan bunyi singkat, tidak diucapkan. Bisukan mikrofon saat mengetik cepat kalau bunyi keyboard mengganggu.</li>
@@ -3701,7 +3702,7 @@ var ED_LEVEL_DESC=[null,
  'Level tertinggi: banyak kesalahan di tiga paragraf isi, salin ke Kata kunci, rata kanan, dan format gabungan tebal dan garis bawah.'];
 function edFmtSec(sec){var m=Math.floor(sec/60),s=sec%60;return (m?m+' menit':'')+(m&&s?' ':'')+(s?s+' detik':'');}
 function edKeysNote(l){
-  var t='Enter mengirim jawaban. F2 membuka soal per baris, dengan panah bawah dan atas pindah baris, Spasi mengeja, dan Escape kembali ke lembar jawaban. Tab membacakan hasil yang benar. F4 membacakan dokumen Anda. F3 menyebut status dan sisa waktu. Escape menjeda.';
+  var t='Enter mengirim jawaban. F2 membuka soal per baris. Panah atas dan bawah pindah baris, Ctrl+panah kiri atau kanan pindah kata, panah kiri atau kanan pindah huruf, Spasi mengeja kata, dan Escape kembali ke lembar jawaban. Tab membacakan hasil yang benar. F4 membacakan dokumen Anda. F3 menyebut status dan sisa waktu. Escape menjeda.';
   if(l>=5)t+=' Format: Ctrl+B cetak tebal, Ctrl+I cetak miring.';
   if(l>=6)t+=' Ctrl+U garis bawah, Ctrl+E rata tengah, Ctrl+J rata kiri dan kanan, Ctrl+L rata kiri, Ctrl+R rata kanan.';
   if(l>=4)t+=' Ctrl+X potong, Ctrl+C salin, Ctrl+V tempel.';
@@ -4867,18 +4868,37 @@ window.addEventListener('keydown',function(e){
 },true);
 
 
-/* ---- F2: soal per baris (Mengedit Dokumen) ---- */
+/* ---- F2: soal dibaca per baris, per kata, dan per huruf (Mengedit Dokumen) ----
+   Saat panel soal terbuka, fokus dipindah dari lembar jawaban ke panel ini dan lembar jawaban dibuat tidak terbaca (inert),
+   jadi pembaca layar hanya membacakan soal. Escape menutup panel dan mengembalikan fokus ke lembar jawaban. */
+function edCharName(c){
+  if(c===' ')return 'spasi';
+  if(typeof SYM_NAME!=='undefined'&&SYM_NAME[c])return SYM_NAME[c];
+  if(c!==c.toLowerCase()&&c===c.toUpperCase()&&/[A-Za-z]/.test(c))return 'kapital '+c.toLowerCase();
+  return c;
+}
 function edSpellLine(t){
-  return t.split(' ').map(function(w){return w.split('').map(function(c){
-    var l=c.toLowerCase(); return (typeof SYM_NAME!=='undefined'&&SYM_NAME[c])?SYM_NAME[c]:l;}).join(', ');}).join(', spasi, ');
+  return t.split(' ').map(function(w){return w.split('').map(edCharName).join(', ');}).join(', spasi, ');
+}
+function edQWords(t){
+  var re=/\S+/g,m,a=[]; while((m=re.exec(t)))a.push({s:m.index,e:m.index+m[0].length,t:m[0]}); return a;
+}
+function edQWordAt(t,p){
+  var w=edQWords(t),i=-1,k; for(k=0;k<w.length;k++){if(w[k].s<=p)i=k;} return {w:w,i:i};
+}
+function edQLock(on){
+  var d=$('#edDoc'),l=$('#edDocLabel');
+  [d,l].forEach(function(x){ if(!x)return; if(on){x.setAttribute('inert','');x.setAttribute('aria-hidden','true');}else{x.removeAttribute('inert');x.removeAttribute('aria-hidden');} });
 }
 function edQOpen(){
   if(!E||!E.cur||E.paused||E.over)return;
-  E.repeats++; E.qmode=true; E.qi=0;
+  E.repeats++; E.qmode=true; E.qi=0; E.qp=0;
   E.ql=[]; E.cur.instr.forEach(function(t){String(t).split(/(?<=[.?!])\s+/).forEach(function(x){if(x.trim())E.ql.push(x.trim());});});
   var ul=$('#edQList'); ul.innerHTML=''; E.ql.forEach(function(t){addLi(ul,t);});
+  edQLock(true);
   $('#edQ').hidden=false;
-  say('Soal ada '+E.ql.length+' baris. Panah bawah atau atas pindah baris. Spasi mengeja baris. Escape kembali ke lembar jawaban. Baris 1: '+E.ql[0]);
+  try{$('#edQ').focus();}catch(e){}
+  say('Soal ada '+E.ql.length+' baris. Panah atas dan bawah pindah baris. Control panah kiri dan kanan pindah kata. Panah kiri dan kanan pindah huruf. Spasi mengeja kata. Escape kembali ke lembar jawaban. Baris 1: '+E.ql[0]);
   edQMark();
 }
 function edQMark(){
@@ -4886,20 +4906,40 @@ function edQMark(){
 }
 function edQClose(sayIt){
   if(!E||!E.qmode)return;
-  E.qmode=false; $('#edQ').hidden=true;
+  E.qmode=false; $('#edQ').hidden=true; edQLock(false);
   if(!E.locked){try{$('#edDoc').focus();}catch(e){}}
   if(sayIt!==false)say('Kembali ke lembar jawaban.');
 }
+function edQLine(i,pre){
+  E.qi=i; E.qp=0; edQMark();
+  say((pre||'')+'Baris '+(i+1)+' dari '+E.ql.length+': '+E.ql[i]);
+}
 function edQKey(e){
-  var k=e.key,n=E.ql.length;
+  var k=e.key,n=E.ql.length,t=E.ql[E.qi],ctrl=e.ctrlKey,sh=e.shiftKey,len=t.length,p,x;
   e.preventDefault();
   if(k==='Escape'){edQClose();return;}
-  if(k==='ArrowDown'||k==='ArrowRight'){ if(E.qi<n-1){E.qi++;edQMark();say('Baris '+(E.qi+1)+' dari '+n+': '+E.ql[E.qi]);}else say('Baris terakhir. Baris '+n+': '+E.ql[n-1]); return;}
-  if(k==='ArrowUp'||k==='ArrowLeft'){ if(E.qi>0){E.qi--;edQMark();say('Baris '+(E.qi+1)+' dari '+n+': '+E.ql[E.qi]);}else say('Baris pertama. Baris 1: '+E.ql[0]); return;}
-  if(k==='Home'){E.qi=0;edQMark();say('Baris 1 dari '+n+': '+E.ql[0]);return;}
-  if(k==='End'){E.qi=n-1;edQMark();say('Baris '+n+' dari '+n+': '+E.ql[n-1]);return;}
-  if(k===' '||k==='Spacebar'){say('Eja baris '+(E.qi+1)+': '+edSpellLine(E.ql[E.qi]));return;}
-  if(k==='Enter'||k==='F2'){say('Baris '+(E.qi+1)+' dari '+n+': '+E.ql[E.qi]);return;}
+  if(k==='ArrowDown'){ if(E.qi<n-1)edQLine(E.qi+1); else say('Baris terakhir. Baris '+n+': '+t); return;}
+  if(k==='ArrowUp'){ if(E.qi>0)edQLine(E.qi-1); else say('Baris pertama. Baris 1: '+t); return;}
+  if(k==='ArrowRight'){
+    if(ctrl){ x=edQWords(t).filter(function(w){return w.s>E.qp;})[0]; if(x){E.qp=x.s;say(x.t);}else say('Akhir baris'); }
+    else if(E.qp<len-1){E.qp++;say(edCharName(t.charAt(E.qp)));}
+    else say('Akhir baris');
+    return;
+  }
+  if(k==='ArrowLeft'){
+    if(ctrl){ p=edQWordAt(t,E.qp); if(p.i>=0&&E.qp>p.w[p.i].s){E.qp=p.w[p.i].s;say(p.w[p.i].t);} else if(p.i>0){E.qp=p.w[p.i-1].s;say(p.w[p.i-1].t);} else say('Awal baris'); }
+    else if(E.qp>0){E.qp--;say(edCharName(t.charAt(E.qp)));}
+    else say('Awal baris');
+    return;
+  }
+  if(k==='Home'){ if(ctrl)edQLine(0); else {E.qp=0;say('Awal baris, '+edCharName(t.charAt(0)));} return;}
+  if(k==='End'){ if(ctrl)edQLine(n-1); else {E.qp=Math.max(0,len-1);say('Akhir baris, '+edCharName(t.charAt(len-1)));} return;}
+  if(k===' '||k==='Spacebar'){
+    if(sh){say('Eja baris '+(E.qi+1)+': '+edSpellLine(t));return;}
+    p=edQWordAt(t,E.qp); if(p.i<0){say('Tidak ada kata di posisi ini.');return;}
+    say('Eja kata '+p.w[p.i].t+': '+edSpellLine(p.w[p.i].t)); return;
+  }
+  if(k==='Enter'||k==='F2'){say('Baris '+(E.qi+1)+' dari '+n+': '+t);return;}
   if(k==='F3'){edStatus();return;}
 }
 
@@ -5007,7 +5047,9 @@ function vcSync(v){
   vcUi();
 }
 function vcJoin(){
-  if(!vcOk()){ say(LB&&LB.kode?'Obrolan suara dimatikan oleh server untuk ruang ini.':'Obrolan suara hanya ada di dalam ruang multiplayer.'); return; }
+  if(!LB||!LB.kode){ say('Obrolan suara hanya ada di dalam ruang multiplayer. Buat ruang atau masuk ke ruang lomba dulu, lalu tekan Control Alt V.'); return; }
+  if(LB.room&&LB.room.suara===undefined){ say('Obrolan suara belum bisa dipakai karena Code.gs di Apps Script belum diganti dengan versi terbaru. Minta pemilik game memperbarui Code.gs.'); return; }
+  if(!vcOk()){ say('Obrolan suara dimatikan oleh server untuk ruang ini.'); return; }
   if(VC.on){ vcLeave(true); return; }
   if(VC.joining)return;
   if(!window.RTCPeerConnection||!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){ say('Peramban ini belum mendukung obrolan suara. Gunakan Chrome atau Edge versi terbaru.'); return; }
@@ -5040,7 +5082,7 @@ function vcMute(){
   vcUi(); say(VC.mic?'Mikrofon hidup.':'Mikrofon dibisukan.');
 }
 function vcInfo(){
-  if(!vcOk())return;
+  if(!vcOk()){ say('Obrolan suara belum tersedia di ruang ini.'); return; }
   var others=VC.members.filter(function(m){return m.u!==LB.me;}).map(function(m){return cleanName(m.nm);});
   if(!VC.on){ say(VC.members.length?('Di obrolan suara ada '+VC.members.length+' orang: '+VC.members.map(function(m){return cleanName(m.nm);}).join(', ')+'. Tekan Control Alt V untuk bergabung.'):'Belum ada yang di obrolan suara. Tekan Control Alt V untuk bergabung.'); return; }
   say('Anda di obrolan suara, mikrofon '+(VC.mic?'hidup':'dibisukan')+'. '+(others.length?('Orang lain: '+others.join(', ')+'.'):'Belum ada orang lain.'));
@@ -5051,7 +5093,10 @@ function vcInfo(){
   window.addEventListener('keydown',function(e){
     if(!(e.ctrlKey&&e.altKey&&!e.shiftKey&&!e.metaKey))return;
     var lk=String(e.key).toLowerCase(); if(lk!=='v'&&lk!=='m'&&lk!=='b')return;
-    if(!LB||!LB.kode||LB.dead)return;
+    if(!LB||!LB.kode||LB.dead){
+      if(hasApi()&&AUTH){ e.preventDefault(); e.stopPropagation(); say('Obrolan suara hanya ada di dalam ruang multiplayer. Buat ruang atau masuk ke ruang lomba dulu, lalu tekan Control Alt V.'); }
+      return;
+    }
     e.preventDefault(); e.stopPropagation();
     if(lk==='v')vcJoin(); else if(lk==='m')vcMute(); else vcInfo();
   },true);
