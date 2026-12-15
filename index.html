@@ -6875,7 +6875,38 @@ function exGoal(i,q){
   var dm=String(q.f).match(/\((\$?[A-Z]{1,2}\$?\d+(,\s*\$?[A-Z]{1,2}\$?\d+)+)\)/);
   if(dm){var rr=dm[1].replace(/\$/g,'').split(/,\s*/);out.push('Sel yang dihitung adalah '+rr.slice(0,-1).join(', ')+' dan '+rr[rr.length-1]+'.');}
   out=out.map(function(x){return x.replace(/\.\s*\./g,'.');});
+  if(q.abs&&q.abs.length){
+    var mix=q.abs.some(function(t){return /^\$[A-Z]+\d+$|^[A-Z]+\$\d+$/.test(t);});
+    out.push(mix?('Rumus di sel '+q.t+' ini nanti akan disalin ke seluruh isi tabel, ke kanan dan ke bawah, sehingga harus tetap benar di sel mana pun rumus itu disalin.')
+      :('Rumus di sel '+q.t+' ini nanti akan disalin ke baris-baris di bawahnya, sehingga harus tetap benar di mana pun rumus itu disalin.'));
+  }
   return [scene].concat(out,[loc]);
+}
+/* keterangan letak data agar soal tidak membingungkan: tabel bersilang, angka pada baris 1, dan sel tetap berlabel */
+function exLayoutExtra(q,rows){
+  var r0=rows[0]||[],out=[],cross=false,c,r;
+  if(typeof r0[0]==='string'&&r0[0].indexOf(' \\ ')>0){
+    cross=true;
+    var pt=r0[0].split(' \\ '),colA=[],row1=[];
+    for(r=1;r<rows.length;r++){if(!rows[r]||rows[r][0]==null||String(rows[r][0]).trim()==='')break;colA.push(rows[r][0]);}
+    for(c=1;c<r0.length;c++){if(r0[c]==null||String(r0[c]).trim()==='')break;row1.push(r0[c]);}
+    out.push('Ini tabel bersilang. Sel A1 berjudul '+r0[0]+'.');
+    out.push('Kolom A, dari A2 ke bawah, berisi '+pt[0].toLowerCase()+': '+colA.join(', ')+'.');
+    out.push('Baris 1, dari B1 ke kanan, berisi '+pt[1].toLowerCase()+': '+row1.join(', ')+'.');
+    out.push('Sel hasil dimulai dari B2.');
+  }else{
+    var nums=[],first=-1,last=-1;
+    for(c=1;c<r0.length;c++)if(typeof r0[c]==='number'){if(first<0)first=c;last=c;nums.push(r0[c]);}
+    var paired=false; if(q.abs&&q.abs.length)for(c=4;c<r0.length-1;c++)if(typeof r0[c]==='string'&&r0[c].length&&typeof r0[c+1]==='number')paired=true;
+    if(nums.length&&!paired)out.push('Baris 1, dari kolom '+exColName(first+1)+(last>first?' sampai '+exColName(last+1):'')+', berisi angka, bukan judul: '+nums.join(', ')+'.');
+  }
+  if(q.abs&&q.abs.length){
+    for(r=0;r<rows.length;r++)for(c=4;c<(rows[r]||[]).length-1;c++){
+      var a=rows[r][c],b=rows[r][c+1];
+      if(typeof a==='string'&&a.length&&typeof b==='number')out.push('Sel '+exColName(c+1)+(r+1)+' berjudul '+a+', nilainya ada di sel '+exColName(c+2)+(r+1)+'.');
+    }
+  }
+  return {cross:cross,text:out.join(' ')};
 }
 function exMakeTpl(){
   var R=null;
@@ -7326,7 +7357,7 @@ function exMakeTpl(){
     return {g:g,cols:cols,rows:rows};
   }
   var N2=[
-    function(){var t=tabelCampur('Pengali',function(){return ri(2,9);},function(){return ri(2,9);});
+    function(){var t=tabelCampur('Pengali \\ Bilangan',function(){return ri(2,9);},function(){return ri(2,9);});
       return {g:t.g,t:'B2',f:'=$A2*B$1',abs:['$A2','B$1'],i:['Tabel perkalian: kolom A berisi pengali dan baris 1 berisi bilangan yang dikalikan.','Isi B2 dengan rumus yang nanti bisa disalin ke kanan dan ke bawah: kolom A harus dikunci (tanda dolar di depan huruf A) dan baris 1 harus dikunci (tanda dolar di depan angka 1). Ini disebut alamat campuran.','Tulis rumus di sel B2.'],how:'Alamat campuran: $A2 mengunci kolom A, B$1 mengunci baris 1. Rumusnya =$A2*B$1.'};},
     function(){var t=tabelCampur('Harga \\ Diskon',function(){return pk([5,10,15,20,25]);},function(){return rs(50000,300000,10000);});
       return {g:t.g,t:'B2',f:'=$A2*(1-B$1/100)',abs:['$A2','B$1'],i:['Toko menyusun tabel harga setelah diskon. Baris 1 berisi persen diskon dan kolom A berisi harga normal.','Isi B2 dengan rumus harga setelah diskon, yaitu harga normal dikurangi diskon persennya. Kunci kolom A dan baris 1 dengan tanda dolar supaya rumus bisa disalin ke seluruh tabel.','Tulis rumus di sel B2.'],how:'Harga setelah diskon = harga * (1 - persen/100). Dengan alamat campuran: =$A2*(1-B$1/100).'};},
@@ -7661,6 +7692,8 @@ function exMakeTpl(){
         if(sheets.length>1){
           layout='Buku kerja ini punya '+sheets.length+' lembar: '+sheets.map(function(x){return x.name;}).join(', ')+'. Jawaban ditulis di lembar '+sheets[0].name+'.'+sheets.map(function(x,ix){var h=hdOf(x.rows,ix===0);return h.length?' Lembar '+x.name+', judul kolom: '+h.join(', ')+'.':'';}).join('');
         }else{var h1=hdOf(rows,true);layout=h1.length?('Judul kolom: '+h1.join(', ')+'.'):'';}
+        var lx=exLayoutExtra(q,rows);
+        if(lx.cross)layout=lx.text; else if(lx.text)layout=(layout?layout+' ':'')+lx.text;
         var need=[],si=exFormulaInfo(q.f).shs;
         sheets.forEach(function(x,ix){if(ix>0&&si[x.name.toLowerCase()])need.push(x.name);});
         out.push({lv:lv,rows:rows,sheets:sheets,needSh:need,cells:cells,t:q.t,f:q.f,fn:q.fn||[],abs:q.abs||[],cs:!!q.cs,instr:q.i,how:q.how||'',expect:res.v,layout:layout});
