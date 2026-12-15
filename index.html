@@ -363,18 +363,26 @@ input:-webkit-autofill,input:-webkit-autofill:focus{-webkit-text-fill-color:#000
 #edDoc{background:#fff;color:#000;border:4px solid var(--line);border-radius:.8rem;padding:1rem 1.2rem;font-family:Georgia,'Times New Roman',serif;font-size:1.35rem;line-height:1.7;min-height:9rem;margin:.6rem 0 1rem}
 #edDoc:focus{outline:4px solid var(--focus);outline-offset:3px}
 #edDoc p{margin:0 0 .8rem}
-#exSheetBox{overflow:auto;max-height:22rem;border:3px solid var(--line);border-radius:.6rem;background:#fff;margin:.6rem 0 1rem}
+#exSheetBox{overflow:auto;max-height:24rem;border:3px solid var(--line);border-radius:.4rem;background:#fff;margin:0 0 .2rem}
 #exSheetBox:focus{outline:4px solid var(--focus);outline-offset:3px}
-table.xl{border-collapse:collapse;font:1.15rem Calibri,Arial,sans-serif;color:#000;min-width:100%}
-table.xl th,table.xl td{border:1px solid #9aa4b5;padding:.35rem .7rem;min-width:5.5rem;height:2.2rem;text-align:left;white-space:nowrap;background:#fff}
-table.xl thead th,table.xl tbody th{background:#e4e8f0;color:#1b2333;font-weight:700;text-align:center;position:sticky}
-table.xl thead th{top:0;z-index:2}
-table.xl tbody th{left:0;z-index:1;min-width:2.6rem}
+.xbar{display:flex;align-items:stretch;border:3px solid var(--line);border-bottom:0;border-radius:.4rem .4rem 0 0;background:#f3f5f9;color:#000;font:1.1rem Calibri,Arial,sans-serif;margin-top:.6rem}
+.xname{min-width:7rem;padding:.35rem .7rem;border-right:1px solid #9aa4b5;font-weight:700;background:#fff}
+.xfx{padding:.35rem .7rem;font:italic 700 1.1rem Georgia,serif;color:#1a6b3c;border-right:1px solid #9aa4b5}
+.xfxv{flex:1;padding:.35rem .7rem;background:#fff;min-height:2.1rem;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+table.xl{border-collapse:collapse;font:1.1rem Calibri,Arial,sans-serif;color:#000;min-width:100%}
+table.xl th,table.xl td{border:1px solid #c6ccd8;padding:.25rem .6rem;min-width:6.5rem;height:2.1rem;text-align:left;white-space:nowrap;background:#fff}
+table.xl thead th,table.xl tbody th{background:#e9edf4;color:#2b3445;font-weight:600;text-align:center;border-color:#aab3c4}
+table.xl thead th{position:sticky;top:0;z-index:2}
+table.xl tbody th{position:sticky;left:0;z-index:1;min-width:2.6rem}
 table.xl .xcorner{left:0;z-index:3}
-table.xl td.xtarget{background:#fff3b0;outline:3px solid #b45f00;outline-offset:-3px;font-weight:700}
-table.xl td.xsel{outline:4px solid #0a58ca;outline-offset:-4px}
-#exAns{max-width:100%;font:1.3rem Consolas,'Courier New',monospace;min-height:3.4rem}
-#exAns:focus{outline:4px solid var(--focus);outline-offset:3px}
+table.xl td.xtarget{background:#fff8d6;padding:0}
+table.xl td.xsel{outline:3px solid #1a6b3c;outline-offset:-3px}
+table.xl td.xsel.xtarget{outline-color:#b45f00}
+input.xin[type=text]{display:block;width:100%;max-width:none;min-width:14rem;height:2.1rem;min-height:0;border:0;border-radius:0;background:transparent;color:#000;font:1.1rem Consolas,'Courier New',monospace;padding:.25rem .6rem;box-sizing:border-box;margin:0}
+input.xin[type=text]:focus{outline:0;background:#fffdf0}
+.xtabs{display:flex;gap:.2rem;flex-wrap:wrap;margin:0 0 1rem;font:1rem Calibri,Arial,sans-serif}
+.xtab{padding:.3rem 1rem;border:1px solid #9aa4b5;border-top:0;border-radius:0 0 .4rem .4rem;background:#e9edf4;color:#2b3445}
+.xtab.on{background:#fff;color:#1a6b3c;font-weight:700;border-bottom:3px solid #1a6b3c}
 #exFb{font-weight:700;min-height:1.5rem}
 
 #edFb{font-weight:700;min-height:1.5rem}
@@ -782,19 +790,17 @@ table.xl td.xsel{outline:4px solid #0a58ca;outline-offset:-4px}
   <ol id="exInstr"></ol>
   <div id="exQ" role="application" tabindex="-1" aria-label="Soal" hidden><h2 aria-hidden="true">Soal per baris</h2><ul id="exQList" aria-hidden="true"></ul><p aria-hidden="true">Panah atas dan bawah pindah baris. Ctrl+panah kiri atau kanan pindah kata. Panah kiri atau kanan pindah huruf. Spasi mengeja kata, Shift+Spasi mengeja baris. Escape kembali ke kotak rumus.</p></div>
   <div id="exWork">
-    <div id="exSheetBox" tabindex="-1" aria-hidden="true"><table id="exSheet" class="xl"></table></div>
-    <div id="exAnsBox">
-      <p id="exAnsLabel"><strong>Kotak rumus. Tulis rumus, lalu tekan Enter.</strong></p>
-      <input id="exAns" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" translate="no" aria-label="Kotak rumus" disabled>
-    </div>
+    <div class="xbar" aria-hidden="true"><span id="exName" class="xname"></span><span class="xfx">fx</span><span id="exFx" class="xfxv"></span></div>
+    <div id="exSheetBox" tabindex="0" role="application" aria-label="Lembar kerja. Gunakan tombol panah untuk berpindah sel seperti di Excel. Di sel jawaban, ketik rumus lalu tekan Enter."><div id="exSheet" aria-hidden="true"></div></div>
+    <div id="exTabs" class="xtabs" aria-hidden="true" hidden></div>
+    <div id="exAnsHold" hidden><input id="exAns" class="xin" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" translate="no" aria-label="Rumus untuk sel jawaban" readonly tabindex="-1"></div>
   </div>
   <p id="exFb" role="status"></p>
   <div class="stack">
-    <button class="btn primary" id="btnExSubmit">Kirim rumus (Enter)</button>
+    <button class="btn primary" id="btnExSubmit">Kirim rumus (Enter saat mengisi sel jawaban)</button>
     <button class="btn" id="btnExInstr">Soal per baris (F2)</button>
-    <button class="btn" id="btnExSheet">Jelajahi lembar kerja (F4)</button>
+    <button class="btn" id="btnExGo">Pindah ke sel jawaban (F5)</button>
     <button class="btn" id="btnExRead">Baca rumus saya (F6)</button>
-    <button class="btn" id="btnExGoal">Dengar rumus yang benar (Tab)</button>
     <button class="btn quiet" id="btnExPause">Jeda (Escape)</button>
   </div>
   <div class="pause" id="pauseBoxEx" tabindex="-1" hidden>Permainan dijeda. Enter: lanjutkan. Escape: keluar ke daftar level.</div>
@@ -1115,10 +1121,13 @@ table.xl td.xsel{outline:4px solid #0a58ca;outline-offset:-4px}
   </ul>
   <h2>Latihan Excel</h2>
   <ul class="kbd-list">
-    <li>Game melatih rumus Excel. Komputer membacakan soal, di layar ada lembar kerja berupa kotak-kotak dengan kolom A, B, C dan baris 1, 2, 3. Tulis rumus di kotak jawaban, lalu tekan Enter.</li>
-    <li>Setiap level berisi 5 soal yang diambil acak dari bank 50 soal. Level 1: hitungan sederhana. Level 2: SUM. Level 3: AVERAGE, MIN, MAX, MEDIAN, LARGE, SMALL. Level 4: COUNT, persen, diskon, dan pajak. Level 5: rumus yang disalin dan alamat absolut dengan tanda dolar. Level 6: IF. Level 7: IF bertingkat, AND, OR. Level 8: COUNTIF, SUMIF, AVERAGEIF, COUNTIFS, SUMIFS. Level 9: fungsi teks. Level 10: VLOOKUP, SUMPRODUCT, IFERROR, ROUND, dan gabungan.</li>
-    <li>Rumus diawali tanda sama dengan. Pemisah boleh koma atau titik koma. Rumus lain yang hasilnya sama juga benar. Beberapa soal meminta fungsi atau alamat absolut tertentu.</li>
-    <li>F2: soal per baris, per kata, dan per huruf seperti di Mengedit Dokumen. F4: menjelajahi lembar kerja sel demi sel dengan panah, Enter menyebut isi lengkap, Spasi membaca satu baris, Shift+Spasi membaca satu kolom. F6: membaca rumus yang sudah Anda ketik. Tab: dengar rumus yang benar (dihitung sebagai bantuan). F3: status dan sisa waktu. Escape: jeda.</li>
+    <li>Game melatih rumus Excel. Komputer membacakan soal, di layar ada lembar kerja seperti Excel: kolom A, B, C, baris 1, 2, 3, kotak nama sel, dan kotak rumus. Anda berpindah sel dengan panah dan menulis rumus di sel jawaban.</li>
+    <li>Setiap level berisi 5 soal yang diambil acak dari bank 50 soal. Level 1: hitungan sederhana. Level 2: SUM, AVERAGE, MIN, MAX, MEDIAN, LARGE, SMALL, COUNT, COUNTA, dan COUNTIF. Level 3: persen, diskon, dan pajak. Level 4: alamat absolut dengan tanda dolar. Level 5: IF. Level 6: IF bertingkat, AND, OR. Level 7: COUNTIF, SUMIF, AVERAGEIF, COUNTIFS, SUMIFS. Level 8: fungsi teks. Level 9: VLOOKUP, SUMPRODUCT, IFERROR, ROUND, dan gabungan. Level 10: beberapa lembar (sheet).</li>
+    <li>Menjelajah: panah kiri, kanan, atas, bawah pindah sel dan membacakan alamat serta isinya. Home dan End ke kolom pertama dan terakhir, Control Home ke A1, Control panah ke tepi lembar. Enter atau Spasi pada sel biasa membacakan isi lengkap dan judul kolomnya. Shift Spasi membaca satu baris, Control Spasi membaca satu kolom.</li>
+    <li>Mengisi jawaban: pindah ke sel jawaban (F5 membawa Anda ke sana), lalu langsung ketik rumus atau tekan Enter. Tekan Enter lagi untuk mengirim. Escape keluar dari pengisian tanpa menghapus isi sel. Escape di luar pengisian menjeda permainan.</li>
+    <li>Rumus diawali tanda sama dengan. Pemisah boleh koma atau titik koma. Rumus lain yang hasilnya sama juga benar. Beberapa soal meminta fungsi, alamat absolut, atau data dari lembar tertentu.</li>
+    <li>Beberapa lembar: Alt panah bawah pindah ke lembar berikutnya dan Alt panah atas ke lembar sebelumnya. Data lembar lain ditulis NamaLembar!Sel, misalnya Januari!B2. Jawaban selalu di lembar pertama.</li>
+    <li>F2: soal per baris, per kata, dan per huruf seperti di Mengedit Dokumen. F6: membaca rumus yang sudah Anda ketik. F3: status dan sisa waktu. Tidak ada petunjuk jawaban saat soal berlangsung, rumus yang benar dibahas setelah level selesai.</li>
     <li>Waktu per soal: level 1 dan 2 dua menit, level 3 dan 4 dua setengah menit, level 5 dan 6 tiga menit, level 7 dan 8 tiga setengah menit, level 9 dan 10 empat menit.</li>
     <li>Salah atau waktu habis paling banyak 2 kali per level. Jika belum lulus, di akhir level Anda diajari langkah mengerjakan soal yang salah.</li>
   </ul>
@@ -6348,8 +6357,15 @@ function exTokenize(s){
     if(/[0-9]/.test(c)||(c==='.'&&/[0-9]/.test(s.charAt(i+1)))){
       m=/^(\d+\.?\d*|\.\d+)([eE][+-]?\d+)?/.exec(s.slice(i)); t.push({k:'num',v:parseFloat(m[0])});i+=m[0].length;continue;
     }
+    if(c==="'"){
+      m=/^'((?:[^']|'')+)'!/.exec(s.slice(i));
+      if(!m)throw new ExErr('#NAME?','nama lembar dalam tanda kutip satu belum lengkap');
+      t.push({k:'sh',v:m[1].replace(/''/g,"'")});i+=m[0].length;continue;
+    }
     if(/[A-Za-z_$]/.test(c)){
-      m=/^[A-Za-z_$][A-Za-z0-9_.$]*/.exec(s.slice(i)); t.push({k:'id',v:m[0]});i+=m[0].length;continue;
+      m=/^[A-Za-z_$][A-Za-z0-9_.$]*/.exec(s.slice(i));
+      if(s.charAt(i+m[0].length)==='!'){t.push({k:'sh',v:m[0]});i+=m[0].length+1;continue;}
+      t.push({k:'id',v:m[0]});i+=m[0].length;continue;
     }
     if(c==='<'||c==='>'){
       var two=s.substr(i,2);
@@ -6392,9 +6408,14 @@ function exParse(toks){
       if(!toks[p]||toks[p].k!==')')throw new ExErr('#NAME?','tanda kurung tutup kurang');
       p++;return e;
     }
+    var sh=null;
+    if(x.k==='sh'){
+      sh=x.v;p++;x=toks[p];
+      if(!x||x.k!=='id'||!exSplitAddr(x.v))throw new ExErr('#NAME?','setelah nama lembar harus ada alamat sel, misalnya '+sh+'!B2');
+    }
     if(x.k==='id'){
       p++;
-      if(toks[p]&&toks[p].k==='('){
+      if(!sh&&toks[p]&&toks[p].k==='('){
         p++;var args=[];
         if(toks[p]&&toks[p].k===')'){p++;return {t:'fn',n:x.v.toUpperCase(),args:args};}
         for(;;){
@@ -6412,11 +6433,12 @@ function exParse(toks){
       if(!a)throw new ExErr('#NAME?','nama tidak dikenal: '+x.v);
       if(isOp(':')){
         p++;var y=toks[p];
+        if(y&&y.k==='sh'&&sh&&y.v.toLowerCase()===sh.toLowerCase()){p++;y=toks[p];}
         if(!y||y.k!=='id'||!exSplitAddr(y.v))throw new ExErr('#NAME?','rentang sel tidak lengkap');
         p++;var b=exSplitAddr(y.v);
-        return {t:'range',c1:Math.min(a.c,b.c),r1:Math.min(a.r,b.r),c2:Math.max(a.c,b.c),r2:Math.max(a.r,b.r)};
+        return {t:'range',sh:sh,c1:Math.min(a.c,b.c),r1:Math.min(a.r,b.r),c2:Math.max(a.c,b.c),r2:Math.max(a.r,b.r)};
       }
-      return {t:'ref',c:a.c,r:a.r,raw:x.v};
+      return {t:'ref',sh:sh,c:a.c,r:a.r,raw:x.v};
     }
     throw new ExErr('#NAME?','simbol tidak pada tempatnya');
   }
@@ -6502,14 +6524,24 @@ function exRound(x,n,mode){
 }
 function exCalc(src,cells){
   var depth=0;
-  function cellVal(c,r){var v=cells[exColName(c)+r];return v===undefined?null:v;}
-  function rangeVals(n){var out=[],r,c;for(r=n.r1;r<=n.r2;r++){var row=[];for(c=n.c1;c<=n.c2;c++)row.push(cellVal(c,r));out.push(row);}return out;}
+  var low=null,shs=null;
+  function lembar(sh){
+    if(!low){low={};shs={};for(var k in cells){var q=k.indexOf('!');if(q>0){low[k.toLowerCase()]=cells[k];shs[k.slice(0,q).toLowerCase()]=1;}}}
+    if(!shs[sh.toLowerCase()])throw new ExErr('#REF!','lembar '+sh+' tidak ditemukan');
+  }
+  function cellVal(c,r,sh){
+    var v;
+    if(sh){lembar(sh);v=low[(sh+'!'+exColName(c)+r).toLowerCase()];}
+    else v=cells[exColName(c)+r];
+    return v===undefined?null:v;
+  }
+  function rangeVals(n){var out=[],r,c;for(r=n.r1;r<=n.r2;r++){var row=[];for(c=n.c1;c<=n.c2;c++)row.push(cellVal(c,r,n.sh));out.push(row);}return out;}
   function ev(n){
     var a,b,x;
     switch(n.t){
       case 'num':case 'str':case 'bool':return n.v;
       case 'empty':return null;
-      case 'ref':return cellVal(n.c,n.r);
+      case 'ref':return cellVal(n.c,n.r,n.sh);
       case 'range':return {rng:rangeVals(n)};
       case 'un':return -exToNum(sc(ev(n.e)));
       case 'pct':return exToNum(sc(ev(n.e)))/100;
@@ -6650,11 +6682,11 @@ function exCalc(src,cells){
 }
 /* daftar sel dan fungsi yang dipakai rumus (untuk pemeriksaan syarat soal) */
 function exFormulaInfo(src){
-  var info={refs:0,fns:{},text:String(src).toUpperCase().replace(/\s+/g,'')};
+  var info={refs:0,shs:{},fns:{},text:String(src).toUpperCase().replace(/\s+/g,'')};
   try{
     (function walk(n){
       if(!n)return;
-      if(n.t==='ref'||n.t==='range')info.refs++;
+      if(n.t==='ref'||n.t==='range'){info.refs++;if(n.sh)info.shs[n.sh.toLowerCase()]=1;}
       if(n.t==='fn'){info.fns[n.n]=1;n.args.forEach(walk);}
       if(n.t==='bin'){walk(n.l);walk(n.r);}
       if(n.t==='un'||n.t==='pct')walk(n.e);
@@ -6683,15 +6715,15 @@ var EX_TOTAL=5, EX_MAXWRONG=2, EX_BANK_SIZE=50;
 var EX_SECS=[120,120,150,150,180,180,210,210,240,240];   // batas waktu per soal (detik), level 1 sampai 10
 var EX_LEVEL_DESC=[null,
  'Rumus hitung-hitungan sederhana dari isi sel: tambah, kurang, kali, bagi, dan tanda kurung.',
- 'Menjumlahkan dengan fungsi SUM: satu kolom, satu baris, beberapa rentang, dan sel yang terpisah.',
- 'Fungsi AVERAGE, MIN, MAX, MEDIAN, LARGE, dan SMALL untuk rata-rata, nilai tertinggi, dan nilai terendah.',
- 'Fungsi COUNT dan COUNTA, serta hitungan persen: diskon, PPN, komisi, dan pertumbuhan.',
+ 'Fungsi dasar: SUM, AVERAGE, MIN, MAX, MEDIAN, LARGE, SMALL, COUNT, COUNTA, dan COUNTIF.',
+ 'Hitungan persen: diskon, PPN, komisi, pertumbuhan, serta COUNT dan COUNTA.',
  'Alamat sel relatif dan absolut dengan tanda dolar, misalnya $F$1, agar rumus bisa disalin ke baris lain.',
  'Fungsi IF dengan dua pilihan hasil, berupa teks maupun angka.',
  'IF bertingkat, serta AND dan OR di dalam IF: predikat nilai, tarif bertingkat, dan bonus.',
  'COUNTIF, SUMIF, AVERAGEIF, COUNTIFS, dan SUMIFS untuk menghitung dan menjumlahkan berdasarkan syarat.',
  'Fungsi teks: LEFT, RIGHT, MID, LEN, UPPER, LOWER, PROPER, dan penggabung teks dengan &.',
- 'Gabungan semua: VLOOKUP, SUMPRODUCT, IFERROR, ROUND, IF dengan fungsi lain, dan COUNTIF di dalam IF.'];
+ 'Gabungan dalam satu lembar: VLOOKUP, SUMPRODUCT, IFERROR, ROUND, IF dengan fungsi lain, dan COUNTIF di dalam IF.',
+ 'Beberapa lembar (sheet): mengambil data dari lembar lain dengan penulisan NamaLembar!Sel, misalnya Januari!B2, lalu menjumlahkan, merata-rata, membandingkan, dan mencari data lintas lembar.'];
 function exRng(seed){
   var a=seed>>>0;
   return function(){a=(a+0x6D2B79F5)>>>0;var t=a;t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);return((t^(t>>>14))>>>0)/4294967296;};
@@ -7072,6 +7104,63 @@ function exMakeTpl(){
       for(k=0;k<n;k++){var tg=rs(300,600,50);g.row(k+2,[tg,rs(80,250,10),rs(80,250,10),rs(80,250,10)]);}
       return {g:g,t:'E'+r,f:'=IF(AND(SUM(B'+r+':D'+r+')>=A'+r+',COUNT(B'+r+':D'+r+')=3),"Tercapai","Belum")',fn:['IF','AND','SUM','COUNT'],i:['Target tercapai jika jumlah tiga hari minimal sama dengan target di A'+r+' dan ketiga hari semuanya sudah terisi angka.','Tulis IF dengan AND. Syarat pertama memakai SUM dari B'+r+' sampai D'+r+' dibandingkan dengan A'+r+'. Syarat kedua memakai COUNT yang hasilnya harus 3. Hasilnya Tercapai atau Belum.','Tulis rumus di sel E'+r+'.'],how:'AND menggabungkan dua syarat yang masing-masing memakai fungsi SUM dan COUNT.'};}
   ];
+  /* ---------------- Level 10: beberapa lembar (sheet) ----------------
+     Templat mengembalikan lembar utama (g, bernama mn, tempat jawaban) dan lembar lain di x:[{n:nama,g:grid}] */
+  function bul(n){var b=ri(0,12-n),o=[],k;for(k=0;k<n;k++)o.push(EX_P.bulan[b+k]);return o;}
+  function mulai(a,b){return 'Buku kerja ini punya lembar '+a.join(', ')+'.';}
+  var M=[
+    function(){var bb=bul(2),n=ri(3,5),it=pkn(EX_P.barang,n),r=ri(2,n+1),g=exGrid().row(1,['Barang','Total Dua Bulan']),g1=exGrid().row(1,['Barang','Terjual']),g2=exGrid().row(1,['Barang','Terjual']);
+      it.forEach(function(x,k){g.set('A'+(k+2),x[0]);g1.row(k+2,[x[0],ri(10,90)]);g2.row(k+2,[x[0],ri(10,90)]);});
+      return {mn:'Rekap',g:g,x:[{n:bb[0],g:g1},{n:bb[1],g:g2}],t:'B'+r,f:'='+bb[0]+'!B'+r+'+'+bb[1]+'!B'+r,i:['Lembar '+bb[0]+' dan '+bb[1]+' mencatat jumlah barang terjual, dengan urutan barang yang sama.','Hitung total '+g.get('A'+r)+' dalam dua bulan: jumlahkan sel B'+r+' di lembar '+bb[0]+' dengan sel B'+r+' di lembar '+bb[1]+'.','Tulis rumus di sel B'+r+' pada lembar Rekap.'],how:'Alamat sel di lembar lain ditulis dengan nama lembar, tanda seru, lalu alamat sel, misalnya '+bb[0]+'!B'+r+'. Jumlahkan dua alamat itu dengan tanda tambah.'};},
+    function(){var bb=bul(3),n=ri(3,5),it=pkn(EX_P.barang,n),r=ri(2,n+1),g=exGrid().row(1,['Barang','Total Triwulan']),gs=[],k,m;
+      for(m=0;m<3;m++){var gx=exGrid().row(1,['Barang','Terjual']);it.forEach(function(x,k2){gx.row(k2+2,[x[0],ri(10,90)]);});gs.push({n:bb[m],g:gx});}
+      it.forEach(function(x,k2){g.set('A'+(k2+2),x[0]);});
+      var pakai=R()<0.5,ad=bb.map(function(b){return b+'!B'+r;});
+      return {mn:'Rekap',g:g,x:gs,t:'B'+r,f:pakai?'=SUM('+ad.join(',')+')':'='+ad.join('+'),fn:pakai?['SUM']:[],i:['Tiga lembar bulan mencatat jumlah terjual, dengan urutan barang yang sama.','Hitung total '+g.get('A'+r)+' selama tiga bulan dari sel B'+r+' di lembar '+bb.join(', ')+(pakai?', menggunakan fungsi SUM.':'.'),'Tulis rumus di sel B'+r+' pada lembar Rekap.'],how:'Ambil sel B'+r+' dari tiap lembar bulan dengan penulisan NamaLembar!B'+r+', lalu jumlahkan'+(pakai?' dengan SUM, argumennya dipisah koma.':' dengan tanda tambah.')};},
+    function(){var bb=bul(2),n=ri(4,6),it=pkn(EX_P.barang,n),g=exGrid().row(1,['Keterangan','Nilai']),g1=exGrid().row(1,['Barang','Terjual']),g2=exGrid().row(1,['Barang','Terjual']);
+      it.forEach(function(x,k){g1.row(k+2,[x[0],ri(10,90)]);g2.row(k+2,[x[0],ri(10,90)]);});
+      g.set('A2','Total penjualan');
+      return {mn:'Rekap',g:g,x:[{n:bb[0],g:g1},{n:bb[1],g:g2}],t:'B2',f:'=SUM('+bb[0]+'!B2:B'+(n+1)+')+SUM('+bb[1]+'!B2:B'+(n+1)+')',fn:['SUM'],i:['Lembar '+bb[0]+' dan '+bb[1]+' mencatat jumlah terjual di B2 sampai B'+(n+1)+'.','Hitung total penjualan kedua bulan dengan SUM: satu SUM untuk tiap lembar, lalu jumlahkan hasilnya.','Tulis rumus di sel B2 pada lembar Rekap.'],how:'Tulis rentang dengan nama lembar di depannya, misalnya SUM('+bb[0]+'!B2:B'+(n+1)+'), lalu jumlahkan dua SUM dengan tanda tambah.'};},
+    function(){var n=ri(5,7),g=exGrid().row(1,['Keterangan','Nilai']),ga=exGrid().row(1,['Siswa','Nilai']),gb=exGrid().row(1,['Siswa','Nilai']),na=pkn(EX_P.siswa,n),nb=pkn(EX_P.siswa,n);
+      na.forEach(function(x,k){ga.row(k+2,[x,ri(55,100)]);});nb.forEach(function(x,k){gb.row(k+2,[x,ri(55,100)]);});
+      g.set('A2','Rata-rata dua kelas');
+      return {mn:'Rekap',g:g,x:[{n:'KelasA',g:ga},{n:'KelasB',g:gb}],t:'B2',f:'=AVERAGE(KelasA!B2:B'+(n+1)+',KelasB!B2:B'+(n+1)+')',fn:['AVERAGE'],i:['Lembar KelasA dan KelasB memuat nilai siswa di B2 sampai B'+(n+1)+'.','Hitung rata-rata seluruh nilai dari kedua kelas sekaligus dengan satu fungsi AVERAGE yang memuat dua rentang, dipisah koma.','Tulis rumus di sel B2 pada lembar Rekap.'],how:'AVERAGE boleh menerima beberapa rentang dari lembar berbeda: AVERAGE(KelasA!B2:B'+(n+1)+',KelasB!B2:B'+(n+1)+').'};},
+    function(){var bb=bul(2),n=ri(3,5),it=pkn(EX_P.barang,n),r=ri(2,n+1),g=exGrid().row(1,['Barang','Tren']),g1=exGrid().row(1,['Barang','Terjual']),g2=exGrid().row(1,['Barang','Terjual']);
+      it.forEach(function(x,k){g.set('A'+(k+2),x[0]);var a=ri(10,90),b=ri(10,90);if(a===b)b++;g1.row(k+2,[x[0],a]);g2.row(k+2,[x[0],b]);});
+      return {mn:'Rekap',g:g,x:[{n:bb[0],g:g1},{n:bb[1],g:g2}],t:'B'+r,f:'=IF('+bb[1]+'!B'+r+'>'+bb[0]+'!B'+r+',"Naik","Turun")',fn:['IF'],i:['Lembar '+bb[0]+' dan '+bb[1]+' mencatat jumlah terjual tiap barang.','Tulis IF yang membandingkan sel B'+r+' di lembar '+bb[1]+' dengan sel B'+r+' di lembar '+bb[0]+': jika bulan '+bb[1]+' lebih besar hasilnya Naik, jika tidak hasilnya Turun.','Tulis rumus di sel B'+r+' pada lembar Rekap.'],how:'Bandingkan dua alamat lintas lembar di dalam IF: IF('+bb[1]+'!B'+r+'>'+bb[0]+'!B'+r+',"Naik","Turun").'};},
+    function(){var bb=bul(2),n=ri(3,5),it=pkn(EX_P.barang,n),r=ri(2,n+1),g=exGrid().row(1,['Barang','Pertumbuhan Persen']),g1=exGrid().row(1,['Barang','Terjual']),g2=exGrid().row(1,['Barang','Terjual']);
+      it.forEach(function(x,k){g.set('A'+(k+2),x[0]);g1.row(k+2,[x[0],rs(20,80,10)]);g2.row(k+2,[x[0],rs(20,120,5)]);});
+      return {mn:'Rekap',g:g,x:[{n:bb[0],g:g1},{n:bb[1],g:g2}],t:'B'+r,f:'=('+bb[1]+'!B'+r+'-'+bb[0]+'!B'+r+')/'+bb[0]+'!B'+r+'*100',i:['Lembar '+bb[0]+' dan '+bb[1]+' mencatat jumlah terjual tiap barang.','Hitung pertumbuhan penjualan '+g.get('A'+r)+' dalam persen: selisih sel B'+r+' lembar '+bb[1]+' dan lembar '+bb[0]+', dibagi sel B'+r+' lembar '+bb[0]+', dikali 100.','Tulis rumus di sel B'+r+' pada lembar Rekap.'],how:'Pertumbuhan = (nilai baru - nilai lama) / nilai lama * 100. Nilai baru ada di lembar '+bb[1]+' dan nilai lama di lembar '+bb[0]+'.'};},
+    function(){var n=5,kd=['K01','K02','K03','K04','K05','K06'],it=pkn(EX_P.barang,n),g=exGrid().row(1,['Kode','Jumlah','Total Bayar']),gh=exGrid().row(1,['Kode','Harga']),r=ri(2,4),k;
+      for(k=0;k<n;k++)gh.row(k+2,[kd[k],it[k][1]]);
+      for(k=0;k<3;k++)g.row(k+2,[kd[ri(0,n-1)],ri(2,9)]);
+      return {mn:'Rekap',g:g,x:[{n:'Harga',g:gh}],t:'C'+r,f:'=VLOOKUP(A'+r+',Harga!A2:B6,2,FALSE)*B'+r,fn:['VLOOKUP'],i:['Lembar Harga memuat daftar kode dan harga di A2 sampai B6. Lembar Rekap memuat kode barang dan jumlah beli.','Hitung total bayar baris '+r+': cari harga dengan VLOOKUP pada kode di A'+r+' ke tabel Harga!A2:B6 (kolom harga ada di kolom ke-2, pencarian tepat dengan FALSE), lalu kalikan dengan jumlah di B'+r+'.','Tulis rumus di sel C'+r+' pada lembar Rekap.'],how:'VLOOKUP boleh mencari ke lembar lain: VLOOKUP(A'+r+',Harga!A2:B6,2,FALSE), lalu dikali B'+r+'.'};},
+    function(){var n=ri(7,9),cats=pkn(EX_P.kategori,2),ct=cats[0],g=exGrid().row(1,['Kategori','Total']),gd=exGrid().row(1,['Kategori','Penjualan']),k;
+      for(k=0;k<n;k++)gd.row(k+2,[pk(cats),rs(100000,900000,25000)]);
+      gd.set('A2',ct);gd.set('A3',cats[1]);g.set('A2',ct);
+      return {mn:'Rekap',g:g,x:[{n:'Data',g:gd}],t:'B2',f:'=SUMIF(Data!A2:A'+(n+1)+',A2,Data!B2:B'+(n+1)+')',fn:['SUMIF'],i:['Lembar Data mencatat kategori di A2 sampai A'+(n+1)+' dan penjualan di B2 sampai B'+(n+1)+'. Kategori yang dicari ada di sel A2 pada lembar Rekap.','Hitung total penjualan kategori itu dengan SUMIF: rentang syarat dan rentang jumlah ada di lembar Data, syaratnya sel A2 di lembar Rekap.','Tulis rumus di sel B2 pada lembar Rekap.'],how:'Rumusnya SUMIF(Data!A2:A'+(n+1)+',A2,Data!B2:B'+(n+1)+'). Rentang di lembar Data memakai nama lembar, sedangkan A2 berada di lembar yang sama dengan rumus.'};},
+    function(){var bb=bul(2),n=ri(4,6),it=pkn(EX_P.barang,n),g=exGrid().row(1,['Keterangan','Nilai']),g1=exGrid().row(1,['Barang','Terjual']),g2=exGrid().row(1,['Barang','Terjual']);
+      it.forEach(function(x,k){g1.row(k+2,[x[0],ri(10,90)]);g2.row(k+2,[x[0],ri(10,90)]);});
+      g.set('A2','Penjualan tertinggi');
+      return {mn:'Rekap',g:g,x:[{n:bb[0],g:g1},{n:bb[1],g:g2}],t:'B2',f:'=MAX('+bb[0]+'!B2:B'+(n+1)+','+bb[1]+'!B2:B'+(n+1)+')',fn:['MAX'],i:['Lembar '+bb[0]+' dan '+bb[1]+' mencatat jumlah terjual di B2 sampai B'+(n+1)+'.','Cari jumlah terjual tertinggi dari kedua bulan dengan satu fungsi MAX yang memuat dua rentang, dipisah koma.','Tulis rumus di sel B2 pada lembar Rekap.'],how:'MAX menerima beberapa rentang: MAX('+bb[0]+'!B2:B'+(n+1)+','+bb[1]+'!B2:B'+(n+1)+').'};},
+    function(){var n=ri(6,9),g=exGrid().row(1,['Keterangan','Jumlah']),ga=exGrid().row(1,['Siswa','Status']),gb=exGrid().row(1,['Siswa','Status']),na=pkn(EX_P.siswa,n),nb=pkn(EX_P.siswa,n);
+      na.forEach(function(x,k){ga.row(k+2,[x,R()<0.6?'Lulus':'Remedial']);});nb.forEach(function(x,k){gb.row(k+2,[x,R()<0.6?'Lulus':'Remedial']);});
+      g.set('A2','Siswa lulus');
+      return {mn:'Rekap',g:g,x:[{n:'KelasA',g:ga},{n:'KelasB',g:gb}],t:'B2',f:'=COUNTIF(KelasA!B2:B'+(n+1)+',"Lulus")+COUNTIF(KelasB!B2:B'+(n+1)+',"Lulus")',fn:['COUNTIF'],i:['Lembar KelasA dan KelasB memuat status siswa di B2 sampai B'+(n+1)+', berisi Lulus atau Remedial.','Hitung jumlah siswa yang Lulus di kedua kelas: satu COUNTIF untuk tiap lembar, lalu jumlahkan hasilnya.','Tulis rumus di sel B2 pada lembar Rekap.'],how:'COUNTIF('+'KelasA!B2:B'+(n+1)+',"Lulus") menghitung kelas A, lalu tambahkan COUNTIF yang sama untuk KelasB.'};},
+    function(){var n=ri(3,5),it=pkn(EX_P.barang,n),g=exGrid().row(1,['Keterangan','Nilai']),gh=exGrid().row(1,['Barang','Harga']),gs=exGrid().row(1,['Barang','Jumlah']);
+      it.forEach(function(x,k){gh.row(k+2,[x[0],x[1]]);gs.row(k+2,[x[0],ri(3,40)]);});
+      g.set('A2','Nilai seluruh stok');
+      return {mn:'Rekap',g:g,x:[{n:'Harga',g:gh},{n:'Stok',g:gs}],t:'B2',f:'=SUMPRODUCT(Harga!B2:B'+(n+1)+',Stok!B2:B'+(n+1)+')',fn:['SUMPRODUCT'],i:['Lembar Harga memuat harga di B2 sampai B'+(n+1)+' dan lembar Stok memuat jumlah stok di B2 sampai B'+(n+1)+', dengan urutan barang yang sama.','Hitung nilai seluruh stok dengan SUMPRODUCT yang mengalikan dua rentang itu.','Tulis rumus di sel B2 pada lembar Rekap.'],how:'SUMPRODUCT(Harga!B2:B'+(n+1)+',Stok!B2:B'+(n+1)+') mengalikan tiap pasangan harga dan stok lalu menjumlahkannya.'};},
+    function(){var n=ri(4,6),r=ri(2,n+1),nm=pkn(EX_P.siswa,n),g=exGrid().row(1,['Siswa','Status','','KKM']),gn=exGrid().row(1,['Siswa','Nilai']),kk=pk([70,75,80]);
+      nm.forEach(function(x,k){g.set('A'+(k+2),x);gn.row(k+2,[x,ri(55,98)]);});
+      g.set('D2',kk);
+      return {mn:'Rekap',g:g,x:[{n:'Nilai',g:gn}],t:'B'+r,f:'=IF(Nilai!B'+r+'>=$D$2,"Lulus","Remedial")',fn:['IF'],abs:['$D$2'],i:['Lembar Nilai memuat nilai siswa di kolom B. Nilai minimal kelulusan (KKM) ada di sel D2 pada lembar Rekap.','Tulis IF untuk '+g.get('A'+r)+': jika nilai di sel B'+r+' lembar Nilai minimal sama dengan KKM, hasilnya Lulus, jika tidak hasilnya Remedial. Tulis alamat KKM dengan tanda dolar agar rumus bisa disalin.','Tulis rumus di sel B'+r+' pada lembar Rekap.'],how:'IF(Nilai!B'+r+'>=$D$2,"Lulus","Remedial"). Alamat KKM ditulis $D$2 supaya tetap saat rumus disalin ke baris lain.'};},
+    function(){var bb=bul(1),n=ri(4,6),it=pkn(EX_P.barang,n),r=ri(2,n+1),g=exGrid().row(1,['Barang','Kontribusi Persen']),g1=exGrid().row(1,['Barang','Terjual']);
+      it.forEach(function(x,k){g.set('A'+(k+2),x[0]);g1.row(k+2,[x[0],rs(10,90,5)]);});
+      return {mn:'Rekap',g:g,x:[{n:bb[0],g:g1}],t:'B'+r,f:'='+bb[0]+'!B'+r+'/SUM('+bb[0]+'!B2:B'+(n+1)+')*100',i:['Lembar '+bb[0]+' mencatat jumlah terjual di B2 sampai B'+(n+1)+'.','Hitung kontribusi '+g.get('A'+r)+' terhadap seluruh penjualan dalam persen: bagi sel B'+r+' lembar '+bb[0]+' dengan jumlah B2 sampai B'+(n+1)+' lembar yang sama, lalu kali 100.','Tulis rumus di sel B'+r+' pada lembar Rekap.'],how:'Kontribusi = bagian / total * 100. Bagiannya '+bb[0]+'!B'+r+', totalnya SUM('+bb[0]+'!B2:B'+(n+1)+').'};}
+  ];
+  var O=T.slice();
+  T=[null,O[1],O[2].concat(O[3],[O[4][0],O[4][1]],[O[8][0],O[8][1]]),O[4],O[5],O[6],O[7],O[8],O[9],O[10],M];
   return {
     T:T,
     gen:function(lv){
@@ -7080,7 +7169,9 @@ function exMakeTpl(){
       while(out.length<EX_BANK_SIZE&&tries<6000){
         var t=list[tries%list.length]; tries++;
         var q; try{q=t();}catch(e){continue;}
-        var cells=q.g.cells(),res=exCalc(q.f,cells);
+        var cells0=q.g.cells(),cells=Object.assign({},cells0),sheets=[{name:q.mn||'Lembar1',rows:q.g.rows(),local:cells0}];
+        (q.x||[]).forEach(function(sx){var lc=sx.g.cells(),a2;for(a2 in lc)cells[sx.n+'!'+a2]=lc[a2];sheets.push({name:sx.n,rows:sx.g.rows(),local:lc});});
+        var res=exCalc(q.f,cells);
         if(!res.ok)continue;
         var lead=pk(EX_LEAD),tail=pk(EX_TAIL);
         q.i=q.i.map(function(x,ix){return (ix===q.i.length-1)?x.replace(/^Tulis rumus di sel /,tail):x;});
@@ -7089,11 +7180,15 @@ function exMakeTpl(){
         if(keys[key])continue;
         if(keys[tkey]&&tries<3000)continue;      // utamakan teks soal yang belum pernah muncul
         keys[key]=1;keys[tkey]=1;
-        var rows=q.g.rows(),hd=[],c;
-        for(c=0;c<rows[0].length;c++){if(typeof rows[0][c]==='string'&&rows[0][c].length)hd.push(exColName(c+1)+' '+rows[0][c]);}
-        var dataMax=1;for(var rr=0;rr<rows.length;rr++){for(c=0;c<rows[rr].length;c++)if(rows[rr][c]!==null&&c<4)dataMax=Math.max(dataMax,rr+1);}
-        out.push({lv:lv,rows:rows,cells:cells,t:q.t,f:q.f,fn:q.fn||[],abs:q.abs||[],cs:!!q.cs,instr:q.i,how:q.how||'',expect:res.v,
-          layout:hd.length?('Judul kolom: '+hd.join(', ')+'.'):''});
+        var rows=sheets[0].rows,c;
+        function hdOf(rw){var h=[],cc;for(cc=0;cc<rw[0].length;cc++){if(typeof rw[0][cc]==='string'&&rw[0][cc].length)h.push(exColName(cc+1)+' '+rw[0][cc]);}return h;}
+        var layout='';
+        if(sheets.length>1){
+          layout='Buku kerja ini punya '+sheets.length+' lembar: '+sheets.map(function(x){return x.name;}).join(', ')+'. Jawaban ditulis di lembar '+sheets[0].name+'.'+sheets.map(function(x){var h=hdOf(x.rows);return h.length?' Lembar '+x.name+', judul kolom: '+h.join(', ')+'.':'';}).join('');
+        }else{var h1=hdOf(rows);layout=h1.length?('Judul kolom: '+h1.join(', ')+'.'):'';}
+        var need=[],si=exFormulaInfo(q.f).shs;
+        sheets.forEach(function(x,ix){if(ix>0&&si[x.name.toLowerCase()])need.push(x.name);});
+        out.push({lv:lv,rows:rows,sheets:sheets,needSh:need,cells:cells,t:q.t,f:q.f,fn:q.fn||[],abs:q.abs||[],cs:!!q.cs,instr:q.i,how:q.how||'',expect:res.v,layout:layout});
       }
       return out;
     }
@@ -7112,7 +7207,7 @@ function exBank(l){
    Papan ketik: Enter kirim, F2 soal per baris/kata/huruf, F4 menjelajahi lembar kerja, F6 baca rumus yang diketik,
    Tab dengar rumus yang benar (dihitung bantuan), F3 status, Escape jeda. */
 var EXG=null;
-var EX_SYM={'"':'tanda kutip','^':'tanda pangkat',"'":'kutip satu','~':'tilde','`':'aksen','$':'dolar','=':'sama dengan','%':'persen'};
+var EX_SYM={'!':'tanda seru','"':'tanda kutip','^':'tanda pangkat',"'":'kutip satu','~':'tilde','`':'aksen','$':'dolar','=':'sama dengan','%':'persen'};
 function exCharName(c){
   if(c===' ')return 'spasi';
   if(EX_SYM[c])return EX_SYM[c];
@@ -7146,7 +7241,7 @@ function exSayFormula(f){
 }
 function exFmtSec(sec){var m=Math.floor(sec/60),s=sec%60;return (m?m+' menit':'')+(m&&s?' ':'')+(s?s+' detik':'');}
 function exKeysNote(l){
-  return 'Enter mengirim rumus. F2 membaca soal per baris, per kata, dan per huruf. F4 menjelajahi lembar kerja sel demi sel. F6 membacakan rumus yang sudah Anda ketik. Tab membacakan rumus yang benar. F3 menyebut status dan sisa waktu. Escape menjeda.';
+  return 'Lembar kerja dijelajahi dengan panah seperti di Excel. Di sel jawaban, langsung ketik rumus atau tekan Enter untuk mengisi, lalu tekan Enter lagi untuk mengirim. Escape keluar dari pengisian. F2 membaca soal per baris, per kata, dan per huruf. F5 pindah ke sel jawaban. F6 membacakan rumus Anda. F3 menyebut status dan sisa waktu. Alt panah bawah dan Alt panah atas pindah lembar bila ada lebih dari satu. Escape di luar pengisian menjeda.';
 }
 function exIntro(l,ul){
   addLi(ul,'Jumlah soal: '+EX_TOTAL+'. Soal dipilih acak dari bank '+EX_BANK_SIZE+' soal pada level ini.');
@@ -7155,40 +7250,114 @@ function exIntro(l,ul){
   addLi(ul,'Cara bermain: komputer membacakan soal. Di layar ada lembar kerja berupa kotak-kotak seperti Excel, dengan kolom A, B, C dan seterusnya serta baris 1, 2, 3 dan seterusnya. Tulis rumusnya di kotak jawaban, lalu tekan Enter.');
   addLi(ul,'Rumus diawali tanda sama dengan. Pemisah antar bagian fungsi boleh koma atau titik koma. Rumus lain yang hasilnya sama juga dinilai benar.');
   addLi(ul,'Tombol: '+exKeysNote(l));
+  addLi(ul,'Penjelajahan sel: panah kiri, kanan, atas, dan bawah berpindah sel. Home dan End ke kolom pertama dan terakhir. Control Home ke sel A1. Setiap sel dibacakan alamat dan isinya. Enter atau Spasi pada sel biasa membacakan isi lengkap dan judul kolomnya. Shift Spasi membaca satu baris, Control Spasi membaca satu kolom.');
+  if(l===10)addLi(ul,'Soal level ini memakai beberapa lembar (sheet). Alt panah bawah pindah ke lembar berikutnya dan Alt panah atas ke lembar sebelumnya. Untuk mengambil data dari lembar lain, tulis nama lembar, tanda seru, lalu alamat sel, misalnya Januari!B2. Jawaban selalu ditulis di lembar pertama.');
+  addLi(ul,'Tidak ada petunjuk jawaban saat soal berlangsung. Rumus yang benar dibahas setelah level selesai.');
   addLi(ul,'Batas kesalahan: salah atau waktu habis paling banyak '+EX_MAXWRONG+' kali. Kesalahan ketiga menghentikan level dan Anda dinyatakan belum lulus.');
   addLi(ul,'Jika belum lulus, di akhir level Anda diajari langkah demi langkah cara menyelesaikan soal yang salah.');
-  addLi(ul,'Sebelum soal pertama ada hitungan tiga detik dan lonceng. NVDA otomatis berada di mode fokus selama level berlangsung. Menggunakan Tab untuk mendengar rumus yang benar dicatat sebagai bantuan.');
+  addLi(ul,'Sebelum soal pertama ada hitungan tiga detik dan lonceng. NVDA otomatis berada di mode fokus selama level berlangsung.');
   show('intro','#introTitle');
 }
-/* ---- lembar kerja ---- */
+/* ---- lembar kerja: tampilan dan penjelajahan seperti Excel ---- */
 function exEsc(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
 function exCellText(v){return v===null||v===undefined?'':(typeof v==='number'?String(Number(v.toPrecision(12))).replace('.',','):String(v));}
 function exCellSay(v){return v===null||v===undefined||v===''?'kosong':(typeof v==='number'?String(Number(v.toPrecision(12))).replace('.',','):String(v));}
-function exDims(q){
-  var tp=exSplitAddr(q.t),r=Math.max(q.rows.length,tp.r),c=tp.c,i;
-  for(i=0;i<q.rows.length;i++)c=Math.max(c,q.rows[i].length);
-  return {r:r,c:c};
+var EX_MINC=6, EX_MINR=10;
+function exDims(q,si){
+  var rows=q.sheets[si].rows,r=rows.length,c=1,i;
+  for(i=0;i<rows.length;i++)c=Math.max(c,rows[i].length);
+  if(si===0){var tp=exSplitAddr(q.t);r=Math.max(r,tp.r);c=Math.max(c,tp.c);}
+  return {r:Math.max(r+1,EX_MINR),c:Math.max(c+1,EX_MINC)};
+}
+function exMulti(){return EXG&&EXG.cur&&EXG.cur.sheets.length>1;}
+function exPos(){return EXG.pos[EXG.xs];}
+function exAddr(){var p=exPos();return exColName(p.c)+p.r;}
+function exIsTarget(){return EXG.xs===0&&exAddr()===EXG.cur.t;}
+function exAnsVal(){return $('#exAns').value;}
+function exValAt(si,a){
+  var q=EXG.cur;
+  if(si===0&&a===q.t)return exAnsVal()===''?null:exAnsVal();
+  var v=q.sheets[si].local[a]; return v===undefined?null:v;
 }
 function exRenderGrid(q){
-  var d=exDims(q),tp=exSplitAddr(q.t),h='<thead><tr><th class="xcorner" scope="col"></th>',r,c;
-  for(c=1;c<=d.c;c++)h+='<th scope="col">'+exColName(c)+'</th>';
-  h+='</tr></thead><tbody>';
-  for(r=1;r<=d.r;r++){
-    h+='<tr><th scope="row">'+r+'</th>';
-    for(c=1;c<=d.c;c++){
-      var a=exColName(c)+r,v=q.cells[a],cls=(a===q.t)?' class="xtarget"':'';
-      h+='<td data-a="'+a+'"'+cls+'>'+(a===q.t?'':exEsc(exCellText(v)))+'</td>';
+  var hold=$('#exAnsHold'),inp=$('#exAns'),out='',si,r,c;
+  hold.appendChild(inp);
+  for(si=0;si<q.sheets.length;si++){
+    var d=exDims(q,si);
+    out+='<table class="xl xsheet" data-s="'+si+'"><thead><tr><th class="xcorner"></th>';
+    for(c=1;c<=d.c;c++)out+='<th>'+exColName(c)+'</th>';
+    out+='</tr></thead><tbody>';
+    for(r=1;r<=d.r;r++){
+      out+='<tr><th>'+r+'</th>';
+      for(c=1;c<=d.c;c++){
+        var a=exColName(c)+r,tg=(si===0&&a===q.t),v=q.sheets[si].local[a];
+        out+='<td data-a="'+a+'"'+(tg?' class="xtarget"':'')+'>'+(tg?'':exEsc(exCellText(v)))+'</td>';
+      }
+      out+='</tr>';
     }
-    h+='</tr>';
+    out+='</tbody></table>';
   }
-  $('#exSheet').innerHTML=h+'</tbody>';
+  $('#exSheet').innerHTML=out;
+  var tt=$('#exSheet td.xtarget'); if(tt)tt.appendChild(inp);
+  var tabs=q.sheets.length>1?q.sheets.map(function(x,i){return '<span class="xtab" data-s="'+i+'">'+exEsc(x.name)+'</span>';}).join(''):'';
+  $('#exTabs').innerHTML=tabs; $('#exTabs').hidden=!tabs;
   $('#exSheetBox').scrollTop=0;
 }
+function exMark(){
+  if(!EXG||!EXG.cur)return;
+  var q=EXG.cur,old=$('#exSheet .xsel'); if(old)old.classList.remove('xsel');
+  var ts=$$('#exSheet table'); ts.forEach(function(t){t.style.display=(Number(t.getAttribute('data-s'))===EXG.xs)?'':'none';});
+  var tb=$$('#exTabs .xtab'); tb.forEach(function(t){t.classList.toggle('on',Number(t.getAttribute('data-s'))===EXG.xs);});
+  var el=$('#exSheet table[data-s="'+EXG.xs+'"] td[data-a="'+exAddr()+'"]');
+  if(el){el.classList.add('xsel');try{el.scrollIntoView({block:'nearest',inline:'nearest'});}catch(e){}}
+  exFx();
+}
+function exFx(){
+  if(!EXG||!EXG.cur)return;
+  var a=exAddr(),nm=(exMulti()?q_name()+'!':'')+a;
+  function q_name(){return EXG.cur.sheets[EXG.xs].name;}
+  $('#exName').textContent=nm;
+  $('#exFx').textContent=exIsTarget()?exAnsVal():exCellText(exValAt(EXG.xs,a));
+}
 function exTarget(){return $('#exSheet td.xtarget');}
-function exMarkSel(){
-  var old=$('#exSheet .xsel'); if(old)old.classList.remove('xsel');
-  if(!EXG||!EXG.xmode)return;
-  var el=$('#exSheet td[data-a="'+exColName(EXG.xc)+EXG.xr+'"]'); if(el){el.classList.add('xsel');try{el.scrollIntoView({block:'nearest',inline:'nearest'});}catch(e){}}
+function exSayCell(detail){
+  var q=EXG.cur,a=exAddr(),p=exPos(),tg=exIsTarget(),v=exValAt(EXG.xs,a),nmS=exMulti()?q.sheets[EXG.xs].name+', ':'';
+  if(!detail){
+    if(tg)return nmS+a+', sel jawaban, '+(v===null?'kosong':'berisi rumus '+exSayFormula(String(v)));
+    return nmS+a+', '+exCellSay(v);
+  }
+  var loc=q.sheets[EXG.xs].local,hd=loc[exColName(p.c)+'1'],rn=loc['A'+p.r];
+  return 'Sel '+(exMulti()?'lembar '+q.sheets[EXG.xs].name+' ':'')+a+(tg?', sel jawaban yang harus diisi rumus. '+(v===null?'Masih kosong.':'Isi: '+exSayFormula(String(v))+'.'):'. Isi: '+exCellSay(v)+'.')+
+    (p.r>1&&typeof hd==='string'?' Judul kolom '+hd+'.':'')+(p.c>1&&p.r>1&&typeof rn==='string'?' Baris '+rn+'.':'');
+}
+function exMove(dr,dc,jump){
+  var q=EXG.cur,p=exPos(),d=exDims(q,EXG.xs),r=p.r,c=p.c;
+  if(jump){if(dr<0)r=1;if(dr>0)r=d.r;if(dc<0)c=1;if(dc>0)c=d.c;}else{r+=dr;c+=dc;}
+  if(r<1||c<1||r>d.r||c>d.c){say(r<1?'Batas atas lembar':(r>d.r?'Batas bawah lembar':(c<1?'Batas kiri lembar':'Batas kanan lembar')));return;}
+  p.r=r;p.c=c;exMark();say(exSayCell(false));
+}
+function exSheetGo(delta){
+  var q=EXG.cur,n=q.sheets.length;
+  if(n<2){say('Soal ini hanya memakai satu lembar.');return;}
+  var ni=EXG.xs+delta;
+  if(ni<0||ni>=n){say(ni<0?'Ini lembar pertama.':'Ini lembar terakhir.');return;}
+  EXG.xs=ni;exMark();
+  say('Lembar '+q.sheets[ni].name+', lembar '+(ni+1)+' dari '+n+(ni===0?', tempat jawaban':'')+'. '+exSayCell(false));
+}
+function exGoTarget(){
+  var q=EXG.cur,tp=exSplitAddr(q.t);
+  EXG.xs=0;EXG.pos[0]={r:tp.r,c:tp.c};exMark();
+  say((exMulti()?'Lembar '+q.sheets[0].name+'. ':'')+exSayCell(false));
+}
+function exReadRow(){
+  var d=exDims(EXG.cur,EXG.xs),p=exPos(),out=[],c;
+  for(c=1;c<=d.c;c++){var a=exColName(c)+p.r,v=(EXG.xs===0&&a===EXG.cur.t)?(exAnsVal()===''?null:exAnsVal()):exValAt(EXG.xs,a);if(v!==null||c<=EXG.cur.sheets[EXG.xs].rows[0].length)out.push(a+' '+(EXG.xs===0&&a===EXG.cur.t?'sel jawaban':exCellSay(v)));}
+  say('Baris '+p.r+': '+out.join(', '));
+}
+function exReadCol(){
+  var d=exDims(EXG.cur,EXG.xs),p=exPos(),out=[],r;
+  for(r=1;r<=d.r;r++){var a=exColName(p.c)+r,v=exValAt(EXG.xs,a);if(v!==null||(EXG.xs===0&&a===EXG.cur.t))out.push(a+' '+(EXG.xs===0&&a===EXG.cur.t?'sel jawaban':exCellSay(v)));}
+  say('Kolom '+exColName(p.c)+': '+(out.length?out.join(', '):'kosong'));
 }
 function exHud(){
   if(!EXG)return;
@@ -7202,19 +7371,36 @@ function exClockText(){
 }
 setInterval(function(){if(cur==='excel'&&EXG)exClockText();},200);
 function exSay(q){return q.instr.join(' ')+(q.layout?' '+q.layout:'');}
+function exFocusMain(){try{if(EXG&&EXG.mode==='edit')$('#exAns').focus();else $('#exSheetBox').focus();}catch(e){}}
+/* ---- mengisi sel jawaban ---- */
+function exEditOn(ch){
+  if(!EXG||EXG.locked)return;
+  var inp=$('#exAns');EXG.mode='edit';inp.readOnly=false;inp.tabIndex=0;
+  if(ch!==undefined&&ch!==null){inp.value=inp.value+ch;EXG.keys++;say(exCharName(ch));}
+  else say('Mengisi rumus di sel '+EXG.cur.t+'. Enter mengirim. Escape keluar dari pengisian.');
+  try{inp.focus();var L=inp.value.length;inp.setSelectionRange(L,L);}catch(e){}
+  exFx();
+}
+function exEditOff(sayIt){
+  var inp=$('#exAns');if(EXG)EXG.mode='nav';inp.readOnly=true;inp.tabIndex=-1;
+  try{$('#exSheetBox').focus();}catch(e){}
+  if(sayIt!==false)say('Keluar dari pengisian. Isi sel jawaban tetap tersimpan. Enter untuk mengisi lagi.');
+  if(EXG)exFx();
+}
 /* ---- alur permainan ---- */
 function exBegin(){
   audio();
   var l=curLevel,items=shuffle(exBank(l)).slice(0,EX_TOTAL);
-  EXG={lv:l,total:EX_TOTAL,idx:0,items:items,res:[],wrong:0,paused:false,locked:true,over:false,keys:0,hints:0,repeats:0,qStart:0,gap:null,phase:'idle',secs:EX_SECS[l-1],qmode:false,xmode:false};
+  EXG={lv:l,total:EX_TOTAL,idx:0,items:items,res:[],wrong:0,paused:false,locked:true,over:false,keys:0,hints:0,repeats:0,qStart:0,gap:null,phase:'idle',secs:EX_SECS[l-1],qmode:false,mode:'nav',xs:0,pos:[{r:1,c:1}]};
   $('#exTitle').textContent='Latihan Excel - Level '+l;
-  $('#exFb').textContent=''; $('#pauseBoxEx').hidden=true; $('#exSheet').innerHTML=''; $('#exInstr').innerHTML='';
-  $('#exAns').value=''; exAnsOn(false); exHud(); $('#exTimeBar').style.width='100%'; $('#exTimeText').textContent='';
+  $('#exFb').textContent=''; $('#pauseBoxEx').hidden=true; $('#exSheet').innerHTML=''; $('#exTabs').innerHTML=''; $('#exInstr').innerHTML='';
+  var inp=$('#exAns'); $('#exAnsHold').appendChild(inp); inp.value=''; inp.readOnly=true; inp.tabIndex=-1;
+  exHud(); $('#exTimeBar').style.width='100%'; $('#exTimeText').textContent='';
+  $('#exName').textContent=''; $('#exFx').textContent='';
   $('#exQ').hidden=true; exLock(false);
   show('excel','#exTitle');
   exCountdown();
 }
-function exAnsOn(on){var a=$('#exAns');a.disabled=!on;a.readOnly=!on;}
 function exCountdown(){
   clearTimeout(EXG.gap); stopBell(); bsStop(); EXG.phase='idle'; EXG.locked=true;
   say('Bersiaplah! Permainan akan segera dimulai!');
@@ -7232,35 +7418,38 @@ function exNext(){
   if(!EXG||EXG.paused||EXG.over)return;
   if(EXG.idx>=EXG.total)return exFinish();
   var q=EXG.items[EXG.idx]; EXG.cur=q; EXG.phase='ask'; EXG.locked=false; EXG.qStart=performance.now();
+  EXG.xs=0; EXG.pos=q.sheets.map(function(){return {r:1,c:1};}); EXG.mode='nav';
+  var inp=$('#exAns'); inp.value=''; inp.readOnly=true; inp.tabIndex=-1;
   exRenderGrid(q);
   var ol=$('#exInstr'); ol.innerHTML=''; q.instr.forEach(function(t){addLi(ol,t);}); if(q.layout)addLi(ol,q.layout);
   $('#exFb').textContent=''; exHud();
-  var a=$('#exAns'); a.value=''; exAnsOn(true);
-  $('#exAnsLabel').textContent='Kotak rumus untuk sel '+q.t+'. Tulis rumus, lalu tekan Enter.';
-  a.setAttribute('aria-label','Kotak rumus untuk sel '+q.t);
-  try{a.focus();}catch(e){}
-  say('Soal '+(EXG.idx+1)+' dari '+EXG.total+'. Waktu '+exFmtSec(EXG.secs)+'. '+exSay(q));
+  inp.setAttribute('aria-label','Rumus untuk sel '+q.t);
+  exMark();
+  try{$('#exSheetBox').focus();}catch(e){}
+  say('Soal '+(EXG.idx+1)+' dari '+EXG.total+'. Waktu '+exFmtSec(EXG.secs)+'. '+exSay(q)+' Anda berada di sel A1'+(q.sheets.length>1?' lembar '+q.sheets[0].name:'')+'.');
   clearTimeout(EXG.listenT);
   EXG.listenT=setTimeout(function(){
     if(!EXG||EXG.paused||EXG.locked||EXG.over)return;
     if(clock.paused)clockResume(); else clockStart((EXG.secs+Number(S.grace))*1000,exTimeout);
   },600);
 }
-/* penilaian jawaban: {ok,why} */
+/* penilaian jawaban: {ok,why}; alasan tidak membocorkan rumus atau hasil yang benar */
 function exJudge(q,txt){
   var t=String(txt||'').trim();
-  if(!t)return {ok:false,why:'kotak rumus masih kosong'};
+  if(!t)return {ok:false,why:'sel jawaban masih kosong'};
   var res=exCalc(t,q.cells);
   if(!res.ok)return {ok:false,why:res.err};
   var inf=exFormulaInfo(t);
   if(inf.refs===0)return {ok:false,why:'rumus harus memakai alamat sel, bukan angka yang diketik langsung'};
-  if(!exSame(res.v,q.expect,q.cs))return {ok:false,why:'hasil rumus Anda '+exShow(res.v)+', seharusnya '+exShow(q.expect)};
-  for(var i=0;i<q.fn.length;i++){ if(!inf.fns[q.fn[i]])return {ok:false,why:'hasilnya sudah sama, tetapi soal meminta fungsi '+q.fn[i]}; }
-  for(var j=0;j<q.abs.length;j++){ if(inf.text.indexOf(q.abs[j])<0)return {ok:false,why:'hasilnya sudah sama, tetapi soal meminta alamat absolut '+q.abs[j]+' dengan tanda dolar'}; }
+  if(!exSame(res.v,q.expect,q.cs))return {ok:false,why:'hasil rumus Anda '+exShow(res.v)+' belum sesuai dengan yang diminta soal'};
+  for(var i=0;i<q.fn.length;i++){ if(!inf.fns[q.fn[i]])return {ok:false,why:'hasilnya sudah sesuai, tetapi soal meminta fungsi '+q.fn[i]}; }
+  for(var j=0;j<q.abs.length;j++){ if(inf.text.indexOf(q.abs[j])<0)return {ok:false,why:'hasilnya sudah sesuai, tetapi soal meminta alamat absolut '+q.abs[j]+' dengan tanda dolar'}; }
+  for(var k=0;k<(q.needSh||[]).length;k++){ if(!inf.shs[q.needSh[k].toLowerCase()])return {ok:false,why:'hasilnya sudah sesuai, tetapi soal meminta data dari lembar '+q.needSh[k]}; }
   return {ok:true,why:''};
 }
 function exEndItem(r){
-  clearTimeout(EXG.listenT); clockStop(); EXG.locked=true; EXG.phase='gap'; exAnsOn(false);
+  clearTimeout(EXG.listenT); clockStop(); EXG.locked=true; EXG.phase='gap'; exEditOff(false);
+  $('#exAns').readOnly=true;
   EXG.res.push(r); EXG.idx++; if(!r.ok)EXG.wrong++;
   exHud();
   if(EXG.wrong>EX_MAXWRONG&&EXG.idx<EXG.total){
@@ -7272,27 +7461,27 @@ function exEndItem(r){
   EXG.gap=setTimeout(exNext,r.ok?900:2200);
 }
 function exSubmit(){
-  if(!EXG||EXG.locked||EXG.paused||EXG.over||EXG.qmode||EXG.xmode)return;
+  if(!EXG||EXG.locked||EXG.paused||EXG.over||EXG.qmode)return;
   var txt=$('#exAns').value, j=exJudge(EXG.cur,txt);
   exEndItem({q:EXG.cur,n:EXG.idx+1,ok:j.ok,why:j.why,timeout:false,ans:txt.trim(),ms:performance.now()-EXG.qStart});
 }
 function exTimeout(){
   if(!EXG||EXG.locked)return;
-  exQClose(false); exXClose(false);
+  exQClose(false);
   exEndItem({q:EXG.cur,n:EXG.idx+1,ok:false,why:'waktu habis',timeout:true,ans:$('#exAns').value.trim(),ms:performance.now()-EXG.qStart});
 }
 function exStatus(){
   if(!EXG)return;
-  say('Soal '+Math.min(EXG.idx+1,EXG.total)+' dari '+EXG.total+'. Salah '+EXG.wrong+' dari batas '+EX_MAXWRONG+'.'+(EXG.locked?'':' Sisa waktu '+fmtDur(clockLeft())+'.'));
+  say('Soal '+Math.min(EXG.idx+1,EXG.total)+' dari '+EXG.total+'. Salah '+EXG.wrong+' dari batas '+EX_MAXWRONG+'.'+(EXG.locked?'':' Sisa waktu '+fmtDur(clockLeft())+'. Sel aktif '+exAddr()+(exMulti()?' di lembar '+EXG.cur.sheets[EXG.xs].name:'')+'.'));
 }
 function exFinish(){
-  bsStop(); stopBell(); clockStop(); clearTimeout(EXG.gap); clearTimeout(EXG.listenT); EXG.over=true; EXG.phase='done'; exAnsOn(false);
+  bsStop(); stopBell(); clockStop(); clearTimeout(EXG.gap); clearTimeout(EXG.listenT); EXG.over=true; EXG.phase='done'; exEditOff(false);
   var r=EXG.res,n=EXG.total,ok=r.filter(function(x){return x.ok;}).length,answered=r.length,stopped=answered<n;
   var timeouts=r.filter(function(x){return x.timeout;}).length,wrong=answered-ok-timeouts;
   var passed=(answered-ok)<=EX_MAXWRONG&&!stopped&&ok>=n-EX_MAXWRONG;
   var pct=Math.round(ok/n*1000)/10,timeMs=sum(r,function(x){return x.ms;});
   var info={game:'excel',level:EXG.lv,passed:passed,total:n,answered:answered,stopped:stopped,ok:ok,wrong:wrong,timeouts:timeouts,pct:pct,timeMs:timeMs,keys:EXG.keys,
-            correctLetters:0,repeats:EXG.repeats,hints:EXG.hints,backs:0,wrongItems:r.filter(function(x){return !x.ok;}),score:null};
+            correctLetters:0,repeats:EXG.repeats,hints:0,backs:0,wrongItems:r.filter(function(x){return !x.ok;}),score:null};
   var lvl=EXG.lv;
   if(passed&&lvl<10&&P.excel<lvl+1){P.excel=lvl+1;saveAll();}
   if(passed&&lvl===10&&P.excel<10){P.excel=10;saveAll();}
@@ -7301,14 +7490,15 @@ function exFinish(){
   var summary='Laporan level '+lvl+'. '+(passed?'Lulus. ':'Belum lulus. ')+(stopped?'Permainan dihentikan karena batas kesalahan terlampaui setelah '+answered+' soal. ':'')+
     'Benar '+ok+' dari '+n+' soal. Salah atau waktu habis: '+(answered-ok)+', batas yang diizinkan '+EX_MAXWRONG+'. '+
     (passed?(lvl<10?'Level '+(lvl+1)+' terbuka.':'Semua level selesai.'):'Pelajari pembahasan cara mengerjakan soal yang salah di bawah, lalu coba lagi.')+savedNote;
+  var ph=$('#exAnsHold'); if(ph)ph.appendChild($('#exAns'));
   EXG=null; curGame='excel';
   setTimeout(function(){renderReport(info,summary);show('report');setTimeout(function(){say(summary);},350);},stopped?0:1000);
 }
 function exPause(){
   if(!EXG||EXG.paused||EXG.over)return;
-  exQClose(false); exXClose(false);
+  exQClose(false);
   EXG.pausedAt=performance.now(); EXG.paused=true;
-  clearTimeout(EXG.listenT); clearTimeout(EXG.gap); clockPause(); bsPause(); stopBell(); exAnsOn(false);
+  clearTimeout(EXG.listenT); clearTimeout(EXG.gap); clockPause(); bsPause(); stopBell();
   $('#pauseBoxEx').hidden=false; try{$('#pauseBoxEx').focus();}catch(e){}
   sfx.jeda(); say('Permainan dijeda. Tekan Enter untuk melanjutkan. Tekan Escape untuk keluar ke daftar level.');
 }
@@ -7320,13 +7510,13 @@ function exResume(){
   bsResume();
   if(EXG.phase==='gap'){EXG.gap=setTimeout(EXG.failEarly?exFinish:exNext,600);say('Lanjut.');return;}
   if(EXG.phase==='ask'){
-    exAnsOn(true); try{$('#exAns').focus();}catch(e){}
-    say('Lanjut. Sisa waktu '+fmtDur(clockLeft())+'.');
+    exFocusMain();
+    say('Lanjut. Sisa waktu '+fmtDur(clockLeft())+'. Sel aktif '+exAddr()+'.');
     if(clock.paused)clockResume(); else if(!clock.id)clockStart((EXG.secs+Number(S.grace))*1000,exTimeout);
   }
 }
 function exExit(){
-  clockStop(); if(EXG){clearTimeout(EXG.gap);clearTimeout(EXG.listenT);} EXG=null; stopSpeech(); bsStop(); stopBell();
+  clockStop(); if(EXG){clearTimeout(EXG.gap);clearTimeout(EXG.listenT);} var ph=$('#exAnsHold'); if(ph)ph.appendChild($('#exAns')); EXG=null; stopSpeech(); bsStop(); stopBell();
   buildLevels('excel');
 }
 /* ---- F2: soal dibaca per baris, per kata, per huruf ---- */
@@ -7337,21 +7527,21 @@ function exLock(on){
 function exQWords(t){var re=/\S+/g,m,a=[];while((m=re.exec(t)))a.push({s:m.index,e:m.index+m[0].length,t:m[0]});return a;}
 function exQWordAt(t,p){var w=exQWords(t),i=-1,k;for(k=0;k<w.length;k++){if(w[k].s<=p)i=k;}return {w:w,i:i};}
 function exQOpen(){
-  if(!EXG||!EXG.cur||EXG.paused||EXG.over||EXG.locked||EXG.xmode)return;
+  if(!EXG||!EXG.cur||EXG.paused||EXG.over||EXG.locked)return;
   EXG.repeats++; EXG.qmode=true; EXG.qi=0; EXG.qp=0;
   EXG.ql=[]; EXG.cur.instr.concat(EXG.cur.layout?[EXG.cur.layout]:[]).forEach(function(t){String(t).split(/(?<=[.?!])\s+/).forEach(function(x){if(x.trim())EXG.ql.push(x.trim());});});
   var ul=$('#exQList'); ul.innerHTML=''; EXG.ql.forEach(function(t){addLi(ul,t);});
   exLock(true); $('#exQ').hidden=false;
   try{$('#exQ').focus();}catch(e){}
-  say('Soal ada '+EXG.ql.length+' baris. Panah atas dan bawah pindah baris. Control panah kiri dan kanan pindah kata. Panah kiri dan kanan pindah huruf. Spasi mengeja kata. Escape kembali ke kotak rumus. Baris 1: '+EXG.ql[0]);
+  say('Soal ada '+EXG.ql.length+' baris. Panah atas dan bawah pindah baris. Control panah kiri dan kanan pindah kata. Panah kiri dan kanan pindah huruf. Spasi mengeja kata. Escape kembali ke lembar kerja. Baris 1: '+EXG.ql[0]);
   exQMark();
 }
 function exQMark(){var lis=$('#exQList').children;for(var i=0;i<lis.length;i++){lis[i].style.fontWeight=(i===EXG.qi)?'700':'';}}
 function exQClose(sayIt){
   if(!EXG||!EXG.qmode)return;
   EXG.qmode=false; $('#exQ').hidden=true; exLock(false);
-  if(!EXG.locked){try{$('#exAns').focus();}catch(e){}}
-  if(sayIt!==false)say('Kembali ke kotak rumus.');
+  if(!EXG.locked)exFocusMain();
+  if(sayIt!==false)say('Kembali ke lembar kerja.');
 }
 function exQLine(i,pre){EXG.qi=i;EXG.qp=0;exQMark();say((pre||'')+'Baris '+(i+1)+' dari '+EXG.ql.length+': '+EXG.ql[i]);}
 function exQKey(e){
@@ -7382,59 +7572,16 @@ function exQKey(e){
   if(k==='Enter'||k==='F2'){say('Baris '+(EXG.qi+1)+' dari '+n+': '+t);return;}
   if(k==='F3'){exStatus();return;}
 }
-/* ---- F4: menjelajahi lembar kerja sel demi sel ---- */
-function exXOpen(){
-  if(!EXG||!EXG.cur||EXG.paused||EXG.over||EXG.locked||EXG.qmode)return;
-  var d=exDims(EXG.cur),tp=exSplitAddr(EXG.cur.t);
-  EXG.xmode=true; EXG.xr=1; EXG.xc=1; EXG.xd=d; EXG.repeats++;
-  $('#exAnsBox').setAttribute('inert',''); $('#exSheetBox').hidden=false; $('#exSheetBox').removeAttribute('aria-hidden');
-  try{$('#exSheetBox').focus();}catch(e){}
-  exMarkSel();
-  say('Menjelajahi lembar kerja. Ada '+d.c+' kolom dan '+d.r+' baris. Sel jawaban adalah '+EXG.cur.t+'. Panah menggeser satu sel. Enter menyebut isi sel lengkap. Spasi membaca satu baris. Shift dan spasi membaca satu kolom. Escape kembali ke kotak rumus. '+exXSay(false));
-}
-function exXClose(sayIt){
-  if(!EXG||!EXG.xmode)return;
-  EXG.xmode=false; $('#exAnsBox').removeAttribute('inert'); exMarkSel();
-  if(!EXG.locked){try{$('#exAns').focus();}catch(e){}}
-  if(sayIt!==false)say('Kembali ke kotak rumus.');
-}
-function exXAddr(){return exColName(EXG.xc)+EXG.xr;}
-function exXVal(a){return a===EXG.cur.t?null:(EXG.cur.cells[a]===undefined?null:EXG.cur.cells[a]);}
-function exXSay(detail){
-  var a=exXAddr(),v=exXVal(a),q=EXG.cur,tg=(a===q.t);
-  if(!detail)return a+(tg?', sel jawaban, kosong':', '+exCellSay(v));
-  var hd=q.cells[exColName(EXG.xc)+'1'],rowName=q.cells['A'+EXG.xr];
-  return 'Sel '+a+(tg?', sel jawaban yang harus diisi rumus.':'. Isi: '+exCellSay(v)+'.')+(EXG.xr>1&&typeof hd==='string'?' Judul kolom '+hd+'.':'')+(EXG.xc>1&&typeof rowName==='string'&&EXG.xr>1?' Baris '+rowName+'.':'');
-}
-function exXMove(dr,dc,edge){
-  var d=EXG.xd,r=EXG.xr+dr,c=EXG.xc+dc;
-  if(r<1||c<1||r>d.r||c>d.c){say(r<1?'Baris paling atas':(r>d.r?'Baris paling bawah':(c<1?'Kolom paling kiri':'Kolom paling kanan')));return;}
-  EXG.xr=r;EXG.xc=c;exMarkSel();say(exXSay(false));
-}
-function exXKey(e){
-  var k=e.key,d=EXG.xd,sh=e.shiftKey,ctrl=e.ctrlKey,i,out;
-  e.preventDefault();
-  if(k==='Escape'){exXClose();return;}
-  if(k==='ArrowRight'){exXMove(0,1);return;} if(k==='ArrowLeft'){exXMove(0,-1);return;}
-  if(k==='ArrowDown'){exXMove(1,0);return;} if(k==='ArrowUp'){exXMove(-1,0);return;}
-  if(k==='Home'){EXG.xc=1;if(ctrl)EXG.xr=1;exMarkSel();say(exXSay(false));return;}
-  if(k==='End'){EXG.xc=d.c;if(ctrl)EXG.xr=d.r;exMarkSel();say(exXSay(false));return;}
-  if(k==='Enter'){say(exXSay(true));return;}
-  if(k===' '||k==='Spacebar'){
-    out=[];
-    if(sh){for(i=1;i<=d.r;i++){var a1=exColName(EXG.xc)+i;out.push(a1+' '+(a1===EXG.cur.t?'sel jawaban':exCellSay(exXVal(a1))));}say('Kolom '+exColName(EXG.xc)+': '+out.join(', '));}
-    else{for(i=1;i<=d.c;i++){var a2=exColName(i)+EXG.xr;out.push(a2+' '+(a2===EXG.cur.t?'sel jawaban':exCellSay(exXVal(a2))));}say('Baris '+EXG.xr+': '+out.join(', '));}
-    return;
-  }
-  if(k==='F2'){exXClose(false);exQOpen();return;}
-  if(k==='F3'){exStatus();return;}
-  if(k==='F4'){say(exXSay(false));return;}
-}
 /* ---- papan ketik ---- */
+function exReadFormula(){
+  var v=exAnsVal();
+  say(v?'Rumus Anda: '+exSayFormula(v):'Sel jawaban masih kosong.');
+}
 function exGlobalKey(e){
   if(!EXG||EXG.over)return;
-  var k=e.key,inp=$('#exAns'),inAns=(e.target===inp);
+  var k=e.key,inp=$('#exAns'),edit=(EXG.mode==='edit'&&e.target===inp);
   if(k==='Shift'||k==='Control'||k==='Alt'||k==='Meta'||k==='CapsLock'||k==='Dead'||k==='Process')return;
+  if(e.altKey&&!e.ctrlKey&&!e.shiftKey&&(k==='ArrowLeft'||k==='ArrowRight'))return;   // pintasan volume musik latar
   if(EXG.paused){
     if(k==='Enter'){e.preventDefault();exResume();}
     else if(k==='Escape'){e.preventDefault();exExit();}
@@ -7442,43 +7589,83 @@ function exGlobalKey(e){
     return;
   }
   if(EXG.qmode){exQKey(e);return;}
-  if(EXG.xmode){exXKey(e);return;}
-  if(k==='Escape'){e.preventDefault();exPause();return;}
   if(k==='F2'){e.preventDefault();exQOpen();return;}
-  if(k==='F4'){e.preventDefault();exXOpen();return;}
   if(k==='F3'){e.preventDefault();exStatus();return;}
-  if(k==='F6'){e.preventDefault();if(!EXG.locked){var v=inp.value;say(v?'Rumus Anda: '+exSayFormula(v):'Kotak rumus masih kosong.');}return;}
-  if(k==='Tab'){e.preventDefault();if(EXG.cur&&!EXG.locked){EXG.hints++;say('Rumus yang benar: '+exSayFormula(EXG.cur.f)+'.');}return;}
+  if(k==='F5'||(e.ctrlKey&&!e.altKey&&(k==='g'||k==='G'))){e.preventDefault();if(!EXG.locked){if(EXG.mode==='edit')exEditOff(false);exGoTarget();}return;}
+  if(k==='F6'){e.preventDefault();if(!EXG.locked)exReadFormula();return;}
   if(/^F\d+$/.test(k)&&k!=='F12'){e.preventDefault();return;}
-  if(EXG.locked){if(inAns&&!e.ctrlKey&&!e.metaKey)e.preventDefault();return;}
-  if(!inAns)return;
+  if(k==='Tab'){e.preventDefault();return;}
+  if(EXG.locked){if(!e.ctrlKey&&!e.metaKey)e.preventDefault();return;}
   if(e.metaKey)return;
-  if(k==='Enter'){e.preventDefault();exSubmit();return;}
-  if(e.ctrlKey&&!e.altKey){
-    var lk=k.toLowerCase();
-    if(lk==='s'||lk==='p'||lk==='o'||lk==='d'||lk==='f'||lk==='h'||lk==='k'||lk==='g'||lk==='u'){e.preventDefault();}
+  /* sedang mengisi sel jawaban */
+  if(EXG.mode==='edit'){
+    if(k==='Enter'){e.preventDefault();exSubmit();return;}
+    if(k==='Escape'){e.preventDefault();exEditOff(true);return;}
+    if(e.altKey&&(k==='ArrowDown'||k==='ArrowUp')){e.preventDefault();say('Tekan Escape dulu untuk keluar dari pengisian, baru pindah lembar.');return;}
+    if(k==='ArrowDown'||k==='ArrowUp'||k==='PageDown'||k==='PageUp'){e.preventDefault();return;}
+    if(e.ctrlKey&&!e.altKey){var lk=k.toLowerCase();if('spodfhkgu'.indexOf(lk)>=0&&lk.length===1)e.preventDefault();return;}
+    if(k.length===1||k==='Backspace'||k==='Delete')EXG.keys++;
     return;
   }
-  if(k.length===1||k==='Backspace'||k==='Delete')EXG.keys++;
+  /* menjelajahi lembar kerja */
+  var p;
+  if(k==='Escape'){e.preventDefault();exPause();return;}
+  if(e.altKey&&!e.ctrlKey&&k==='ArrowDown'){e.preventDefault();exSheetGo(1);return;}
+  if(e.altKey&&!e.ctrlKey&&k==='ArrowUp'){e.preventDefault();exSheetGo(-1);return;}
+  if(e.altKey)return;
+  if(k==='ArrowRight'){e.preventDefault();exMove(0,1,e.ctrlKey);return;}
+  if(k==='ArrowLeft'){e.preventDefault();exMove(0,-1,e.ctrlKey);return;}
+  if(k==='ArrowDown'){e.preventDefault();exMove(1,0,e.ctrlKey);return;}
+  if(k==='ArrowUp'){e.preventDefault();exMove(-1,0,e.ctrlKey);return;}
+  if(k==='PageDown'){e.preventDefault();exMove(5,0);return;}
+  if(k==='PageUp'){e.preventDefault();exMove(-5,0);return;}
+  if(k==='Home'){e.preventDefault();p=exPos();if(e.ctrlKey){p.r=1;}p.c=1;exMark();say(exSayCell(false));return;}
+  if(k==='End'){e.preventDefault();p=exPos();var dd=exDims(EXG.cur,EXG.xs);if(e.ctrlKey)p.r=dd.r;p.c=dd.c;exMark();say(exSayCell(false));return;}
+  if(k==='Enter'){e.preventDefault();if(exIsTarget())exEditOn();else say(exSayCell(true));return;}
+  if(k===' '||k==='Spacebar'){e.preventDefault();if(e.shiftKey)exReadRow();else if(e.ctrlKey)exReadCol();else say(exSayCell(true));return;}
+  if(k==='Delete'||k==='Backspace'){e.preventDefault();if(exIsTarget()&&exAnsVal()){inp.value='';exFx();say('Isi sel jawaban dihapus.');}else if(!exIsTarget())say('Sel ini bukan sel jawaban, isinya tidak bisa diubah.');return;}
+  if(e.ctrlKey){e.preventDefault();return;}
+  if(k.length===1){
+    e.preventDefault();
+    if(exIsTarget())exEditOn(k);
+    else{var now=Date.now();if(now-(EXG.nagAt||0)>1500){EXG.nagAt=now;say('Ini bukan sel jawaban. Sel jawaban adalah '+EXG.cur.t+(exMulti()?' di lembar '+EXG.cur.sheets[0].name:'')+'. Tekan F5 untuk pindah ke sana.');}}
+    return;
+  }
 }
 function exBindUI(){
   var a=$('#exAns');
-  a.addEventListener('input',function(){var t=exTarget();if(t&&EXG&&!EXG.locked)t.textContent=a.value;});
+  a.addEventListener('input',function(){exFx();});
   a.addEventListener('paste',function(e){e.preventDefault();});
   a.addEventListener('drop',function(e){e.preventDefault();});
-  $('#btnExSubmit').addEventListener('click',exSubmit);
+  $('#exSheet').addEventListener('click',function(e){
+    var td=e.target.closest&&e.target.closest('td[data-a]'); if(!td||!EXG||EXG.locked||EXG.qmode||EXG.paused)return;
+    if(EXG.mode==='edit'&&e.target===a)return;
+    var tb=td.closest('table'),si=Number(tb.getAttribute('data-s')),ad=exSplitAddr(td.getAttribute('data-a'));
+    if(EXG.mode==='edit')exEditOff(false);
+    EXG.xs=si;EXG.pos[si]={r:ad.r,c:ad.c};exMark();say(exSayCell(false));
+    try{$('#exSheetBox').focus();}catch(er){}
+  });
+  $('#btnExSubmit').addEventListener('click',function(){
+    if(!EXG||EXG.locked)return;
+    if(!exAnsVal()){say('Sel jawaban masih kosong. Isi rumus dulu.');return;}
+    exSubmit();
+  });
   $('#btnExInstr').addEventListener('click',exQOpen);
-  $('#btnExSheet').addEventListener('click',exXOpen);
-  $('#btnExRead').addEventListener('click',function(){if(EXG&&!EXG.locked){var v=a.value;say(v?'Rumus Anda: '+exSayFormula(v):'Kotak rumus masih kosong.');try{a.focus();}catch(e){}}});
-  $('#btnExGoal').addEventListener('click',function(){if(EXG&&EXG.cur&&!EXG.locked){EXG.hints++;say('Rumus yang benar: '+exSayFormula(EXG.cur.f));try{a.focus();}catch(e){}}});
+  $('#btnExGo').addEventListener('click',function(){if(EXG&&!EXG.locked&&!EXG.qmode){if(EXG.mode==='edit')exEditOff(false);exGoTarget();try{$('#exSheetBox').focus();}catch(e){}}});
+  $('#btnExRead').addEventListener('click',function(){if(EXG&&!EXG.locked){exReadFormula();exFocusMain();}});
   $('#btnExPause').addEventListener('click',exPause);
 }
 /* ---- laporan dan pembahasan ---- */
 function exTableText(q){
-  var d=exDims(q),out=[],r,c;
-  for(r=1;r<=d.r;r++){
-    var row=[];for(c=1;c<=d.c;c++){var a=exColName(c)+r,v=q.cells[a];if(a===q.t)row.push(a+' sel jawaban');else if(v!==undefined&&v!==null)row.push(a+' '+exCellSay(v));}
-    if(row.length)out.push('Baris '+r+': '+row.join(', ')+'.');
+  var out=[],si,r,c;
+  for(si=0;si<q.sheets.length;si++){
+    var rows=q.sheets[si].rows,loc=q.sheets[si].local,d=exDims(q,si),part=[];
+    for(r=1;r<=d.r;r++){
+      var row=[];
+      for(c=1;c<=d.c;c++){var a=exColName(c)+r,v=loc[a];if(si===0&&a===q.t)row.push(a+' sel jawaban');else if(v!==undefined&&v!==null)row.push(a+' '+exCellSay(v));}
+      if(row.length)part.push('Baris '+r+': '+row.join(', ')+'.');
+    }
+    out.push((q.sheets.length>1?'Lembar '+q.sheets[si].name+'. ':'')+part.join(' '));
   }
   return out.join(' ');
 }
@@ -7486,8 +7673,9 @@ function exRefList(f){
   var out=[],seen={};
   (function walk(n){
     if(!n)return;
-    if(n.t==='ref'){var a=exColName(n.c)+n.r;if(!seen[a]){seen[a]=1;out.push({a:a,r:null,c:n.c,rw:n.r});}}
-    else if(n.t==='range'){var key=exColName(n.c1)+n.r1+':'+exColName(n.c2)+n.r2;if(!seen[key]){seen[key]=1;out.push({a:key,rng:n});}}
+    var pre=n.sh?n.sh+'!':'';
+    if(n.t==='ref'){var a=pre+exColName(n.c)+n.r;if(!seen[a]){seen[a]=1;out.push({a:a});}}
+    else if(n.t==='range'){var key=pre+exColName(n.c1)+n.r1+':'+exColName(n.c2)+n.r2;if(!seen[key]){seen[key]=1;out.push({a:key,rng:n,pre:pre});}}
     else if(n.t==='fn')n.args.forEach(walk);
     else if(n.t==='bin'){walk(n.l);walk(n.r);}
     else if(n.t==='un'||n.t==='pct')walk(n.e);
@@ -7498,14 +7686,14 @@ function exSteps(q){
   var steps=[],use=[];
   try{
     exRefList(q.f).forEach(function(x){
-      if(x.rng){var n=x.rng,vals=[],r,c;for(r=n.r1;r<=n.r2;r++)for(c=n.c1;c<=n.c2;c++)vals.push(exCellSay(q.cells[exColName(c)+r]===undefined?null:q.cells[exColName(c)+r]));
+      if(x.rng){var n=x.rng,vals=[],r,c;for(r=n.r1;r<=n.r2;r++)for(c=n.c1;c<=n.c2;c++){var vv=q.cells[x.pre+exColName(c)+r];vals.push(exCellSay(vv===undefined?null:vv));}
         use.push('Rentang '+x.a+' berisi '+(vals.length>12?vals.slice(0,12).join(', ')+', dan seterusnya':vals.join(', '))+'.');}
       else use.push('Sel '+x.a+' berisi '+exCellSay(q.cells[x.a]===undefined?null:q.cells[x.a])+'.');
     });
   }catch(e){}
   steps.push({t:'Pahami soal',l:[q.instr.join(' ')]});
   if(use.length)steps.push({t:'Tentukan sel yang dipakai',l:use});
-  steps.push({t:'Tulis rumus',l:['Ketik di sel '+q.t+': '+q.f+'.',q.how]});
+  steps.push({t:'Tulis rumus',l:['Ketik di sel '+q.t+(q.sheets.length>1?' pada lembar '+q.sheets[0].name:'')+': '+q.f+'.',q.how]});
   steps.push({t:'Periksa hasil',l:['Hasil rumus itu adalah '+exShow(q.expect)+'.']});
   return steps;
 }
@@ -7517,8 +7705,7 @@ function exReportBody(info,ul,wl){
   addStat(ul,'Waktu habis',String(info.timeouts));
   addStat(ul,'Batas salah yang diizinkan',String(EX_MAXWRONG));
   addStat(ul,'Tombol yang ditekan saat mengetik rumus',String(info.keys));
-  addStat(ul,'Soal dibaca ulang atau tabel dijelajahi (F2 dan F4)',info.repeats+' kali');
-  addStat(ul,'Bantuan rumus yang benar (Tab)',info.hints+' kali');
+  addStat(ul,'Soal dibaca ulang (F2)',info.repeats+' kali');
   addStat(ul,'Total waktu yang dihabiskan',fmtDur(info.timeMs));
   addStat(ul,'Rata-rata waktu per soal',fmtSec(info.timeMs/Math.max(1,info.answered))+' detik');
   $('#reportWrongHead').textContent=info.passed?'Soal yang masih salah, beserta caranya':'Pembahasan: cara mengerjakan soal yang salah';
