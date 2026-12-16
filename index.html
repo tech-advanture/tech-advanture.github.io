@@ -517,7 +517,6 @@ input.xin[type=text]:focus{outline:0;background:#fffdf0}
     <li hidden><button class="btn" data-go="rank" id="btnRank"><span class="ico" aria-hidden="true">🏆</span><span>Ranking pemain</span></button></li>
     <li hidden><button class="btn g2" id="btnBagikan" data-go="bagikan" type="button"><span class="ico" aria-hidden="true">📣</span><span>Bagikan skor dan ajak teman</span></button></li>
     <li hidden><button class="btn" id="btnProfil" data-go="profil" type="button"><span class="ico" aria-hidden="true">👤</span><span>Profil saya</span></button></li>
-    <li><button class="btn" data-go="zoom"><span class="ico" aria-hidden="true">🔎</span><span>Ukuran tulisan (untuk low vision)</span></button></li>
     <li><button class="btn" data-go="settings"><span class="ico" aria-hidden="true">🔊</span><span>Pengaturan suara dan waktu</span></button></li>
     <li hidden><button class="btn quiet" id="btnLogout" type="button"><span class="ico" aria-hidden="true">🚪</span><span>Keluar dari akun</span></button></li>
     <li><button class="btn pwaBtn" type="button" hidden><span class="ico" aria-hidden="true">🖥️</span><span>Pasang di komputer (shortcut di desktop)</span></button></li>
@@ -750,8 +749,15 @@ input.xin[type=text]:focus{outline:0;background:#fffdf0}
     <li><button class="btn g1" data-go="lomba"><span class="ico" aria-hidden="true">🏁</span><span>Lomba Mengetik Cepat Online</span></button></li>
     <li><button class="btn g3" data-go="lombanav"><span class="ico" aria-hidden="true">🧭</span><span>Latihan Kecepatan Navigasi</span></button></li>
     <li><button class="btn g2" data-go="lombaedit"><span class="ico" aria-hidden="true">📝</span><span>Lomba Mengedit Dokumen</span></button></li>
+    <li><button class="btn g1" data-go="monopoli"><span class="ico" aria-hidden="true">🎲</span><span>Monopoli Tech-Adventure (bisa melawan komputer)</span></button></li>
     <li><button class="btn quiet" data-go="menu"><span class="ico" aria-hidden="true">↩️</span><span>Kembali ke menu utama</span></button></li>
   </ul>
+</section>
+
+<section class="view" id="v-monopoli" hidden>
+  <h1 tabindex="-1">Monopoli Tech-Adventure</h1>
+  <p><button class="btn quiet" id="btnMonoBack" type="button"><span class="ico" aria-hidden="true">↩️</span><span>Kembali ke menu Multi Player Game</span></button></p>
+  <iframe id="monoFrame" title="Permainan Monopoli Tech-Adventure" src="about:blank" style="width:100%;height:78vh;min-height:520px;border:3px solid var(--line);border-radius:14px"></iframe>
 </section>
 
 <section class="view" id="v-typing" hidden>
@@ -1093,7 +1099,7 @@ input.xin[type=text]:focus{outline:0;background:#fffdf0}
     <li>Untuk melanjutkan, buka Tech Adventure, pilih Muat permainan dari file, lalu pilih file simpanan Anda. Setiap peserta memegang file simpanannya sendiri, jadi aman dipakai bergantian di komputer yang sama, dan file bisa dipindahkan ke komputer lain.</li>
     <li>Setiap level diawali jeda 3 detik, lalu lonceng tanda mulai, lalu musik latar menyala. Setiap kali Enter ditekan terdengar bunyi klik. Pada tiap soal mengetik, batas waktu baru dihitung 0,5 detik setelah soal dibacakan. Pada kuis tidak ada jeda.</li>
     <li>Di semua layar selain permainan, tekan Escape untuk kembali satu langkah.</li>
-    <li>Pengguna low vision dapat memperbesar tulisan lewat menu Ukuran tulisan di menu utama, atau lewat tombol A+ dan A&minus; di bagian atas setiap layar (selain layar permainan). Pilihan dari 100 persen sampai 300 persen. Sebelum bermain, pilih ukuran yang nyaman dahulu; ukuran itu ikut dipakai di layar permainan.</li>
+    <li>Pengguna low vision dapat memperbesar tulisan lewat tombol A+ dan A&minus; di bagian atas setiap layar (selain layar permainan). Tombol Atur di sebelahnya membuka pilihan ukuran dari 100 persen sampai 300 persen. Sebelum bermain, pilih ukuran yang nyaman dahulu; ukuran itu ikut dipakai di layar permainan.</li>
   </ul>
   <h2>Mengetik Pemula</h2>
   <ul class="kbd-list">
@@ -1173,6 +1179,13 @@ input.xin[type=text]:focus{outline:0;background:#fffdf0}
     <li>Tidak ada batas waktu per soal, hanya waktu lomba. Soal pertama serupa level 3, soal kedua serupa level 5, lalu terus meningkat sampai level 10. Setiap tahap punya 100 soal serupa. Jawaban benar diberi poin sesuai level soalnya, jadi soal yang lebih sulit bernilai lebih besar.</li>
     <li>Tombolnya sama seperti latihan: Enter kirim jawaban, F2 membuka soal per baris (panah atas dan bawah pindah baris, Ctrl+panah kiri atau kanan pindah kata, panah kiri atau kanan pindah huruf, Spasi mengeja kata, Escape kembali ke lembar jawaban), Tab dengar hasil yang benar, F4 baca dokumen. F3 atau F8 menyebut posisi, poin, dan sisa waktu. Tidak ada jeda. Escape dua kali untuk keluar dari lomba.</li>
     <li>Salah tidak menghentikan lomba. Peserta yang macet bisa menekan Enter untuk mengirim jawabannya dan pindah ke soal berikutnya. Pemenang adalah peserta dengan poin terbanyak. Jika poin sama, yang salahnya lebih sedikit menang.</li>
+  </ul>
+  <h2>Monopoli Tech-Adventure (Multi Player Game)</h2>
+  <ul class="kbd-list">
+    <li>Permainan papan 40 petak bertema komputer untuk 2 sampai 4 pemain. Anda bisa bermain sendiri melawan komputer: pilih jumlah dan tingkat lawan, lalu tekan Mulai melawan komputer. Lawan komputer memakai nama manusia, misalnya Budi, Siti, atau Maya, dan punya gaya bermain sendiri-sendiri.</li>
+    <li>Panah kiri dan kanan memilih tombol, Enter menjalankan. Tekan T untuk mendengar giliran siapa dan C untuk mendengar uang pemain. Tombol Kembali ke menu Multi Player Game ada di bagian paling atas permainan. Keluar dari permainan menghentikan permainan yang sedang berjalan.</li>
+    <li>Main online dengan teman: satu pemain menekan Buat ruang lalu membagikan kodenya, teman menekan Gabung. Mode online memakai layanan PeerJS dan butuh internet. Semua uang dan harga dalam rupiah (modal awal Rp37.500.000); tawaran lelang dan penawaran tukar ditulis dalam rupiah. Bunyi kemenangan hanya diputar untuk pemain yang menang. Berkas suara kocok_dadu.mp3, transision.mp3, pembayaran.mp3, mendapatkan_uang.mp3, langkah.mp3 (bunyi bidak melangkah), dan pemenang_monopoly.mp3 (bunyi saat permainan selesai) perlu ada di folder audio.</li>
+    <li>Tantangan: sebelum membeli properti setengah harga, pemain boleh menerima tantangan. Jenisnya diundi: kuis, mengetik, Excel sederhana, atau navigasi cepat (navigasi tidak diundi untuk tamu online). Makin mahal propertinya, makin sulit soalnya. Kuis 3 sampai 5 soal dan mengetik 3 sampai 5 kalimat dalam 1 menit. Excel 1 soal dalam 90 detik, dan soal paling sulit memakai IF digabung LEFT, MID, atau RIGHT. Navigasi cepat 22 perintah dalam 30 detik dengan target jawaban benar 13 sampai 22 menurut harga, perintah yang salah dilewati, Enter mengulang perintah. Tantangan gagal berarti denda sepersepuluh harga dan properti dilelang.</li>
   </ul>
   <h2>Obrolan suara di ruang multiplayer</h2>
   <ul class="kbd-list">
@@ -1825,6 +1838,7 @@ function zoomPct(z){return Math.round(z*100);}
 function applyZoom(){
   var z=ZOOMS[zoomIdx()];
   document.documentElement.style.fontSize=(z*100)+'%';
+  try{monoZoom();}catch(e){}
   var lab=$('#zLabel'); if(lab)lab.textContent='Ukuran tulisan: '+zoomPct(z)+' persen';
   var mi=$('#zMinus'),pl=$('#zPlus'); if(mi)mi.disabled=(zoomIdx()===0); if(pl)pl.disabled=(zoomIdx()===ZOOMS.length-1);
   $$('#zList .btn').forEach(function(b){var on=(Number(b.getAttribute('data-z'))===z);b.setAttribute('aria-pressed',on?'true':'false');b.classList.toggle('primary',on);});
@@ -2172,6 +2186,7 @@ function clockLeft(){ return clock.paused?clock.remaining:(clock.id?Math.max(0,c
 /* ================== NAVIGASI ================== */
 var cur='menu', curGame=null, curLevel=1, G=null;
 function show(id,focusSel){
+  if(cur==='monopoli'&&id!=='monopoli'){var mf=$('#monoFrame'); if(mf){mf.onload=null; mf.src='about:blank';}}   // keluar dari Monopoli = permainan dihentikan
   cur=id;
   if(id==='menu'){$('#saveMsg').textContent='';applyAccountUI();}
   if(id==='report')$('#saveMsgReport').textContent='';
@@ -2179,7 +2194,8 @@ function show(id,focusSel){
   // (Backsound 2 dan 3 dimulai oleh startCountdown setelah lonceng, bukan di sini.)
   if(id==='lomba'||id==='lbserver'||id==='lbclient'||id==='lobi')bsPlay('bs4'); else if(id==='typing'||id==='levels'||id==='intro')bsPlay('bs1'); else bsStop();
   $$('.view').forEach(function(v){v.hidden=(v.id!=='v-'+id);});
-  var zt=$('#zTools'); if(zt)zt.hidden=(id==='play'||id==='edit'||id==='excel'||id==='balap'||id==='misi');   // bilah ukuran tulisan disembunyikan saat bermain agar tidak mengganggu
+  var zt=$('#zTools'); if(zt)zt.hidden=(id==='play'||id==='edit'||id==='excel'||id==='balap'||id==='misi');
+  var zm=$('#zMore'); if(zm)zm.hidden=(id==='monopoli');   // tombol Atur membuka layar lain dan menghentikan Monopoli; A+ dan A- tetap bisa dipakai   // bilah ukuran tulisan disembunyikan saat bermain agar tidak mengganggu
   var v=$('#v-'+id), h=$('h1',v);
   document.title=(id==='menu'||!h)?'Tech Adventure':(h.textContent+' - Tech Adventure');
   var t=focusSel?$(focusSel,v):(id==='play'?$('#stage'):h);
@@ -2191,6 +2207,7 @@ function goBack(){
   if(cur==='pet')return goMenu();
   if(cur==='pemain')return $('#btnPmBack').click();
   if(cur==='chat')return $('#btnChBack').click();
+  if(cur==='monopoli')return monoClose();
   if(cur==='lomba')return show('multi');
   if(cur==='lbserver'||cur==='lbclient')return show('lomba','#btnLbPeranS');
   if(cur==='hasil')return lbPulang();
@@ -2202,6 +2219,26 @@ function goBack(){
   if(cur==='register') return show('login','#loginUser');
   if(cur==='bagikan') return show(SHARE.back||'menu');
   if(cur==='settings'||cur==='help'||cur==='zoom'||cur==='rank'||cur==='profil'||cur==='rangkuman'||cur==='users') return goMenu();
+}
+/* ---------- Monopoli Tech-Adventure (Multi Player Game) ----------
+   Permainan ada di berkas sendiri (monopoli.html) dan baru dimuat, di dalam bingkai, ketika pemain membukanya, supaya game utama tetap ringan. */
+function monoOpen(){
+  if(!PLAYER){askName();return;}
+  show('monopoli','#btnMonoBack');
+  var f=$('#monoFrame');
+  f.onload=function(){
+    if(f.getAttribute('src')==='about:blank'||cur!=='monopoli')return;
+    try{f.contentWindow.focus(); var h1=f.contentDocument.querySelector('h1'); if(h1)h1.focus();}catch(e){}
+  };
+  f.src='monopoli.html?nama='+encodeURIComponent(cleanName(ME.nama||PLAYER)||'')+'&z='+ZOOMS[zoomIdx()];
+  say('Membuka Monopoli Tech-Adventure.');
+}
+function monoClose(){ show('multi'); }
+function monoZoom(){ if(cur!=='monopoli')return; try{$('#monoFrame').contentWindow.postMessage({zoom:ZOOMS[zoomIdx()]},'*');}catch(e){} }
+function monoBindUI(){
+  var b=$('[data-go="monopoli"]'); if(b)b.addEventListener('click',monoOpen);
+  $('#btnMonoBack').addEventListener('click',monoClose);
+  window.addEventListener('message',function(e){var f=$('#monoFrame'); if(f&&e.source===f.contentWindow&&e.data&&e.data.monopoli==='keluar'&&cur==='monopoli')monoClose();});
 }
 function goMenu(){
   show('menu');
@@ -2962,11 +2999,11 @@ function setNote(sel,msg,err,speak){var n=$(sel); if(n){n.textContent=msg;n.clas
    hasilnya tidak masuk ke nilai dan ranking siswa. offline = tanpa login (API_URL kosong). */
 var ROLE='siswa', ME={nama:'',jk:'',jenjang:''};
 var MENU_BTN={resume:'#btnResume',latihan:'[data-go="latihan"]',multi:'[data-go="multi"]',petualangan:'#btnPetBuka',save:'#btnSave',load:'#btnLoad',
-  rank:'#btnRank',bagikan:'#btnBagikan',profil:'#btnProfil',rangkuman:'#btnRangkuman',users:'#btnUsers',chat:'#btnChat',pemain:'#btnPemain',zoom:'[data-go="zoom"]',settings:'[data-go="settings"]',help:'[data-go="help"]',logout:'#btnLogout'};
+  rank:'#btnRank',bagikan:'#btnBagikan',profil:'#btnProfil',rangkuman:'#btnRangkuman',users:'#btnUsers',chat:'#btnChat',pemain:'#btnPemain',settings:'[data-go="settings"]',help:'[data-go="help"]',logout:'#btnLogout'};
 var AKSES={
-  siswa:['resume','latihan','multi','chat','pemain','rank','bagikan','profil','zoom','settings','help','logout'],
-  guru:['rangkuman','users','multi','chat','pemain','rank','profil','zoom','settings','help','logout'],
-  offline:['latihan','save','load','bagikan','zoom','settings','help']
+  siswa:['resume','latihan','multi','chat','pemain','rank','bagikan','profil','settings','help','logout'],
+  guru:['rangkuman','users','multi','chat','pemain','rank','profil','settings','help','logout'],
+  offline:['latihan','save','load','bagikan','settings','help']
 };
 var JK_OPT=['Laki-laki','Perempuan'], JJ_OPT=['TK/PAUD','SD/MI','SMP/MTs','SMA/SMK/MA','Perguruan Tinggi','Umum/Lainnya'];
 var BULAN=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
@@ -8281,7 +8318,7 @@ function bindUI(){
   $('#btnLevelsBack').addEventListener('click',goBack);
   $('#btnIntroBack').addEventListener('click',function(){buildLevels(curGame);});
   $('#btnStart').addEventListener('click',begin);
-  edBindUI(); exBindUI(); lbBindUI(); chBindUI(); petBindUI();
+  edBindUI(); exBindUI(); lbBindUI(); chBindUI(); petBindUI(); monoBindUI();
   $('#btnRetry').addEventListener('click',begin);
   $('#btnNext').addEventListener('click',function(){openIntro(curGame,curLevel+1);});
   $('#btnSave').addEventListener('click',function(){savePlay(false);});
