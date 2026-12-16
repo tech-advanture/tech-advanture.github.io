@@ -29,15 +29,46 @@ textarea,input[type=text]{width:100%}.t{background:var(--bg);padding:10px;border
 <h1 tabindex="-1">Monopoli Tech-Adventure</h1>
 <p><button id="back" hidden>Kembali ke menu Multi Player Game</button></p>
 <section id="setup">
+<div id="pg-mode" class="pg">
+<h2>Pilih cara bermain</h2>
+<p>Permainan papan 40 petak untuk 2 sampai 4 pemain. Nama Anda diambil dari akun. Modal awal Rp37.500.000.</p>
+<p><button id="m-solo">Main sendiri melawan komputer</button> <button id="m-teman">Main bersama teman</button></p>
+<p><label><input type="checkbox" id="sronly" checked> Soal mengetik hanya untuk pembaca layar (hapus centang jika pemain melihat tanpa pembaca layar)</label></p>
+</div>
+<div id="pg-solo" class="pg" hidden>
 <h2>Main sendiri melawan komputer</h2>
-<p>Pilih jumlah lawan dan tingkat kemampuannya, lalu mulai. Setiap lawan punya nama dan gaya bermain sendiri. Modal awal Rp37.500.000.</p>
+<p>Pilih jumlah lawan dan tingkatnya. Tiap lawan bisa dipilih sendiri, atau dibiarkan acak. Setiap lawan punya nama dan gaya bermain sendiri.</p>
 <p><label>Jumlah lawan <select id="nlawan"><option value="1">1 lawan</option><option value="2" selected>2 lawan</option><option value="3">3 lawan</option></select></label>
-<label>Tingkat lawan <select id="tingkat"><option value="campur">Campur</option><option value="mudah">Mudah</option><option value="sedang">Sedang</option><option value="mahir">Mahir</option></select></label></p>
-<p><button id="solo">Mulai melawan komputer</button></p>
-<h2>Atur sendiri atau main bersama teman</h2>
-<p>Isi nama 2 sampai 4 pemain. Kursi pemain 2 sampai 4 bisa diisi teman, diisi lawan komputer, atau dibuat ruang online. Modal awal Rp37.500.000.</p>
-<p><input type="text" class="nm" aria-label="Nama pemain 1" value="Pemain 1"></p><p><input type="text" class="nm" aria-label="Nama pemain 2" value="Pemain 2"></p>
-<p><input type="text" class="nm" aria-label="Nama pemain 3"></p><p><input type="text" class="nm" aria-label="Nama pemain 4"></p><button id="start">Mulai permainan</button></section>
+<label>Tingkat lawan acak <select id="tingkat"><option value="campur">Campur</option><option value="mudah">Mudah</option><option value="sedang">Sedang</option><option value="mahir">Mahir</option></select></label></p>
+<p id="pilbox"></p>
+<p><button id="solo">Mulai permainan</button> <button data-back="pg-mode">Kembali</button></p>
+</div>
+<div id="pg-peran" class="pg" hidden>
+<h2>Main bersama teman</h2>
+<p>Pilih peran Anda. Server membuat ruangan dan membagikan kode ruangan. Client memasukkan kode itu untuk bergabung.</p>
+<p><button id="peran-server">Server: buat ruangan</button> <button id="peran-client">Client: gabung ke ruangan</button> <button data-back="pg-mode">Kembali</button></p>
+</div>
+<div id="pg-server" class="pg" hidden>
+<h2>Ruangan Anda (server)</h2>
+<p id="kode" tabindex="-1">Membuat ruangan, mohon tunggu.</p>
+<p>Bagikan kode ruangan kepada teman. Kursi yang kosong boleh diisi lawan komputer. Permainan butuh minimal 2 pemain.</p>
+<ul id="seat-list"></ul>
+<p><button id="mulai-room">Mulai permainan</button> <button id="tutup-room">Tutup ruangan</button></p>
+</div>
+<div id="pg-client" class="pg" hidden>
+<h2>Gabung ke ruangan (client)</h2>
+<p>Minta kode ruangan 4 angka dari server, lalu ketik di sini.</p>
+<p><label>Kode ruangan <input id="code" inputmode="numeric" maxlength="4" autocomplete="off"></label> <button id="join">Gabung</button> <button data-back="pg-peran">Kembali</button></p>
+</div>
+<div id="pg-tamu" class="pg" hidden>
+<h2>Anda sudah masuk ruangan</h2>
+<p>Menunggu server memulai permainan.</p>
+<ul id="ruang-info"></ul>
+<p><button id="keluar-room">Keluar dari ruangan</button></p>
+</div>
+<div id="legacy" hidden><p><input type="text" class="nm" aria-label="Nama pemain 1" value="Pemain 1"></p><p><input type="text" class="nm" aria-label="Nama pemain 2" value="Pemain 2"></p>
+<p><input type="text" class="nm" aria-label="Nama pemain 3"></p><p><input type="text" class="nm" aria-label="Nama pemain 4"></p><button id="start">Mulai permainan</button></div>
+</section>
 <section id="game" hidden>
 <div id="bar" role="application" aria-label="Menu giliran, pilih dengan panah lalu Enter"><button id="roll">Lempar dadu</button><button id="manage">Kelola aset</button><button id="trade">Penawaran</button><button id="info">Status saya</button><button id="end">Akhiri</button></div>
 <div class="sc" aria-hidden="true"><div id="board"><div id="mid"><svg viewBox="0 0 200 110" aria-hidden="true"><path d="M0 20H30L45 35M200 25H170L155 40M0 90H35L50 75M200 95H165L150 80" stroke="#e0a526" stroke-width="3" fill="none"/><rect x="48" y="12" width="104" height="70" rx="6" fill="#0b1f2e" stroke="#9fe8d8" stroke-width="4"/><path d="M32 90H168L158 102H42Z" fill="#9fe8d8"/><text x="100" y="43" fill="#ffd35c" font-size="15" text-anchor="middle" font-family="Chakra Petch,sans-serif">TECH</text><text x="100" y="64" fill="#fff" font-size="15" text-anchor="middle" font-family="Chakra Petch,sans-serif">ADVENTURE</text></svg><div id="dice" aria-hidden="true">🎲</div><div id="msg"></div></div></div></div><div id="players"></div><p>Kelompok warna: 🟪 ungu (2 properti), 🩵 biru terang (3), 🩷 pink (3), 🟧 oranye (3), 🟥 merah (3), 🟨 kuning (3), 🟩 hijau (3), 🟦 biru (2). Kumpulkan satu warna lengkap untuk membangun rumah.</p></section>
@@ -556,7 +587,7 @@ function exShow(v){
 
 const TIER=pr=>pr<=100?1:pr<=160?2:pr<=240?3:pr<=300?4:5;
 const NAMA_T=['sangat mudah','mudah','sedang','sulit','sangat sulit'];
-const N_KUIS=[3,4,4,5,5],N_KETIK=[3,3,4,4,5],N_EXCEL=[1,1,1,1,1],N_NAV=22,TARGET_NAV=[13,15,17,19,22],CAP_NAV=[2,4,5,7,8];
+const N_KUIS=[3,4,4,5,5],N_KETIK=[3,3,4,4,5],N_EXCEL=[1,1,1,1,1],N_NAV=22,TARGET_NAV=[7,9,11,13,15],CAP_NAV=[2,4,5,7,8];
 const mix=a=>a.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
 const ri=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
 const norm=s=>String(s||'').trim().replace(/\s+/g,' ').toLowerCase();
@@ -648,7 +679,7 @@ function challenge(p,s,half){p.try++;const T=TIER(s.price),kind=rnd(['kuis','ket
 let left=B.secs,done=false;
 const end=(ok,why)=>{if(done)return;done=true;clearInterval(timer);if(B.key)document.removeEventListener('keydown',B.key,true);$('#dlg').close();
 if(ok){p.win++;return buy(p,s,half,true)}
-const fine=s.price/10;p.money-=fine;draw();auction(s,p,`Tantangan gagal. ${why||(left>0?'Jawaban kurang tepat.':'Waktu habis.')} ${p.name} telah membayar denda ${rp(fine)}. Sisa uang ${rp(p.money)}.`)};
+gagalFx();const fine=s.price/10;p.money-=fine;draw();auction(s,p,`Tantangan gagal. ${why||(left>0?'Jawaban kurang tepat.':'Waktu habis.')} ${p.name} telah membayar denda ${rp(fine)}. Sisa uang ${rp(p.money)}.`)};
 const go=()=>B.btn(end);
 ask(B.title,`<p>Harga properti ${rp(s.price)}, tingkat ${NAMA_T[T-1]}. ${B.info}</p>`+B.html+`<p aria-hidden="true">Sisa: <b id="tm">${B.secs}</b> detik</p>`,[]);
 const ok=document.createElement('button');ok.textContent=B.nav?'Menyerah':'Kirim jawaban';ok.onclick=go;$('#da').append(ok);
@@ -658,6 +689,11 @@ timer=setInterval(()=>{$('#tm').textContent=--left;if(left==30||left==10)$('#dl'
 
 /* nada pemenang hanya untuk pemain yang menang: tuan rumah memutarnya bila ia atau pemain di komputer ini yang menang; tamu online menerima nomor pemenang lewat snapshot */
 function winFx(r){const wp=r[0][0];window.winIdx=P.indexOf(wp);const jauhWin=typeof conns!='undefined'&&conns.some(c=>$$('.nm')[c.seat]&&$$('.nm')[c.seat].value.trim()==wp.name);if(wp.bot==null&&!jauhWin)sfx('pemenang_monopoly.mp3')}
+
+/* musik gagal: klip "gagal" yang sama dengan game utama (media.js); diambil dari halaman induk bila ada, kalau tidak dimuat dari media.js di folder yang sama */
+function gagalFx(){const ambil=()=>{try{if(parent!==window&&parent.__MEDIA&&parent.__MEDIA.audio&&parent.__MEDIA.audio.gagal)return parent.__MEDIA.audio.gagal}catch(e){}return window.__MEDIA&&window.__MEDIA.audio&&window.__MEDIA.audio.gagal};
+const main=d=>{if(d)try{new Audio(d).play().catch(()=>{})}catch(e){}};const d=ambil();if(d)return main(d);
+if(window.__mediaMuat)return;window.__mediaMuat=1;const sc=document.createElement('script');sc.src='media.js';sc.onload=()=>main(ambil());document.head.append(sc)}
 
 $('#voice').onclick=e=>{voice=!voice;e.target.textContent='Suara bawaan: '+(voice?'hidup':'mati');e.target.setAttribute('aria-pressed',voice);speak('Suara hidup')};
 $('#manage').onclick=()=>manage(ready);$('#trade').onclick=()=>trade(ready);
@@ -674,18 +710,20 @@ let actor=0,conns=[],guest=null,seat=-1,last='',key='';
 $$('.nm').slice(1).forEach((e,i)=>{const s=document.createElement('select');s.className='bs';s.setAttribute('aria-label','Jenis pemain '+(i+2)+': teman atau lawan komputer');s.innerHTML='<option value="">Teman (manusia)</option><optgroup label="Lawan komputer">'+BOT.map((b,j)=>`<option value="${j}">${b[0]} (komputer, ${LV(j)})</option>`).join('')+'</optgroup>';
 s.onchange=()=>{if(!s.value){e.value='';return}const n=BOT[s.value][0];e.value=$$('.nm').some((x,j)=>j!=i+1&&x.value==n)?n+' '+(i+2):n};e.after(s)});
 $('.nm:nth-of-type(1)');$$('.nm')[1].value='';
-$('#setup').insertAdjacentHTML('beforeend','<h2>Main online</h2><p><button id="host">Buat ruang</button></p><p><input id="code" inputmode="numeric" aria-label="Kode ruang" placeholder="Kode ruang"> <input id="me" aria-label="Nama Anda" placeholder="Nama Anda"> <button id="join">Gabung</button></p>');
 const q0=new URLSearchParams(location.search),inFrame=window.parent!==window;
-if(q0.get('nama'))$$('.nm')[0].value=q0.get('nama').trim().slice(0,20)||'Pemain 1';
+const MYNAME=(q0.get('nama')||'').trim().slice(0,20)||'Pemain';$$('.nm')[0].value=MYNAME;
 $('#back').hidden=!inFrame;$('#back').onclick=()=>parent.postMessage({monopoli:'keluar'},'*');
 const zoomSet=z=>{z=+z;if(z>=1&&z<=3)document.documentElement.style.zoom=z};zoomSet(q0.get('z'));
 addEventListener('message',e=>{if(e.source===parent&&e.data&&e.data.zoom)zoomSet(e.data.zoom)});
 const start0=$('#start').onclick;
-$('#solo').onclick=()=>{const n=+$('#nlawan').value,lv=$('#tingkat').value,all=BOT.map((b,i)=>i);
-let pool=mix(lv=='campur'?all:all.filter(i=>LV(i)==lv));
-if(pool.length<n)pool=pool.concat(mix(all.filter(i=>!pool.includes(i))));
+$('#pilbox').innerHTML=[1,2,3].map(k=>`<label class="pilw">Lawan ${k} <select class="pil"><option value="">Acak sesuai tingkat</option>${BOT.map((b,j)=>`<option value="${j}">${b[0]} (${LV(j)})</option>`).join('')}</select></label> `).join('');
+const pilShow=()=>$$('.pilw').forEach((e,k)=>e.hidden=k>=+$('#nlawan').value);$('#nlawan').onchange=pilShow;pilShow();
+$('#solo').onclick=()=>{const n=+$('#nlawan').value,lv=$('#tingkat').value,all=BOT.map((b,i)=>i),want=$$('.pil').slice(0,n).map(s=>s.value===''?null:+s.value);
+const used=want.filter(v=>v!==null);let pool=mix(lv=='campur'?all:all.filter(i=>LV(i)==lv)).filter(i=>!used.includes(i));
+pool=pool.concat(mix(all.filter(i=>!used.includes(i)&&!pool.includes(i))));
+const picks=want.map(v=>v!==null?v:pool.shift());
 const nm=$$('.nm'),bs=$$('.bs');nm.slice(1).forEach(e=>e.value='');bs.forEach(s=>s.value='');
-pool.slice(0,n).forEach((b,k)=>{bs[k].value=b;bs[k].onchange()});if(!nm[0].value.trim())nm[0].value='Pemain 1';$('#start').click()};
+picks.forEach((b,k)=>{bs[k].value=b;bs[k].onchange()});$('#start').click()};
 $('#start').onclick=()=>{start0();if(!P.length)return;const sel=$$('.bs').map(s=>s.value);P.forEach(p=>{const i=sel.findIndex((v,i)=>v&&$$('.nm')[i+1].value.trim()==p.name);if(i>=0)p.bot=+sel[i]})};
 const ask0=ask;ask=(t,h,b)=>{actor=t.endsWith(', setuju?')?P.findIndex(p=>t.startsWith(p.name+',')):t=='Permainan selesai'?-1:turn;ask0(t,h,b)};
 const ch0=challenge;challenge=(p,s,half)=>{if(p.bot==null)return ch0(p,s,half);p.try++;if(Math.random()<BOT[p.bot][2]){p.win++;return buy(p,s,half,true)}const f=s.price/10;p.money-=f;auction(s,p,`${p.name} gagal tantangan dan membayar denda ${rp(f)}.`)};
@@ -702,19 +740,53 @@ else if(t.endsWith(', setuju?'))press('Tolak')},2500);
 const fields=()=>$$('#db input,#db select,#db textarea');
 const NET_ERR=()=>say('Koneksi online gagal. Periksa internet Anda, lalu coba lagi.');
 let peerP;const needPeer=()=>window.Peer?Promise.resolve():peerP||(peerP=new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js';s.onload=ok;s.onerror=()=>{peerP=null;no()};document.head.append(s)}));
-const hostGo=()=>{const code=String(1000+Math.random()*9000|0),peer=new Peer('mta-adv-'+code);peer.on('error',NET_ERR);peer.on('open',()=>say(`Ruang dibuat. Kode ${code.split('').join(' ')}. Tunggu teman bergabung, lalu tekan Mulai.`));
-peer.on('connection',c=>{c.on('data',d=>{if(d.join!=null){if(P.length)return c.close();const i=$$('.nm').findIndex((e,i)=>i&&!e.value.trim());if(i<0)return c.close();c.seat=i;const n=String(d.join).trim().slice(0,20)||'Tamu';$$('.nm')[i].value=$$('.nm').some(e=>e.value==n)?n+' '+(i+1):n;conns.push(c);last='';return say(n+' bergabung.')}
-if(!P.length)return;const idx=P.findIndex(p=>p.name==$$('.nm')[c.seat].value.trim()),open=$('#dlg').open,t=$('#dt').textContent;
+let hostPeer=null,guestPeer=null,lastLobby='';
+const NMS=()=>$$('.nm'),BSS=()=>$$('.bs');
+function pg(id){$$('#setup .pg').forEach(e=>e.hidden=e.id!=id);const h2=$('#'+id+' h2');if(h2){h2.tabIndex=-1;h2.focus()}}
+$$('[data-back]').forEach(b=>b.onclick=()=>pg(b.dataset.back));
+$('#m-solo').onclick=()=>pg('pg-solo');$('#m-teman').onclick=()=>pg('pg-peran');$('#peran-client').onclick=()=>{pg('pg-client');$('#code').focus()};
+const seatInfo=i=>{const n=NMS()[i].value.trim(),b=BSS()[i-1];return b&&b.value!==''?{t:'bot',n,j:+b.value}:n?{t:'teman',n}:{t:'kosong'}};
+const lobbyList=()=>[{t:'server',n:NMS()[0].value}].concat([1,2,3].map(seatInfo));
+const lobbyText=l=>l.map((s,i)=>`Kursi ${i+1}: ${s.t=='kosong'?'kosong':s.t=='bot'?s.n+' (komputer)':s.t=='server'?s.n+' (server)':s.n}.`).join(' ');
+function broadcastLobby(){const l=lobbyList();conns.forEach(c=>{try{c.send({lobby:l})}catch(e){}})}
+function renderLobby(focusSel){const ul=$('#seat-list');if(!ul)return;ul.innerHTML='';
+lobbyList().forEach((s,i)=>{const li=document.createElement('li');li.append(`Kursi ${i+1}: `);
+if(s.t=='server')li.append(`${s.n} (Anda, server)`);
+else if(s.t=='teman'){li.append(`${s.n} (teman) `);const b=document.createElement('button');b.id='kick'+i;b.textContent=`Keluarkan ${s.n}`;b.onclick=()=>{const c=conns.find(c=>c.seat==i);if(!c)return;try{c.send({kick:1})}catch(e){}setTimeout(()=>c.close(),200);say(s.n+' dikeluarkan dari ruangan.');$('#kode').focus()};li.append(b)}
+else if(s.t=='bot'){li.append(`${s.n} (komputer, ${LV(s.j)}) `);const b=document.createElement('button');b.id='kos'+i;b.textContent=`Kosongkan kursi ${i+1}`;b.onclick=()=>{BSS()[i-1].value='';BSS()[i-1].onchange();renderLobby('#isi'+i);broadcastLobby();say(`Kursi ${i+1} dikosongkan.`)};li.append(b)}
+else{li.append('kosong, menunggu teman. ');const l=document.createElement('label');l.append('Isi dengan lawan komputer ');const sel=document.createElement('select');sel.id='isi'+i;sel.innerHTML='<option value="">Biarkan kosong</option>'+BOT.map((b,j)=>`<option value="${j}">${b[0]} (${LV(j)})</option>`).join('');
+sel.onchange=()=>{if(sel.value==='')return;BSS()[i-1].value=sel.value;BSS()[i-1].onchange();renderLobby('#kos'+i);broadcastLobby();say(`Kursi ${i+1} diisi ${NMS()[i].value}, lawan komputer.`)};l.append(sel);li.append(l)}
+ul.append(li)});
+if(focusSel){const f=$(focusSel);if(f)f.focus()}}
+const resetLobby=()=>{NMS().slice(1).forEach(e=>e.value='');BSS().forEach(s=>s.value='')};
+function hostClose(msg){conns.slice().forEach(c=>{try{c.send({tutup:1})}catch(e){}setTimeout(()=>c.close(),150)});conns=[];try{hostPeer&&hostPeer.destroy()}catch(e){}hostPeer=null;resetLobby();pg('pg-peran');if(msg)say(msg)}
+const hostGo=()=>{const code=String(1000+Math.random()*9000|0),peer=new Peer('mta-adv-'+code);hostPeer=peer;
+peer.on('error',e=>{if(e&&e.type=='unavailable-id'){try{peer.destroy()}catch(x){}return hostGo()}NET_ERR()});
+peer.on('open',()=>{$('#kode').textContent=`Kode ruangan: ${code}`;$('#kode').focus();say(`Ruangan dibuat. Kode ruangan ${code.split('').join(' ')}. Tunggu teman bergabung, lalu tekan Mulai permainan.`);renderLobby()});
+peer.on('connection',c=>{c.on('data',d=>{if(d.join!=null){if(P.length)return c.close();const i=NMS().findIndex((e,i)=>i&&!e.value.trim());if(i<0){try{c.send({penuh:1})}catch(e){}return setTimeout(()=>c.close(),150)}c.seat=i;const n=String(d.join).trim().slice(0,20)||'Tamu';NMS()[i].value=NMS().some(e=>e.value==n)?n+' '+(i+1):n;conns.push(c);last='';renderLobby();broadcastLobby();return say(NMS()[i].value+' bergabung ke ruangan.')}
+if(!P.length)return;const idx=P.findIndex(p=>p.name==NMS()[c.seat].value.trim()),open=$('#dlg').open,t=$('#dt').textContent;
 if(d.bid!=null){if(open&&t.startsWith('Lelang'))bid(idx+1,d.bid);return}
 if(d.bar){if(!open&&!busy&&idx==turn&&['roll','manage','trade'].includes(d.bar))$('#'+d.bar).click();return}
 if(open&&idx==actor&&!t.startsWith('Lelang')){fields().forEach((f,k)=>{if(f.type=='checkbox')f.checked=d.vals[k];else f.value=d.vals[k]});$$('#da button')[d.da]?.click()}});
-c.on('close',()=>{const p=P.find(p=>p.name==$$('.nm')[c.seat].value.trim());conns=conns.filter(x=>x!=c);if(p){p.bot=0;say(p.name+' terputus, digantikan bot.')}})})};
-$('#host').onclick=()=>{say('Menyiapkan ruang online.');needPeer().then(hostGo,NET_ERR)};
+c.on('close',()=>{conns=conns.filter(x=>x!=c);if(!P.length){const n=NMS()[c.seat]&&NMS()[c.seat].value.trim();if(NMS()[c.seat])NMS()[c.seat].value='';renderLobby();broadcastLobby();if(n)say(n+' keluar dari ruangan.');return}
+const p=P.find(p=>p.name==NMS()[c.seat].value.trim());if(p){p.bot=0;say(p.name+' terputus, digantikan bot.')}})})};
+$('#peran-server').onclick=()=>{pg('pg-server');say('Menyiapkan ruangan.');needPeer().then(hostGo,()=>{NET_ERR();pg('pg-peran')})};
+$('#tutup-room').onclick=()=>hostClose('Ruangan ditutup.');
+$('#mulai-room').onclick=()=>{const l=lobbyList();if(l.filter(s=>s.t!='kosong').length<2)return say('Permainan butuh minimal 2 pemain. Tunggu teman bergabung atau isi kursi kosong dengan lawan komputer.');$('#start').click()};
 /* seat tamu = urutan kursi setelah kursi kosong dipadatkan */
 setInterval(()=>{if(!conns.length||!P.length)return;const s={board:$('#board').innerHTML,players:$('#players').innerHTML,msg:$('#msg').textContent,dice:$('#dice').textContent,open:$('#dlg').open,title:$('#dt').textContent,body:$('#db').innerHTML,btns:$$('#da button').map(b=>b.textContent),actor,turn,win:window.winIdx},j=JSON.stringify(s);if(j==last)return;last=j;conns.forEach(c=>c.send({...s,you:P.findIndex(p=>p.name==$$('.nm')[c.seat].value.trim())}))},400);
-const joinGo=()=>{const peer=new Peer();peer.on('error',NET_ERR);peer.on('open',()=>{guest=peer.connect('mta-adv-'+$('#code').value.trim(),{reliable:true});guest.on('open',()=>{guest.send({join:$('#me').value});$('#setup').hidden=true;say('Tergabung. Menunggu tuan rumah memulai.')});guest.on('data',render);guest.on('close',()=>say('Sambungan ke ruang terputus.'))})};
-$('#join').onclick=()=>{say('Menyambung ke ruang online.');needPeer().then(joinGo,NET_ERR)};
-function render(s){if(s.open&&s.title=='Permainan selesai'&&s.win===s.you&&!window.finSfx){window.finSfx=1;sfx('pemenang_monopoly.mp3')}seat=s.you;$('#game').hidden=false;$('#end').hidden=true;$('#board').innerHTML=s.board;$('#dice').textContent=s.dice;$('#players').innerHTML=s.players;if($('#msg').textContent!=s.msg)say(s.msg);
+const leaveGuest=msg=>{const g=guest;guest=null;try{g&&g.close()}catch(e){}try{guestPeer&&guestPeer.destroy()}catch(e){}guestPeer=null;lastLobby='';$('#game').hidden=true;$('#setup').hidden=false;pg('pg-peran');if(msg)say(msg)};
+function guestLobby(d){const j=JSON.stringify(d.lobby);$('#ruang-info').innerHTML=d.lobby.map((s,i)=>`<li>Kursi ${i+1}: ${s.t=='kosong'?'kosong':esc(s.n)+(s.t=='bot'?' (komputer)':s.t=='server'?' (server)':'')}</li>`).join('');if(j!=lastLobby){lastLobby=j;say(lobbyText(d.lobby))}}
+const joinGo=()=>{const code=$('#code').value.trim();if(!/^\d{4}$/.test(code))return say('Kode ruangan terdiri dari 4 angka.');const peer=new Peer();guestPeer=peer;
+peer.on('error',e=>{if(e&&e.type=='peer-unavailable'){try{peer.destroy()}catch(x){}return say('Ruangan dengan kode itu tidak ditemukan. Periksa kodenya.')}NET_ERR()});
+peer.on('open',()=>{guest=peer.connect('mta-adv-'+code,{reliable:true});
+guest.on('open',()=>{guest.send({join:MYNAME});pg('pg-tamu');say('Anda sudah masuk ruangan. Menunggu server memulai permainan.')});
+guest.on('data',d=>{if(d.kick)return leaveGuest('Anda dikeluarkan dari ruangan oleh server.');if(d.tutup)return leaveGuest('Server menutup ruangan.');if(d.penuh)return leaveGuest('Ruangan sudah penuh.');if(d.lobby)return guestLobby(d);render(d)});
+guest.on('close',()=>{if(guest)leaveGuest('Sambungan ke ruangan terputus.')})})};
+$('#join').onclick=()=>{say('Menyambung ke ruangan.');needPeer().then(joinGo,NET_ERR)};
+$('#code').onkeydown=e=>{if(e.key=='Enter'){e.preventDefault();$('#join').click()}};
+$('#keluar-room').onclick=()=>leaveGuest('Anda keluar dari ruangan.');
+function render(s){$('#setup').hidden=true;if(s.open&&s.title=='Permainan selesai'&&s.win===s.you&&!window.finSfx){window.finSfx=1;sfx('pemenang_monopoly.mp3')}seat=s.you;$('#game').hidden=false;$('#end').hidden=true;$('#board').innerHTML=s.board;$('#dice').textContent=s.dice;$('#players').innerHTML=s.players;if($('#msg').textContent!=s.msg)say(s.msg);
 const auc=s.title.startsWith('Lelang'),mineNow=s.open&&(auc?s.btns.some(b=>b.startsWith(seat+1+'. ')):s.actor==seat);if(!mineNow){key='';$('#dlg').close();return}
 const tmp=document.createElement('div');tmp.innerHTML=s.body;const k=s.title+(auc?'':s.body.replace(/id="tm">\d+/,'')+s.btns);
 if(k!=key){key=k;$('#dt').textContent=s.title;$('#db').innerHTML=s.body;$('#da').innerHTML='';s.btns.forEach((t,i)=>{if(auc&&!t.startsWith(seat+1+'. '))return;const b=document.createElement('button');b.textContent=t;b.onclick=()=>{if(!auc)return guest.send({da:i,vals:fields().map(f=>f.type=='checkbox'?f.checked:f.value)});$('#bx').innerHTML='<input type="number" id="amt" aria-label="Harga tawaran">';const a=$('#amt');a.focus();a.onkeydown=e=>{if(e.key=='Enter'){e.preventDefault();guest.send({bid:+a.value});$('#bx').innerHTML='';b.focus()}}};$('#da').append(b)});if(!$('#dlg').open)$('#dlg').showModal();($('#in')||$('#da button'))?.focus();if($('#in'))$('#in').onkeydown=e=>{const h=$('#db .t').textContent;if(e.key=='ArrowUp'||e.key=='ArrowDown'){e.preventDefault();const m=e.key=='ArrowUp'?h:[...(h.split(': ')[1]||h)].map(c=>c==' '?'spasi':c!=c.toLowerCase()?'kapital '+c:c).join(', ');$('#dl').textContent=m;speak(m,1)}if(e.key=='Enter'){e.preventDefault();$$('#da button').find(b=>b.textContent=='Kirim jawaban')?.click()}}}
@@ -723,7 +795,6 @@ $('#bar').addEventListener('click',e=>{if(!guest)return;e.stopPropagation();cons
 document.addEventListener('keydown',e=>{if(guest&&e.key.toLowerCase()=='t'&&!/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)){const m='Giliran: '+($('.p.on')?.textContent||'belum mulai');say(m);$('#dl').textContent=m}});
 </script>
 <script>
-$('#start').insertAdjacentHTML('beforebegin','<p><label><input type="checkbox" id="sronly" checked> Soal mengetik hanya untuk pembaca layar (hapus centang jika pemain melihat tanpa pembaca layar)</label></p>');
 document.head.insertAdjacentHTML('beforeend','<style>.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}#db{user-select:none}#db textarea{user-select:text}</style>');
 const speak0=speak;speak=(t,f)=>{if($('#dlg').open&&$('#dt').textContent=='Tantangan ketik')return;speak0(t,f)};
 const ask1=ask;ask=(t,h,b)=>{ask1(t,h,b);const q=$('#db .t'),i=$('#in');if(!q||!i)return;q.id='q';i.setAttribute('aria-describedby','q');i.autocomplete='off';if(t=='Tantangan ketik'&&$('#sronly').checked){q.className='t sr';q.insertAdjacentHTML('afterend','<p aria-hidden="true">Soal dibacakan oleh pembaca layar.</p>')}};
