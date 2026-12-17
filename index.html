@@ -6,7 +6,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#2F3FD0">
-</head>
+<style>
+:root{--g4:#555C69;--g4-fg:#fff;--g4-edge:#33383F;--g5:#1B7A3A;--g5-fg:#fff;--g5-edge:#0F4C23}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--g4:#C3C9D3;--g4-fg:#14161f;--g4-edge:#7E8591;--g5:#72E394;--g5-fg:#06250F;--g5-edge:#3C9B58}}
+:root[data-theme="dark"]{--g4:#C3C9D3;--g4-fg:#14161f;--g4-edge:#7E8591;--g5:#72E394;--g5-fg:#06250F;--g5-edge:#3C9B58}
+.btn.g4{background:var(--g4);border-color:var(--g4);color:var(--g4-fg);box-shadow:0 5px 0 var(--g4-edge)}
+.btn.g4:hover{background:var(--g4);color:var(--g4-fg);filter:brightness(1.08);box-shadow:0 7px 0 var(--g4-edge)}
+.btn.g4:active{box-shadow:0 1px 0 var(--g4-edge)}
+.btn.g5{background:var(--g5);border-color:var(--g5);color:var(--g5-fg);box-shadow:0 5px 0 var(--g5-edge)}
+.btn.g5:hover{background:var(--g5);color:var(--g5-fg);filter:brightness(1.08);box-shadow:0 7px 0 var(--g5-edge)}
+.btn.g5:active{box-shadow:0 1px 0 var(--g5-edge)}
+.btn.g4 .ico,.btn.g5 .ico{background:rgba(255,255,255,.26)}
+#big.nb{font-weight:400 !important}
+</style></head>
 <body>
 <div id="blokHP" hidden role="alert"><h1>Game ini hanya untuk komputer atau laptop</h1><p>Tech Adventure dirancang untuk dimainkan dengan keyboard komputer atau laptop dan pembaca layar NVDA. Tampilan di ponsel dan tablet dinonaktifkan.</p><p>Silakan buka alamat game ini dari komputer atau laptop.</p></div>
 <style>#blokHP{padding:2rem 1.2rem;font-family:sans-serif;font-size:1.25rem;line-height:1.5;max-width:40rem;margin:0 auto}#blokHP h1{font-size:1.7rem}body.blokhp>*:not(#blokHP):not(style):not(script){display:none!important}</style>
@@ -249,7 +261,7 @@ h2::before{content:"";flex:0 0 .55rem;align-self:stretch;min-height:1.1em;border
 .btn.g3:hover{background:var(--g3);color:var(--g3-fg);filter:brightness(1.08);box-shadow:0 7px 0 var(--g3-edge)}
 .btn.g3:active{box-shadow:0 1px 0 var(--g3-edge)}
 .btn.g1 .ico,.btn.g2 .ico,.btn.g3 .ico{background:rgba(255,255,255,.26)}
-.btn:not(.primary):not(.g1):not(.g2):not(.g3):hover{background:var(--tint);color:var(--fg)}
+.btn:not(.primary):not(.g1):not(.g2):not(.g3):not(.g4):not(.g5):hover{background:var(--tint);color:var(--fg)}
 .btn.quiet{border-color:var(--line);box-shadow:0 3px 0 var(--line);font-weight:400}
 .btn.passed{border-color:var(--good);background:var(--good-bg);color:var(--fg);box-shadow:0 4px 0 var(--good)}
 .btn.passed:hover{background:var(--good-bg);color:var(--fg)}
@@ -675,11 +687,11 @@ input.xin[type=text]:focus{outline:0;background:#fffdf0}
   <h1 tabindex="-1">Latihan</h1>
   <p>Pilih salah satu latihan. Semua latihan dimainkan sendiri.</p>
   <ul class="stack">
-    <li><button class="btn g1" data-go="typing"><span class="ico" aria-hidden="true">⌨️</span><span>Belajar Mengetik</span></button></li>
+    <li><button class="btn g4" data-go="typing"><span class="ico" aria-hidden="true">⌨️</span><span>Belajar Mengetik</span></button></li>
     <li><button class="btn g3" data-go="navigasi"><span class="ico" aria-hidden="true">🧭</span><span>Berlatih Cara Navigasi</span></button></li>
     <li><button class="btn g2" data-go="kuis"><span class="ico" aria-hidden="true">🧠</span><span>Kuis Pengetahuan Komputer</span></button></li>
     <li><button class="btn g1" data-go="edit"><span class="ico" aria-hidden="true">📝</span><span>Mengedit Dokumen</span></button></li>
-    <li><button class="btn g1" data-go="excel"><span class="ico" aria-hidden="true">📊</span><span>Latihan Excel</span></button></li>
+    <li><button class="btn g5" data-go="excel"><span class="ico" aria-hidden="true">📊</span><span>Latihan Excel</span></button></li>
     <li><button class="btn quiet" data-go="menu"><span class="ico" aria-hidden="true">↩️</span><span>Kembali ke menu utama</span></button></li>
   </ul>
 </section>
@@ -1184,8 +1196,10 @@ input.xin[type=text]:focus{outline:0;background:#fffdf0}
   <ul class="kbd-list">
     <li>Permainan papan 40 petak bertema komputer untuk 2 sampai 4 pemain. Anda bisa bermain sendiri melawan komputer: pilih jumlah dan tingkat lawan, lalu tekan Mulai melawan komputer. Lawan komputer memakai nama manusia, misalnya Budi, Siti, atau Maya, dan punya gaya bermain sendiri-sendiri.</li>
     <li>Panah kiri dan kanan memilih tombol, Enter menjalankan. Tekan T untuk mendengar giliran siapa dan C untuk mendengar uang pemain. Tombol Kembali ke menu Multi Player Game ada di bagian paling atas permainan. Keluar dari permainan menghentikan permainan yang sedang berjalan.</li>
-    <li>Main online dengan teman: satu pemain menekan Buat ruang lalu membagikan kodenya, teman menekan Gabung. Mode online memakai layanan PeerJS dan butuh internet. Semua uang dan harga dalam rupiah (modal awal Rp37.500.000); tawaran lelang dan penawaran tukar ditulis dalam rupiah. Bunyi kemenangan hanya diputar untuk pemain yang menang. Berkas suara kocok_dadu.mp3, transision.mp3, pembayaran.mp3, mendapatkan_uang.mp3, langkah.mp3 (bunyi bidak melangkah), dan pemenang_monopoly.mp3 (bunyi saat permainan selesai) perlu ada di folder audio.</li>
-    <li>Tantangan: sebelum membeli properti setengah harga, pemain boleh menerima tantangan. Jenisnya diundi: kuis, mengetik, Excel sederhana, atau navigasi cepat (navigasi tidak diundi untuk tamu online). Makin mahal propertinya, makin sulit soalnya. Kuis 3 sampai 5 soal dan mengetik 3 sampai 5 kalimat dalam 1 menit. Excel 1 soal dalam 90 detik, dan soal paling sulit memakai IF digabung LEFT, MID, atau RIGHT. Navigasi cepat 22 perintah dalam 30 detik dengan target jawaban benar 7 sampai 15 menurut harga, perintah yang salah dilewati, Enter mengulang perintah. Tantangan gagal berarti denda sepersepuluh harga dan properti dilelang.</li>
+    <li>Main online dengan teman: satu pemain menekan Buat ruang lalu membagikan kodenya, teman menekan Gabung. Mode online memakai layanan PeerJS dan butuh internet. Semua uang dan harga dalam rupiah (modal awal Rp37.500.000); tawaran lelang dan penawaran tukar ditulis dalam rupiah. Bunyi kemenangan hanya diputar untuk pemain yang menang. Berkas suara kocok_dadu.mp3, transision.mp3, pembayaran.mp3, mendapatkan_uang.mp3, langkah.mp3 (bunyi bidak melangkah), pemenang_monopoly.mp3 (bunyi saat permainan selesai), backsound_monopoly.mp3 (musik latar sejak masuk Monopoli), dan bangun_rumah.mp3 (bunyi saat membangun rumah atau hotel) perlu ada di folder audio.</li>
+    <li>Tantangan: sebelum membeli properti setengah harga, pemain boleh menerima tantangan. Jenisnya diundi: kuis, mengetik, Excel sederhana, atau navigasi cepat (navigasi tidak diundi untuk tamu online). Makin mahal propertinya, makin sulit soalnya. Kuis 3 sampai 5 soal dan mengetik 3 sampai 5 kalimat dalam 1 menit. Excel 1 soal dalam 90 detik, dan soal paling sulit memakai IF digabung LEFT, MID, atau RIGHT. Navigasi cepat 22 perintah dalam 30 detik dengan target jawaban benar 7 sampai 15 menurut harga, perintah yang salah dilewati, Enter mengulang perintah. Tantangan gagal berarti denda sepersepuluh harga dan properti dilelang. Bila yang ikut lelang hanya komputer, lelang dijalankan otomatis tanpa kotak lelang. Hasil tantangan diberi bunyi tantangan_berhasil.mp3 atau tantangan_gagal.mp3, bunyi waktu habis bila waktu habis, lalu bunyi pembayaran. Berkas tantangan_berhasil.mp3 dan tantangan_gagal.mp3 juga perlu ada di folder audio.</li>
+    <li>Seluruh halaman Monopoli dibuat berperan aplikasi, jadi NVDA tetap dalam mode fokus. Setelah dadu dikocok, angkanya diumumkan dulu, baru bidak berjalan.</li>
+    <li>Obrolan: muncul otomatis saat bermain online, termasuk di ruang tunggu. Ctrl+Alt+O ke kotak obrolan, Enter mengirim, Escape kembali. Ctrl+PageDown dan Ctrl+PageUp membaca pesan berikutnya dan sebelumnya. Saat kotak pilihan sedang terbuka, selesaikan pilihan dulu sebelum membuka obrolan.</li>
   </ul>
   <h2>Obrolan suara di ruang multiplayer</h2>
   <ul class="kbd-list">
@@ -2027,6 +2041,12 @@ var sfx={
   jeda:synth.jeda, tik:synth.tik
 };
 
+/* Peramban menahan suara sampai pemain menyentuh halaman. Pada sentuhan atau tombol pertama, audio dibuka dan bunyi mulai dimuat. */
+(function(){var done=false,evs=['pointerdown','keydown','touchstart'];function un(){if(done)return;done=true;evs.forEach(function(ev){document.removeEventListener(ev,un,true);});
+  try{var a=audio();if(a){var b=a.createBuffer(1,1,22050),s=a.createBufferSource();s.buffer=b;s.connect(a.destination);s.start(0);if(!clipsLoading)loadClips();}}catch(e){}
+  try{if(typeof mediaLoad==='function')mediaLoad();}catch(e){}}
+  evs.forEach(function(ev){document.addEventListener(ev,un,true);});})();
+
 /* ---- Lonceng tanda mulai level (bell_tanda_mulai_setiap_level.mp3) ---- */
 var bellSrc=null, BELL_FALLBACK=0.9;
 function bellDur(){return clips.bell?clips.bell.duration:BELL_FALLBACK;}   // lama lonceng (detik)
@@ -2296,6 +2316,7 @@ function openIntro(game,l){
       addLi(ul,'Simbol disebut dengan namanya, misalnya "Simbol tanda seru". Simbol yang berada di atas angka atau tanda baca, seperti tanda seru, at, dan lebih besar, diketik dengan menahan Shift.');
       addLi(ul,'Sekitar '+Math.round((SYM_SHARE[l]||0)*100)+' persen soal pada level ini berupa simbol.'+(SYM_NEW[l]?' Simbol baru di level ini: '+symNote(l)+'.':' Tidak ada simbol baru, semua simbol dari level sebelumnya diulang.'));
     }
+    addLi(ul,l<5?'Huruf yang tampil semuanya huruf kecil.':'Huruf tampil campuran huruf besar dan huruf kecil. Komputer menyebut "huruf besar" atau "huruf kecil". Huruf besar diketik dengan menahan Shift.');
     addLi(ul,'Bunyi naik berarti benar. Bunyi rendah berarti salah atau waktu habis.');
     addLi(ul,'Syarat naik level: benar minimal '+typingPass(l)+' persen, yaitu '+typingNeed(n,l)+' dari '+n+' soal.');
     addLi(ul,'Batas kesalahan: salah atau waktu habis paling banyak '+typingMaxWrong(n,l)+' kali. Pada kesalahan berikutnya permainan langsung dihentikan dan Anda dinyatakan belum lulus.');
@@ -2304,6 +2325,7 @@ function openIntro(game,l){
     addLi(ul,'Jumlah soal: '+n+'.');
     addLi(ul,'Batas waktu setiap soal: '+String(s).replace('.',',')+' detik.');
     addLi(ul,'Komputer menyebut sebuah kata Bahasa Indonesia. Ketik kata itu, lalu tekan Spasi untuk mengirim jawaban.');
+    addLi(ul,l<2?'Semua kata ditulis dengan huruf kecil.':'Sebagian kata diawali huruf besar. Komputer menyebut "Diawali huruf besar". Huruf besar di awal diketik dengan menahan Shift, dan huruf lainnya tetap huruf kecil.');
     addLi(ul,'Bunyi naik berarti benar. Bunyi rendah berarti salah atau waktu habis.');
     addLi(ul,'Syarat naik level: benar minimal '+typingPass(l)+' persen, yaitu '+typingNeed(n,l)+' dari '+n+' soal.');
     addLi(ul,'Batas kesalahan: salah atau waktu habis paling banyak '+typingMaxWrong(n,l)+' kali. Pada kesalahan berikutnya permainan langsung dihentikan dan Anda dinyatakan belum lulus.');
@@ -2377,12 +2399,16 @@ function genChars(n,level){
     if(kinds[i])si++;
     out.push(c);last=c;
   }
+  if(level>=5)out=out.map(function(c){return (/[a-z]/.test(c)&&Math.random()<.5)?c.toUpperCase():c;});   // level 5 ke atas: campuran huruf besar dan kecil
   return out;
 }
 function pickWords(level,count){
-  var bank=shuffle(bankFor(level));
-  return bank.slice(0,count);
+  var bank=shuffle(bankFor(level)).slice(0,count);
+  if(level>=2)bank=bank.map(function(w){return Math.random()<.6?w.charAt(0).toUpperCase()+w.slice(1):w;});   // kombinasi: sebagian kata diawali huruf besar
+  return bank;
 }
+function capNote(w){return /^[A-Z]/.test(w)?' Diawali huruf besar.':'';}
+function spellCap(w){var p=spell(w);return /^[A-Z]/.test(w)?('huruf besar '+p):p;}
 // Posisi jawaban benar diacak merata (A sampai D) dan tidak pernah sama tiga kali berurutan.
 function balancedPositions(n){
   var p,tries=0;
@@ -2503,7 +2529,7 @@ function begin(){
   $('#hudTitle').textContent=CFG[g].name+' - Level '+l;
   $('#feedback').textContent=''; $('#pauseBox').hidden=true;
   $('#quizBox').hidden=(g!=='kuis'); $('#stage').classList.toggle('kq',g==='kuis'); $('#qBarFill').style.width='0%'; $('#big').hidden=(g==='kuis'); $('#typed').hidden=(g!=='mahir');
-  $('#big').className='big'+((g==='mahir'||g==='navigasi')?' word':'');
+  $('#big').className='big'+((g==='mahir'||g==='navigasi')?' word':'')+((g==='pemula'||g==='mahir')?' nb':'');
   $('#big').textContent=''; $('#typed').textContent='';
   renderHud();
   show('play');
@@ -2545,14 +2571,14 @@ function nextItem(){
   if(!G||G.paused||G.over)return;
   if(G.idx>=G.total)return finishTyping();
   G.cur=G.items[G.idx]; G.locked=false; G.buf=''; G.phase='ask'; G.qStart=performance.now();
-  $('#big').textContent=(G.game==='pemula')?G.cur.toUpperCase():(G.game==='navigasi'?G.cur.q:G.cur);
+  $('#big').textContent=(G.game==='pemula')?G.cur:(G.game==='navigasi'?G.cur.q:G.cur);
   $('#typed').textContent=''; $('#feedback').textContent='';
   renderHud(); announcePrompt(); beginListen();
 }
 function announcePrompt(){
-  if(G.game==='pemula'){say(isSym(G.cur)?('Simbol '+SYM_NAME[G.cur]):((/\d/.test(G.cur)?'Angka ':'Huruf ')+G.cur.toUpperCase()));}
+  if(G.game==='pemula'){say(isSym(G.cur)?('Simbol '+SYM_NAME[G.cur]):(/\d/.test(G.cur)?('Angka '+G.cur):(G.level>=5&&/[a-zA-Z]/.test(G.cur)?('Huruf '+(G.cur===G.cur.toUpperCase()?'besar ':'kecil ')+G.cur.toUpperCase()):('Huruf '+G.cur.toUpperCase()))));}
   else if(G.game==='navigasi'){sayNavWhenFree(G.cur.q,0);}
-  else{say(G.cur);}
+  else{say(G.cur+capNote(G.cur));}
 }
 function endItem(r){
   clearTimeout(G.listenT); G.listening=false;
@@ -2590,7 +2616,7 @@ function keyPemula(e){
   e.preventDefault();
   if(G.locked)return;
   G.keys++;
-  var t=k.toLowerCase(), ok=(t===G.cur);
+  var t=(G.level>=5?k:k.toLowerCase()), ok=(t===G.cur);
   endItem({prompt:G.cur,typed:t,ok:ok,ms:performance.now()-G.qStart});
 }
 function submitWord(){
@@ -2600,9 +2626,9 @@ function submitWord(){
 function keyMahir(e){
   var k=e.key;
   if(k===' '){e.preventDefault();if(G.locked)return;if(!G.buf){sfx.tik();return;}submitWord();return;}
-  if(k==='Enter'){e.preventDefault();if(!G.locked){G.repeats++;say(G.cur);}return;}
-  if(k==='ArrowDown'){e.preventDefault();if(!G.locked){G.hints++;say(spell(G.cur));}return;}
-  if(k==='ArrowUp'){e.preventDefault();if(!G.locked){say(G.buf?'Yang sudah diketik: '+spell(G.buf):'Belum ada huruf yang diketik.');}return;}
+  if(k==='Enter'){e.preventDefault();if(!G.locked){G.repeats++;say(G.cur+capNote(G.cur));}return;}
+  if(k==='ArrowDown'){e.preventDefault();if(!G.locked){G.hints++;say(spellCap(G.cur));}return;}
+  if(k==='ArrowUp'){e.preventDefault();if(!G.locked){say(G.buf?'Yang sudah diketik: '+spellCap(G.buf):'Belum ada huruf yang diketik.');}return;}
   if(k==='ArrowLeft'){e.preventDefault();typingStatus();return;}
   if(k==='ArrowRight'||k==='PageUp'||k==='PageDown'||k==='Home'||k==='End'){e.preventDefault();return;}
   if(k==='Backspace'){
@@ -2613,8 +2639,8 @@ function keyMahir(e){
   if(k.length===1){
     e.preventDefault();
     if(G.locked)return;
-    var ch=k.toLowerCase(); G.buf+=ch; G.keys++; $('#typed').textContent=G.buf;
-    if(S.spoken)say(ch);else sfx.tik();
+    var ch=(G.level>=2?k:k.toLowerCase()); G.buf+=ch; G.keys++; $('#typed').textContent=G.buf;
+    if(S.spoken)say(ch!==ch.toLowerCase()?('huruf besar '+ch):ch);else sfx.tik();
   }
 }
 function finishTyping(){
