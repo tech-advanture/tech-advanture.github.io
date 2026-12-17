@@ -1117,7 +1117,7 @@ input.xin[type=text]:focus{outline:0;background:#fffdf0}
   <ul class="kbd-list">
     <li>Komputer menyebut sebuah huruf atau angka. Tekan tombol yang sama. Level 1 hanya berisi huruf baris tengah keyboard (A S D F G H J K L), level 2 menambah baris atas dan baris bawah, dan level 3 menambah angka.</li>
     <li>Mulai level 4 ada juga simbol, misalnya tanda seru, at, pagar, dolar, titik, dan lebih besar. Komputer menyebut namanya, misalnya Simbol tanda seru. Untuk simbol di atas angka seperti tanda seru, tekan Shift bersama angkanya. Simbol baru ditambahkan di level 5, 6, dan 7.</li>
-    <li>Spasi: ulangi perintah. Enter: dengar status. Escape: jeda.</li>
+    <li>Enter: ulangi perintah. Panah atas: dengar status. Escape: jeda.</li>
     <li>Batas waktu per soal: level 1 lima belas detik, level 2 dua belas detik, level 3 sepuluh detik, level 4 sembilan detik, level 5 delapan detik, level 6 tujuh detik, level 7 enam detik, level 8 lima detik, level 9 empat detik, level 10 tiga detik.</li>
     <li>Syarat naik level berbeda di tiap level: level 1 minimal 78 persen, level 2 83, level 3 86, level 4 88, level 5 90, level 6 91, level 7 92, level 8 93, level 9 95, dan level 10 minimal 96 persen. Jumlah soal level 1 adalah 20, lalu bertambah 13 soal di setiap level berikutnya.</li>
   </ul>
@@ -2351,7 +2351,7 @@ function openIntro(game,l){
     addLi(ul,'Bunyi naik berarti benar. Bunyi rendah berarti salah atau waktu habis.');
     addLi(ul,'Syarat naik level: benar minimal '+typingPass(l)+' persen, yaitu '+typingNeed(n,l)+' dari '+n+' soal.');
     addLi(ul,'Batas kesalahan: salah atau waktu habis paling banyak '+typingMaxWrong(n,l)+' kali. Pada kesalahan berikutnya permainan langsung dihentikan dan Anda dinyatakan belum lulus.');
-    addLi(ul,'Spasi mengulang perintah. Enter menyebut status. Escape menjeda permainan.');
+    addLi(ul,'Enter mengulang perintah. Panah atas menyebut status. Escape menjeda permainan.');
   }else if(game==='mahir'){
     addLi(ul,'Jumlah soal: '+n+'.');
     addLi(ul,'Batas waktu setiap soal: '+String(s).replace('.',',')+' detik.');
@@ -2640,8 +2640,9 @@ function typingStatus(){
 }
 function keyPemula(e){
   var k=e.key;
-  if(k===' '){e.preventDefault();if(!G.locked){G.repeats++;announcePrompt();}return;}
-  if(k==='Enter'){e.preventDefault();typingStatus();return;}
+  if(k==='Enter'){e.preventDefault();if(!G.locked){G.repeats++;announcePrompt();}return;}
+  if(k==='ArrowUp'){e.preventDefault();typingStatus();return;}
+  if(k===' '){e.preventDefault();return;}
   if(k.indexOf('Arrow')===0||k==='PageUp'||k==='PageDown'||k==='Home'||k==='End'){e.preventDefault();return;}
   if(k.length!==1)return;
   e.preventDefault();
