@@ -1194,7 +1194,7 @@ input.xin[type=text]:focus{outline:0;background:#fffdf0}
   </ul>
   <h2>Monopoli Tech-Adventure (Multi Player Game)</h2>
   <ul class="kbd-list">
-    <li>Permainan papan 40 petak bertema komputer untuk 2 sampai 4 pemain. Anda bisa bermain sendiri melawan komputer: pilih jumlah dan tingkat lawan, lalu tekan Mulai melawan komputer. Lawan komputer memakai nama manusia, misalnya Budi, Siti, atau Maya, dan punya gaya bermain sendiri-sendiri.</li>
+    <li>Permainan papan 40 petak berisi kota-kota di Indonesia untuk 2 sampai 4 pemain. Anda bisa bermain sendiri melawan komputer: pilih jumlah dan tingkat lawan, lalu tekan Mulai melawan komputer. Lawan komputer memakai nama manusia, misalnya Budi, Siti, atau Maya, dan punya gaya bermain sendiri-sendiri.</li>
     <li>Panah kiri dan kanan memilih tombol, Enter menjalankan. Tekan T untuk mendengar giliran siapa dan C untuk mendengar uang pemain. Tombol Kembali ke menu Multi Player Game ada di bagian paling atas permainan. Keluar dari permainan menghentikan permainan yang sedang berjalan.</li>
     <li>Main online dengan teman: satu pemain menekan Buat ruang lalu membagikan kodenya, teman menekan Gabung. Mode online memakai layanan PeerJS dan butuh internet. Semua uang dan harga dalam rupiah (modal awal Rp37.500.000); tawaran lelang dan penawaran tukar ditulis dalam rupiah. Bunyi kemenangan hanya diputar untuk pemain yang menang. Berkas suara kocok_dadu.mp3, transision.mp3, pembayaran.mp3, mendapatkan_uang.mp3, langkah.mp3 (bunyi bidak melangkah), pemenang_monopoly.mp3 (bunyi saat permainan selesai), backsound_monopoly.mp3 (musik latar sejak masuk Monopoli), dan bangun_rumah.mp3 (bunyi saat membangun rumah atau hotel) perlu ada di folder audio.</li>
     <li>Tantangan: sebelum membeli properti setengah harga, pemain boleh menerima tantangan. Jenisnya diundi: kuis, mengetik, Excel sederhana, atau navigasi cepat (navigasi tidak diundi untuk tamu online). Makin mahal propertinya, makin sulit soalnya. Kuis 3 sampai 5 soal dan mengetik 3 sampai 5 kalimat dalam 1 menit. Excel 1 soal dalam 90 detik, dan soal paling sulit memakai IF digabung LEFT, MID, atau RIGHT. Navigasi cepat 22 perintah dalam 30 detik dengan target jawaban benar 7 sampai 15 menurut harga, perintah yang salah dilewati, Enter mengulang perintah. Tantangan gagal berarti denda sepersepuluh harga dan properti dilelang. Bila yang ikut lelang hanya komputer, lelang dijalankan otomatis tanpa kotak lelang. Hasil tantangan diberi bunyi tantangan_berhasil.mp3 atau tantangan_gagal.mp3, bunyi waktu habis bila waktu habis, lalu bunyi pembayaran. Berkas tantangan_berhasil.mp3 dan tantangan_gagal.mp3 juga perlu ada di folder audio.</li>
@@ -2029,15 +2029,46 @@ function playClip(k,gain,exclusive){
     src.start(); return true;
   }catch(e){return false;}
 }
+
+/* Efek suara dari folder audio: bell_tanda_mulai_setiap_level.mp3, klik_enter.mp3, jawaban_benar.mp3, jawaban_salah.mp3, waktu_habis.mp3.
+   Dimuat sejak halaman dibuka. Selama berkas belum siap atau tidak ada, dipakai bunyi bawaan seperti sebelumnya. */
+var FSX={}, FSX_LAST=null;
+function fsxTry(o){
+  if(o.i>=o.names.length){o.bad=true;return;}
+  var a=new Audio(); a.preload='auto';
+  a.addEventListener('canplaythrough',function(){o.ok=true;},{once:true});
+  a.addEventListener('error',function(){o.i++;fsxTry(o);},{once:true});
+  o.el=a; a.src='audio/'+encodeURI(o.names[o.i]);
+  try{a.load();}catch(e){}
+}
+function fsxInit(key,names){FSX[key]={names:names,i:0,ok:false,bad:false,el:null,cur:null};fsxTry(FSX[key]);}
+function fsxPlay(key,gain,excl,fb){
+  if(!S.sound)return;
+  var o=FSX[key];
+  if(!o||o.bad||!o.ok||!o.el){if(fb)fb();return;}
+  try{
+    var x=o.el.cloneNode(); x.volume=Math.max(0,Math.min(1,gain*(S.volume/10)*SFX_SCALE*1.6));
+    if(excl&&FSX_LAST){try{FSX_LAST.pause();}catch(e){}}
+    if(excl)FSX_LAST=x; o.cur=x;
+    var p=x.play(); if(p&&p.catch)p.catch(function(){if(fb)fb();});
+  }catch(e){if(fb)fb();}
+}
+function fsxStop(key){var o=FSX[key];if(o&&o.cur){try{o.cur.pause();}catch(e){}o.cur=null;}}
+fsxInit('bell',['bell_tanda_mulai_setiap_level.mp3','bell_tanda_mulai_setiap level.mp3']);
+fsxInit('enter',['klik_enter.mp3']);
+fsxInit('benar',['jawaban_benar.mp3']);
+fsxInit('salah',['jawaban_salah.mp3']);
+fsxInit('waktu',['waktu_habis.mp3']);
+document.addEventListener('keydown',function(e){if(e.key==='Enter'&&!e.repeat&&!e.ctrlKey&&!e.altKey&&!e.metaKey)fsxPlay('enter',.9,false,null);},true);
 var sfx={
-  benar:function(){ if(!playClip('benar',.8,true))synth.benar(); },
-  salah:function(){ if(!playClip('salah',.8,true))synth.salah(); },
-  waktu:function(){ if(!playClip('waktu',.9,true))synth.salah(); },
+  benar:function(){ fsxPlay('benar',.9,true,function(){ if(!playClip('benar',.8,true))synth.benar(); }); },
+  salah:function(){ fsxPlay('salah',.9,true,function(){ if(!playClip('salah',.8,true))synth.salah(); }); },
+  waktu:function(){ fsxPlay('waktu',.9,true,function(){ if(!playClip('waktu',.9,true))synth.salah(); }); },
   klik:function(){ playClip('klik',.6,false); },
   naik:function(){ if(!playClip('naik',.75,true))synth.naik(); },
   kembangapi:function(){ if(!playClip('kembangapi',.8,true))synth.naik(); },   // kelulusan akhir level 10
   gagal:function(){ if(!playClip('gagal',.75,true))synth.gagal(); },
-  mulai:function(){ if(!playBell())synth.mulai(); },
+  mulai:function(){ stopBell(); fsxPlay('bell',1,false,function(){ if(!playBell())synth.mulai(); }); },
   jeda:synth.jeda, tik:synth.tik
 };
 
@@ -2049,8 +2080,8 @@ var sfx={
 
 /* ---- Lonceng tanda mulai level (bell_tanda_mulai_setiap_level.mp3) ---- */
 var bellSrc=null, BELL_FALLBACK=0.9;
-function bellDur(){return clips.bell?clips.bell.duration:BELL_FALLBACK;}   // lama lonceng (detik)
-function stopBell(){ if(bellSrc){try{bellSrc.stop();}catch(e){} bellSrc=null;} }
+function bellDur(){var o=FSX.bell;if(o&&o.ok&&o.el&&isFinite(o.el.duration)&&o.el.duration>0)return o.el.duration;return clips.bell?clips.bell.duration:BELL_FALLBACK;}   // lama lonceng (detik)
+function stopBell(){ if(bellSrc){try{bellSrc.stop();}catch(e){} bellSrc=null;} try{fsxStop('bell');}catch(e){} }
 function playBell(){
   if(!S.sound)return true;
   var a=audio(); if(!a)return false; if(!clipsLoading)loadClips();
@@ -2248,7 +2279,7 @@ function monoOpen(){
   var f=$('#monoFrame');
   f.onload=function(){
     if(f.getAttribute('src')==='about:blank'||cur!=='monopoli')return;
-    try{f.contentWindow.focus(); var h1=f.contentDocument.querySelector('h1'); if(h1)h1.focus();}catch(e){}
+    try{f.contentWindow.focus(); var b1=f.contentDocument.querySelector('#m-solo'); if(b1)b1.focus(); else{var h1=f.contentDocument.querySelector('h1'); if(h1)h1.focus();}}catch(e){}
   };
   f.src='monopoli.html?nama='+encodeURIComponent(cleanName(ME.nama||PLAYER)||'')+'&z='+ZOOMS[zoomIdx()];
   say('Membuka Monopoli Tech-Adventure.');
