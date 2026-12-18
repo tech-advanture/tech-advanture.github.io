@@ -20,8 +20,6 @@
 #big.nb{font-weight:400 !important}
 </style></head>
 <body>
-<div id="blokHP" hidden role="alert"><h1>Game ini hanya untuk komputer atau laptop</h1><p>Tech Adventure dirancang untuk dimainkan dengan keyboard komputer atau laptop dan pembaca layar NVDA. Tampilan di ponsel dan tablet dinonaktifkan.</p><p>Silakan buka alamat game ini dari komputer atau laptop.</p></div>
-<style>#blokHP{padding:2rem 1.2rem;font-family:sans-serif;font-size:1.25rem;line-height:1.5;max-width:40rem;margin:0 auto}#blokHP h1{font-size:1.7rem}body.blokhp>*:not(#blokHP):not(style):not(script){display:none!important}</style>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -460,11 +458,44 @@ input.xin[type=text]:focus{outline:0;background:#fffdf0}
 <div class="sr" id="liveB" aria-live="assertive" aria-atomic="true"></div>
 <noscript><p>Aplikasi ini membutuhkan JavaScript. Aktifkan JavaScript di peramban Anda.</p></noscript>
 
-<div class="ztools" id="zTools" role="group" aria-label="Ukuran tulisan">
-  <span class="zt-label" id="zLabel">Ukuran tulisan: 100 persen</span>
-  <button type="button" id="zMinus" aria-label="Perkecil tulisan">A&minus;</button>
-  <button type="button" id="zPlus" aria-label="Perbesar tulisan">A+</button>
-  <button type="button" id="zMore" aria-label="Buka menu ukuran tulisan">Atur</button>
+<style id="wcagCss">
+/* Kontras WCAG AAA (7:1) untuk tombol berwarna pada tema terang */
+:root{--g1:#2330B5;--g1-edge:#161F7A;--g2:#661FB8;--g2-edge:#430F80;--g3:#853400;--g3-edge:#4F1F00;--g4:#444B57;--g4-edge:#272C34;--g5:#186630;--g5-edge:#0B3D1B;--icobg:rgba(0,0,0,.3)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--icobg:rgba(255,255,255,.26)}}
+:root[data-theme="dark"]{--icobg:rgba(255,255,255,.26)}
+.btn.g1 .ico,.btn.g2 .ico,.btn.g3 .ico,.btn.g4 .ico,.btn.g5 .ico{background:var(--icobg)}
+.xfx{color:#0f5a2c}
+.ztools{justify-content:flex-end}
+.ztools #zLow{font:inherit;font-weight:800;min-height:2.75rem;padding:.2rem 1.1rem;border:3px solid var(--accent);border-radius:.8rem;background:var(--surface);color:var(--fg);cursor:pointer}
+.ztools #zLow:hover{background:var(--accent);color:var(--accent-fg)}
+/* Kontras sangat tinggi: latar hitam, tulisan kuning dan putih */
+:root[data-contrast="tinggi"]{--bg:#000;--surface:#000;--fg:#fff;--muted:#fff;--line:#fff;--accent:#ffeb3b;--accent-fg:#000;--good:#7CFFA0;--bad:#ff9c94;--focus:#ffeb3b;--tint:#1a1a1a;
+ --g1:#000;--g1-fg:#ffeb3b;--g1-edge:#ffeb3b;--g2:#000;--g2-fg:#00e5ff;--g2-edge:#00e5ff;--g3:#000;--g3-fg:#ffb300;--g3-edge:#ffb300;--g4:#000;--g4-fg:#fff;--g4-edge:#fff;--g5:#000;--g5-fg:#69f0ae;--g5-edge:#69f0ae;--icobg:rgba(255,255,255,.18)}
+:root[data-contrast="tinggi"] body{background:#000!important}
+:root[data-contrast="tinggi"] body::before,:root[data-contrast="tinggi"] body::after{display:none}
+:root[data-contrast="tinggi"] .btn.g1,:root[data-contrast="tinggi"] .btn.g2,:root[data-contrast="tinggi"] .btn.g3,:root[data-contrast="tinggi"] .btn.g4,:root[data-contrast="tinggi"] .btn.g5{border-width:3px}
+:root[data-contrast="tinggi"] .btn.g1:hover,:root[data-contrast="tinggi"] .btn.g2:hover,:root[data-contrast="tinggi"] .btn.g3:hover,:root[data-contrast="tinggi"] .btn.g4:hover,:root[data-contrast="tinggi"] .btn.g5:hover{background:#222}
+:root[data-contrast="tinggi"] input,:root[data-contrast="tinggi"] select,:root[data-contrast="tinggi"] textarea,:root[data-contrast="tinggi"] .namebox input{background:#000!important;color:#fff!important;border-color:#fff!important}
+
+/* ===== HANDPHONE ===== */
+#hpKeys{display:none;position:fixed;left:0;right:0;bottom:0;z-index:60;background:var(--surface);color:var(--fg);border-top:4px solid var(--accent);padding:.5rem .6rem calc(.5rem + env(safe-area-inset-bottom))}
+body.hp #hpKeys.on{display:block}
+body.hp.hpon{padding-bottom:14rem}
+#hpIn{display:block;width:100%;box-sizing:border-box;font:inherit;font-size:1.25rem;min-height:3.2rem;padding:.4rem .7rem;border:3px solid var(--accent);border-radius:.6rem;background:var(--surface);color:var(--fg)}
+#hpIn[hidden]{display:none}
+.hpbar{display:flex;flex-wrap:wrap;gap:.4rem;margin:.45rem 0 0;padding:0;list-style:none}
+.hpbar button{font:inherit;font-weight:800;min-height:3rem;min-width:3.4rem;padding:.2rem .7rem;border:3px solid var(--accent);border-radius:.6rem;background:var(--surface);color:var(--fg);cursor:pointer;touch-action:manipulation}
+.hpbar button:active{background:var(--accent);color:var(--accent-fg)}
+#hpWarn{position:fixed;inset:0;z-index:90;background:rgba(0,0,0,.82);display:flex;align-items:center;justify-content:center;padding:1rem}
+#hpWarn[hidden]{display:none}
+#hpWarn .box{max-width:34rem;width:100%;background:var(--surface);color:var(--fg);border:4px solid var(--accent);border-radius:1rem;padding:1.2rem}
+#hpWarn h2{margin:.1rem 0 .6rem;color:var(--fg)}
+#hpWarn .row{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1rem}
+#hpWarn .btn{min-height:3.2rem}
+@media (max-width:640px){body.hp .wrap,body.hp main{padding-left:.6rem;padding-right:.6rem}}
+</style>
+<div class="ztools" id="zTools">
+  <button type="button" id="zLow">Pengguna low vision</button>
 </div>
 
 <main class="wrap" id="main">
@@ -473,7 +504,7 @@ input.xin[type=text]:focus{outline:0;background:#fffdf0}
 <!-- MASUK (LOGIN) -->
 <section class="view" id="v-login" hidden>
   <h1 tabindex="-1">Masuk ke Tech Adventure</h1>
-  <p class="lead" id="infoLaptop"><strong>Informasi:</strong> game ini khusus untuk laptop atau komputer dengan keyboard. Game belum bisa dimainkan di HP.</p>
+  <p class="lead" id="infoLaptop"><strong>Informasi:</strong> game ini paling nyaman di laptop atau komputer dengan keyboard. Di HP, sebagian besar game bisa dimainkan. Berlatih Cara Navigasi dan Latihan Kecepatan Navigasi wajib memakai keyboard eksternal, sedangkan game mengetik sebaiknya memakai keyboard eksternal.</p>
   <p class="lead">Masukkan nama pengguna dan kata sandi yang telah Anda daftarkan. Kemajuan permainan Anda tersimpan otomatis dan bisa dilanjutkan kapan saja.</p>
   <div class="namebox">
     <label for="loginUser">Nama pengguna</label>
@@ -669,7 +700,7 @@ input.xin[type=text]:focus{outline:0;background:#fffdf0}
 <!-- RANKING -->
 <section class="view" id="v-rank" hidden>
   <h1 tabindex="-1">Ranking</h1>
-  <p class="lead">Lihat peringkat semua pemain pada satu level. Hanya hasil yang lulus yang masuk peringkat. Urutan berdasarkan nilai tertinggi, lalu waktu tercepat.</p>
+  <p class="lead">Lihat peringkat semua pemain pada satu level. Hanya hasil yang lulus yang masuk peringkat. Urutan berdasarkan nilai tertinggi, lalu waktu tercepat. Untuk Monopoli, urutan berdasarkan poin: juara 3 poin, peringkat kedua 2 poin, peringkat ketiga 1 poin.</p>
   <label for="rankGame">Game</label>
   <select id="rankGame"></select>
   <label for="rankLevel">Level</label>
@@ -769,7 +800,13 @@ input.xin[type=text]:focus{outline:0;background:#fffdf0}
 <section class="view" id="v-monopoli" hidden>
   <h1 tabindex="-1">Monopoli Tech-Adventure</h1>
   <p><button class="btn quiet" id="btnMonoBack" type="button"><span class="ico" aria-hidden="true">↩️</span><span>Kembali ke menu Multi Player Game</span></button></p>
-  <iframe id="monoFrame" title="Permainan Monopoli Tech-Adventure" src="about:blank" style="width:100%;height:78vh;min-height:520px;border:3px solid var(--line);border-radius:14px"></iframe>
+  <iframe id="monoFrame" title="Permainan Monopoli Tech-Adventure" src="about:blank" allow="microphone; autoplay" style="width:100%;height:78vh;min-height:520px;border:3px solid var(--line);border-radius:14px"></iframe>
+  <style>
+  /* layar penuh: bingkai menutupi seluruh jendela; judul dan tombol kembali tetap ada untuk pembaca layar tetapi tidak terlihat */
+  #v-monopoli.full #monoFrame{position:fixed;left:0;top:0;width:100vw;height:100vh;height:100dvh;min-height:0;border:0;border-radius:0;z-index:70;background:#0b1020}
+  #v-monopoli.full>h1,#v-monopoli.full>p{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  body.monofull{overflow:hidden}
+  </style>
 </section>
 
 <section class="view" id="v-typing" hidden>
@@ -1049,11 +1086,16 @@ input.xin[type=text]:focus{outline:0;background:#fffdf0}
 
 <!-- UKURAN TULISAN (LOW VISION) -->
 <section class="view" id="v-zoom" hidden>
-  <h1 tabindex="-1">Ukuran tulisan</h1>
-  <p>Pilih ukuran tulisan yang paling nyaman dibaca. Pilihan ini berlaku di seluruh game, termasuk huruf besar di layar permainan, dan diingat oleh peramban pada komputer ini.</p>
+  <h1 tabindex="-1">Pengguna low vision</h1>
+  <p>Di layar ini Anda bisa mengubah ukuran tulisan dan warna tampilan agar lebih nyaman dibaca. Pilihan berlaku di seluruh game, termasuk huruf besar di layar permainan, dan diingat oleh peramban pada perangkat ini.</p>
+  <h2>Ukuran tulisan</h2>
   <div class="zpreview" aria-hidden="true" id="zPreview"><b>Contoh tulisan:</b> Belajar Komputer Sambil Bermain. A B C 1 2 3 ! @ #</div>
   <p class="note" id="zNow" role="status"></p>
   <ul class="stack" id="zList" aria-label="Pilihan ukuran tulisan"></ul>
+  <h2>Warna dan kontras</h2>
+  <p>Semua warna di game ini sudah memenuhi pedoman WCAG tingkat AAA, yaitu perbandingan kontras tulisan minimal 7 banding 1. Pilih Kontras sangat tinggi bila Anda butuh yang lebih tegas lagi.</p>
+  <p class="note" id="tNow" role="status"></p>
+  <ul class="stack" id="tList" aria-label="Pilihan warna tampilan"></ul>
   <div class="stack">
     <button class="btn quiet" data-go="menu">Kembali ke menu utama</button>
   </div>
@@ -1093,6 +1135,8 @@ input.xin[type=text]:focus{outline:0;background:#fffdf0}
   </fieldset>
   <div class="stack">
     <button class="btn" id="btnTestSound">Uji suara dan efek</button>
+    <button class="btn" id="btnCekMedia">Cek berkas suara dan gambar</button>
+    <ul id="cekMediaOut" aria-live="polite"></ul>
     <button class="btn quiet" data-go="menu">Kembali ke menu utama</button>
   </div>
 </section>
@@ -1111,13 +1155,23 @@ input.xin[type=text]:focus{outline:0;background:#fffdf0}
     <li>Untuk melanjutkan, buka Tech Adventure, pilih Muat permainan dari file, lalu pilih file simpanan Anda. Setiap peserta memegang file simpanannya sendiri, jadi aman dipakai bergantian di komputer yang sama, dan file bisa dipindahkan ke komputer lain.</li>
     <li>Setiap level diawali jeda 3 detik, lalu lonceng tanda mulai, lalu musik latar menyala. Setiap kali Enter ditekan terdengar bunyi klik. Pada tiap soal mengetik, batas waktu baru dihitung 0,5 detik setelah soal dibacakan. Pada kuis tidak ada jeda.</li>
     <li>Di semua layar selain permainan, tekan Escape untuk kembali satu langkah.</li>
-    <li>Pengguna low vision dapat memperbesar tulisan lewat tombol A+ dan A&minus; di bagian atas setiap layar (selain layar permainan). Tombol Atur di sebelahnya membuka pilihan ukuran dari 100 persen sampai 300 persen. Sebelum bermain, pilih ukuran yang nyaman dahulu; ukuran itu ikut dipakai di layar permainan.</li>
+    <li>Pengguna low vision menekan tombol Pengguna low vision di bagian atas layar. Di dalamnya ada pilihan ukuran tulisan dari 100 persen sampai 300 persen, dan pilihan warna: ikuti perangkat, terang, gelap, atau kontras sangat tinggi dengan latar hitam dan tulisan kuning.</li>
+
+  </ul>
+  <h2>Bermain di HP</h2>
+  <ul class="kbd-list">
+    <li>Sebagian besar game bisa dimainkan di HP, termasuk dengan pembaca layar TalkBack. Semua yang dibacakan NVDA di komputer juga dibacakan lewat wilayah pengumuman yang dikenali TalkBack.</li>
+    <li>Berlatih Cara Navigasi dan Latihan Kecepatan Navigasi WAJIB memakai keyboard eksternal, karena jawabannya memakai kombinasi tombol Ctrl, Alt, dan Shift. Game akan meminta Anda menekan sembarang tombol pada keyboard eksternal sebelum bisa dimulai.</li>
+    <li>Belajar Mengetik dan Lomba Mengetik sebaiknya memakai keyboard eksternal, tetapi tetap bisa dimainkan tanpa itu.</li>
+    <li>Saat game mengetik berjalan di HP, di bagian bawah layar muncul kolom Papan ketik dan deretan tombol bantu. Ketuk kolom itu agar papan ketik HP muncul, lalu ketik jawaban. Tombol bantu menggantikan tombol keyboard seperti mengulang soal, mengeja, status, dan jeda.</li>
+    <li>Pada Mengedit Dokumen, tombol bantu menyediakan Tebal, Miring, Garis bawah, dan rata teks. Pada Latihan Excel, tombol bantu menyediakan panah, Isi atau kirim, dan pindah lembar.</li>
+    <li>Di HP, game Monopoli tidak memunculkan tantangan Navigasi supaya semua pemain bisa ikut.</li>
   </ul>
   <h2>Mengetik Pemula</h2>
   <ul class="kbd-list">
     <li>Komputer menyebut sebuah huruf atau angka. Tekan tombol yang sama. Level 1 hanya berisi huruf baris tengah keyboard (A S D F G H J K L), level 2 menambah baris atas dan baris bawah, dan level 3 menambah angka.</li>
     <li>Mulai level 4 ada juga simbol, misalnya tanda seru, at, pagar, dolar, titik, dan lebih besar. Komputer menyebut namanya, misalnya Simbol tanda seru. Untuk simbol di atas angka seperti tanda seru, tekan Shift bersama angkanya. Simbol baru ditambahkan di level 5, 6, dan 7.</li>
-    <li>Enter: ulangi perintah. Panah atas: dengar status. Escape: jeda.</li>
+    <li>Spasi: ulangi perintah. Enter: dengar status. Escape: jeda.</li>
     <li>Batas waktu per soal: level 1 lima belas detik, level 2 dua belas detik, level 3 sepuluh detik, level 4 sembilan detik, level 5 delapan detik, level 6 tujuh detik, level 7 enam detik, level 8 lima detik, level 9 empat detik, level 10 tiga detik.</li>
     <li>Syarat naik level berbeda di tiap level: level 1 minimal 78 persen, level 2 83, level 3 86, level 4 88, level 5 90, level 6 91, level 7 92, level 8 93, level 9 95, dan level 10 minimal 96 persen. Jumlah soal level 1 adalah 20, lalu bertambah 13 soal di setiap level berikutnya.</li>
   </ul>
@@ -1198,6 +1252,7 @@ input.xin[type=text]:focus{outline:0;background:#fffdf0}
     <li>Panah kiri dan kanan memilih tombol, Enter menjalankan. Tekan T untuk mendengar giliran siapa dan C untuk mendengar uang Anda sendiri. Saat lelang, pilih Ikut lelang atau Lewati. Escape di dalam permainan menanyakan konfirmasi keluar, dan Escape di layar awal kembali ke layar sebelumnya. Tombol Kembali ke menu Multi Player Game ada di bagian paling atas permainan. Keluar dari permainan menghentikan permainan yang sedang berjalan.</li>
     <li>Main online dengan teman: satu pemain menekan Buat ruang lalu membagikan kodenya, teman menekan Gabung. Mode online memakai layanan PeerJS dan butuh internet. Semua uang dan harga dalam rupiah (modal awal Rp37.500.000); tawaran lelang dan penawaran tukar ditulis dalam rupiah. Bunyi kemenangan hanya diputar untuk pemain yang menang. Berkas suara kocok_dadu.mp3, transision.mp3, pembayaran.mp3, mendapatkan_uang.mp3, langkah.mp3 (bunyi bidak melangkah), pemenang_monopoly.mp3 (bunyi saat permainan selesai), backsound_monopoly.mp3 (musik latar sejak masuk Monopoli), dan bangun_rumah.mp3 (bunyi saat membangun rumah atau hotel) perlu ada di folder audio.</li>
     <li>Tantangan: sebelum membeli properti setengah harga, pemain boleh menerima tantangan. Jenisnya diundi: kuis, mengetik, Excel sederhana, atau navigasi cepat (navigasi tidak diundi untuk tamu online). Makin mahal propertinya, makin sulit soalnya. Kuis 3 sampai 5 soal dan mengetik 3 sampai 5 kalimat dalam 1 menit. Excel 1 soal dalam 90 detik, dan soal paling sulit memakai IF digabung LEFT, MID, atau RIGHT. Navigasi cepat 22 perintah dalam 30 detik dengan target jawaban benar 7 sampai 15 menurut harga, perintah yang salah dilewati, Enter mengulang perintah. Tantangan gagal berarti denda sepersepuluh harga dan properti dilelang. Bila yang ikut lelang hanya komputer, lelang dijalankan otomatis tanpa kotak lelang. Hasil tantangan diberi bunyi tantangan_berhasil.mp3 atau tantangan_gagal.mp3, bunyi waktu habis bila waktu habis, lalu bunyi pembayaran. Berkas tantangan_berhasil.mp3 dan tantangan_gagal.mp3 juga perlu ada di folder audio.</li>
+    <li>Pintasan sosial di Monopoli sama dengan lomba: Ctrl+Alt+O obrolan, Ctrl+Alt+P pemain aktif dan pesan pribadi, Ctrl+Alt+U undang pemain (pembuat ruangan, sebelum mulai), Ctrl+Alt+Y terima undangan atau balas pesan, Ctrl+Alt+X hapus notifikasi, Ctrl+PageDown dan Ctrl+PageUp pindah notifikasi (Alt+PageDown dan Alt+PageUp saat obrolan ruangan tampil), Ctrl+Alt+V obrolan suara, Ctrl+Alt+M bisukan mikrofon, Ctrl+Alt+B siapa di obrolan suara.</li>
     <li>Seluruh halaman Monopoli dibuat berperan aplikasi, jadi NVDA tetap dalam mode fokus. Setelah dadu dikocok, angkanya diumumkan dulu, baru bidak berjalan.</li>
     <li>Obrolan: muncul otomatis saat bermain online, termasuk di ruang tunggu. Ctrl+Alt+O ke kotak obrolan, Enter mengirim, Escape kembali. Ctrl+PageDown dan Ctrl+PageUp membaca pesan berikutnya dan sebelumnya. Saat kotak pilihan sedang terbuka, selesaikan pilihan dulu sebelum membuka obrolan.</li>
   </ul>
@@ -1260,12 +1315,24 @@ var MEDIA_BS={bs1:'audio/backsound_1.mp3',
 bs2:'audio/backsound_2.mp3',
 bs3:'audio/backsound_3.mp3'};
 </script>
+<div id="hpKeys" aria-label="Papan ketik dan tombol bantu untuk layar sentuh" role="region">
+  <input id="hpIn" type="text" inputmode="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" aria-label="Papan ketik. Ketuk di sini lalu ketik jawaban Anda." placeholder="Ketuk di sini lalu ketik jawaban" hidden>
+  <ul class="hpbar" id="hpBar" aria-label="Tombol bantu"></ul>
+</div>
+<div id="hpWarn" hidden role="dialog" aria-modal="true" aria-labelledby="hpWarnH">
+  <div class="box">
+    <h2 id="hpWarnH" tabindex="-1">Peringatan</h2>
+    <p id="hpWarnP"></p>
+    <p id="hpWarnS" role="status"></p>
+    <div class="row"><button type="button" class="btn g1" id="hpWarnGo">Lanjutkan</button><button type="button" class="btn quiet" id="hpWarnBack">Kembali</button></div>
+  </div>
+</div>
 <script>
 (function(){
 'use strict';
-/* Game ini khusus komputer atau laptop dengan keyboard: tampilan diblokir di ponsel dan tablet. */
+/* Game ini paling nyaman di komputer atau laptop dengan keyboard; di ponsel tersedia papan ketik layar dan tombol bantu. */
 var __hp=(function(){var ua=navigator.userAgent||'';return /Android|iPhone|iPod|iPad|Windows Phone|Mobile|Opera Mini/i.test(ua)||(navigator.maxTouchPoints>1&&/Macintosh/.test(ua))||(window.matchMedia&&matchMedia('(pointer:coarse)').matches&&Math.min(screen.width,screen.height)<700);})();
-if(__hp){document.body.classList.add('blokhp');var __b=document.getElementById('blokHP');if(__b){__b.hidden=false;__b.tabIndex=-1;try{__b.focus();}catch(e){}}document.title='Tech Adventure - hanya untuk komputer';return;}
+window.__HP=__hp||/[?&]hp=1/.test(location.search); if(window.__HP)document.body.classList.add('hp');
 document.documentElement.lang='id';
 
 /* ================== DATA ================== */
@@ -1828,13 +1895,14 @@ function addStat(ul,k,v){var e=document.createElement('li');var a=document.creat
    Progres level TIDAK disimpan: setiap aplikasi dibuka, semua permainan mulai dari level 1.
    Progres di dalam P hanya hidup selama aplikasi terbuka (agar level berikutnya terbuka bila lulus). */
 var KEY_S='belajarkomputer.pengaturan';
-var DEF={sound:true,volume:7,bsMul:10,voice:'nvda',rate:1,grace:0,spoken:true,zoom:1};
+var DEF={sound:true,volume:7,bsMul:10,voice:'nvda',rate:1,grace:0,spoken:true,zoom:1,tema:'auto'};
 var S=Object.assign({},DEF), P=freshProgress();
 function freshProgress(){return {pemula:1,mahir:1,navigasi:1,kuis:1,edit:1,excel:1};}
 function loadAll(){
   try{var s=JSON.parse(localStorage.getItem(KEY_S)||'null');if(s)S=Object.assign({},DEF,s);}catch(e){}
   S.grace=0;   // pengaturan tambahan waktu sudah dihapus
   if(ZOOMS.indexOf(Number(S.zoom))<0)S.zoom=1;
+  if(['auto','terang','gelap','tinggi'].indexOf(S.tema)<0)S.tema='auto';
   // Bersihkan sisa progres dan nama pemain dari versi lama agar semua mulai dari nol.
   try{Object.keys(localStorage).forEach(function(k){if(k.indexOf('belajarkomputer.progres.')===0||k==='belajarkomputer.pemain')localStorage.removeItem(k);});}catch(e){}
 }
@@ -1853,8 +1921,6 @@ function applyZoom(){
   var z=ZOOMS[zoomIdx()];
   document.documentElement.style.fontSize=(z*100)+'%';
   try{monoZoom();}catch(e){}
-  var lab=$('#zLabel'); if(lab)lab.textContent='Ukuran tulisan: '+zoomPct(z)+' persen';
-  var mi=$('#zMinus'),pl=$('#zPlus'); if(mi)mi.disabled=(zoomIdx()===0); if(pl)pl.disabled=(zoomIdx()===ZOOMS.length-1);
   $$('#zList .btn').forEach(function(b){var on=(Number(b.getAttribute('data-z'))===z);b.setAttribute('aria-pressed',on?'true':'false');b.classList.toggle('primary',on);});
   var now=$('#zNow'); if(now)now.textContent='Ukuran tulisan sekarang: '+(ZNAMES[z]||'')+', '+zoomPct(z)+' persen.';
 }
@@ -1884,6 +1950,139 @@ function bindName(){
 function setZoom(z,speak){
   S.zoom=z; saveAll(); applyZoom();
   if(speak)say('Ukuran tulisan '+(ZNAMES[z]||'')+', '+zoomPct(z)+' persen.');
+}
+
+/* ===== HANDPHONE: papan ketik layar, tombol bantu, peringatan keyboard eksternal ===== */
+var HP_OK={};
+function hpFire(k,m,tgt){
+  m=m||{}; tgt=tgt||document.body;
+  var o={key:k,bubbles:true,cancelable:true,ctrlKey:!!m.ctrl,shiftKey:!!m.shift,altKey:!!m.alt};
+  o.code=(k.length===1)?(/[a-z]/i.test(k)?'Key'+k.toUpperCase():(k===' '?'Space':'')):k;
+  try{tgt.dispatchEvent(new KeyboardEvent('keydown',o));tgt.dispatchEvent(new KeyboardEvent('keyup',o));}catch(e){}
+}
+function hpMode(){
+  if(!window.__HP)return null;
+  if(cur==='play'&&G&&!G.over)return G.paused?'jeda':G.game;
+  if(cur==='edit'&&E&&!E.over)return E.paused?'jeda':'edit';
+  if(cur==='excel'&&EXG&&!EXG.over)return EXG.paused?'jeda':'excel';
+  if(cur==='balap'&&LB&&!LB.juri){return lbEd()?'ledit':(lbNav()?'lnav':'ltype');}
+  return null;
+}
+var HP_FMT=[['Tebal','b',{ctrl:1}],['Miring','i',{ctrl:1}],['Garis bawah','u',{ctrl:1}],['Rata tengah','e',{ctrl:1}],['Rata kiri dan kanan','j',{ctrl:1}],['Rata kiri','l',{ctrl:1}],['Rata kanan','r',{ctrl:1}]];
+var HP_BAR={
+  pemula:{keypad:true,b:[['Ulangi huruf',' '],['Status','Enter'],['Jeda','Escape']]},
+  mahir:{keypad:true,b:[['Ulangi kata','Enter'],['Kirim kata',' '],['Hapus','Backspace'],['Eja kata','ArrowDown'],['Yang sudah diketik','ArrowUp'],['Status','ArrowLeft'],['Jeda','Escape']]},
+  navigasi:{b:[['Ulangi perintah','Enter'],['Jeda','Escape']]},
+  kuis:{b:[['Jawaban A','a'],['Jawaban B','b'],['Jawaban C','c'],['Jawaban D','d'],['Baca soal','r'],['Sisa waktu','w'],['Status','s'],['Lanjut','Enter'],['Jeda','Escape']]},
+  edit:{tgt:'#edDoc',b:[['Baca soal','F2'],['Baca dokumen','F4'],['Status','F3'],['Kirim jawaban','Enter']].concat(HP_FMT,[['Jeda','Escape']])},
+  excel:{b:[['Baca soal','F2'],['Status','F3'],['Ke sel jawaban','F5'],['Baca rumus','F6'],['Atas','ArrowUp'],['Bawah','ArrowDown'],['Kiri','ArrowLeft'],['Kanan','ArrowRight'],['Isi atau kirim','Enter'],['Lembar berikutnya','ArrowDown',{alt:1}],['Lembar sebelumnya','ArrowUp',{alt:1}],['Batal','Escape']]},
+  ltype:{keypad:true,b:[['Baca soal','F2'],['Status','F8'],['Hapus','Backspace'],['Ulangi soal','Enter'],['Keluar','Escape']]},
+  ledit:{tgt:'#edDoc',b:[['Baca soal','F2'],['Baca dokumen','F4'],['Status','F8'],['Kirim jawaban','Enter']].concat(HP_FMT,[['Keluar','Escape']])},
+  lnav:{b:[['Baca soal','F2'],['Status','F8'],['Keluar','Escape']]},
+  jeda:{b:[['Lanjutkan','Enter'],['Keluar dari game','Escape']]}
+};
+var hpShown='';
+function hpSync(){
+  var box=$('#hpKeys'); if(!box)return;
+  var m=hpMode(), def=m&&HP_BAR[m];
+  if(!def){ if(hpShown){box.classList.remove('on');document.body.classList.remove('hpon');hpShown='';} return; }
+  if(hpShown!==m){
+    hpShown=m; var bar=$('#hpBar'); bar.innerHTML='';
+    def.b.forEach(function(x){
+      var li=document.createElement('li'),b=document.createElement('button');
+      b.type='button'; b.textContent=x[0];
+      b.addEventListener('pointerdown',function(ev){ev.preventDefault();});
+      b.addEventListener('click',function(){
+        var tg=def.tgt?document.querySelector(def.tgt):null;
+        hpFire(x[1],x[2],tg||undefined);
+      });
+      li.appendChild(b); bar.appendChild(li);
+    });
+    var inp=$('#hpIn'); inp.hidden=!def.keypad; inp.value='';
+    box.classList.add('on'); document.body.classList.add('hpon');
+  }
+}
+var hpReal=false;
+function hpBindKeypad(){
+  var inp=$('#hpIn'); if(!inp)return;
+  inp.addEventListener('keydown',function(e){hpReal=!(!e.key||e.key==='Unidentified'||e.key==='Process'||e.keyCode===229);});
+  inp.addEventListener('input',function(e){
+    var v=inp.value; inp.value='';
+    if(hpReal){hpReal=false;return;}
+    if(e&&e.inputType==='deleteContentBackward'){hpFire('Backspace');return;}
+    for(var i=0;i<v.length;i++){var ch=v.charAt(i); hpFire(ch==='\n'?'Enter':ch);}
+  });
+  setInterval(hpSync,400);
+}
+var HP_GUARD=[
+  ['navigasi','wajib','Berlatih Cara Navigasi'],
+  ['lombanav','wajib','Latihan Kecepatan Navigasi'],
+  ['typing','saran','Belajar Mengetik'],
+  ['lomba','saran','Lomba Mengetik Cepat Online']
+];
+var hpPend=null, hpKbSeen=false;
+function hpWarnShow(btn,tipe,nama){
+  var w=$('#hpWarn'),p=$('#hpWarnP'),go=$('#hpWarnGo'),st=$('#hpWarnS');
+  hpPend={btn:btn,tipe:tipe,nama:nama};
+  $('#hpWarnH').textContent=tipe==='wajib'?'Wajib memakai keyboard eksternal':'Sebaiknya memakai keyboard eksternal';
+  if(tipe==='wajib'){
+    p.textContent=nama+' memakai kombinasi tombol seperti Ctrl, Alt, dan Shift yang tidak ada di papan ketik layar HP. Sambungkan keyboard eksternal lewat Bluetooth atau kabel, lalu tekan sembarang tombol pada keyboard itu untuk melanjutkan.';
+    go.disabled=!hpKbSeen; st.textContent=hpKbSeen?'Keyboard eksternal terdeteksi. Silakan lanjutkan.':'Menunggu tombol dari keyboard eksternal.';
+    go.textContent='Lanjutkan';
+  } else {
+    p.textContent=nama+' paling nyaman dimainkan dengan keyboard eksternal. Bila tidak ada, game tetap bisa dimainkan: papan ketik muncul di bagian bawah layar dan ada tombol bantu untuk mengulang soal dan mendengar status.';
+    go.disabled=false; st.textContent=''; go.textContent='Lanjutkan tanpa keyboard eksternal';
+  }
+  w.hidden=false; try{$('#hpWarnH').focus();}catch(e){}
+  say(($('#hpWarnH').textContent)+'. '+p.textContent);
+}
+function hpWarnClose(){ $('#hpWarn').hidden=true; hpPend=null; }
+function hpBindGuard(){
+  document.addEventListener('keydown',function(e){
+    if(!window.__HP)return;
+    if(e.code&&e.key!=='Unidentified'&&e.keyCode!==229&&!/^(Volume|Media|Audio)/.test(e.code)){
+      if(!hpKbSeen){hpKbSeen=true; if(hpPend&&hpPend.tipe==='wajib'){$('#hpWarnGo').disabled=false;$('#hpWarnS').textContent='Keyboard eksternal terdeteksi. Silakan lanjutkan.';say('Keyboard eksternal terdeteksi. Tombol Lanjutkan sudah aktif.');}}
+    }
+    if(hpPend&&e.key==='Escape'){e.preventDefault();e.stopPropagation();hpWarnClose();}
+  },true);
+  document.addEventListener('click',function(e){
+    if(!window.__HP||hpPend)return;
+    var b=e.target&&e.target.closest?e.target.closest('button'):null; if(!b)return;
+    var v=b.getAttribute('data-go'); if(!v)return;
+    for(var i=0;i<HP_GUARD.length;i++){
+      var g=HP_GUARD[i]; if(v!==g[0])continue;
+      if(HP_OK[v])return;
+      e.stopImmediatePropagation(); e.preventDefault(); hpWarnShow(b,g[1],g[2]); return;
+    }
+  },true);
+  $('#hpWarnBack').addEventListener('click',hpWarnClose);
+  $('#hpWarnGo').addEventListener('click',function(){
+    if(!hpPend)return; var b=hpPend.btn,v=b.getAttribute('data-go'); HP_OK[v]=true; hpWarnClose(); b.click();
+  });
+}
+
+var TEMAS=[['auto','Ikuti pengaturan perangkat'],['terang','Tema terang'],['gelap','Tema gelap'],['tinggi','Kontras sangat tinggi: latar hitam, tulisan kuning dan putih']];
+function applyTema(speak){
+  var t=S.tema||'auto',r=document.documentElement;
+  r.removeAttribute('data-theme');r.removeAttribute('data-contrast');
+  if(t==='terang')r.setAttribute('data-theme','light');
+  else if(t==='gelap')r.setAttribute('data-theme','dark');
+  else if(t==='tinggi'){r.setAttribute('data-theme','dark');r.setAttribute('data-contrast','tinggi');}
+  var nm='';TEMAS.forEach(function(x){if(x[0]===t)nm=x[1];});
+  $$('#tList .btn').forEach(function(b){var on=(b.getAttribute('data-t')===t);b.setAttribute('aria-pressed',on?'true':'false');b.classList.toggle('primary',on);});
+  var now=$('#tNow'); if(now)now.textContent='Warna tampilan sekarang: '+nm+'.';
+  try{monoTema();}catch(e){}
+  if(speak)say('Warna tampilan: '+nm+'.');
+}
+function setTema(t){S.tema=t;saveAll();applyTema(true);}
+function buildTemaList(){
+  var ul=$('#tList'); ul.innerHTML='';
+  TEMAS.forEach(function(x){
+    var li=document.createElement('li'),b=document.createElement('button');
+    b.type='button'; b.className='btn'; b.setAttribute('data-t',x[0]); b.textContent=x[1];
+    b.addEventListener('click',function(){setTema(x[0]);});
+    li.appendChild(b); ul.appendChild(li);
+  });
 }
 function stepZoom(d){
   var i=Math.max(0,Math.min(ZOOMS.length-1,zoomIdx()+d));
@@ -2032,6 +2231,17 @@ function playClip(k,gain,exclusive){
 
 /* Efek suara dari folder audio: bell_tanda_mulai_setiap_level.mp3, klik_enter.mp3, jawaban_benar.mp3, jawaban_salah.mp3, waktu_habis.mp3.
    Dimuat sejak halaman dibuka. Selama berkas belum siap atau tidak ada, dipakai bunyi bawaan seperti sebelumnya. */
+
+/* Gambar laporan: dicari di folder gambar, images, img, audio, atau folder utama (jpg, png, jpeg, webp). Bila tidak ada, dipakai gambar bawaan dari media.js. */
+var IMGF={}, IMG_BASE={berhasil:'berhasil_naik_level',tidak:'tidak_naik_level',perayaan:'perayaan'};
+function imgProbe(key,cb){
+  var list=[]; ['gambar','images','img','audio',''].forEach(function(d){['jpg','png','jpeg','webp'].forEach(function(e){list.push((d?d+'/':'')+IMG_BASE[key]+'.'+e);});});
+  (function next(i){ if(i>=list.length){cb(null);return;} var im=new Image(); im.onload=function(){cb(list[i]);}; im.onerror=function(){next(i+1);}; im.src=list[i]; })(0);
+}
+function imgFind(key,cb){
+  if(IMGF[key]!==undefined){ if(IMGF[key])cb(IMGF[key]); return; }
+  IMGF[key]=0; imgProbe(key,function(u){ if(u){IMGF[key]=u;cb(u);} });
+}
 var FSX={}, FSX_LAST=null;
 function fsxTry(o){
   if(o.i>=o.names.length){o.bad=true;return;}
@@ -2059,15 +2269,18 @@ fsxInit('enter',['klik_enter.mp3']);
 fsxInit('benar',['jawaban_benar.mp3']);
 fsxInit('salah',['jawaban_salah.mp3']);
 fsxInit('waktu',['waktu_habis.mp3']);
+fsxInit('naik',['naik_level.mp3']);
+fsxInit('gagal',['gagal_naik_level.mp3']);
+fsxInit('kembang',['Fireworks_Sound_Effect.mp3','kembangapi.mp3']);
 document.addEventListener('keydown',function(e){if(e.key==='Enter'&&!e.repeat&&!e.ctrlKey&&!e.altKey&&!e.metaKey)fsxPlay('enter',.9,false,null);},true);
 var sfx={
   benar:function(){ fsxPlay('benar',.9,true,function(){ if(!playClip('benar',.8,true))synth.benar(); }); },
   salah:function(){ fsxPlay('salah',.9,true,function(){ if(!playClip('salah',.8,true))synth.salah(); }); },
   waktu:function(){ fsxPlay('waktu',.9,true,function(){ if(!playClip('waktu',.9,true))synth.salah(); }); },
   klik:function(){ playClip('klik',.6,false); },
-  naik:function(){ if(!playClip('naik',.75,true))synth.naik(); },
-  kembangapi:function(){ if(!playClip('kembangapi',.8,true))synth.naik(); },   // kelulusan akhir level 10
-  gagal:function(){ if(!playClip('gagal',.75,true))synth.gagal(); },
+  naik:function(){ fsxPlay('naik',.9,true,function(){ if(!playClip('naik',.75,true))synth.naik(); }); },
+  kembangapi:function(){ fsxPlay('kembang',.9,true,function(){ if(!playClip('kembangapi',.8,true))synth.naik(); }); },   // kelulusan akhir level 10
+  gagal:function(){ fsxPlay('gagal',.9,true,function(){ if(!playClip('gagal',.75,true))synth.gagal(); }); },
   mulai:function(){ stopBell(); fsxPlay('bell',1,false,function(){ if(!playBell())synth.mulai(); }); },
   jeda:synth.jeda, tik:synth.tik
 };
@@ -2237,7 +2450,7 @@ function clockLeft(){ return clock.paused?clock.remaining:(clock.id?Math.max(0,c
 /* ================== NAVIGASI ================== */
 var cur='menu', curGame=null, curLevel=1, G=null;
 function show(id,focusSel){
-  if(cur==='monopoli'&&id!=='monopoli'){var mf=$('#monoFrame'); if(mf){mf.onload=null; mf.src='about:blank';}}   // keluar dari Monopoli = permainan dihentikan
+  if(cur==='monopoli'&&id!=='monopoli'){var mf=$('#monoFrame'); if(mf){mf.onload=null; mf.src='about:blank';} $('#v-monopoli').classList.remove('full'); document.body.classList.remove('monofull');}   // keluar dari Monopoli = permainan dihentikan
   cur=id;
   if(id==='menu'){$('#saveMsg').textContent='';applyAccountUI();}
   if(id==='report')$('#saveMsgReport').textContent='';
@@ -2245,8 +2458,8 @@ function show(id,focusSel){
   // (Backsound 2 dan 3 dimulai oleh startCountdown setelah lonceng, bukan di sini.)
   if(id==='lomba'||id==='lbserver'||id==='lbclient'||id==='lobi')bsPlay('bs4'); else if(id==='typing'||id==='levels'||id==='intro')bsPlay('bs1'); else bsStop();
   $$('.view').forEach(function(v){v.hidden=(v.id!=='v-'+id);});
-  var zt=$('#zTools'); if(zt)zt.hidden=(id==='play'||id==='edit'||id==='excel'||id==='balap'||id==='misi');
-  var zm=$('#zMore'); if(zm)zm.hidden=(id==='monopoli');   // tombol Atur membuka layar lain dan menghentikan Monopoli; A+ dan A- tetap bisa dipakai   // bilah ukuran tulisan disembunyikan saat bermain agar tidak mengganggu
+  var zt=$('#zTools'); if(zt)zt.hidden=(id==='play'||id==='edit'||id==='excel'||id==='balap'||id==='misi'||id==='monopoli');
+  var _zm=null;   // tombol Atur membuka layar lain dan menghentikan Monopoli; A+ dan A- tetap bisa dipakai   // bilah ukuran tulisan disembunyikan saat bermain agar tidak mengganggu
   var v=$('#v-'+id), h=$('h1',v);
   document.title=(id==='menu'||!h)?'Tech Adventure':(h.textContent+' - Tech Adventure');
   var t=focusSel?$(focusSel,v):(id==='play'?$('#stage'):h);
@@ -2273,23 +2486,45 @@ function goBack(){
 }
 /* ---------- Monopoli Tech-Adventure (Multi Player Game) ----------
    Permainan ada di berkas sendiri (monopoli.html) dan baru dimuat, di dalam bingkai, ketika pemain membukanya, supaya game utama tetap ringan. */
-function monoOpen(){
+function monoOpen(kode){
   if(!PLAYER){askName();return;}
   show('monopoli','#btnMonoBack');
-  var f=$('#monoFrame');
+  var f=$('#monoFrame'); $('#v-monopoli').classList.add('full'); document.body.classList.add('monofull');
   f.onload=function(){
     if(f.getAttribute('src')==='about:blank'||cur!=='monopoli')return;
     try{f.contentWindow.focus(); var b1=f.contentDocument.querySelector('#m-solo'); if(b1)b1.focus(); else{var h1=f.contentDocument.querySelector('h1'); if(h1)h1.focus();}}catch(e){}
   };
-  f.src='monopoli.html?nama='+encodeURIComponent(cleanName(ME.nama||PLAYER)||'')+'&z='+ZOOMS[zoomIdx()];
-  say('Membuka Monopoli Tech-Adventure.');
+  f.src='monopoli.html?nama='+encodeURIComponent(cleanName(ME.nama||PLAYER)||'')+'&z='+ZOOMS[zoomIdx()]+'&t='+(S.tema||'auto')+(kode&&/^\d{4}$/.test(kode)?'&gabung='+kode:'');
+  say(kode?'Bergabung ke ruangan Monopoli sesuai undangan.':'Membuka Monopoli Tech-Adventure.');
 }
 function monoClose(){ show('multi'); }
+function monoTema(){ if(cur!=='monopoli')return; try{$('#monoFrame').contentWindow.postMessage({tema:S.tema||'auto'},'*');}catch(e){} }
 function monoZoom(){ if(cur!=='monopoli')return; try{$('#monoFrame').contentWindow.postMessage({zoom:ZOOMS[zoomIdx()]},'*');}catch(e){} }
 function monoBindUI(){
-  var b=$('[data-go="monopoli"]'); if(b)b.addEventListener('click',monoOpen);
+  var b=$('[data-go="monopoli"]'); if(b)b.addEventListener('click',function(){monoOpen();});
   $('#btnMonoBack').addEventListener('click',monoClose);
-  window.addEventListener('message',function(e){var f=$('#monoFrame'); if(f&&e.source===f.contentWindow&&e.data&&e.data.monopoli==='keluar'&&cur==='monopoli')monoClose();});
+  window.addEventListener('message',function(e){var f=$('#monoFrame'); if(!f||e.source!==f.contentWindow||!e.data||!e.data.monopoli||cur!=='monopoli')return;
+    var d=e.data, op=d.monopoli;
+    if(op==='keluar'){monoClose();return;}
+    function balas(r){ r=r||{ok:false,pesan:'Tidak ada jawaban dari server.'}; r.id=d.id; try{f.contentWindow.postMessage({monoRes:r},'*');}catch(x){} }
+    if(!hasApi()||!AUTH){ if(d.id)balas({ok:false,pesan:'Masuk dengan akun dulu untuk memakai fitur ini.'}); return; }
+    if(op==='aktif'){ chPing().then(function(){ balas({ok:true,aktif:CH.on||[]}); }); }
+    else if(op==='undang'){ api({aksi:'mono_undang',ke:String(d.ke||''),kode:String(d.kode||'')}).then(balas).catch(function(){balas({ok:false,pesan:'Tidak dapat terhubung ke server.'});}); }
+    else if(op==='dm'){ api({aksi:'chat_kirim',ruang:'dm',ke:String(d.ke||''),teks:String(d.teks||'')}).then(balas).catch(function(){balas({ok:false,pesan:'Tidak dapat terhubung ke server.'});}); }
+    else if(op==='hasil'){ api(Object.assign({aksi:'mono_simpan'},d.data||{})).then(balas).catch(function(){balas({ok:false,pesan:'Tidak dapat terhubung ke server.'});}); }
+    else if(op==='notif'){ monoNotif(d.op,d.d); }
+  });
+  setInterval(function(){ if(cur==='monopoli')chPing(); },10000);
+}
+/* notifikasi di dalam Monopoli: undangan Monopoli membuka ruangan, pesan pribadi dibalas di dalam permainan; undangan ruang lomba menunggu sampai pemain keluar dari Monopoli */
+function monoNotif(op,dd){
+  if(op==='move'){ chNotifMove(dd); return; }
+  if(op==='del'){ chNotifDel(); return; }
+  if(!CH.notif.length){ say('Tidak ada notifikasi untuk diproses.'); return; }
+  var i=CH.np>=0?CH.np:CH.notif.length-1, n=CH.notif[i];
+  if(n.k==='inv'&&n.jenis==='monopoli'){ CH.notif.splice(i,1); CH.np=-1; monoOpen(n.kode); return; }
+  if(n.k==='dm'){ CH.notif.splice(i,1); CH.np=-1; delete CH.unread[n.u]; try{$('#monoFrame').contentWindow.postMessage({monoDm:{u:n.u,nm:n.nm}},'*');}catch(x){} return; }
+  say('Undangan ruang lomba dari '+n.nm+' hanya bisa diterima di luar Monopoli. Keluar dari Monopoli dulu, lalu tekan Control Alt Y.');
 }
 function goMenu(){
   show('menu');
@@ -2351,7 +2586,7 @@ function openIntro(game,l){
     addLi(ul,'Bunyi naik berarti benar. Bunyi rendah berarti salah atau waktu habis.');
     addLi(ul,'Syarat naik level: benar minimal '+typingPass(l)+' persen, yaitu '+typingNeed(n,l)+' dari '+n+' soal.');
     addLi(ul,'Batas kesalahan: salah atau waktu habis paling banyak '+typingMaxWrong(n,l)+' kali. Pada kesalahan berikutnya permainan langsung dihentikan dan Anda dinyatakan belum lulus.');
-    addLi(ul,'Enter mengulang perintah. Panah atas menyebut status. Escape menjeda permainan.');
+    addLi(ul,'Spasi mengulang perintah. Enter menyebut status. Escape menjeda permainan.');
   }else if(game==='mahir'){
     addLi(ul,'Jumlah soal: '+n+'.');
     addLi(ul,'Batas waktu setiap soal: '+String(s).replace('.',',')+' detik.');
@@ -2640,9 +2875,8 @@ function typingStatus(){
 }
 function keyPemula(e){
   var k=e.key;
-  if(k==='Enter'){e.preventDefault();if(!G.locked){G.repeats++;announcePrompt();}return;}
-  if(k==='ArrowUp'){e.preventDefault();typingStatus();return;}
-  if(k===' '){e.preventDefault();return;}
+  if(k===' '){e.preventDefault();if(!G.locked){G.repeats++;announcePrompt();}return;}
+  if(k==='Enter'){e.preventDefault();typingStatus();return;}
   if(k.indexOf('Arrow')===0||k==='PageUp'||k==='PageDown'||k==='Home'||k==='End'){e.preventDefault();return;}
   if(k.length!==1)return;
   e.preventDefault();
@@ -2871,6 +3105,7 @@ function renderReport(info,summary){
   var finalWin=info.passed&&info.level===10, ri=$('#reportImg');   // kelulusan akhir level 10: gambar perayaan
   ri.width=finalWin?1376:960; ri.height=finalWin?768:524;
   ri.src=finalWin?MEDIA_IMG.perayaan:(info.passed?MEDIA_IMG.berhasil:MEDIA_IMG.tidak);
+  imgFind(finalWin?'perayaan':(info.passed?'berhasil':'tidak'),function(u){ri.src=u;});
   addStat(ul,'Nama pemain',PLAYER||'-');
   addStat(ul,'Hasil',info.passed?'Lulus':'Belum lulus');
   if(game==='excel'){exReportBody(info,ul,wl);}
@@ -2961,7 +3196,7 @@ document.addEventListener('keydown',function(e){
 });
 document.addEventListener('visibilitychange',function(){ if(document.hidden&&E&&cur==='edit'&&!E.paused&&!E.over)edPause(); if(document.hidden&&EXG&&cur==='excel'&&!EXG.paused&&!EXG.over)exPause(); if(document.hidden&&G&&cur==='play'&&!G.paused&&!G.over)pauseGame(); });
 $('#stage').addEventListener('blur',function(){ if(cur==='play'&&G&&!G.over){setTimeout(function(){if(cur==='play'&&G&&document.activeElement===document.body){try{$('#stage').focus();}catch(e){}}},50);} });
-document.addEventListener('click',function(){ if(cur==='play'&&G&&!G.over){try{$('#stage').focus();}catch(e){}} });
+document.addEventListener('click',function(ev){ if(ev&&ev.target&&ev.target.closest&&ev.target.closest('#hpKeys'))return; if(cur==='play'&&G&&!G.over){try{$('#stage').focus();}catch(e){}} });
 
 /* ================== AKUN, RIWAYAT, DAN RANKING (Google Sheets lewat Apps Script) ==================
    API_URL = alamat Web App Apps Script (berakhiran /exec). Jika dikosongkan, game berjalan tanpa login seperti sebelumnya
@@ -3496,10 +3731,21 @@ function flushOutbox(){
 function openRank(){
   var g=lastGame||'pemula'; $('#rankGame').value=g; $('#rankLevel').value=String(Math.max(1,P[g]-1));
   $('#rankOut').innerHTML=''; setNote('#rankSum','',false,false); RANK_SHARE=null; $('#btnShareRank').hidden=true;
+  $('#rankLevel').hidden=false; var _lb=$('label[for="rankLevel"]'); if(_lb)_lb.hidden=false;
   show('rank','#rankGame');
 }
 function num(x){return String(Math.round(Number(x)*10)/10).replace('.',',');}
+function loadRankMono(){
+  var out=$('#rankOut'); out.innerHTML=''; RANK_SHARE=null; $('#btnShareRank').hidden=true; setNote('#rankSum','Memuat peringkat Monopoli, mohon tunggu.');
+  api({aksi:'mono_peringkat'}).then(function(r){
+    if(!r||!r.ok){setNote('#rankSum',(r&&r.pesan)||'Peringkat tidak dapat dimuat.',true);return;}
+    var msg=!r.jumlah?'Peringkat Monopoli: belum ada permainan yang tersimpan.':'Peringkat Monopoli: '+r.jumlah+' pemain. '+(r.saya?'Anda di peringkat '+r.saya.peringkat+' dari '+r.jumlah+' pemain, '+r.saya.poin+' poin.':'Anda belum punya peringkat karena belum menyelesaikan permainan.');
+    r.daftar.forEach(function(x){var li=document.createElement('li'); if(x.saya)li.className='me'; li.textContent='Peringkat '+x.peringkat+': '+x.nama+(x.saya?' (Anda)':'')+', '+x.poin+' poin, '+x.main+' permainan, '+x.menang+' menang, kekayaan terbaik Rp'+Number(x.kekayaan).toLocaleString('id-ID')+'.'; out.appendChild(li);});
+    setNote('#rankSum',msg,false);
+  }).catch(function(e){setNote('#rankSum',errMsg(e,'Tidak dapat terhubung ke server. Coba lagi nanti.'),true);});
+}
 function loadRank(){
+  if($('#rankGame').value==='monopoli'){ flushOutbox(); loadRankMono(); return; }
   var g=$('#rankGame').value, l=Number($('#rankLevel').value), out=$('#rankOut'), ttl=CFG[g].name+', level '+l;
   out.innerHTML=''; RANK_SHARE=null; $('#btnShareRank').hidden=true; setNote('#rankSum','Memuat ranking '+ttl+', mohon tunggu.');
   flushOutbox();
@@ -3531,6 +3777,8 @@ function startApp(){
 function bindAccount(){
   var gs=$('#rankGame'), ls=$('#rankLevel');
   ['pemula','mahir','navigasi','kuis','edit','excel'].forEach(function(k){var o=document.createElement('option');o.value=k;o.textContent=CFG[k].name;gs.appendChild(o);});
+  (function(){var o=document.createElement('option');o.value='monopoli';o.textContent='Monopoli Tech-Adventure (Multi Player Game)';gs.appendChild(o);})();
+  gs.addEventListener('change',function(){var m=gs.value==='monopoli'; ls.hidden=m; var lb=$('label[for="rankLevel"]'); if(lb)lb.hidden=m;});
   for(var i=1;i<=10;i++){var o=document.createElement('option');o.value=String(i);o.textContent='Level '+i;ls.appendChild(o);}
   $('#btnLogin').addEventListener('click',doLogin);
   $('#btnLupaWa').addEventListener('click',lupaWa);
@@ -4466,7 +4714,7 @@ function lbShowResultEd(me,rm,h,n,maxWin){
    Satu pemain menjadi server (membuat ruang), peserta lain masuk dengan kode 6 angka. Semua pemain mengetik daftar kalimat yang sama
    (urutan diacak dari satu benih). Kemajuan dikirim ke Apps Script tiap ~1,5 detik dan dibaca kembali oleh semua pemain dan juri. */
 var LB=null, LB_JENIS='ketik', LB_DEF=null, lbOff=0, LB_COLORS=['#e6194b','#3cb44b','#4363d8','#f58231','#911eb4','#0aa6c2','#f032e6','#9a6324','#808000','#008080','#800000','#2b3a8c','#d2691e','#2e8b57','#c71585','#ff6347','#4682b4','#6b8e23','#b8860b','#708090'];
-var LB_NAMA={ketik:'Lomba Mengetik Cepat Online',nav:'Latihan Kecepatan Navigasi',edit:'Lomba Mengedit Dokumen'};
+var LB_NAMA={monopoli:'Monopoli Tech-Adventure',ketik:'Lomba Mengetik Cepat Online',nav:'Latihan Kecepatan Navigasi',edit:'Lomba Mengedit Dokumen'};
 function lbNav(){return !!(LB&&LB.room&&LB.room.jenis==='nav');}
 function lbJudul(){return LB_NAMA[(LB&&LB.room&&LB.room.jenis)||LB_JENIS]||LB_NAMA.ketik;}
 function lbBenar(x){return lbEd()?(x+' poin'):(lbNav()?(x+' benar'):(x+' huruf'));}
@@ -5072,11 +5320,13 @@ function chPing(){
     (r.masuk||[]).forEach(function(m){
       if(m.k==='inv'){
         CH.notif.push({k:'inv',u:m.u,nm:m.nm,kode:m.kode,jenis:m.jenis});
+        if(cur==='monopoli'){ try{$('#monoFrame').contentWindow.postMessage({monoNote:'Undangan dari '+m.nm+' untuk bermain '+(LB_NAMA[m.jenis]||'multiplayer')+'. Tekan Control Alt Y untuk menerima, atau Control Page Down untuk melihat notifikasi.'},'*');}catch(x){} return; }
         if(CH_TAMPIL.indexOf(cur)>=0){ try{sfx.masuk();}catch(e){} say('Undangan dari '+m.nm+' untuk bermain '+(LB_NAMA[m.jenis]||'multiplayer')+'. Tekan Control Alt Y untuk menerima, atau Control Page Down untuk melihat notifikasi.'); }
         return;
       }
       var baca=(cur==='chat'&&CH.room==='dm'&&CH.ke===m.u);
       if(!baca){ var o=CH.unread[m.u]||(CH.unread[m.u]={nm:m.nm,n:0}); o.n++; CH.notif.push({k:'dm',u:m.u,nm:m.nm,t:m.t}); }
+      if(cur==='monopoli'){ try{$('#monoFrame').contentWindow.postMessage({monoNote:'Pesan pribadi dari '+m.nm+': '+m.t+'. Tekan Control Alt Y untuk membalas, atau Control Page Down untuk melihat notifikasi.'},'*');}catch(x){} return; }
       if(!baca&&CH_TAMPIL.indexOf(cur)>=0){ say('Pesan pribadi dari '+m.nm+': '+m.t+'. Tekan Control Alt Y untuk membalas, atau Control Page Down untuk melihat notifikasi.'); try{if(sfx.klik)sfx.klik();}catch(e){} }
     });
     if(cur==='pemain')pmRender();
@@ -8392,10 +8642,16 @@ function bindUI(){
   $('#btnBsDown').addEventListener('click',function(){bsAdjust(-1);}); $('#btnBsUp').addEventListener('click',function(){bsAdjust(1);});
   function chk(id,key){var el=$('#'+id);el.checked=!!S[key];el.addEventListener('change',function(){S[key]=el.checked;saveAll();});}
   chk('setSound','sound'); chk('setSpoken','spoken');
-  bindName(); bindAccount(); buildZoomList(); applyZoom();
-  $('#zMinus').addEventListener('click',function(){stepZoom(-1);});
-  $('#zPlus').addEventListener('click',function(){stepZoom(1);});
-  $('#zMore').addEventListener('click',function(){show('zoom');});
+  bindName(); bindAccount(); buildZoomList(); buildTemaList(); applyZoom(); applyTema(false); hpBindKeypad(); hpBindGuard();
+  $('#zLow').addEventListener('click',function(){show('zoom');});
+  $('#btnCekMedia').addEventListener('click',function(){
+    var out=$('#cekMediaOut'); out.innerHTML='';
+    function add(t){var li=document.createElement('li');li.textContent=t;out.appendChild(li);}
+    add('media.js (bunyi dan gambar bawaan): '+(mediaState===2?'terbaca.':mediaState===3?'TIDAK ditemukan. Unggah media.js ke folder yang sama dengan index.html.':'masih dimuat, tekan lagi sebentar lagi.'));
+    Object.keys(FSX).forEach(function(k){var o=FSX[k]; add('audio/'+o.names[0]+': '+(o.ok?'ada.':o.bad?'TIDAK ada di folder audio.':'masih diperiksa.'));});
+    ['berhasil','tidak','perayaan'].forEach(function(k){imgProbe(k,function(u){add('Gambar '+IMG_BASE[k]+': '+(u?('ada di '+u+'.'):'tidak ditemukan di folder gambar atau folder utama'+(mediaState===2?', memakai gambar bawaan.':', dan media.js juga tidak terbaca, jadi gambar kosong.')));});});
+    say('Hasil pemeriksaan ada di daftar di bawah tombol.');
+  });
   $('#btnTestSound').addEventListener('click',function(){
     audio(); say('Ini contoh suara perintah. Huruf A.'); sfx.benar(); setTimeout(sfx.salah,700);
   });
