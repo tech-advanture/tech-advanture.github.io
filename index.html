@@ -18,8 +18,7 @@
 .btn.g5:active{box-shadow:0 1px 0 var(--g5-edge)}
 .btn.g4 .ico,.btn.g5 .ico{background:rgba(255,255,255,.26)}
 #big.nb{font-weight:400 !important}
-</style><style>#notifBar{position:sticky;top:0;z-index:60;background:var(--surface);color:var(--fg);border:3px solid var(--accent);border-radius:.7rem;padding:.5rem .8rem;margin:.4rem}#notifBar p{margin:.25rem 0}</style>
-</head>
+</style></head>
 <body>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -481,12 +480,26 @@ input.xin[type=text]:focus{outline:0;background:#fffdf0}
 /* ===== HANDPHONE ===== */
 #hpKeys{display:none;position:fixed;left:0;right:0;bottom:0;z-index:60;background:var(--surface);color:var(--fg);border-top:4px solid var(--accent);padding:.5rem .6rem calc(.5rem + env(safe-area-inset-bottom))}
 body.hp #hpKeys.on{display:block}
-body.hp.hpon{padding-bottom:14rem}
+body.hp.hpon{padding-bottom:18rem}
+body.hp{padding-bottom:4.5rem}
+#hpDock{display:none;position:fixed;left:0;right:0;bottom:0;z-index:61;background:var(--surface);color:var(--fg);border-top:4px solid var(--accent);gap:.5rem;padding:.4rem .6rem calc(.4rem + env(safe-area-inset-bottom));box-sizing:border-box}
+body.hp #hpDock{display:flex}
+#hpDock button{flex:1;font:inherit;font-weight:700;min-height:3rem;border:3px solid var(--accent);border-radius:.6rem;background:var(--surface);color:var(--fg)}
+body.hp #hpKeys{bottom:4.4rem}
 #hpIn{display:block;width:100%;box-sizing:border-box;font:inherit;font-size:1.25rem;min-height:3.2rem;padding:.4rem .7rem;border:3px solid var(--accent);border-radius:.6rem;background:var(--surface);color:var(--fg)}
 #hpIn[hidden]{display:none}
 .hpbar{display:flex;flex-wrap:wrap;gap:.4rem;margin:.45rem 0 0;padding:0;list-style:none}
 .hpbar button{font:inherit;font-weight:800;min-height:3rem;min-width:3.4rem;padding:.2rem .7rem;border:3px solid var(--accent);border-radius:.6rem;background:var(--surface);color:var(--fg);cursor:pointer;touch-action:manipulation}
 .hpbar button:active{background:var(--accent);color:var(--accent-fg)}
+#hpInv{position:fixed;left:0;right:0;top:0;z-index:90;background:var(--surface);color:var(--fg);border-bottom:4px solid var(--accent);padding:.5rem .7rem;box-sizing:border-box}
+#hpInv[hidden]{display:none}
+#passDlg{border:4px solid var(--accent);background:var(--surface);color:var(--fg);border-radius:1rem;max-width:34rem;width:92vw;padding:1.1rem;box-sizing:border-box}
+#passDlg::backdrop{background:rgba(0,0,0,.8)}
+#passDlg input{display:block;width:100%;box-sizing:border-box;font:inherit;font-size:1.25rem;min-height:3.2rem;padding:.4rem .7rem;margin:.4rem 0 1rem;border:3px solid var(--accent);border-radius:.6rem;background:var(--surface);color:var(--fg)}
+#hpInv p{margin:0 0 .4rem;font-weight:800}
+#hpInv .r{display:flex;gap:.5rem}
+#hpInv button{flex:1;font:inherit;font-weight:800;min-height:3rem;border:3px solid var(--accent);border-radius:.6rem;background:var(--surface);color:var(--fg)}
+#hpInv button.ok{background:var(--accent);color:var(--accent-fg)}
 #hpWarn{position:fixed;inset:0;z-index:90;background:rgba(0,0,0,.82);display:flex;align-items:center;justify-content:center;padding:1rem}
 #hpWarn[hidden]{display:none}
 #hpWarn .box{max-width:34rem;width:100%;background:var(--surface);color:var(--fg);border:4px solid var(--accent);border-radius:1rem;padding:1.2rem}
@@ -499,7 +512,6 @@ body.hp.hpon{padding-bottom:14rem}
   <button type="button" id="zLow">Pengguna low vision</button>
 </div>
 
-<div id="notifBar" role="region" aria-label="Notifikasi undangan dan pesan" hidden><p id="notifTxt"></p><p><button class="btn primary" id="notifAct" type="button"></button> <button class="btn" id="notifDel" type="button">Hapus notifikasi</button></p></div>
 <main class="wrap" id="main">
 
 <!-- MENU UTAMA -->
@@ -512,7 +524,7 @@ body.hp.hpon{padding-bottom:14rem}
     <label for="loginUser">Nama pengguna</label>
     <input type="text" id="loginUser" maxlength="40" autocomplete="username" autocapitalize="none" spellcheck="false">
     <label for="loginPass" style="margin-top:1rem">Kata sandi</label>
-    <input type="password" id="loginPass" maxlength="60" autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="go" aria-describedby="loginMsg">
+    <input type="password" id="loginPass" maxlength="60" autocomplete="current-password" aria-describedby="loginMsg">
   </div>
   <label><input type="checkbox" id="loginShow"><span class="rowlab">Tampilkan kata sandi (agar bisa diperiksa dengan pembaca layar)</span></label>
   <div class="stack">
@@ -808,6 +820,7 @@ body.hp.hpon{padding-bottom:14rem}
   #v-monopoli.full #monoFrame{position:fixed;left:0;top:0;width:100vw;height:100vh;height:100dvh;min-height:0;border:0;border-radius:0;z-index:70;background:#0b1020}
   #v-monopoli.full>h1,#v-monopoli.full>p{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
   body.monofull{overflow:hidden}
+  body.hp #v-monopoli.full #monoFrame{height:calc(100vh - 4.4rem);height:calc(100dvh - 4.4rem)}
   </style>
 </section>
 
@@ -1163,17 +1176,18 @@ body.hp.hpon{padding-bottom:14rem}
   <h2>Bermain di HP</h2>
   <ul class="kbd-list">
     <li>Sebagian besar game bisa dimainkan di HP, termasuk dengan pembaca layar TalkBack. Semua yang dibacakan NVDA di komputer juga dibacakan lewat wilayah pengumuman yang dikenali TalkBack.</li>
-    <li>Berlatih Cara Navigasi dan Latihan Kecepatan Navigasi WAJIB memakai keyboard eksternal, karena jawabannya memakai kombinasi tombol Ctrl, Alt, dan Shift. Game akan meminta Anda menekan sembarang tombol pada keyboard eksternal sebelum bisa dimulai.</li>
+    <li>Berlatih Cara Navigasi dan Latihan Kecepatan Navigasi DIBLOKIR di HP kecuali memakai keyboard eksternal, karena jawabannya memakai kombinasi tombol Ctrl, Alt, dan Shift. Game akan meminta Anda menekan sembarang tombol pada keyboard eksternal sebelum bisa dimulai.</li>
     <li>Belajar Mengetik dan Lomba Mengetik sebaiknya memakai keyboard eksternal, tetapi tetap bisa dimainkan tanpa itu.</li>
     <li>Saat game mengetik berjalan di HP, di bagian bawah layar muncul kolom Papan ketik dan deretan tombol bantu. Ketuk kolom itu agar papan ketik HP muncul, lalu ketik jawaban. Tombol bantu menggantikan tombol keyboard seperti mengulang soal, mengeja, status, dan jeda.</li>
     <li>Pada Mengedit Dokumen, tombol bantu menyediakan Tebal, Miring, Garis bawah, dan rata teks. Pada Latihan Excel, tombol bantu menyediakan panah, Isi atau kirim, dan pindah lembar.</li>
+    <li>Di HP ada tiga tombol tetap di bagian paling bawah layar: Kembali (pengganti tombol Escape), Musik pelan, dan Musik keras (pengganti Alt+Panah kiri dan Alt+Panah kanan).</li>
     <li>Di HP, game Monopoli tidak memunculkan tantangan Navigasi supaya semua pemain bisa ikut.</li>
   </ul>
   <h2>Mengetik Pemula</h2>
   <ul class="kbd-list">
     <li>Komputer menyebut sebuah huruf atau angka. Tekan tombol yang sama. Level 1 hanya berisi huruf baris tengah keyboard (A S D F G H J K L), level 2 menambah baris atas dan baris bawah, dan level 3 menambah angka.</li>
     <li>Mulai level 4 ada juga simbol, misalnya tanda seru, at, pagar, dolar, titik, dan lebih besar. Komputer menyebut namanya, misalnya Simbol tanda seru. Untuk simbol di atas angka seperti tanda seru, tekan Shift bersama angkanya. Simbol baru ditambahkan di level 5, 6, dan 7.</li>
-    <li>Spasi: ulangi perintah. Enter: dengar status. Escape: jeda.</li>
+    <li>Enter: ulangi perintah. Panah atas: dengar status. Escape: jeda.</li>
     <li>Batas waktu per soal: level 1 lima belas detik, level 2 dua belas detik, level 3 sepuluh detik, level 4 sembilan detik, level 5 delapan detik, level 6 tujuh detik, level 7 enam detik, level 8 lima detik, level 9 empat detik, level 10 tiga detik.</li>
     <li>Syarat naik level berbeda di tiap level: level 1 minimal 78 persen, level 2 83, level 3 86, level 4 88, level 5 90, level 6 91, level 7 92, level 8 93, level 9 95, dan level 10 minimal 96 persen. Jumlah soal level 1 adalah 20, lalu bertambah 13 soal di setiap level berikutnya.</li>
   </ul>
@@ -1321,6 +1335,12 @@ bs3:'audio/backsound_3.mp3'};
   <input id="hpIn" type="text" inputmode="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" aria-label="Papan ketik. Ketuk di sini lalu ketik jawaban Anda." placeholder="Ketuk di sini lalu ketik jawaban" hidden>
   <ul class="hpbar" id="hpBar" aria-label="Tombol bantu"></ul>
 </div>
+<div id="hpDock" role="region" aria-label="Tombol Kembali dan volume musik latar">
+  <button type="button" id="hpBack">Kembali</button>
+  <button type="button" id="hpVolDn" aria-label="Musik latar lebih pelan">Musik pelan</button>
+  <button type="button" id="hpVolUp" aria-label="Musik latar lebih keras">Musik keras</button>
+</div>
+<div id="hpInv" hidden role="status" aria-live="polite"><p id="hpInvT"></p><div class="r"><button type="button" class="ok" id="hpInvOk">Terima undangan</button><button type="button" id="hpInvNo">Tolak undangan</button></div></div>
 <div id="hpWarn" hidden role="dialog" aria-modal="true" aria-labelledby="hpWarnH">
   <div class="box">
     <h2 id="hpWarnH" tabindex="-1">Peringatan</h2>
@@ -1972,7 +1992,7 @@ function hpMode(){
 }
 var HP_FMT=[['Tebal','b',{ctrl:1}],['Miring','i',{ctrl:1}],['Garis bawah','u',{ctrl:1}],['Rata tengah','e',{ctrl:1}],['Rata kiri dan kanan','j',{ctrl:1}],['Rata kiri','l',{ctrl:1}],['Rata kanan','r',{ctrl:1}]];
 var HP_BAR={
-  pemula:{keypad:true,b:[['Ulangi huruf',' '],['Status','Enter'],['Jeda','Escape']]},
+  pemula:{keypad:true,b:[['Ulangi huruf','Enter'],['Status','ArrowUp'],['Jeda','Escape']]},
   mahir:{keypad:true,b:[['Ulangi kata','Enter'],['Kirim kata',' '],['Hapus','Backspace'],['Eja kata','ArrowDown'],['Yang sudah diketik','ArrowUp'],['Status','ArrowLeft'],['Jeda','Escape']]},
   navigasi:{b:[['Ulangi perintah','Enter'],['Jeda','Escape']]},
   kuis:{b:[['Jawaban A','a'],['Jawaban B','b'],['Jawaban C','c'],['Jawaban D','d'],['Baca soal','r'],['Sisa waktu','w'],['Status','s'],['Lanjut','Enter'],['Jeda','Escape']]},
@@ -1984,7 +2004,51 @@ var HP_BAR={
   jeda:{b:[['Lanjutkan','Enter'],['Keluar dari game','Escape']]}
 };
 var hpShown='';
+function hpBindPass(){
+  if(!window.__HP)return;
+  var ios=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  var dlg=document.createElement('dialog'); dlg.id='passDlg'; dlg.setAttribute('aria-labelledby','passH');
+  dlg.innerHTML='<h2 id="passH" tabindex="-1">Ketik kata sandi di kotak bantu</h2><p>Kotak ini memakai papan ketik biasa. Ketuk dua kali kotak kata sandi di bawah, ketik kata sandi Anda, lalu pilih Pakai kata sandi ini.</p><label for="passIn">Kata sandi</label><input type="text" id="passIn" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="done"><div class="stack"><button type="button" class="btn primary" id="passOk">Pakai kata sandi ini</button><button type="button" class="btn" id="passNo">Batal</button></div>';
+  document.body.appendChild(dlg);
+  var tgt=null, pin=$('#passIn');
+  function tutup(pakai){
+    if(pakai&&tgt){ tgt.value=pin.value; try{tgt.dispatchEvent(new Event('input',{bubbles:true}));}catch(e){} }
+    pin.value=''; dlg.close();
+    if(tgt){ try{tgt.focus();}catch(e){} setTimeout(function(){ if(typeof say==='function')say(pakai?'Kata sandi diisi.':'Dibatalkan.'); },150); }
+  }
+  $('#passOk').addEventListener('click',function(){tutup(true);});
+  $('#passNo').addEventListener('click',function(){tutup(false);});
+  pin.addEventListener('keydown',function(e){ if(e.key==='Enter'){e.preventDefault();tutup(true);} });
+  document.querySelectorAll('input[type="password"]').forEach(function(inp){
+    if(ios)inp.setAttribute('autocomplete','off');
+    inp.setAttribute('autocapitalize','none'); inp.setAttribute('autocorrect','off'); inp.setAttribute('spellcheck','false'); inp.setAttribute('enterkeyhint','go');
+    var b=document.createElement('button'); b.type='button'; b.className='btn'; b.textContent='Papan ketik tidak muncul? Ketik kata sandi di kotak bantu';
+    b.addEventListener('click',function(){ tgt=inp; pin.value=inp.value; dlg.showModal(); pin.focus(); });
+    inp.insertAdjacentElement('afterend',b);
+  });
+}
+var hpInvKey='';
+function hpInvIdx(){
+  if(!window.__HP||typeof CH==='undefined'||!CH.notif)return -1;
+  if(!(CH_TAMPIL.indexOf(cur)>=0||cur==='monopoli'))return -1;
+  for(var i=CH.notif.length-1;i>=0;i--){if(CH.notif[i].k==='inv')return i;}
+  return -1;
+}
+function hpInvSync(){
+  var b=$('#hpInv'); if(!b)return;
+  var j=hpInvIdx();
+  if(j<0){ if(!b.hidden){b.hidden=true;hpInvKey='';} return; }
+  var n=CH.notif[j], key=n.u+'|'+n.kode;
+  if(hpInvKey!==key||b.hidden){ hpInvKey=key; $('#hpInvT').textContent='Undangan dari '+n.nm+' untuk bermain '+(LB_NAMA[n.jenis]||'multiplayer')+'.'; b.hidden=false; }
+}
+function hpInvAct(terima){
+  var j=hpInvIdx(); if(j<0)return;
+  CH.np=j; $('#hpInv').hidden=true; hpInvKey='';
+  if(!terima){ chNotifDel(); return; }
+  if(cur==='monopoli')monoNotif('act'); else chNotifAct();
+}
 function hpSync(){
+  hpInvSync();
   var box=$('#hpKeys'); if(!box)return;
   var m=hpMode(), def=m&&HP_BAR[m];
   if(!def){ if(hpShown){box.classList.remove('on');document.body.classList.remove('hpon');hpShown='';} return; }
@@ -2015,6 +2079,20 @@ function hpBindKeypad(){
     for(var i=0;i<v.length;i++){var ch=v.charAt(i); hpFire(ch==='\n'?'Enter':ch);}
   });
   setInterval(hpSync,400);
+  var ok=$('#hpInvOk'),no=$('#hpInvNo'); if(ok)ok.addEventListener('click',function(){hpInvAct(true);}); if(no)no.addEventListener('click',function(){hpInvAct(false);});
+}
+function hpToGame(k,alt){
+  var f=document.getElementById('monoFrame');
+  if(cur==='monopoli'&&f&&f.contentWindow){ try{f.contentWindow.postMessage({hpKey:{key:k,alt:!!alt}},'*');return true;}catch(e){} }
+  return false;
+}
+function hpBindDock(){
+  $('#hpBack').addEventListener('click',function(){
+    if(hpPend){hpWarnClose();return;}
+    if(!hpToGame('Escape',false))hpFire('Escape');
+  });
+  $('#hpVolDn').addEventListener('click',function(){ if(!hpToGame('ArrowLeft',true))bsAdjust(-1); });
+  $('#hpVolUp').addEventListener('click',function(){ if(!hpToGame('ArrowRight',true))bsAdjust(1); });
 }
 var HP_GUARD=[
   ['navigasi','wajib','Berlatih Cara Navigasi'],
@@ -2026,9 +2104,9 @@ var hpPend=null, hpKbSeen=false;
 function hpWarnShow(btn,tipe,nama){
   var w=$('#hpWarn'),p=$('#hpWarnP'),go=$('#hpWarnGo'),st=$('#hpWarnS');
   hpPend={btn:btn,tipe:tipe,nama:nama};
-  $('#hpWarnH').textContent=tipe==='wajib'?'Wajib memakai keyboard eksternal':'Sebaiknya memakai keyboard eksternal';
+  $('#hpWarnH').textContent=tipe==='wajib'?'Diblokir di HP tanpa keyboard eksternal':'Sebaiknya memakai keyboard eksternal';
   if(tipe==='wajib'){
-    p.textContent=nama+' memakai kombinasi tombol seperti Ctrl, Alt, dan Shift yang tidak ada di papan ketik layar HP. Sambungkan keyboard eksternal lewat Bluetooth atau kabel, lalu tekan sembarang tombol pada keyboard itu untuk melanjutkan.';
+    p.textContent=nama+' diblokir untuk pengguna HP, kecuali memakai keyboard eksternal, karena jawabannya memakai kombinasi tombol seperti Ctrl, Alt, dan Shift yang tidak ada di papan ketik layar HP. Sambungkan keyboard eksternal lewat Bluetooth atau kabel, lalu tekan sembarang tombol pada keyboard itu. Tombol Lanjutkan baru aktif setelah keyboard terdeteksi.';
     go.disabled=!hpKbSeen; st.textContent=hpKbSeen?'Keyboard eksternal terdeteksi. Silakan lanjutkan.':'Menunggu tombol dari keyboard eksternal.';
     go.textContent='Lanjutkan';
   } else {
@@ -2042,7 +2120,7 @@ function hpWarnClose(){ $('#hpWarn').hidden=true; hpPend=null; }
 function hpBindGuard(){
   document.addEventListener('keydown',function(e){
     if(!window.__HP)return;
-    if(e.code&&e.key!=='Unidentified'&&e.keyCode!==229&&!/^(Volume|Media|Audio)/.test(e.code)){
+    if(e.isTrusted&&e.code&&e.key!=='Unidentified'&&e.keyCode!==229&&!/^(Volume|Media|Audio)/.test(e.code)){
       if(!hpKbSeen){hpKbSeen=true; if(hpPend&&hpPend.tipe==='wajib'){$('#hpWarnGo').disabled=false;$('#hpWarnS').textContent='Keyboard eksternal terdeteksi. Silakan lanjutkan.';say('Keyboard eksternal terdeteksi. Tombol Lanjutkan sudah aktif.');}}
     }
     if(hpPend&&e.key==='Escape'){e.preventDefault();e.stopPropagation();hpWarnClose();}
@@ -2449,23 +2527,6 @@ function clockResume(){
 function clockStop(){ if(clock.id)clearInterval(clock.id); clock.id=null; clock.paused=false; clock.cb=null; }
 function clockLeft(){ return clock.paused?clock.remaining:(clock.id?Math.max(0,clock.deadline-performance.now()):0); }
 
-/* ---------- iPhone/iPad + VoiceOver: papan ketik tidak muncul ----------
-   Penyebab umum: skrip memfokuskan kolom isian sendiri, sehingga iOS menganggap kolom itu sudah aktif.
-   Saat pengguna VoiceOver mengetuk dua kali, papan ketik tidak keluar. Perbaikan: di iOS, fokus awal
-   ke judul layar (bukan ke kolom), dan jika kolom ternyata sudah fokus, fokus diulang dari ketukan pengguna. */
-var IOS=/iPhone|iPad|iPod/.test(navigator.userAgent||'')||(navigator.maxTouchPoints>1&&/Macintosh/.test(navigator.userAgent||''));
-var IOS_FORM=['login','register','profil','lbclient','lbserver','pemain','chat','users'];
-function focusField(sel){ if(IOS)return; var el=(typeof sel==='string')?$(sel):sel; if(el){try{el.focus();}catch(e){}} }
-if(IOS){
-  document.addEventListener('click',function(e){
-    var el=e.target; if(!el||el.__kick)return;
-    var isF=(el.tagName==='INPUT'&&/^(text|password|search|email|number|tel|url)$/.test(el.type)&&!el.readOnly)||el.tagName==='TEXTAREA';
-    if(!isF||el.id==='hpIn')return;
-    var vw=el.closest&&el.closest('.view'); if(!vw||IOS_FORM.indexOf(vw.id.replace(/^v-/,''))<0)return;
-    if(document.activeElement===el){el.__kick=1;el.blur();setTimeout(function(){try{el.focus();}catch(x){} el.__kick=0;},0);}
-  },true);
-}
-
 /* ================== NAVIGASI ================== */
 var cur='menu', curGame=null, curLevel=1, G=null;
 function show(id,focusSel){
@@ -2482,9 +2543,7 @@ function show(id,focusSel){
   var v=$('#v-'+id), h=$('h1',v);
   document.title=(id==='menu'||!h)?'Tech Adventure':(h.textContent+' - Tech Adventure');
   var t=focusSel?$(focusSel,v):(id==='play'?$('#stage'):h);
-  if(IOS&&t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA')&&IOS_FORM.indexOf(id)>=0)t=h||t;
   window.scrollTo(0,0);
-  try{chBar();}catch(e){}
   setTimeout(function(){ if(t){try{t.focus();}catch(e){}} },30);
 }
 function goBack(){
@@ -2513,10 +2572,9 @@ function monoOpen(kode){
   var f=$('#monoFrame'); $('#v-monopoli').classList.add('full'); document.body.classList.add('monofull');
   f.onload=function(){
     if(f.getAttribute('src')==='about:blank'||cur!=='monopoli')return;
-    setTimeout(function(){try{chBar();}catch(e){}},800);
     try{f.contentWindow.focus(); var b1=f.contentDocument.querySelector('#m-solo'); if(b1)b1.focus(); else{var h1=f.contentDocument.querySelector('h1'); if(h1)h1.focus();}}catch(e){}
   };
-  f.src='monopoli.html?nama='+encodeURIComponent(cleanName(ME.nama||PLAYER)||'')+'&z='+ZOOMS[zoomIdx()]+'&t='+(S.tema||'auto')+(kode&&/^[A-Za-z0-9]{6}$/.test(kode)?'&gabung='+encodeURIComponent(String(kode).toUpperCase()):'');
+  f.src='monopoli.html?nama='+encodeURIComponent(cleanName(ME.nama||PLAYER)||'')+'&z='+ZOOMS[zoomIdx()]+'&t='+(S.tema||'auto')+(kode&&/^[A-Za-z0-9]{6}$/.test(kode)?'&gabung='+String(kode).toUpperCase():'');
   say(kode?'Bergabung ke ruangan Monopoli sesuai undangan.':'Membuka Monopoli Tech-Adventure.');
 }
 function monoClose(){ show('multi'); }
@@ -2528,6 +2586,7 @@ function monoBindUI(){
   window.addEventListener('message',function(e){var f=$('#monoFrame'); if(!f||e.source!==f.contentWindow||!e.data||!e.data.monopoli||cur!=='monopoli')return;
     var d=e.data, op=d.monopoli;
     if(op==='keluar'){monoClose();return;}
+    if(op==='suara'){ try{ if(d.nama==='masuk')sfx.masuk(); }catch(x){} return; }
     function balas(r){ r=r||{ok:false,pesan:'Tidak ada jawaban dari server.'}; r.id=d.id; try{f.contentWindow.postMessage({monoRes:r},'*');}catch(x){} }
     if(!hasApi()||!AUTH){ if(d.id)balas({ok:false,pesan:'Masuk dengan akun dulu untuk memakai fitur ini.'}); return; }
     if(op==='aktif'){ chPing().then(function(){ balas({ok:true,aktif:CH.on||[]}); }); }
@@ -2544,8 +2603,8 @@ function monoNotif(op,dd){
   if(op==='del'){ chNotifDel(); return; }
   if(!CH.notif.length){ say('Tidak ada notifikasi untuk diproses.'); return; }
   var i=CH.np>=0?CH.np:CH.notif.length-1, n=CH.notif[i];
-  if(n.k==='inv'&&n.jenis==='monopoli'){ CH.notif.splice(i,1); CH.np=-1; chBar(); monoOpen(n.kode); return; }
-  if(n.k==='dm'){ CH.notif.splice(i,1); CH.np=-1; delete CH.unread[n.u]; chBar(); try{$('#monoFrame').contentWindow.postMessage({monoDm:{u:n.u,nm:n.nm}},'*');}catch(x){} return; }
+  if(n.k==='inv'&&n.jenis==='monopoli'){ CH.notif.splice(i,1); CH.np=-1; monoOpen(n.kode); return; }
+  if(n.k==='dm'){ CH.notif.splice(i,1); CH.np=-1; delete CH.unread[n.u]; try{$('#monoFrame').contentWindow.postMessage({monoDm:{u:n.u,nm:n.nm}},'*');}catch(x){} return; }
   say('Undangan ruang lomba dari '+n.nm+' hanya bisa diterima di luar Monopoli. Keluar dari Monopoli dulu, lalu tekan Control Alt Y.');
 }
 function goMenu(){
@@ -2608,7 +2667,7 @@ function openIntro(game,l){
     addLi(ul,'Bunyi naik berarti benar. Bunyi rendah berarti salah atau waktu habis.');
     addLi(ul,'Syarat naik level: benar minimal '+typingPass(l)+' persen, yaitu '+typingNeed(n,l)+' dari '+n+' soal.');
     addLi(ul,'Batas kesalahan: salah atau waktu habis paling banyak '+typingMaxWrong(n,l)+' kali. Pada kesalahan berikutnya permainan langsung dihentikan dan Anda dinyatakan belum lulus.');
-    addLi(ul,'Spasi mengulang perintah. Enter menyebut status. Escape menjeda permainan.');
+    addLi(ul,'Enter mengulang perintah. Panah atas menyebut status. Escape menjeda permainan.');
   }else if(game==='mahir'){
     addLi(ul,'Jumlah soal: '+n+'.');
     addLi(ul,'Batas waktu setiap soal: '+String(s).replace('.',',')+' detik.');
@@ -2897,8 +2956,9 @@ function typingStatus(){
 }
 function keyPemula(e){
   var k=e.key;
-  if(k===' '){e.preventDefault();if(!G.locked){G.repeats++;announcePrompt();}return;}
-  if(k==='Enter'){e.preventDefault();typingStatus();return;}
+  if(k==='Enter'){e.preventDefault();if(!G.locked){G.repeats++;announcePrompt();}return;}
+  if(k==='ArrowUp'){e.preventDefault();typingStatus();return;}
+  if(k===' '){e.preventDefault();return;}
   if(k.indexOf('Arrow')===0||k==='PageUp'||k==='PageDown'||k==='Home'||k==='End'){e.preventDefault();return;}
   if(k.length!==1)return;
   e.preventDefault();
@@ -3371,7 +3431,7 @@ function doLogin(){
   var u=$('#loginUser').value.trim(), p=$('#loginPass').value;
   if(!u||!p){setNote('#loginMsg','Isi nama pengguna dan kata sandi dulu.',true);return;}
   setNote('#loginMsg','Sedang masuk, mohon tunggu.');
-  loginApi(u,p,'#loginMsg',$('#btnLogin')).then(function(ok){if(!ok)focusField('#loginPass');});
+  loginApi(u,p,'#loginMsg',$('#btnLogin')).then(function(ok){if(!ok)$('#loginPass').focus();});
 }
 function doLogout(){
   autoHapus(); AUTH=null; ROLE='siswa'; ME={nama:'',jk:'',jenjang:''}; P=freshProgress(); PLAYER=''; lastGame=null; outbox=[];
@@ -3792,7 +3852,7 @@ function startApp(){
     var a=pwaStandalone()?autoBaca():null;
     if(a){
       setNote('#loginMsg','Masuk otomatis, mohon tunggu.');
-      loginApi(a.u,a.p,'#loginMsg',$('#btnLogin')).then(function(ok){if(!ok){$('#loginUser').value=a.u;focusField('#loginPass');}});
+      loginApi(a.u,a.p,'#loginMsg',$('#btnLogin')).then(function(ok){if(!ok){$('#loginUser').value=a.u;$('#loginPass').focus();}});
     }
   }else goMenu();
 }
@@ -5342,16 +5402,15 @@ function chPing(){
     (r.masuk||[]).forEach(function(m){
       if(m.k==='inv'){
         CH.notif.push({k:'inv',u:m.u,nm:m.nm,kode:m.kode,jenis:m.jenis});
-        if(cur==='monopoli'){ try{$('#monoFrame').contentWindow.postMessage({monoNote:'Undangan dari '+m.nm+' untuk bermain '+(LB_NAMA[m.jenis]||'multiplayer')+'. '+chBantu('inv')},'*');}catch(x){} return; }
-        if(CH_TAMPIL.indexOf(cur)>=0){ try{sfx.masuk();}catch(e){} say('Undangan dari '+m.nm+' untuk bermain '+(LB_NAMA[m.jenis]||'multiplayer')+'. '+chBantu('inv')); }
+        if(cur==='monopoli'){ try{$('#monoFrame').contentWindow.postMessage({monoNote:'Undangan dari '+m.nm+' untuk bermain '+(LB_NAMA[m.jenis]||'multiplayer')+'. Tekan Control Alt Y untuk menerima, atau Control Page Down untuk melihat notifikasi.'},'*');}catch(x){} return; }
+        if(CH_TAMPIL.indexOf(cur)>=0){ try{sfx.masuk();}catch(e){} say('Undangan dari '+m.nm+' untuk bermain '+(LB_NAMA[m.jenis]||'multiplayer')+'. Tekan Control Alt Y untuk menerima, atau Control Page Down untuk melihat notifikasi.'); }
         return;
       }
       var baca=(cur==='chat'&&CH.room==='dm'&&CH.ke===m.u);
       if(!baca){ var o=CH.unread[m.u]||(CH.unread[m.u]={nm:m.nm,n:0}); o.n++; CH.notif.push({k:'dm',u:m.u,nm:m.nm,t:m.t}); }
-      if(cur==='monopoli'){ try{$('#monoFrame').contentWindow.postMessage({monoNote:'Pesan pribadi dari '+m.nm+': '+m.t+'. '+chBantu('dm')},'*');}catch(x){} return; }
-      if(!baca&&CH_TAMPIL.indexOf(cur)>=0){ say('Pesan pribadi dari '+m.nm+': '+m.t+'. '+chBantu('dm')); try{if(sfx.klik)sfx.klik();}catch(e){} }
+      if(cur==='monopoli'){ try{$('#monoFrame').contentWindow.postMessage({monoNote:'Pesan pribadi dari '+m.nm+': '+m.t+'. Tekan Control Alt Y untuk membalas, atau Control Page Down untuk melihat notifikasi.'},'*');}catch(x){} return; }
+      if(!baca&&CH_TAMPIL.indexOf(cur)>=0){ say('Pesan pribadi dari '+m.nm+': '+m.t+'. Tekan Control Alt Y untuk membalas, atau Control Page Down untuk melihat notifikasi.'); try{if(sfx.klik)sfx.klik();}catch(e){} }
     });
-    try{chBar();}catch(e){}
     if(cur==='pemain')pmRender();
   }).catch(function(){});
 }
@@ -5406,46 +5465,14 @@ function chToggle(){
   else chOpen('umum',back,'Obrolan umum');
 }
 var CH_PINTAS=['juri','menu','latihan','multi','pemain','chat','lobi','hasil','levels','intro','report','rank','profil','lomba','lbserver','lbclient'];
-
-/* ---- BAR NOTIFIKASI (handphone): tombol Terima/Balas dan Hapus, pengganti Ctrl+Alt+Y dan Ctrl+Alt+X ---- */
-function chBantu(k){
-  if(window.__HP){
-    if(k==='inv'||k==='inv2')return 'Ketuk tombol Terima undangan di bagian atas layar, atau tombol Hapus notifikasi.';
-    return 'Ketuk tombol Balas pesan di bagian atas layar, atau tombol Hapus notifikasi.';
-  }
-  if(k==='inv')return 'Tekan Control Alt Y untuk menerima, atau Control Page Down untuk melihat notifikasi.';
-  if(k==='dm')return 'Tekan Control Alt Y untuk membalas, atau Control Page Down untuk melihat notifikasi.';
-  if(k==='inv2')return 'Tekan Control Alt Y untuk menerima, Control Alt X untuk menghapus.';
-  return 'Tekan Control Alt Y untuk membalas, Control Alt X untuk menghapus.';
-}
-function chBar(){
-  var bar=$('#notifBar'); if(!bar)return;
-  var n=CH.notif.length?CH.notif[CH.np>=0?CH.np:CH.notif.length-1]:null;
-  var inv=!!(n&&n.k==='inv');
-  var txt=n?(CH.notif.length+' notifikasi. '+(inv?('Undangan dari '+n.nm+' untuk bermain '+(LB_NAMA[n.jenis]||'multiplayer')+'.'):('Pesan pribadi dari '+n.nm+': '+n.t))):'';
-  var act=n?(inv?('Terima undangan dari '+n.nm):('Balas pesan dari '+n.nm)):'';
-  if(cur==='monopoli'){
-    bar.hidden=true;
-    try{$('#monoFrame').contentWindow.postMessage({monoBar:(n&&window.__HP)?{txt:txt,act:act}:null},'*');}catch(e){}
-    return;
-  }
-  var ok=!!(n&&window.__HP&&AUTH&&CH_TAMPIL.indexOf(cur)>=0);
-  bar.hidden=!ok; if(!ok)return;
-  $('#notifTxt').textContent=txt; $('#notifAct').textContent=act;
-}
-document.addEventListener('click',function(e){
-  var b=e.target&&e.target.closest?e.target.closest('#notifAct,#notifDel'):null; if(!b)return;
-  if(b.id==='notifAct')chNotifAct(); else chNotifDel();
-});
 function chNotifText(n){
-  return n.k==='inv'?('Undangan dari '+n.nm+' untuk bermain '+(LB_NAMA[n.jenis]||'multiplayer')+'. '+chBantu('inv2'))
-                    :('Pesan pribadi dari '+n.nm+': '+n.t+'. '+chBantu('dm2'));
+  return n.k==='inv'?('Undangan dari '+n.nm+' untuk bermain '+(LB_NAMA[n.jenis]||'multiplayer')+'. Tekan Control Alt Y untuk menerima, Control Alt X untuk menghapus.')
+                    :('Pesan pribadi dari '+n.nm+': '+n.t+'. Tekan Control Alt Y untuk membalas, Control Alt X untuk menghapus.');
 }
 function chNotifMove(d){
   if(!CH.notif.length){ say('Tidak ada notifikasi.'); return; }
   CH.np=Math.max(0,Math.min(CH.notif.length-1,(CH.np<0?(d>0?-1:CH.notif.length):CH.np)+d));
   say('Notifikasi '+(CH.np+1)+' dari '+CH.notif.length+'. '+chNotifText(CH.notif[CH.np]));
-  chBar();
 }
 function chMsgMove(d){
   var L=$$('#chList li'); if(!L.length){ say('Belum ada pesan.'); return; }
@@ -5457,9 +5484,8 @@ function chMsgMove(d){
 function chNotifAct(){
   if(!CH.notif.length){ say('Tidak ada notifikasi untuk diproses.'); return; }
   var i=CH.np>=0?CH.np:CH.notif.length-1, n=CH.notif.splice(i,1)[0]; CH.np=-1;
-  chBar();
-  if(n.k==='inv'&&n.jenis==='monopoli'){ monoOpen(n.kode); return; }
   if(n.k==='dm'){ delete CH.unread[n.u]; chOpen('dm',(cur==='chat'?CH.back:cur),'Pesan pribadi dengan '+n.nm,n.u); return; }
+  if(n.jenis==='monopoli'&&typeof monoOpen==='function'){ if(LB&&LB.phase==='lobi')lbCall({aksi:'lomba_keluar',kode:LB.kode}).catch(function(){}); clearTimeout(CH.timer); CH.gen++; clearInterval(CH.pt); say('Bergabung ke ruangan Monopoli dari '+n.nm+'.'); monoOpen(n.kode); return; }
   say('Menghubungkan ke ruang '+n.nm+'.');
   if(LB&&LB.phase==='lobi'&&LB.kode!==n.kode)lbCall({aksi:'lomba_keluar',kode:LB.kode}).catch(function(){});
   lbCall({aksi:'lomba_gabung',kode:n.kode}).then(function(r){
@@ -5471,9 +5497,14 @@ function chNotifDel(){
   if(!CH.notif.length){ say('Tidak ada notifikasi.'); return; }
   var i=CH.np>=0?CH.np:CH.notif.length-1, n=CH.notif.splice(i,1)[0]; CH.np=-1; if(n.k==='dm'&&!CH.notif.some(function(x){return x.k==='dm'&&x.u===n.u;}))delete CH.unread[n.u];
   say('Notifikasi dari '+n.nm+' dihapus. Sisa '+CH.notif.length+' notifikasi.');
-  chBar();
 }
 window.addEventListener('keydown',function(e){
+  if(cur==='monopoli'&&hasApi()&&AUTH&&e.ctrlKey&&e.altKey&&!e.shiftKey&&!e.metaKey&&typeof monoNotif==='function'){
+    var mk=String(e.key).toLowerCase();
+    if(mk==='y'){ e.preventDefault(); monoNotif('act'); return; }
+    if(mk==='x'){ e.preventDefault(); monoNotif('del'); return; }
+  }
+  if((cur==='monopoli')&&hasApi()&&AUTH&&(e.key==='PageDown'||e.key==='PageUp')&&(e.ctrlKey||e.altKey)&&!(e.ctrlKey&&e.altKey)&&!e.shiftKey&&typeof monoNotif==='function'){ e.preventDefault(); monoNotif('move',e.key==='PageDown'?1:-1); return; }
   if(!hasApi()||!AUTH||CH_PINTAS.indexOf(cur)<0)return;
   var k=e.key, lk=String(k).toLowerCase(), used=false;
   if(e.ctrlKey&&e.altKey&&!e.shiftKey&&!e.metaKey){
@@ -8700,7 +8731,7 @@ function bindUI(){
   $('#btnBsDown').addEventListener('click',function(){bsAdjust(-1);}); $('#btnBsUp').addEventListener('click',function(){bsAdjust(1);});
   function chk(id,key){var el=$('#'+id);el.checked=!!S[key];el.addEventListener('change',function(){S[key]=el.checked;saveAll();});}
   chk('setSound','sound'); chk('setSpoken','spoken');
-  bindName(); bindAccount(); buildZoomList(); buildTemaList(); applyZoom(); applyTema(false); hpBindKeypad(); hpBindGuard();
+  bindName(); bindAccount(); buildZoomList(); buildTemaList(); applyZoom(); applyTema(false); hpBindKeypad(); hpBindGuard(); hpBindDock(); hpBindPass();
   $('#zLow').addEventListener('click',function(){show('zoom');});
   $('#btnCekMedia').addEventListener('click',function(){
     var out=$('#cekMediaOut'); out.innerHTML='';
