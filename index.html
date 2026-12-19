@@ -18,7 +18,8 @@
 .btn.g5:active{box-shadow:0 1px 0 var(--g5-edge)}
 .btn.g4 .ico,.btn.g5 .ico{background:rgba(255,255,255,.26)}
 #big.nb{font-weight:400 !important}
-</style></head>
+</style><style>#notifBar{position:sticky;top:0;z-index:60;background:var(--surface);color:var(--fg);border:3px solid var(--accent);border-radius:.7rem;padding:.5rem .8rem;margin:.4rem}#notifBar p{margin:.25rem 0}</style>
+</head>
 <body>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -498,6 +499,7 @@ body.hp.hpon{padding-bottom:14rem}
   <button type="button" id="zLow">Pengguna low vision</button>
 </div>
 
+<div id="notifBar" role="region" aria-label="Notifikasi undangan dan pesan" hidden><p id="notifTxt"></p><p><button class="btn primary" id="notifAct" type="button"></button> <button class="btn" id="notifDel" type="button">Hapus notifikasi</button></p></div>
 <main class="wrap" id="main">
 
 <!-- MENU UTAMA -->
@@ -2482,6 +2484,7 @@ function show(id,focusSel){
   var t=focusSel?$(focusSel,v):(id==='play'?$('#stage'):h);
   if(IOS&&t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA')&&IOS_FORM.indexOf(id)>=0)t=h||t;
   window.scrollTo(0,0);
+  try{chBar();}catch(e){}
   setTimeout(function(){ if(t){try{t.focus();}catch(e){}} },30);
 }
 function goBack(){
@@ -2510,6 +2513,7 @@ function monoOpen(kode){
   var f=$('#monoFrame'); $('#v-monopoli').classList.add('full'); document.body.classList.add('monofull');
   f.onload=function(){
     if(f.getAttribute('src')==='about:blank'||cur!=='monopoli')return;
+    setTimeout(function(){try{chBar();}catch(e){}},800);
     try{f.contentWindow.focus(); var b1=f.contentDocument.querySelector('#m-solo'); if(b1)b1.focus(); else{var h1=f.contentDocument.querySelector('h1'); if(h1)h1.focus();}}catch(e){}
   };
   f.src='monopoli.html?nama='+encodeURIComponent(cleanName(ME.nama||PLAYER)||'')+'&z='+ZOOMS[zoomIdx()]+'&t='+(S.tema||'auto')+(kode&&/^[A-Za-z0-9]{6}$/.test(kode)?'&gabung='+encodeURIComponent(String(kode).toUpperCase()):'');
@@ -2540,8 +2544,8 @@ function monoNotif(op,dd){
   if(op==='del'){ chNotifDel(); return; }
   if(!CH.notif.length){ say('Tidak ada notifikasi untuk diproses.'); return; }
   var i=CH.np>=0?CH.np:CH.notif.length-1, n=CH.notif[i];
-  if(n.k==='inv'&&n.jenis==='monopoli'){ CH.notif.splice(i,1); CH.np=-1; monoOpen(n.kode); return; }
-  if(n.k==='dm'){ CH.notif.splice(i,1); CH.np=-1; delete CH.unread[n.u]; try{$('#monoFrame').contentWindow.postMessage({monoDm:{u:n.u,nm:n.nm}},'*');}catch(x){} return; }
+  if(n.k==='inv'&&n.jenis==='monopoli'){ CH.notif.splice(i,1); CH.np=-1; chBar(); monoOpen(n.kode); return; }
+  if(n.k==='dm'){ CH.notif.splice(i,1); CH.np=-1; delete CH.unread[n.u]; chBar(); try{$('#monoFrame').contentWindow.postMessage({monoDm:{u:n.u,nm:n.nm}},'*');}catch(x){} return; }
   say('Undangan ruang lomba dari '+n.nm+' hanya bisa diterima di luar Monopoli. Keluar dari Monopoli dulu, lalu tekan Control Alt Y.');
 }
 function goMenu(){
@@ -5338,15 +5342,16 @@ function chPing(){
     (r.masuk||[]).forEach(function(m){
       if(m.k==='inv'){
         CH.notif.push({k:'inv',u:m.u,nm:m.nm,kode:m.kode,jenis:m.jenis});
-        if(cur==='monopoli'){ try{$('#monoFrame').contentWindow.postMessage({monoNote:'Undangan dari '+m.nm+' untuk bermain '+(LB_NAMA[m.jenis]||'multiplayer')+'. Tekan Control Alt Y untuk menerima, atau Control Page Down untuk melihat notifikasi.'},'*');}catch(x){} return; }
-        if(CH_TAMPIL.indexOf(cur)>=0){ try{sfx.masuk();}catch(e){} say('Undangan dari '+m.nm+' untuk bermain '+(LB_NAMA[m.jenis]||'multiplayer')+'. Tekan Control Alt Y untuk menerima, atau Control Page Down untuk melihat notifikasi.'); }
+        if(cur==='monopoli'){ try{$('#monoFrame').contentWindow.postMessage({monoNote:'Undangan dari '+m.nm+' untuk bermain '+(LB_NAMA[m.jenis]||'multiplayer')+'. '+chBantu('inv')},'*');}catch(x){} return; }
+        if(CH_TAMPIL.indexOf(cur)>=0){ try{sfx.masuk();}catch(e){} say('Undangan dari '+m.nm+' untuk bermain '+(LB_NAMA[m.jenis]||'multiplayer')+'. '+chBantu('inv')); }
         return;
       }
       var baca=(cur==='chat'&&CH.room==='dm'&&CH.ke===m.u);
       if(!baca){ var o=CH.unread[m.u]||(CH.unread[m.u]={nm:m.nm,n:0}); o.n++; CH.notif.push({k:'dm',u:m.u,nm:m.nm,t:m.t}); }
-      if(cur==='monopoli'){ try{$('#monoFrame').contentWindow.postMessage({monoNote:'Pesan pribadi dari '+m.nm+': '+m.t+'. Tekan Control Alt Y untuk membalas, atau Control Page Down untuk melihat notifikasi.'},'*');}catch(x){} return; }
-      if(!baca&&CH_TAMPIL.indexOf(cur)>=0){ say('Pesan pribadi dari '+m.nm+': '+m.t+'. Tekan Control Alt Y untuk membalas, atau Control Page Down untuk melihat notifikasi.'); try{if(sfx.klik)sfx.klik();}catch(e){} }
+      if(cur==='monopoli'){ try{$('#monoFrame').contentWindow.postMessage({monoNote:'Pesan pribadi dari '+m.nm+': '+m.t+'. '+chBantu('dm')},'*');}catch(x){} return; }
+      if(!baca&&CH_TAMPIL.indexOf(cur)>=0){ say('Pesan pribadi dari '+m.nm+': '+m.t+'. '+chBantu('dm')); try{if(sfx.klik)sfx.klik();}catch(e){} }
     });
+    try{chBar();}catch(e){}
     if(cur==='pemain')pmRender();
   }).catch(function(){});
 }
@@ -5401,14 +5406,46 @@ function chToggle(){
   else chOpen('umum',back,'Obrolan umum');
 }
 var CH_PINTAS=['juri','menu','latihan','multi','pemain','chat','lobi','hasil','levels','intro','report','rank','profil','lomba','lbserver','lbclient'];
+
+/* ---- BAR NOTIFIKASI (handphone): tombol Terima/Balas dan Hapus, pengganti Ctrl+Alt+Y dan Ctrl+Alt+X ---- */
+function chBantu(k){
+  if(window.__HP){
+    if(k==='inv'||k==='inv2')return 'Ketuk tombol Terima undangan di bagian atas layar, atau tombol Hapus notifikasi.';
+    return 'Ketuk tombol Balas pesan di bagian atas layar, atau tombol Hapus notifikasi.';
+  }
+  if(k==='inv')return 'Tekan Control Alt Y untuk menerima, atau Control Page Down untuk melihat notifikasi.';
+  if(k==='dm')return 'Tekan Control Alt Y untuk membalas, atau Control Page Down untuk melihat notifikasi.';
+  if(k==='inv2')return 'Tekan Control Alt Y untuk menerima, Control Alt X untuk menghapus.';
+  return 'Tekan Control Alt Y untuk membalas, Control Alt X untuk menghapus.';
+}
+function chBar(){
+  var bar=$('#notifBar'); if(!bar)return;
+  var n=CH.notif.length?CH.notif[CH.np>=0?CH.np:CH.notif.length-1]:null;
+  var inv=!!(n&&n.k==='inv');
+  var txt=n?(CH.notif.length+' notifikasi. '+(inv?('Undangan dari '+n.nm+' untuk bermain '+(LB_NAMA[n.jenis]||'multiplayer')+'.'):('Pesan pribadi dari '+n.nm+': '+n.t))):'';
+  var act=n?(inv?('Terima undangan dari '+n.nm):('Balas pesan dari '+n.nm)):'';
+  if(cur==='monopoli'){
+    bar.hidden=true;
+    try{$('#monoFrame').contentWindow.postMessage({monoBar:(n&&window.__HP)?{txt:txt,act:act}:null},'*');}catch(e){}
+    return;
+  }
+  var ok=!!(n&&window.__HP&&AUTH&&CH_TAMPIL.indexOf(cur)>=0);
+  bar.hidden=!ok; if(!ok)return;
+  $('#notifTxt').textContent=txt; $('#notifAct').textContent=act;
+}
+document.addEventListener('click',function(e){
+  var b=e.target&&e.target.closest?e.target.closest('#notifAct,#notifDel'):null; if(!b)return;
+  if(b.id==='notifAct')chNotifAct(); else chNotifDel();
+});
 function chNotifText(n){
-  return n.k==='inv'?('Undangan dari '+n.nm+' untuk bermain '+(LB_NAMA[n.jenis]||'multiplayer')+'. Tekan Control Alt Y untuk menerima, Control Alt X untuk menghapus.')
-                    :('Pesan pribadi dari '+n.nm+': '+n.t+'. Tekan Control Alt Y untuk membalas, Control Alt X untuk menghapus.');
+  return n.k==='inv'?('Undangan dari '+n.nm+' untuk bermain '+(LB_NAMA[n.jenis]||'multiplayer')+'. '+chBantu('inv2'))
+                    :('Pesan pribadi dari '+n.nm+': '+n.t+'. '+chBantu('dm2'));
 }
 function chNotifMove(d){
   if(!CH.notif.length){ say('Tidak ada notifikasi.'); return; }
   CH.np=Math.max(0,Math.min(CH.notif.length-1,(CH.np<0?(d>0?-1:CH.notif.length):CH.np)+d));
   say('Notifikasi '+(CH.np+1)+' dari '+CH.notif.length+'. '+chNotifText(CH.notif[CH.np]));
+  chBar();
 }
 function chMsgMove(d){
   var L=$$('#chList li'); if(!L.length){ say('Belum ada pesan.'); return; }
@@ -5420,6 +5457,8 @@ function chMsgMove(d){
 function chNotifAct(){
   if(!CH.notif.length){ say('Tidak ada notifikasi untuk diproses.'); return; }
   var i=CH.np>=0?CH.np:CH.notif.length-1, n=CH.notif.splice(i,1)[0]; CH.np=-1;
+  chBar();
+  if(n.k==='inv'&&n.jenis==='monopoli'){ monoOpen(n.kode); return; }
   if(n.k==='dm'){ delete CH.unread[n.u]; chOpen('dm',(cur==='chat'?CH.back:cur),'Pesan pribadi dengan '+n.nm,n.u); return; }
   say('Menghubungkan ke ruang '+n.nm+'.');
   if(LB&&LB.phase==='lobi'&&LB.kode!==n.kode)lbCall({aksi:'lomba_keluar',kode:LB.kode}).catch(function(){});
@@ -5432,6 +5471,7 @@ function chNotifDel(){
   if(!CH.notif.length){ say('Tidak ada notifikasi.'); return; }
   var i=CH.np>=0?CH.np:CH.notif.length-1, n=CH.notif.splice(i,1)[0]; CH.np=-1; if(n.k==='dm'&&!CH.notif.some(function(x){return x.k==='dm'&&x.u===n.u;}))delete CH.unread[n.u];
   say('Notifikasi dari '+n.nm+' dihapus. Sisa '+CH.notif.length+' notifikasi.');
+  chBar();
 }
 window.addEventListener('keydown',function(e){
   if(!hasApi()||!AUTH||CH_PINTAS.indexOf(cur)<0)return;

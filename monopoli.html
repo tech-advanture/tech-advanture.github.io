@@ -1484,7 +1484,7 @@ function pcall(op,data){return new Promise(ok=>{if(!inF)return ok({ok:false,pesa
 addEventListener('message',e=>{if(!inF||e.source!==parent)return;const d=e.data||{};
 if(d.monoRes&&reqs[d.monoRes.id]){reqs[d.monoRes.id](d.monoRes);delete reqs[d.monoRes.id]}
 if(d.monoNote){SOS(d.monoNote);try{KE.cloneNode().play().catch(()=>{})}catch(x){}}
-if(d.monoDm)pmOpen(d.monoDm)});
+if(d.monoBar!==undefined)nbarSet(d.monoBar);if(d.monoDm)pmOpen(d.monoDm)});
 
 /* ---- obrolan suara (PeerJS, peserta saling tersambung langsung) ---- */
 let vs=null,vOn=false,vMute=false,vcalls={};const vset=new Set();
@@ -1575,5 +1575,12 @@ if(HP_)$('#undang-room').hidden=false;
 $('#undang-room').onclick=()=>{if(!kodeRuang())return SOS('Ruangan belum siap. Tunggu kode ruangan muncul, lalu tekan Undang pemain lagi.');if(P.length)return SOS('Permainan sudah dimulai, undangan tidak bisa dikirim lagi.');pmOpen()};
 (()=>{const ua=navigator.userAgent||'';if(!(/iPhone|iPad|iPod/.test(ua)||(navigator.maxTouchPoints>1&&/Macintosh/.test(ua))))return;
 ['#code','#pmQ','#pmMsg','#chatin'].forEach(s=>{const el=$(s);if(!el)return;el.addEventListener('click',()=>{if(document.activeElement===el&&!el.__k){el.__k=1;el.blur();setTimeout(()=>{try{el.focus()}catch(x){}el.__k=0},0)}})})})();
+
+/* ---- bar notifikasi (HP): tombol Terima/Balas dan Hapus ---- */
+document.body.insertAdjacentHTML('afterbegin','<div id="nbar" role="region" aria-label="Notifikasi undangan dan pesan" hidden><p id="nbar-t"></p><button id="nbar-a" type="button"></button> <button id="nbar-d" type="button">Hapus notifikasi</button></div>');
+document.head.insertAdjacentHTML('beforeend','<style>#nbar{position:sticky;top:0;z-index:50;background:var(--card);border:3px solid #ffd400;border-radius:10px;padding:8px 12px;margin:6px}#nbar p{margin:.2em 0}</style>');
+function nbarSet(b){const x=$('#nbar');if(!b){x.hidden=true;return}$('#nbar-t').textContent=b.txt;$('#nbar-a').textContent=b.act;x.hidden=false}
+$('#nbar-a').onclick=()=>{if($('#dlg').open)return SOS('Selesaikan dulu pilihan atau tantangan yang sedang terbuka, lalu ketuk tombol Terima lagi.');toParent('notif',{op:'act'})};
+$('#nbar-d').onclick=()=>toParent('notif',{op:'del'});
 
 </script></body></html>
