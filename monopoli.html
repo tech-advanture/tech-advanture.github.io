@@ -87,7 +87,7 @@ const TK=['🚗','🚀','🤖','🐱'],IC={Start:'🏁',Keyboard:'⌨️',Mouse:
 const rp=n=>'Rp'+Math.round(n*25000).toLocaleString('id-ID'),rnd=a=>a[Math.random()*a.length|0],esc=s=>s.replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
 function speak(t,f){if((voice||f)&&window.speechSynthesis){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='id-ID';speechSynthesis.speak(u)}}
 let st;function say(t){$('#msg').textContent=t;$('#live').textContent='';clearTimeout(st);st=setTimeout(()=>$('#live').textContent=t,350);speak(t)}
-document.addEventListener('keydown',e=>{if(e.key.toLowerCase()!='t'||e.ctrlKey||e.altKey||e.metaKey||e.repeat||(/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)||e.target.isContentEditable)||!P.length)return;e.preventDefault();const p=P[turn],m=`Sekarang giliran ${p.name}, pemain ${turn+1}, di ${S[p.pos].n}, uang ${rp(p.money)}.`;if($('#dlg').open){$('#dl').textContent='';setTimeout(()=>$('#dl').textContent=m,100);speak(m)}else say(m)});
+document.addEventListener('keydown',e=>{if(e.key.toLowerCase()!='t'||e.ctrlKey||e.altKey||e.metaKey||e.repeat||(/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)||e.target.isContentEditable)||!P.length)return;e.preventDefault();const p=P[turn],m=`Giliran ${p.name}.`;if($('#dlg').open){$('#dl').textContent='';setTimeout(()=>$('#dl').textContent=m,100);speak(m)}else say(m)});
 function ask(title,html,btns){clearInterval(timer);$('#dlg').close();$('#dt').textContent=title;$('#db').innerHTML=html;$('#dl').textContent='';const a=$('#da');a.innerHTML='';
 btns.forEach(([t,f])=>{const b=document.createElement('button');b.textContent=t;b.onclick=()=>{$('#dlg').close();f()};a.append(b)});$('#dlg').showModal();speak(title+'. '+$('#db').textContent);a.querySelector('button')?.focus()}
 $('#dlg').oncancel=e=>e.preventDefault();
@@ -96,7 +96,7 @@ const group=s=>S.filter(x=>x.price&&x.g===s.g),full=s=>group(s).every(x=>x.own==
 function rent(s,d){if(s.m)return 0;const c=group(s).filter(x=>x.own===s.own).length;const v=s.t=='r'?25*2**(c-1):s.t=='u'?d*(c==2?10:4):s.lv?s.r[s.lv]:s.r[0]*(full(s)?2:1);return v*(s.bonus?2:1)}
 function draw(){$$('.c').forEach(e=>e.remove());S.forEach((s,i)=>{const [r,c]=i<11?[11,11-i]:i<21?[21-i,1]:i<31?[1,i-19]:[i-29,11];const d=document.createElement('div');d.className='c';d.style.gridArea=r+'/'+c;if(s.t=='s')d.style.setProperty('--g',G[s.g]);
 d.innerHTML=`<span class="i" aria-hidden="true">${IC[s.n.split(' (')[0]]||(s.t=='r'?'🚉':'🏙️')}</span>`+s.n+(s.price?' '+(s.own===null?s.price:TK[s.own]+'P'+(s.own+1)+(s.m?' gadai':'')+(s.bonus?' ×2':'')+(s.lv==5?' 🏨':s.lv?' 🏠'+s.lv:'')):'');const b=document.createElement('b');P.forEach((p,j)=>{if(p.out||(p.vis??p.pos)!=i)return;const x=document.createElement('span');x.textContent=TK[j];x.setAttribute('role','img');x.setAttribute('aria-label','Pemain '+(j+1));b.append(x);if(p.vis!=null)d.classList.add('here')});d.append(b);$('#board').append(d)});
-$('#players').innerHTML=P.map((p,j)=>`<div class="p${j==turn?' on':''}">${TK[j]} P${j+1} ${esc(p.name)}: ${p.out?'bangkrut':rp(p.money)+', di '+S[p.pos].n+(p.jail?' (penjara)':'')+', kartu bebas tantangan: '+p.free+', kartu bebas penjara: '+(p.bebas||0)}</div>`).join('')+`<div class="pk">Uang parkir bebas: ${rp(pot)}</div>`}
+$('#players').innerHTML=P.map((p,j)=>`<div class="p${j==turn?' on':''}" data-n="${esc(p.name)}">${TK[j]} P${j+1} ${esc(p.name)}: ${p.out?'bangkrut':rp(p.money)+', di '+S[p.pos].n+(p.jail?' (penjara)':'')+', kartu bebas tantangan: '+p.free+', kartu bebas penjara: '+(p.bebas||0)}</div>`).join('')+`<div class="pk">Uang parkir bebas: ${rp(pot)}</div>`}
 const ready=()=>{draw();$('#roll').disabled=false;$('#roll').focus();const p=P[turn];if(!p||p.out||!p.jail)return;
 if(p.bot!=null){if(p.bebas){p.bebas--;p.jail=0}return}
 if(p.jq!==p.jail){p.jq=p.jail;jailMenu(p)}};
@@ -104,11 +104,11 @@ function jailMenu(p){const b=[['Lempar dadu, kembar berarti bebas',()=>ready()]]
 if(p.bebas)b.push(['Pakai kartu bebas penjara',()=>{p.bebas--;p.jail=0;say(`${p.name} memakai kartu bebas penjara dan keluar dari penjara. Silakan lempar dadu.`);ready()}]);
 if(p.money>=50)b.push([`Bayar ${rp(50)} untuk keluar penjara`,()=>{p.money-=50;pot+=50;p.jail=0;say(`${p.name} membayar ${rp(50)} dan keluar dari penjara. Silakan lempar dadu.`);ready()}]);
 ask('Anda di penjara',`<p>${esc(p.name)} berada di penjara, giliran ke-${p.jail}. Uang ${rp(p.money)}. Kartu bebas penjara: ${p.bebas||0}.</p>`,b)}
-function next(t){const p=P[turn];draw();
+function next(t){const p=P[turn];draw();if(t&&window.lastT&&t.indexOf(window.lastT)==0)t=t.slice(window.lastT.length).trim();window.lastT=null;
 if(!p.out&&p.money<0){if(p.money+aset(turn)<0)return bankrupt(p,`${t} Sistem menyatakan ${p.name} bangkrut. Uang minus ${rp(-p.money)}, dan seluruh asetnya, bila dijual atau digadaikan, tetap tidak cukup.`);
 return ask('Uang kurang',`<p>${esc(t)} Anda minus ${rp(-p.money)}. Jual rumah, gadaikan properti, atau buat penawaran untuk menutup kekurangan. Jika asetnya tidak cukup, sistem yang menyatakan bangkrut.</p>`,[['Kelola aset',()=>manage(()=>next(''))],['Penawaran',()=>trade(()=>next(''))]])}
 if(P.filter(x=>!x.out).length<2)return finish(t);
-if(p.again&&!p.jail&&!p.out){p.again=false;say(`${t} Dadu kembar, ${p.name} lempar lagi.`)}else{p.again=false;p.dbl=0;do turn=(turn+1)%P.length;while(P[turn].out);say(`${t} Giliran ${P[turn].name}.`)}ready()}
+if(p.again&&!p.jail&&!p.out){p.again=false;say(`${t?t+' ':''}Dadu kembar, ${p.name} lempar lagi.`)}else{p.again=false;p.dbl=0;do turn=(turn+1)%P.length;while(P[turn].out);say(`${t?t+' ':''}Giliran ${P[turn].name}.`)}ready()}
 const aset=i=>mine(i).reduce((a,s)=>a+(s.m?0:s.price/2)+(s.lv?s.lv*cost(s)/2:0),0);
 function bankrupt(p,msg){mine(turn).forEach(s=>{const c=p.cred;s.own=c==null?null:P.indexOf(c);s.lv=0;s.bonus=false;if(c==null)s.m=false});if(p.cred){p.cred.free+=p.free;p.cred.bebas=(p.cred.bebas||0)+(p.bebas||0)}p.out=true;next(msg||p.name+' bangkrut.')}
 let gameOver=false;
@@ -124,13 +124,13 @@ function hasilAkhir(){P[0].out=true;P[0].kalah=true;const w=(p,i)=>p.out?0:p.mon
 return P.map((p,i)=>({n:p.name,v:w(p,i),k:!!p.kalah,win:p.win,try:p.try})).sort((a,b)=>b.v-a.v)}
 function goWalk(p,n,dir,t){const from=p.pos,sq=j=>((from+dir*j)%40+40)%40,lw=dir>0&&from+n>=40;p.vis=from;draw();busy=true;window.walking=true;
 setTimeout(()=>{steps(from,n,dir);for(let j=1;j<=n;j++)setTimeout(()=>{p.vis=sq(j);draw();$('.here')?.scrollIntoView({block:'nearest',inline:'nearest'})},j*220);
-setTimeout(()=>{delete p.vis;p.pos=sq(n);if(lw)p.money+=200;draw();busy=false;window.walking=false;const t2=`${t}${lw?` Anda melewati Start dan mendapat ${rp(200)}.`:''} Tiba di ${S[p.pos].n}.`;say(t2);land(p,t2,n)},n*220+350)},600)}
+setTimeout(()=>{delete p.vis;p.pos=sq(n);if(lw)p.money+=200;draw();busy=false;window.walking=false;const t2=`${lw?`${p.name} melewati Start dan mendapat ${rp(200)}. `:''}${p.name} tiba di ${S[p.pos].n}.`;say(t2);land(p,t2,n)},n*220+350)},600)}
 function jail(p){p.pos=10;p.jail=1;p.jq=0;p.again=false}
 function move(p,n){if(p.pos+n>=40)p.money+=200;p.pos=(p.pos+n)%40}
 let ac,stepBuf=null,stepTried=false;
 function loadStep(){if(stepTried)return;stepTried=true;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();fetch('audio/langkah.mp3').then(r=>r.ok?r.arrayBuffer():Promise.reject()).then(b=>ac.decodeAudioData(b)).then(d=>{stepBuf=d}).catch(()=>{})}catch(e){}}
 ['click','keydown'].forEach(ev=>addEventListener(ev,loadStep,{once:true}));
-function steps(from,n,dir){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume();loadStep();
+function steps(from,n,dir,noBc){if(!noBc)sndAll('@steps:'+from+':'+n+':'+(dir||1));try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume();loadStep();
 const longClip=stepBuf&&stepBuf.duration>.45;
 for(let j=1;j<=n;j++){const i=((from+(dir||1)*j)%40+40)%40,col=i<11?11-i:i<21?1:i<31?i-19:11,at=ac.currentTime+j*.22,p=ac.createStereoPanner();p.pan.value=(col-6)/5;p.connect(ac.destination);
 if(stepBuf){if(longClip&&j>1)continue;const src=ac.createBufferSource(),v=ac.createGain(),t0=longClip?ac.currentTime+.05:at;src.buffer=stepBuf;v.gain.setValueAtTime(1,t0);src.connect(v).connect(p);src.start(t0);if(longClip){v.gain.setValueAtTime(1,t0+n*.22-.1);v.gain.linearRampToValueAtTime(.001,t0+n*.22+.2);src.stop(t0+n*.22+.25)}continue}
@@ -140,21 +140,21 @@ $('#roll').onclick=()=>{if(busy)return;busy=true;const dc=$('#dice');$('#msg').t
 function throwDice(){const p=P[turn];const a=1+Math.random()*6|0,b=1+Math.random()*6|0;$('#dice').textContent=F[a-1]+' '+F[b-1];let t=`${p.name} dapat ${a} dan ${b}.`;
 if(p.jail){if(a==b)p.jail=0;else if(p.jail<3){p.jail++;return next(t+' Tetap di penjara.')}else{if(p.bebas){p.bebas--;t+=' Memakai kartu bebas penjara.'}else{p.money-=50;pot+=50;t+=' Bayar Rp1.250.000 untuk keluar.'}p.jail=0}}
 else if(a==b){p.again=true;if(++p.dbl==3){jail(p);return next(t+' Tiga kali kembar, masuk penjara.')}}
-const from=p.pos,lw=(from+a+b>=40);move(p,a+b);t+=(lw?` Anda melewati Start dan mendapat ${rp(200)}.`:'')+` Tiba di ${S[p.pos].n}.`;p.vis=from;draw();busy=true;window.walking=true;say(`Dadu ${a} dan ${b}, jumlahnya ${a+b}.`);setTimeout(()=>{$('#msg').textContent=`Dadu ${a} dan ${b}. Bidak berjalan...`;steps(from,a+b);for(let j=1;j<=a+b;j++)setTimeout(()=>{p.vis=(from+j)%40;draw();$('.here')?.scrollIntoView({block:'nearest',inline:'nearest'})},j*220);setTimeout(()=>{delete p.vis;draw();busy=false;window.walking=false;say(t);land(p,t,a+b)},(a+b)*220+350)},1900)};
-function land(p,t,d){const s=S[p.pos];p.cred=null;
+const from=p.pos,lw=(from+a+b>=40);move(p,a+b);const arr=(lw?`${p.name} melewati Start dan mendapat ${rp(200)}. `:'')+`${p.name} tiba di ${S[p.pos].n}.`;p.vis=from;draw();busy=true;window.walking=true;say(`${t} Jumlahnya ${a+b}.`);setTimeout(()=>{$('#msg').textContent=`Dadu ${a} dan ${b}. Bidak berjalan...`;steps(from,a+b);for(let j=1;j<=a+b;j++)setTimeout(()=>{p.vis=(from+j)%40;draw();$('.here')?.scrollIntoView({block:'nearest',inline:'nearest'})},j*220);setTimeout(()=>{delete p.vis;draw();busy=false;window.walking=false;say(arr);land(p,arr,a+b)},(a+b)*220+350)},1900)};
+function land(p,t,d){const s=S[p.pos];p.cred=null;window.lastT=t;
 if(s.price){if(s.own===null){const half=s.price/2,b=[];if(p.money>=s.price)b.push([`Bayar penuh ${rp(s.price)}`,()=>buy(p,s,s.price)]);
 if(p.money>=half){b.push([`Tantangan, harga ${rp(half)}`,()=>challenge(p,s,half)]);if(p.free)b.push([`Kartu bebas, harga ${rp(half)}`,()=>{p.free--;buy(p,s,half)}])}
 b.push(['Lelang',()=>auction(s,p)]);return ask(s.n+' dijual',`<p>${esc(t)} Harga ${rp(s.price)}. Uang Anda ${rp(p.money)}.</p>`,b)}
-if(s.own===turn||s.m)return next(t);const o=P[s.own],n=rent(s,d);p.money-=n;o.money+=n;p.cred=o;return next(`${t} ${p.name} telah membayar sewa ${rp(n)} kepada ${o.name}. Sisa uang ${rp(p.money)}.`)}
-if(s.n=='Masuk Penjara'){jail(p);return next(t+' Masuk penjara.')}
-if(/^Pajak/.test(s.n)){const n=s.n=='Pajak Data'?100:200;p.money-=n;pot+=n;return next(`${t} Bayar pajak ${rp(n)}.`)}
+if(s.own===turn||s.m)return next(t);const o=P[s.own],n=rent(s,d);p.money-=n;o.money+=n;p.cred=o;return next(`${t} ${p.name} membayar sewa ${rp(n)} kepada ${o.name}.`)}
+if(s.n=='Masuk Penjara'){jail(p);return next(`${t} ${p.name} masuk penjara.`)}
+if(/^Pajak/.test(s.n)){const n=s.n=='Pajak Data'?100:200;p.money-=n;pot+=n;return next(`${t} ${p.name} membayar pajak ${rp(n)}.`)}
 if(s.n=='Kesempatan'||s.n=='Dana Umum'){const money=(m,n)=>[m,()=>p.money+=n];
 const bm=(m,n)=>[m,()=>p.money+=n],start=['Maju ke Start, terima Rp5.000.000.',()=>move(p,40-p.pos)],virus=['Komputer kena virus, masuk penjara.',()=>jail(p)],btn=['Selamat, Anda mendapat kartu bebas tantangan.',()=>p.free++],jln=(m,n,d)=>[m,()=>{goWalk(p,n(),d,`${t} ${m}`);return 'jalan'}],stasiun=jln('Pergi ke stasiun terdekat. Bidak berjalan otomatis.',()=>Math.min(...[5,15,25,35].map(x=>(x-p.pos+40)%40||40)),1),mundur=jln('Mundur 3 langkah. Bidak berjalan otomatis.',()=>3,-1),jakarta=jln('Liburan ke Jakarta! Bidak berjalan otomatis ke Jakarta.',()=>39-p.pos,1),bpj=['Anda mendapat kartu bebas penjara. Simpan untuk keluar dari penjara tanpa bayar.',()=>{p.bebas=(p.bebas||0)+1}];
 const cards=s.n=='Kesempatan'?[bm('Menang lomba mengetik, terima Rp2.500.000.',100),bm('Servis laptop, bayar Rp1.250.000.',-50),start,virus,bm('Beli antivirus, bayar Rp1.875.000.',-75),btn,bpj,stasiun,mundur,jakarta]:[bm('Honor membuat situs, terima Rp3.750.000.',150),bm('Bonus proyek komputer, terima Rp5.000.000.',200),bm('Ganti keyboard rusak, bayar Rp1.000.000.',-40),bm('Beli paket internet, bayar Rp750.000.',-30),bm('Hadiah ulang tahun, terima Rp1.250.000.',50),start,virus,btn,bpj];
-const [m,f]=rnd(cards);return card(s.n,m,()=>{if(f()==='jalan')return;next(`${t} ${m} Sisa uang ${rp(p.money)}.`)})}
-if(s.n=='Parkir Bebas'){if(pot>0){const n=pot;pot=0;p.money+=n;return next(`${t} Parkir bebas! ${p.name} mendapat ${rp(n)} dari uang parkir bebas. Uang sekarang ${rp(p.money)}.`)}return next(t+' Parkir bebas masih kosong, Anda tidak mendapat apa-apa.')}
+const [m,f]=rnd(cards);return card(s.n,m,()=>{if(f()==='jalan')return;next(t)})}
+if(s.n=='Parkir Bebas'){if(pot>0){const n=pot;pot=0;p.money+=n;return next(`${t} Parkir bebas! ${p.name} mendapat ${rp(n)} dari uang parkir bebas.`)}return next(`${t} Parkir bebas masih kosong, ${p.name} tidak mendapat apa-apa.`)}
 next(t)}
-function buy(p,s,n,bonus,pre){if(p.out)return next((pre||'')+'Lelang batal karena pemenangnya sudah keluar dari permainan.');p.money-=n;s.own=P.indexOf(p);s.bonus=!!bonus;next(`${pre||''}${bonus?'Tantangan berhasil! ':''}${p.name} telah membayar ${rp(n)} untuk ${s.n}. Sisa uang ${rp(p.money)}.${bonus?' Sewa naik 100 persen.':''}`)}
+function buy(p,s,n,bonus,pre){if(p.out)return next((pre||'')+'Lelang batal karena pemenangnya sudah keluar dari permainan.');p.money-=n;s.own=P.indexOf(p);s.bonus=!!bonus;next(`${pre||''}${bonus?'Tantangan berhasil! ':''}${p.name} membeli ${s.n} dengan harga ${rp(n)}.${bonus?' Sewa naik 100 persen.':''}`)}
 function auction(s,no,info){const al=P.filter(p=>!p.out&&p!==no&&p.money>0),pre=info?info+' ':'';if(!al.length)return next(pre+'Tidak ada peserta lelang.');if(al.every(p=>p.bot!=null)){const mx=al.map(p=>({p,m:Math.floor(Math.min(p.money-BOT[p.bot][1]/2,s.price*BOT[p.bot][3]))})).filter(x=>x.m>=10).sort((a,b)=>b.m-a.m);if(!mx.length)return next(pre+'Lelang dilakukan otomatis oleh komputer. Tidak ada yang menawar, jadi lelang selesai tanpa pemenang.');const w=mx[0],pr=Math.max(10,Math.min(w.m,(mx[1]?mx[1].m:0)+10));return buy(w.p,s,pr,false,pre+`Lelang dilakukan otomatis oleh komputer. ${w.p.name} menang dengan tawaran ${rp(pr)}. `)}let top=0,win=null,left=30;
 ask('Lelang '+s.n,(info?'<p>'+esc(info)+'</p>':'')+'<p>Waktu 30 detik. Pilih Ikut lelang lalu ketik harga dalam rupiah dan Enter, atau pilih Lewati.</p><p class="t" id="hi">Belum ada tawaran.</p><div id="bx"></div><p aria-hidden="true">Sisa: <b id="tm">30</b> detik</p>',[]);
 const tell=m=>{$('#dl').textContent='';setTimeout(()=>$('#dl').textContent=m,100);speak(m)};
@@ -1073,19 +1073,19 @@ if(k=='ArrowLeft'){if(ctrl){p=qWordAt(t,G.qp);if(p.i>=0&&G.qp>p.w[p.i].s){G.qp=p
 if(k=='Home'){if(ctrl)line(0);else{G.qp=0;say2('Awal baris, '+exCharName(t.charAt(0)))}return}
 if(k=='End'){if(ctrl)line(n-1);else{G.qp=Math.max(0,len-1);say2('Akhir baris, '+exCharName(t.charAt(len-1)))}return}
 if(k==' '||k=='Spacebar'){if(e.shiftKey)return say2(`Eja baris ${G.qi+1}: ${exSpellLine(t)}`);p=qWordAt(t,G.qp);if(p.i<0)return say2('Tidak ada kata di posisi ini.');return say2(`Eja kata ${p.w[p.i].t}: ${exSpellLine(p.w[p.i].t)}`)}
-if(k=='Enter'||k=='F2')return say2(`Baris ${G.qi+1} dari ${n}: ${t}`)};
+if(k=='F3'&&o.f3)return o.f3();if(k=='Enter'||k=='F2')return say2(`Baris ${G.qi+1} dari ${n}: ${t}`)};
 return{G,open,close,key}}
 const MED_BRIEF=['memperbaiki satu kalimat dengan menyisipkan huruf yang hilang','memperbaiki satu kalimat dengan menyisipkan dan menghapus huruf serta kata','memperbaiki dokumen dengan menghapus dan menyisipkan huruf serta kata, menyalin kata, dan memindahkan kata','memperbaiki dokumen dengan menghapus dan menyisipkan huruf serta kata, memberi cetak tebal, cetak miring, dan garis bawah, serta mengatur rata tengah dan rata kiri kanan'];
 function cEdit(T){const i=Math.random()*50|0,q=T==1?edBuild(1,i):T==2?edBuild(3,i):T==3?medT3(i):medT4(i);
-const ql=q.instr.filter(x=>!/^Tekan Tab/.test(x)),secs=[90,120,210,240][T-1],css={l:'left',c:'center',j:'justify',r:'right'};
+const ql=[].concat(...q.instr.filter(x=>!/^Tekan Tab/.test(x)).map(x=>String(x).split(/(?<=[.?!])\s+/))).map(x=>x.trim()).filter(Boolean),secs=[90,120,210,240][T-1],css={l:'left',c:'center',j:'justify',r:'right'};
 const docHtml=q.start.map(p=>`<p style="text-align:${css[p.a]}">${p.x||'<br>'}</p>`).join('');
-const R=mkReader(ql,{box:'#edBox',q:'#edQ',list:'#edQList',back:()=>{$('#edDoc').focus()}});
+const R=mkReader(ql,{box:'#edBox',q:'#edQ',list:'#edQList',back:()=>{$('#edDoc').focus()},f3:()=>say2('Sisa waktu '+($('#tm')?$('#tm').textContent:'')+' detik.')});
 const fmt=(cmd,msg)=>{document.execCommand('styleWithCSS',false,false);document.execCommand(cmd,false,null);
 say2(cmd=='bold'?'Cetak tebal '+(document.queryCommandState('bold')?'aktif':'mati'):cmd=='italic'?'Cetak miring '+(document.queryCommandState('italic')?'aktif':'mati'):cmd=='underline'?'Garis bawah '+(document.queryCommandState('underline')?'aktif':'mati'):msg)};
 return{title:'Tantangan mengedit dokumen',secs,brief:'Anda akan '+MED_BRIEF[T-1]+'. Waktu '+secs+' detik.',
 info:`Perbaiki dokumen sesuai instruksi dalam ${secs} detik. F2 membaca instruksi baris demi baris, per kata, dan per huruf. F4 membaca dokumen Anda. Enter mengirim jawaban.${T>=3?' Control C menyalin, Control X memotong, Control V menempel.':''}${T==4?' Control B cetak tebal, Control I cetak miring, Control U garis bawah, Control E rata tengah, Control J rata kiri dan kanan.':''}`,
 html:`<ol class="t" id="medI">${ql.map(x=>`<li>${esc(x)}</li>`).join('')}</ol><div id="edBox"><div id="edDoc" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Lembar jawaban. Edit dokumen di sini." spellcheck="false" tabindex="0">${docHtml}</div></div><div id="edQ" hidden tabindex="-1" role="application" aria-label="Membaca soal"><ol id="edQList"></ol></div>`,
-sol:[q.goal],focus:'#edDoc',
+sol:[q.goal],focus:'#edDoc',rep:()=>'Soal. '+ql.join(' '),say0:()=>`Soal. Waktu ${secs>=60?Math.floor(secs/60)+' menit'+(secs%60?' '+secs%60+' detik':''):secs+' detik'}. ${ql.join(' ')}`,
 btn:end=>{const c=edCompare(edDomModel($('#edDoc')),edModelOf(q.target));end(c.ok,c.ok?'':'Hasil dokumen belum sesuai dengan instruksi.')},
 start(end,go){const f=e=>{if(!$('#dlg').open)return;const k=e.key,d=$('#edDoc');
 if(['Shift','Control','Alt','Meta','CapsLock','Dead','Process'].includes(k))return;
@@ -1119,7 +1119,7 @@ const ri=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
 const norm=s=>String(s||'').trim().replace(/\s+/g,' ').toLowerCase();
 const HELD2={};
 addEventListener('keydown',e=>{HELD2[e.code||e.key]=1},true);addEventListener('keyup',e=>{delete HELD2[e.code||e.key]},true);addEventListener('blur',()=>{for(const k in HELD2)delete HELD2[k]});
-const say2=m=>{$('#dl').textContent='';setTimeout(()=>{$('#dl').textContent=m},100)};
+const say2=m=>{if(window.oppQuiet)return;$('#dl').textContent='';setTimeout(()=>{$('#dl').textContent=m},100)};
 const sayFree=(m,t)=>{t=t||0;if(Object.keys(HELD2).length&&t<20)return setTimeout(()=>sayFree(m,t+1),50);say2(m)};
 const jauh=p=>typeof conns!='undefined'&&conns.some(c=>$$('.nm')[c.seat]&&$$('.nm')[c.seat].value.trim()==p.name);
 const fb=ok=>{const f=ok?'jawaban_benar.mp3':'jawaban_salah.mp3';if(curP&&jauhP(curP))sndFor(curP,f);else playOne(f,()=>{})};
@@ -1139,10 +1139,10 @@ html:qs.map((q,i)=>`<p><label>${i+1}. ${esc(q[0])}<br><select class="q"><option 
 sol:qs.map(q=>q[1]),focus:'.q',btn:end=>{const ok=$$('.q').filter((e,i)=>e.value==qs[i][1]).length>=need;fb(ok);setTimeout(()=>end(ok),ok?500:700)}}}
 
 /* ---- mengetik ---- */
-function cKetik(T){const n=N_KETIK[T-1],ss=mix(TP[T-1]).slice(0,n);let i=0;
+function cKetik(T){const n=N_KETIK[T-1],ss=mix(TP[T-1]).slice(0,n);let i=0,wr=0;
 return{title:'Tantangan ketik',secs:60,brief:`Anda akan mengetik ${n} kalimat lengkap dengan tanda baca dalam 60 detik.`,info:`Ketik ${n} kalimat dengan benar dalam 60 detik, lengkap dengan tanda baca. Huruf besar atau kecil tidak dinilai. Enter mengirim kalimat. Panah atas membaca ulang kalimat. Panah bawah mengejanya.`,
 html:`<p aria-hidden="true">Kalimat <b id="no">1</b> dari ${n}</p><p class="t">${esc(ss[0])}</p><label>Jawaban<textarea id="in" rows="2" spellcheck="false"></textarea></label>`,
-sol:ss,focus:'#in',btn:end=>{const t=$('#in');if(norm(t.value)==norm(ss[i])){i++;fb(true);if(i==n)return setTimeout(()=>end(true),450);t.value='';$('#db .t').textContent=ss[i];$('#no').textContent=i+1;say2(`Benar. Kalimat ${i+1} dari ${n}: ${ss[i]}`)}else{fb(false);say2('Salah. Periksa lagi huruf dan tanda bacanya.')}},
+sol:ss,focus:'#in',btn:end=>{const t=$('#in');if(norm(t.value)==norm(ss[i])){i++;fb(true);if(i==n)return setTimeout(()=>end(true),450);t.value='';$('#db .t').textContent=ss[i];$('#no').textContent=i+1;say2(`Benar. Kalimat ${i+1} dari ${n}: ${ss[i]}`)}else{fb(false);t.value='';wr++;$('#db').querySelectorAll('.fbk').forEach(x=>x.remove());$('#db').insertAdjacentHTML('beforeend',`<span class="fbk" hidden data-c="${wr}">Salah. Tulisan Anda dikosongkan. Ketik ulang kalimat tadi.</span>`);say2('Salah. Tulisan Anda dikosongkan. Ketik ulang kalimat tadi dengan huruf dan tanda baca yang benar.')}},rep:()=>`Kalimat ${i+1} dari ${n}: ${ss[i]}`,eja:()=>`Eja kalimat ${i+1}: ${eja(ss[i])}`,say0:()=>`Kalimat 1 dari ${n}: ${ss[0]}`,
 start(end,go){$('#in').onkeydown=e=>{if(e.key=='Enter'){e.preventDefault();go()}else if(e.key=='ArrowUp'){e.preventDefault();say2(ss[i])}else if(e.key=='ArrowDown'){e.preventDefault();say2(eja(ss[i]))}}}}}
 
 /* ---- excel sederhana ---- */
@@ -1251,7 +1251,7 @@ if(k=='ArrowLeft'){if(ctrl){p=qWordAt(t,G.qp);if(p.i>=0&&G.qp>p.w[p.i].s){G.qp=p
 if(k=='Home'){if(ctrl)qLine(0);else{G.qp=0;say2('Awal baris, '+exCharName(t.charAt(0)))}return}
 if(k=='End'){if(ctrl)qLine(n-1);else{G.qp=Math.max(0,len-1);say2('Akhir baris, '+exCharName(t.charAt(len-1)))}return}
 if(k==' '||k=='Spacebar'){if(e.shiftKey)return say2(`Eja baris ${G.qi+1}: ${exSpellLine(t)}`);p=qWordAt(t,G.qp);if(p.i<0)return say2('Tidak ada kata di posisi ini.');return say2(`Eja kata ${p.w[p.i].t}: ${exSpellLine(p.w[p.i].t)}`)}
-if(k=='Enter'||k=='F2')return say2(`Baris ${G.qi+1} dari ${n}: ${t}`)};
+if(k=='F3'&&o.f3)return o.f3();if(k=='Enter'||k=='F2')return say2(`Baris ${G.qi+1} dari ${n}: ${t}`)};
 const SECX=[90,120,150,180][T-1],BRX=['rumus hitungan sederhana','rumus kalkulator ilmiah atau statistik seperti SUM dan AVERAGE','rumus IF bertingkat','rumus IF yang digabung dengan AND, OR, LEFT, MID, atau RIGHT'][T-1];
 return{title:'Tantangan Excel',secs:SECX,brief:`Anda akan menulis 1 ${BRX} di lembar kerja Excel dalam ${SECX} detik.`,info:`Selesaikan 1 soal Excel dalam ${SECX} detik. Panah memindah sel. F2 membaca soal. F5 menuju sel jawaban ${q.ans}. Ketik rumus yang diawali tanda sama dengan dan memakai alamat sel, bukan angka yang diketik langsung. Enter mengirim.`,
 html:`<p id="xq0" class="t">${esc(q.text)}</p><p id="exBar" aria-hidden="true">Sel <b id="exName">A1</b> <span id="exFx"></span></p><div id="exSheetBox" tabindex="0" role="application" aria-label="Lembar kerja. Panah pindah sel. Enter di sel jawaban untuk mengisi rumus. F2 membaca soal. F5 ke sel jawaban. F6 membaca rumus Anda."><div id="exSheet">${h}</div></div><div id="exQ" hidden tabindex="-1" role="application" aria-label="Membaca soal"><ol id="exQList"></ol></div>`,
@@ -1309,21 +1309,23 @@ say2(`Navigasi cepat. Target ${target} benar dari ${n} perintah. Perintah 1: ${s
 const KINDS={kuis:cKuis,ketik:cKetik,excel:cExcel,navigasi:cNav,edit:cEdit};
 const NAMA_JENIS={kuis:'kuis pengetahuan komputer',ketik:'mengetik kalimat',excel:'rumus Excel',navigasi:'navigasi cepat',edit:'mengedit dokumen'};
 function challenge(p,s,half){p.try++;curP=p;const T=TIER(s),kinds=['kuis','ketik','excel'].concat(jauh(p)?[]:['edit'].concat(HPD?[]:['navigasi'])),kind=rnd(kinds),B=KINDS[kind](T),nm=NAMA_JENIS[kind];
-let left=B.secs,done=false,began=false,cd=3;
-const end=(ok,why)=>{if(done)return;done=true;clearInterval(timer);if(B.key)document.removeEventListener('keydown',B.key,true);$('#dlg').close();
+let left=B.secs,done=false,began=false,cd=3;const opp=isOpp(P.indexOf(p));window.oppQuiet=opp;
+const end=(ok,why)=>{if(done)return;done=true;window.oppQuiet=false;clearInterval(timer);if(B.key)document.removeEventListener('keydown',B.key,true);$('#dlg').close();
 if(ok){sndFor(p,'tantangan_berhasil.mp3');sndFor(p,'pembayaran.mp3');p.win++;buy(p,s,half,true);p.prev=p.money;return}
-if(began&&left<=0)sndFor(p,'waktu_habis.mp3');sndFor(p,'tantangan_gagal.mp3');sndFor(p,'pembayaran.mp3');const fine=s.price/10;p.money-=fine;pot+=fine;p.prev=p.money;draw();auction(s,p,`Tantangan gagal. ${why||(left>0?'Jawaban kurang tepat.':'Waktu habis.')} ${p.name} telah membayar denda ${rp(fine)}. Sisa uang ${rp(p.money)}.`)};
+if(began&&left<=0)sndFor(p,'waktu_habis.mp3');sndFor(p,'tantangan_gagal.mp3');sndFor(p,'pembayaran.mp3');const fine=s.price/10;p.money-=fine;pot+=fine;p.prev=p.money;draw();auction(s,null,`Tantangan gagal. ${why||(left>0?'Jawaban kurang tepat.':'Waktu habis.')} ${p.name} membayar denda ${rp(fine)}. ${p.name} boleh ikut lelang.`)};
 const go=()=>B.btn(end);
 /* tahap 1: beri tahu jenis tantangan, lalu jeda 3 detik */
 ask('Tantangan: '+nm,`<p class="t">Jenis tantangan: ${nm}. Tingkat ${NAMA_T[T-1]}. Harga properti ${rp(s.price)}.</p><p>${B.brief}</p><p aria-hidden="true">Mulai dalam <b id="cd">3</b> detik.</p>`,[]);
-say2(`Tantangan ${nm}. Tingkat ${NAMA_T[T-1]}. ${B.brief} Bersiaplah, mulai dalam 3 detik.`);
+if(opp)say(`${p.name} mengambil tantangan ${nm}.`);else say2(`Tantangan ${nm}. Tingkat ${NAMA_T[T-1]}. ${B.brief} Bersiaplah, mulai dalam 3 detik.`);
 timer=setInterval(()=>{if(done)return;cd--;const e=$('#cd');if(e)e.textContent=Math.max(cd,0);if(cd<=0){clearInterval(timer);begin()}},1000);
 function begin(){if(done)return;began=true;playOne('bell_tanda_mulai_setiap_level.mp3',()=>{});
 ask(B.title,`<p>Harga properti ${rp(s.price)}, tingkat ${NAMA_T[T-1]}. ${B.info}</p>`+B.html+`<div class="tbar" aria-hidden="true"><i id="tbi"></i></div><p aria-hidden="true">Sisa: <b id="tm">${B.secs}</b> detik</p>`,[]);
 const ok=document.createElement('button');ok.textContent=B.nav?'Menyerah':'Kirim jawaban';ok.onclick=go;$('#da').append(ok);
 ($(B.focus||'#in')||$('#in')||$('.q')||$('#exSheetBox')||$('#nv')).focus();
 if(B.start)B.start.call(B,end,go);
-timer=setInterval(()=>{$('#tm').textContent=--left;const bar=$('#tbi');if(bar)bar.style.width=Math.max(0,left/B.secs*100)+'%';if(left==30||left==10)$('#dl').textContent=`Sisa ${left} detik`;if(!left)end(false)},1000)}}
+if(HPD&&!opp){const rb=document.createElement('button');rb.textContent='Ulangi instruksi';rb.onclick=()=>say2(B.rep?B.rep():B.info);$('#da').append(rb);if(B.eja){const eb=document.createElement('button');eb.textContent='Eja kalimat';eb.onclick=()=>say2(B.eja());$('#da').append(eb)}}
+if(B.say0&&!opp)say2(B.say0());
+timer=setInterval(()=>{$('#tm').textContent=--left;const bar=$('#tbi');if(bar)bar.style.width=Math.max(0,left/B.secs*100)+'%';if((left==30||left==10)&&!opp)$('#dl').textContent=`Sisa ${left} detik`;if(!left)end(false)},1000)}}
 
 /* nada pemenang hanya untuk pemain yang menang: tuan rumah memutarnya bila ia atau pemain di komputer ini yang menang; tamu online menerima nomor pemenang lewat snapshot */
 function winFx(r){const wp=r[0][0];window.winIdx=P.indexOf(wp);const jauhWin=typeof conns!='undefined'&&conns.some(c=>$$('.nm')[c.seat]&&$$('.nm')[c.seat].value.trim()==wp.name);if(wp.bot==null&&!jauhWin)sfx('pemenang_monopoly.mp3')}
@@ -1341,6 +1343,7 @@ const pr=a.play();if(pr&&pr.catch)pr.catch(()=>a.onerror&&a.onerror())}catch(e){
 function sqRun(){const f=SQ.shift();if(!f){sqBusy=false;return}sqBusy=true;playOne(f,sqRun)}
 function sq(f){SQ.push(f);if(!sqBusy)sqRun()}
 let sndId=0;window.sndLog=[];
+function sndAll(f){if(typeof conns=='undefined'||!conns.length)return;window.sndLog=window.sndLog.concat([{id:++sndId,p:-1,f}]).slice(-10)}
 const jauhP=p=>typeof conns!='undefined'&&conns.some(c=>$$('.nm')[c.seat]&&$$('.nm')[c.seat].value.trim()==p.name);
 /* bunyi untuk pemain: pemain di komputer ini langsung diputar, tamu online dikirim lewat snapshot, bot tidak mendengar apa-apa */
 function sndFor(p,f){if(!p||p.bot!=null)return;if(jauhP(p)){window.sndLog=window.sndLog.concat([{id:++sndId,p:P.indexOf(p),f}]).slice(-10)}else sq(f)}
@@ -1375,8 +1378,10 @@ const picks=want.map(v=>v!==null?v:pool.shift());
 const nm=$$('.nm'),bs=$$('.bs');nm.slice(1).forEach(e=>e.value='');bs.forEach(s=>s.value='');
 picks.forEach((b,k)=>{bs[k].value=b;bs[k].onchange()});$('#start').click()};
 $('#start').onclick=()=>{start0();if(!P.length)return;const sel=$$('.bs').map(s=>s.value);P.forEach(p=>{const i=sel.findIndex((v,i)=>v&&$$('.nm')[i+1].value.trim()==p.name);if(i>=0)p.bot=+sel[i]})};
-const ask0=ask;ask=(t,h,b)=>{actor=t.endsWith(', setuju?')?P.findIndex(p=>t.startsWith(p.name+',')):t=='Permainan selesai'?-1:turn;ask0(t,h,b)};
-const ch0=challenge;challenge=(p,s,half)=>{if(p.bot==null)return ch0(p,s,half);p.try++;if(Math.random()<BOT[p.bot][2]){p.win++;return buy(p,s,half,true)}const f=s.price/10;p.money-=f;pot+=f;auction(s,p,`${p.name} gagal tantangan dan membayar denda ${rp(f)}.`)};
+const isOpp=i=>{const p=P[i];return !!p&&(p.bot!=null||jauhP(p))};
+const ask0=ask;ask=(t,h,b)=>{actor=t.endsWith(', setuju?')?P.findIndex(p=>t.startsWith(p.name+',')):t=='Permainan selesai'?-1:turn;const dl=$('#dlg'),rem=!guest&&actor>=0&&!t.startsWith('Lelang')&&isOpp(actor);dl.classList.remove('remoto');window.__opp=rem;const fo=document.activeElement;try{ask0(t,h,b)}finally{window.__opp=false}
+if(rem){dl.close();dl.show();dl.classList.add('remoto');try{document.activeElement.blur();if(fo&&fo.focus&&fo!==document.body&&!dl.contains(fo))fo.focus()}catch(e){}}};
+const ch0=challenge;challenge=(p,s,half)=>{if(p.bot==null)return ch0(p,s,half);p.try++;if(Math.random()<BOT[p.bot][2]){p.win++;return buy(p,s,half,true,`${p.name} mengambil tantangan. `)}const f=s.price/10;p.money-=f;pot+=f;auction(s,null,`${p.name} mengambil tantangan, gagal, dan membayar denda ${rp(f)}. ${p.name} boleh ikut lelang.`)};
 const press=t=>{const b=$$('#da button').find(b=>b.textContent.startsWith(t));if(b)b.click();return b};
 function bid(n,v){const b=$(`#da button[data-n="${n}"]`);if(!b)return;b.click();const i=$('#amt');i.value=v;i.onkeydown({key:'Enter',preventDefault(){}})}
 setInterval(()=>{if(guest||!P.length||busy)return;const open=$('#dlg').open,t=$('#dt').textContent;
@@ -1437,17 +1442,17 @@ guest.on('close',()=>{if(guest&&!window.akhirGuest)leaveGuest('Sambungan ke ruan
 $('#join').onclick=()=>{say('Menyambung ke ruangan.');needPeer().then(joinGo,NET_ERR)};
 $('#code').onkeydown=e=>{if(e.key=='Enter'){e.preventDefault();$('#join').click()}};
 $('#keluar-room').onclick=()=>leaveGuest('Anda keluar dari ruangan.');
-function render(s){window.propTamu=s.prop;$('#setup').hidden=true;if(s.open&&s.title=='Permainan selesai'&&!window.finSav){window.finSav=1;monoSaveGuest(s)}if(s.snd){if(window.lastSnd==null)window.lastSnd=Math.max(0,...s.snd.map(x=>x.id));s.snd.forEach(x=>{if(x.id>window.lastSnd){window.lastSnd=x.id;if(x.p===s.you)sq(x.f)}})}if(s.open&&s.title=='Permainan selesai'&&s.win===s.you&&!window.finSfx){window.finSfx=1;sfx('pemenang_monopoly.mp3')}seat=s.you;$('#game').hidden=false;$('#end').hidden=true;$('#board').innerHTML=s.board;$('#dice').textContent=s.dice;$('#players').innerHTML=s.players;if($('#msg').textContent!=s.msg)say(s.msg);
+function render(s){window.propTamu=s.prop;$('#setup').hidden=true;if(s.open&&s.title=='Permainan selesai'&&!window.finSav){window.finSav=1;monoSaveGuest(s)}if(s.snd){if(window.lastSnd==null)window.lastSnd=Math.max(0,...s.snd.map(x=>x.id));s.snd.forEach(x=>{if(x.id>window.lastSnd){window.lastSnd=x.id;if(x.p===-1){if(x.f[0]=='@'){const a=x.f.split(':');steps(+a[1],+a[2],+a[3],1)}else sfx(x.f)}else if(x.p===s.you)sq(x.f)}})}if(s.open&&s.title=='Permainan selesai'&&s.win===s.you&&!window.finSfx){window.finSfx=1;sfx('pemenang_monopoly.mp3')}seat=s.you;$('#game').hidden=false;$('#end').hidden=true;$('#board').innerHTML=s.board;$('#dice').textContent=s.dice;$('#players').innerHTML=s.players;if($('#msg').textContent!=s.msg)say(s.msg);
 const auc=s.title.startsWith('Lelang'),mineNow=s.open&&(auc?s.btns.some(b=>b.startsWith(seat+1+'. ')):s.actor==seat);if(!mineNow){key='';$('#dlg').close();return}
 const tmp=document.createElement('div');tmp.innerHTML=s.body;const k=s.title+(auc?'':s.body.replace(/id="tm">\d+/,'')+s.btns);
-if(k!=key){key=k;$('#dt').textContent=s.title;$('#db').innerHTML=s.body;$('#da').innerHTML='';s.btns.forEach((t,i)=>{if(auc&&!t.startsWith(seat+1+'. '))return;const b=document.createElement('button');b.textContent=t;b.onclick=()=>{if(!auc)return guest.send({da:i,vals:fields().map(f=>f.type=='checkbox'?f.checked:f.value)});if(/ lewati$/.test(t)){guest.send({lewati:1});$('#dlg').close();return say('Anda melewati lelang.')}$('#bx').innerHTML='<input type="number" id="amt" aria-label="Harga tawaran">';const a=$('#amt');a.focus();a.onkeydown=e=>{if(e.key=='Enter'){e.preventDefault();guest.send({bid:+a.value});$('#bx').innerHTML='';b.focus()}}};$('#da').append(b)});if(!$('#dlg').open)$('#dlg').showModal();($('#in')||$('#da button'))?.focus();if($('#in'))$('#in').onkeydown=e=>{const h=$('#db .t').textContent;if(e.key=='ArrowUp'||e.key=='ArrowDown'){e.preventDefault();const m=e.key=='ArrowUp'?h:[...(h.split(': ')[1]||h)].map(c=>c==' '?'spasi':c!=c.toLowerCase()?'kapital '+c:c).join(', ');$('#dl').textContent=m;speak(m,1)}if(e.key=='Enter'){e.preventDefault();$$('#da button').find(b=>b.textContent=='Kirim jawaban')?.click()}}}
+if(k!=key){key=k;$('#dt').textContent=s.title;$('#db').innerHTML=s.body;$('#da').innerHTML='';{const f=tmp.querySelector('.fbk');if(f)say2(f.textContent)}s.btns.forEach((t,i)=>{if(auc&&!t.startsWith(seat+1+'. '))return;const b=document.createElement('button');b.textContent=t;b.onclick=()=>{if(t=='Ulangi instruksi'){const q=$('#db .t')||$('#db p');return say2(($('#no')&&$('#db .t')?'Kalimat '+$('#no').textContent+': ':'')+(q?q.textContent:''))}if(t=='Eja kalimat'){const q=$('#db .t');return say2(q?'Eja kalimat: '+eja(q.textContent):'')}if(!auc)return guest.send({da:i,vals:fields().map(f=>f.type=='checkbox'?f.checked:f.value)});if(/ lewati$/.test(t)){guest.send({lewati:1});$('#dlg').close();return say('Anda melewati lelang.')}$('#bx').innerHTML='<input type="number" id="amt" aria-label="Harga tawaran">';const a=$('#amt');a.focus();a.onkeydown=e=>{if(e.key=='Enter'){e.preventDefault();guest.send({bid:+a.value});$('#bx').innerHTML='';b.focus()}}};$('#da').append(b)});if(!$('#dlg').open)$('#dlg').showModal();($('#in')||$('#da button'))?.focus();if($('#in'))$('#in').onkeydown=e=>{const h=$('#db .t').textContent;if(e.key=='ArrowUp'||e.key=='ArrowDown'){e.preventDefault();const m=e.key=='ArrowUp'?h:[...(h.split(': ')[1]||h)].map(c=>c==' '?'spasi':c!=c.toLowerCase()?'kapital '+c:c).join(', ');$('#dl').textContent=m;speak(m,1)}if(e.key=='Enter'){e.preventDefault();$$('#da button').find(b=>b.textContent=='Kirim jawaban')?.click()}}}
 else{if($('#tm'))$('#tm').textContent=tmp.querySelector('#tm')?.textContent;const h=tmp.querySelector('#hi');if(h&&$('#hi').textContent!=h.textContent)$('#hi').textContent=$('#dl').textContent=h.textContent}}
 $('#bar').addEventListener('click',e=>{if(!guest)return;e.stopPropagation();const id=e.target.id;if(id=='props')lihatProp();else if(id=='info')say($$('.p')[seat]?.textContent||'Permainan belum dimulai.');else if(id)guest.send({bar:id})},true);
-document.addEventListener('keydown',e=>{if(guest&&e.key.toLowerCase()=='t'&&!(/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)||e.target.isContentEditable)){const m='Giliran: '+($('.p.on')?.textContent||'belum mulai');say(m);$('#dl').textContent=m}});
+document.addEventListener('keydown',e=>{if(guest&&e.key.toLowerCase()=='t'&&!(/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)||e.target.isContentEditable)){const m=$('.p.on')?'Giliran '+$('.p.on').dataset.n+'.':'Permainan belum mulai.';say(m);$('#dl').textContent=m}});
 </script>
 <script>
-document.head.insertAdjacentHTML('beforeend','<style>.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}#db{user-select:none}#db #edDoc{user-select:text}#edDoc{background:#fff;color:#000;border:3px solid #ffd400;border-radius:8px;padding:10px;min-height:7em;font:18px/1.6 Atkinson Hyperlegible,Arial,sans-serif;white-space:pre-wrap}#edDoc:focus{outline:4px solid #00e5ff}.tbar{height:10px;background:#333;border-radius:6px;overflow:hidden;margin:6px 0}#tbi{height:100%;width:100%;background:#ffd400}#db textarea{user-select:text}</style>');
-const speak0=speak;speak=(t,f)=>{if($('#dlg').open&&$('#dt').textContent=='Tantangan ketik')return;speak0(t,f)};
+document.head.insertAdjacentHTML('beforeend','<style>#dlg.remoto{visibility:hidden;position:fixed;left:-9999px}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}#db{user-select:none}#db #edDoc{user-select:text}#edDoc{background:#fff;color:#000;border:3px solid #ffd400;border-radius:8px;padding:10px;min-height:7em;font:18px/1.6 Atkinson Hyperlegible,Arial,sans-serif;white-space:pre-wrap}#edDoc:focus{outline:4px solid #00e5ff}.tbar{height:10px;background:#333;border-radius:6px;overflow:hidden;margin:6px 0}#tbi{height:100%;width:100%;background:#ffd400}#db textarea{user-select:text}</style>');
+const speak0=speak;speak=(t,f)=>{if(window.__opp)return;if($('#dlg').open&&/^Tantangan (ketik|mengedit dokumen)$/.test($('#dt').textContent))return;speak0(t,f)};
 const ask1=ask;ask=(t,h,b)=>{ask1(t,h,b);const q=$('#db .t'),i=$('#in');if(!q||!i)return;q.id='q';i.setAttribute('aria-describedby','q');i.autocomplete='off'};
 const tellNow=m=>{if($('#dlg').open){$('#dl').textContent='';setTimeout(()=>$('#dl').textContent=m,100);speak(m)}else say(m)};
 ['copy','cut','paste','drop','dragstart','contextmenu'].forEach(n=>document.addEventListener(n,e=>{const el=e.target.nodeType==1?e.target:e.target.parentElement;if(!el?.closest('#dlg')||el.closest('#edDoc'))return;e.preventDefault();tellNow('Salin dan tempel tidak diizinkan.')},true));
@@ -1456,7 +1461,7 @@ if(e.key.toLowerCase()!='c'||e.ctrlKey||e.altKey||e.metaKey||e.repeat||(/INPUT|T
 if(guest){const r=$$('.p')[seat],m=r&&r.textContent.match(/Rp[\d.]+/);tellNow(m?`Uang Anda ${m[0]}.`:'Anda sudah bangkrut.')}else if(P.length){const p=P[0];tellNow(p.out?'Anda sudah bangkrut.':`Uang Anda ${rp(p.money)}.`)}},true);
 </script>
 <script>
-function sfx(f){new Audio('audio/'+f).play().catch(()=>{})}
+function sfx(f){new Audio('audio/'+f).play().catch(()=>{});if(!/pemenang/.test(f))sndAll(f)}
 function card(title,m,done){busy=true;sfx('transision.mp3');setTimeout(()=>{ask('Kartu '+title,`<div class="card" role="group" aria-label="Kartu ${title}">${title=='Kesempatan'?'❓':'💰'}<p class="kartu">${m}</p></div>`,[]);const isi='Kartu '+title+'. '+m;setTimeout(()=>tellNow(isi),300);setTimeout(()=>{$('#dlg').close();busy=false;done()},Math.min(12000,5000+m.length*70))},900)}
 document.head.insertAdjacentHTML('beforeend','<style>#dice{font-size:96px;line-height:1.1}.card{font-size:48px;text-align:center;border:4px dashed var(--gold);border-radius:14px;padding:16px;animation:flip .5s}.card p{font-size:20px}@keyframes flip{from{transform:rotateY(90deg)}}</style>');
 setInterval(()=>{if(guest||!P.length||window.walking)return;P.forEach(p=>{if(p.prev!=null&&p.money!==p.prev)sndFor(p,p.money<p.prev?'pembayaran.mp3':'mendapatkan_uang.mp3');p.prev=p.money})},200);

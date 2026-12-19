@@ -491,6 +491,12 @@ body.hp #hpKeys{bottom:4.4rem}
 .hpbar{display:flex;flex-wrap:wrap;gap:.4rem;margin:.45rem 0 0;padding:0;list-style:none}
 .hpbar button{font:inherit;font-weight:800;min-height:3rem;min-width:3.4rem;padding:.2rem .7rem;border:3px solid var(--accent);border-radius:.6rem;background:var(--surface);color:var(--fg);cursor:pointer;touch-action:manipulation}
 .hpbar button:active{background:var(--accent);color:var(--accent-fg)}
+#hpInv{position:fixed;left:0;right:0;top:0;z-index:62;background:var(--surface);color:var(--fg);border-bottom:4px solid var(--accent);padding:.5rem .7rem;box-sizing:border-box}
+#hpInv[hidden]{display:none}
+#hpInv p{margin:0 0 .4rem;font-weight:800}
+#hpInv .r{display:flex;gap:.5rem}
+#hpInv button{flex:1;font:inherit;font-weight:800;min-height:3rem;border:3px solid var(--accent);border-radius:.6rem;background:var(--surface);color:var(--fg)}
+#hpInv button.ok{background:var(--accent);color:var(--accent-fg)}
 #hpWarn{position:fixed;inset:0;z-index:90;background:rgba(0,0,0,.82);display:flex;align-items:center;justify-content:center;padding:1rem}
 #hpWarn[hidden]{display:none}
 #hpWarn .box{max-width:34rem;width:100%;background:var(--surface);color:var(--fg);border:4px solid var(--accent);border-radius:1rem;padding:1.2rem}
@@ -1331,6 +1337,7 @@ bs3:'audio/backsound_3.mp3'};
   <button type="button" id="hpVolDn" aria-label="Musik latar lebih pelan">Musik pelan</button>
   <button type="button" id="hpVolUp" aria-label="Musik latar lebih keras">Musik keras</button>
 </div>
+<div id="hpInv" hidden role="status" aria-live="polite"><p id="hpInvT"></p><div class="r"><button type="button" class="ok" id="hpInvOk">Terima undangan</button><button type="button" id="hpInvNo">Tolak undangan</button></div></div>
 <div id="hpWarn" hidden role="dialog" aria-modal="true" aria-labelledby="hpWarnH">
   <div class="box">
     <h2 id="hpWarnH" tabindex="-1">Peringatan</h2>
@@ -1994,7 +2001,28 @@ var HP_BAR={
   jeda:{b:[['Lanjutkan','Enter'],['Keluar dari game','Escape']]}
 };
 var hpShown='';
+var hpInvKey='';
+function hpInvIdx(){
+  if(!window.__HP||typeof CH==='undefined'||!CH.notif)return -1;
+  if(!(CH_TAMPIL.indexOf(cur)>=0||cur==='monopoli'))return -1;
+  for(var i=CH.notif.length-1;i>=0;i--){if(CH.notif[i].k==='inv')return i;}
+  return -1;
+}
+function hpInvSync(){
+  var b=$('#hpInv'); if(!b)return;
+  var j=hpInvIdx();
+  if(j<0){ if(!b.hidden){b.hidden=true;hpInvKey='';} return; }
+  var n=CH.notif[j], key=n.u+'|'+n.kode;
+  if(hpInvKey!==key||b.hidden){ hpInvKey=key; $('#hpInvT').textContent='Undangan dari '+n.nm+' untuk bermain '+(LB_NAMA[n.jenis]||'multiplayer')+'.'; b.hidden=false; }
+}
+function hpInvAct(terima){
+  var j=hpInvIdx(); if(j<0)return;
+  CH.np=j; $('#hpInv').hidden=true; hpInvKey='';
+  if(!terima){ chNotifDel(); return; }
+  if(cur==='monopoli')monoNotif('act'); else chNotifAct();
+}
 function hpSync(){
+  hpInvSync();
   var box=$('#hpKeys'); if(!box)return;
   var m=hpMode(), def=m&&HP_BAR[m];
   if(!def){ if(hpShown){box.classList.remove('on');document.body.classList.remove('hpon');hpShown='';} return; }
@@ -2025,6 +2053,7 @@ function hpBindKeypad(){
     for(var i=0;i<v.length;i++){var ch=v.charAt(i); hpFire(ch==='\n'?'Enter':ch);}
   });
   setInterval(hpSync,400);
+  var ok=$('#hpInvOk'),no=$('#hpInvNo'); if(ok)ok.addEventListener('click',function(){hpInvAct(true);}); if(no)no.addEventListener('click',function(){hpInvAct(false);});
 }
 function hpToGame(k,alt){
   var f=document.getElementById('monoFrame');
@@ -5429,6 +5458,7 @@ function chNotifAct(){
   if(!CH.notif.length){ say('Tidak ada notifikasi untuk diproses.'); return; }
   var i=CH.np>=0?CH.np:CH.notif.length-1, n=CH.notif.splice(i,1)[0]; CH.np=-1;
   if(n.k==='dm'){ delete CH.unread[n.u]; chOpen('dm',(cur==='chat'?CH.back:cur),'Pesan pribadi dengan '+n.nm,n.u); return; }
+  if(n.jenis==='monopoli'&&typeof monoOpen==='function'){ if(LB&&LB.phase==='lobi')lbCall({aksi:'lomba_keluar',kode:LB.kode}).catch(function(){}); clearTimeout(CH.timer); CH.gen++; clearInterval(CH.pt); say('Bergabung ke ruangan Monopoli dari '+n.nm+'.'); monoOpen(n.kode); return; }
   say('Menghubungkan ke ruang '+n.nm+'.');
   if(LB&&LB.phase==='lobi'&&LB.kode!==n.kode)lbCall({aksi:'lomba_keluar',kode:LB.kode}).catch(function(){});
   lbCall({aksi:'lomba_gabung',kode:n.kode}).then(function(r){
@@ -5442,6 +5472,12 @@ function chNotifDel(){
   say('Notifikasi dari '+n.nm+' dihapus. Sisa '+CH.notif.length+' notifikasi.');
 }
 window.addEventListener('keydown',function(e){
+  if(cur==='monopoli'&&hasApi()&&AUTH&&e.ctrlKey&&e.altKey&&!e.shiftKey&&!e.metaKey&&typeof monoNotif==='function'){
+    var mk=String(e.key).toLowerCase();
+    if(mk==='y'){ e.preventDefault(); monoNotif('act'); return; }
+    if(mk==='x'){ e.preventDefault(); monoNotif('del'); return; }
+  }
+  if((cur==='monopoli')&&hasApi()&&AUTH&&(e.key==='PageDown'||e.key==='PageUp')&&(e.ctrlKey||e.altKey)&&!(e.ctrlKey&&e.altKey)&&!e.shiftKey&&typeof monoNotif==='function'){ e.preventDefault(); monoNotif('move',e.key==='PageDown'?1:-1); return; }
   if(!hasApi()||!AUTH||CH_PINTAS.indexOf(cur)<0)return;
   var k=e.key, lk=String(k).toLowerCase(), used=false;
   if(e.ctrlKey&&e.altKey&&!e.shiftKey&&!e.metaKey){
