@@ -480,7 +480,12 @@ input.xin[type=text]:focus{outline:0;background:#fffdf0}
 /* ===== HANDPHONE ===== */
 #hpKeys{display:none;position:fixed;left:0;right:0;bottom:0;z-index:60;background:var(--surface);color:var(--fg);border-top:4px solid var(--accent);padding:.5rem .6rem calc(.5rem + env(safe-area-inset-bottom))}
 body.hp #hpKeys.on{display:block}
-body.hp.hpon{padding-bottom:14rem}
+body.hp.hpon{padding-bottom:18rem}
+body.hp{padding-bottom:4.5rem}
+#hpDock{display:none;position:fixed;left:0;right:0;bottom:0;z-index:61;background:var(--surface);color:var(--fg);border-top:4px solid var(--accent);gap:.5rem;padding:.4rem .6rem calc(.4rem + env(safe-area-inset-bottom));box-sizing:border-box}
+body.hp #hpDock{display:flex}
+#hpDock button{flex:1;font:inherit;font-weight:700;min-height:3rem;border:3px solid var(--accent);border-radius:.6rem;background:var(--surface);color:var(--fg)}
+body.hp #hpKeys{bottom:4.4rem}
 #hpIn{display:block;width:100%;box-sizing:border-box;font:inherit;font-size:1.25rem;min-height:3.2rem;padding:.4rem .7rem;border:3px solid var(--accent);border-radius:.6rem;background:var(--surface);color:var(--fg)}
 #hpIn[hidden]{display:none}
 .hpbar{display:flex;flex-wrap:wrap;gap:.4rem;margin:.45rem 0 0;padding:0;list-style:none}
@@ -806,6 +811,7 @@ body.hp.hpon{padding-bottom:14rem}
   #v-monopoli.full #monoFrame{position:fixed;left:0;top:0;width:100vw;height:100vh;height:100dvh;min-height:0;border:0;border-radius:0;z-index:70;background:#0b1020}
   #v-monopoli.full>h1,#v-monopoli.full>p{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
   body.monofull{overflow:hidden}
+  body.hp #v-monopoli.full #monoFrame{height:calc(100vh - 4.4rem);height:calc(100dvh - 4.4rem)}
   </style>
 </section>
 
@@ -1161,17 +1167,18 @@ body.hp.hpon{padding-bottom:14rem}
   <h2>Bermain di HP</h2>
   <ul class="kbd-list">
     <li>Sebagian besar game bisa dimainkan di HP, termasuk dengan pembaca layar TalkBack. Semua yang dibacakan NVDA di komputer juga dibacakan lewat wilayah pengumuman yang dikenali TalkBack.</li>
-    <li>Berlatih Cara Navigasi dan Latihan Kecepatan Navigasi WAJIB memakai keyboard eksternal, karena jawabannya memakai kombinasi tombol Ctrl, Alt, dan Shift. Game akan meminta Anda menekan sembarang tombol pada keyboard eksternal sebelum bisa dimulai.</li>
+    <li>Berlatih Cara Navigasi dan Latihan Kecepatan Navigasi DIBLOKIR di HP kecuali memakai keyboard eksternal, karena jawabannya memakai kombinasi tombol Ctrl, Alt, dan Shift. Game akan meminta Anda menekan sembarang tombol pada keyboard eksternal sebelum bisa dimulai.</li>
     <li>Belajar Mengetik dan Lomba Mengetik sebaiknya memakai keyboard eksternal, tetapi tetap bisa dimainkan tanpa itu.</li>
     <li>Saat game mengetik berjalan di HP, di bagian bawah layar muncul kolom Papan ketik dan deretan tombol bantu. Ketuk kolom itu agar papan ketik HP muncul, lalu ketik jawaban. Tombol bantu menggantikan tombol keyboard seperti mengulang soal, mengeja, status, dan jeda.</li>
     <li>Pada Mengedit Dokumen, tombol bantu menyediakan Tebal, Miring, Garis bawah, dan rata teks. Pada Latihan Excel, tombol bantu menyediakan panah, Isi atau kirim, dan pindah lembar.</li>
+    <li>Di HP ada tiga tombol tetap di bagian paling bawah layar: Kembali (pengganti tombol Escape), Musik pelan, dan Musik keras (pengganti Alt+Panah kiri dan Alt+Panah kanan).</li>
     <li>Di HP, game Monopoli tidak memunculkan tantangan Navigasi supaya semua pemain bisa ikut.</li>
   </ul>
   <h2>Mengetik Pemula</h2>
   <ul class="kbd-list">
     <li>Komputer menyebut sebuah huruf atau angka. Tekan tombol yang sama. Level 1 hanya berisi huruf baris tengah keyboard (A S D F G H J K L), level 2 menambah baris atas dan baris bawah, dan level 3 menambah angka.</li>
     <li>Mulai level 4 ada juga simbol, misalnya tanda seru, at, pagar, dolar, titik, dan lebih besar. Komputer menyebut namanya, misalnya Simbol tanda seru. Untuk simbol di atas angka seperti tanda seru, tekan Shift bersama angkanya. Simbol baru ditambahkan di level 5, 6, dan 7.</li>
-    <li>Spasi: ulangi perintah. Enter: dengar status. Escape: jeda.</li>
+    <li>Enter: ulangi perintah. Panah atas: dengar status. Escape: jeda.</li>
     <li>Batas waktu per soal: level 1 lima belas detik, level 2 dua belas detik, level 3 sepuluh detik, level 4 sembilan detik, level 5 delapan detik, level 6 tujuh detik, level 7 enam detik, level 8 lima detik, level 9 empat detik, level 10 tiga detik.</li>
     <li>Syarat naik level berbeda di tiap level: level 1 minimal 78 persen, level 2 83, level 3 86, level 4 88, level 5 90, level 6 91, level 7 92, level 8 93, level 9 95, dan level 10 minimal 96 persen. Jumlah soal level 1 adalah 20, lalu bertambah 13 soal di setiap level berikutnya.</li>
   </ul>
@@ -1318,6 +1325,11 @@ bs3:'audio/backsound_3.mp3'};
 <div id="hpKeys" aria-label="Papan ketik dan tombol bantu untuk layar sentuh" role="region">
   <input id="hpIn" type="text" inputmode="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" aria-label="Papan ketik. Ketuk di sini lalu ketik jawaban Anda." placeholder="Ketuk di sini lalu ketik jawaban" hidden>
   <ul class="hpbar" id="hpBar" aria-label="Tombol bantu"></ul>
+</div>
+<div id="hpDock" role="region" aria-label="Tombol Kembali dan volume musik latar">
+  <button type="button" id="hpBack">Kembali</button>
+  <button type="button" id="hpVolDn" aria-label="Musik latar lebih pelan">Musik pelan</button>
+  <button type="button" id="hpVolUp" aria-label="Musik latar lebih keras">Musik keras</button>
 </div>
 <div id="hpWarn" hidden role="dialog" aria-modal="true" aria-labelledby="hpWarnH">
   <div class="box">
@@ -1970,7 +1982,7 @@ function hpMode(){
 }
 var HP_FMT=[['Tebal','b',{ctrl:1}],['Miring','i',{ctrl:1}],['Garis bawah','u',{ctrl:1}],['Rata tengah','e',{ctrl:1}],['Rata kiri dan kanan','j',{ctrl:1}],['Rata kiri','l',{ctrl:1}],['Rata kanan','r',{ctrl:1}]];
 var HP_BAR={
-  pemula:{keypad:true,b:[['Ulangi huruf',' '],['Status','Enter'],['Jeda','Escape']]},
+  pemula:{keypad:true,b:[['Ulangi huruf','Enter'],['Status','ArrowUp'],['Jeda','Escape']]},
   mahir:{keypad:true,b:[['Ulangi kata','Enter'],['Kirim kata',' '],['Hapus','Backspace'],['Eja kata','ArrowDown'],['Yang sudah diketik','ArrowUp'],['Status','ArrowLeft'],['Jeda','Escape']]},
   navigasi:{b:[['Ulangi perintah','Enter'],['Jeda','Escape']]},
   kuis:{b:[['Jawaban A','a'],['Jawaban B','b'],['Jawaban C','c'],['Jawaban D','d'],['Baca soal','r'],['Sisa waktu','w'],['Status','s'],['Lanjut','Enter'],['Jeda','Escape']]},
@@ -2014,6 +2026,19 @@ function hpBindKeypad(){
   });
   setInterval(hpSync,400);
 }
+function hpToGame(k,alt){
+  var f=document.getElementById('monoFrame');
+  if(cur==='monopoli'&&f&&f.contentWindow){ try{f.contentWindow.postMessage({hpKey:{key:k,alt:!!alt}},'*');return true;}catch(e){} }
+  return false;
+}
+function hpBindDock(){
+  $('#hpBack').addEventListener('click',function(){
+    if(hpPend){hpWarnClose();return;}
+    if(!hpToGame('Escape',false))hpFire('Escape');
+  });
+  $('#hpVolDn').addEventListener('click',function(){ if(!hpToGame('ArrowLeft',true))bsAdjust(-1); });
+  $('#hpVolUp').addEventListener('click',function(){ if(!hpToGame('ArrowRight',true))bsAdjust(1); });
+}
 var HP_GUARD=[
   ['navigasi','wajib','Berlatih Cara Navigasi'],
   ['lombanav','wajib','Latihan Kecepatan Navigasi'],
@@ -2024,9 +2049,9 @@ var hpPend=null, hpKbSeen=false;
 function hpWarnShow(btn,tipe,nama){
   var w=$('#hpWarn'),p=$('#hpWarnP'),go=$('#hpWarnGo'),st=$('#hpWarnS');
   hpPend={btn:btn,tipe:tipe,nama:nama};
-  $('#hpWarnH').textContent=tipe==='wajib'?'Wajib memakai keyboard eksternal':'Sebaiknya memakai keyboard eksternal';
+  $('#hpWarnH').textContent=tipe==='wajib'?'Diblokir di HP tanpa keyboard eksternal':'Sebaiknya memakai keyboard eksternal';
   if(tipe==='wajib'){
-    p.textContent=nama+' memakai kombinasi tombol seperti Ctrl, Alt, dan Shift yang tidak ada di papan ketik layar HP. Sambungkan keyboard eksternal lewat Bluetooth atau kabel, lalu tekan sembarang tombol pada keyboard itu untuk melanjutkan.';
+    p.textContent=nama+' diblokir untuk pengguna HP, kecuali memakai keyboard eksternal, karena jawabannya memakai kombinasi tombol seperti Ctrl, Alt, dan Shift yang tidak ada di papan ketik layar HP. Sambungkan keyboard eksternal lewat Bluetooth atau kabel, lalu tekan sembarang tombol pada keyboard itu. Tombol Lanjutkan baru aktif setelah keyboard terdeteksi.';
     go.disabled=!hpKbSeen; st.textContent=hpKbSeen?'Keyboard eksternal terdeteksi. Silakan lanjutkan.':'Menunggu tombol dari keyboard eksternal.';
     go.textContent='Lanjutkan';
   } else {
@@ -2040,7 +2065,7 @@ function hpWarnClose(){ $('#hpWarn').hidden=true; hpPend=null; }
 function hpBindGuard(){
   document.addEventListener('keydown',function(e){
     if(!window.__HP)return;
-    if(e.code&&e.key!=='Unidentified'&&e.keyCode!==229&&!/^(Volume|Media|Audio)/.test(e.code)){
+    if(e.isTrusted&&e.code&&e.key!=='Unidentified'&&e.keyCode!==229&&!/^(Volume|Media|Audio)/.test(e.code)){
       if(!hpKbSeen){hpKbSeen=true; if(hpPend&&hpPend.tipe==='wajib'){$('#hpWarnGo').disabled=false;$('#hpWarnS').textContent='Keyboard eksternal terdeteksi. Silakan lanjutkan.';say('Keyboard eksternal terdeteksi. Tombol Lanjutkan sudah aktif.');}}
     }
     if(hpPend&&e.key==='Escape'){e.preventDefault();e.stopPropagation();hpWarnClose();}
@@ -2586,7 +2611,7 @@ function openIntro(game,l){
     addLi(ul,'Bunyi naik berarti benar. Bunyi rendah berarti salah atau waktu habis.');
     addLi(ul,'Syarat naik level: benar minimal '+typingPass(l)+' persen, yaitu '+typingNeed(n,l)+' dari '+n+' soal.');
     addLi(ul,'Batas kesalahan: salah atau waktu habis paling banyak '+typingMaxWrong(n,l)+' kali. Pada kesalahan berikutnya permainan langsung dihentikan dan Anda dinyatakan belum lulus.');
-    addLi(ul,'Spasi mengulang perintah. Enter menyebut status. Escape menjeda permainan.');
+    addLi(ul,'Enter mengulang perintah. Panah atas menyebut status. Escape menjeda permainan.');
   }else if(game==='mahir'){
     addLi(ul,'Jumlah soal: '+n+'.');
     addLi(ul,'Batas waktu setiap soal: '+String(s).replace('.',',')+' detik.');
@@ -2875,8 +2900,9 @@ function typingStatus(){
 }
 function keyPemula(e){
   var k=e.key;
-  if(k===' '){e.preventDefault();if(!G.locked){G.repeats++;announcePrompt();}return;}
-  if(k==='Enter'){e.preventDefault();typingStatus();return;}
+  if(k==='Enter'){e.preventDefault();if(!G.locked){G.repeats++;announcePrompt();}return;}
+  if(k==='ArrowUp'){e.preventDefault();typingStatus();return;}
+  if(k===' '){e.preventDefault();return;}
   if(k.indexOf('Arrow')===0||k==='PageUp'||k==='PageDown'||k==='Home'||k==='End'){e.preventDefault();return;}
   if(k.length!==1)return;
   e.preventDefault();
@@ -8642,7 +8668,7 @@ function bindUI(){
   $('#btnBsDown').addEventListener('click',function(){bsAdjust(-1);}); $('#btnBsUp').addEventListener('click',function(){bsAdjust(1);});
   function chk(id,key){var el=$('#'+id);el.checked=!!S[key];el.addEventListener('change',function(){S[key]=el.checked;saveAll();});}
   chk('setSound','sound'); chk('setSpoken','spoken');
-  bindName(); bindAccount(); buildZoomList(); buildTemaList(); applyZoom(); applyTema(false); hpBindKeypad(); hpBindGuard();
+  bindName(); bindAccount(); buildZoomList(); buildTemaList(); applyZoom(); applyTema(false); hpBindKeypad(); hpBindGuard(); hpBindDock();
   $('#zLow').addEventListener('click',function(){show('zoom');});
   $('#btnCekMedia').addEventListener('click',function(){
     var out=$('#cekMediaOut'); out.innerHTML='';
