@@ -127,16 +127,21 @@ return P.map((p,i)=>({n:p.name,v:w(p,i),k:!!p.kalah,win:p.win,try:p.try})).sort(
 function goWalk(p,n,dir,t){const from=p.pos,sq=j=>((from+dir*j)%40+40)%40,lw=dir>0&&from+n>=40;p.vis=from;draw();busy=true;window.walking=true;
 setTimeout(()=>{steps(from,n,dir);for(let j=1;j<=n;j++)setTimeout(()=>{p.vis=sq(j);draw();$('.here')?.scrollIntoView({block:'nearest',inline:'nearest'})},j*220);
 setTimeout(()=>{delete p.vis;p.pos=sq(n);if(lw)p.money+=200;draw();busy=false;window.walking=false;const t2=`${lw?`${p.name} melewati Start dan mendapat ${rp(200)}. `:''}${p.name} tiba di ${S[p.pos].n}.`;say(t2);land(p,t2,n)},n*220+350)},600)}
-function jail(p){p.pos=10;p.jail=1;p.jq=0;p.again=false}
+let jbP=null;function jailLoad(){if(jbP)return jbP;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();jbP=Promise.all(['mobil_polisi.mp3','gerbang_penjara.mp3'].map(f=>fetch('audio/'+f).then(r=>r.ok?r.arrayBuffer():Promise.reject()).then(b=>new Promise((ok,no)=>ac.decodeAudioData(b,ok,no)))));jbP.catch(()=>{jbP=null})}catch(e){jbP=Promise.resolve(null)}return jbP}
+['click','keydown'].forEach(ev=>addEventListener(ev,()=>{try{jailLoad()}catch(e){}},{once:true}));
+function jailSnd(noBc){if(!noBc)sndAll('@jail');try{jailLoad().then(r=>{if(!r)return;ac.resume();let t=ac.currentTime+.05;r.forEach(d=>{const x=ac.createBufferSource();x.buffer=d;x.connect(ac.destination);x.start(t);t+=d.duration})}).catch(()=>{})}catch(e){}}
+function jail(p){p.pos=10;p.jail=1;p.jq=0;p.again=false;jailSnd()}
 function move(p,n){if(p.pos+n>=40)p.money+=200;p.pos=(p.pos+n)%40}
 let ac,stepBuf=null,stepTried=false;
 function loadStep(){if(stepTried)return;stepTried=true;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();fetch('audio/langkah.mp3').then(r=>r.ok?r.arrayBuffer():Promise.reject()).then(b=>ac.decodeAudioData(b)).then(d=>{stepBuf=d}).catch(()=>{})}catch(e){}}
 ['click','keydown'].forEach(ev=>addEventListener(ev,loadStep,{once:true}));
+function stPan(){if(ac.createStereoPanner){const p=ac.createStereoPanner();return{node:p,set:(v,t)=>p.pan.setValueAtTime(v,t)}}const p=ac.createPanner();p.panningModel='equalpower';return{node:p,set:(v,t)=>{p.positionX?p.positionX.setValueAtTime(v,t):p.setPosition(v,0,1-Math.abs(v))}}}
 function steps(from,n,dir,noBc){if(!noBc)sndAll('@steps:'+from+':'+n+':'+(dir||1));try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume();loadStep();
-const longClip=stepBuf&&stepBuf.duration>.45;
-for(let j=1;j<=n;j++){const i=((from+(dir||1)*j)%40+40)%40,col=i<11?11-i:i<21?1:i<31?i-19:11,at=ac.currentTime+j*.22,p=ac.createStereoPanner();p.pan.value=(col-6)/5;p.connect(ac.destination);
-if(stepBuf){if(longClip&&j>1)continue;const src=ac.createBufferSource(),v=ac.createGain(),t0=longClip?ac.currentTime+.05:at;src.buffer=stepBuf;v.gain.setValueAtTime(1,t0);src.connect(v).connect(p);src.start(t0);if(longClip){v.gain.setValueAtTime(1,t0+n*.22-.1);v.gain.linearRampToValueAtTime(.001,t0+n*.22+.2);src.stop(t0+n*.22+.25)}continue}
-const o=ac.createOscillator(),v=ac.createGain();o.type='triangle';o.frequency.setValueAtTime(j==n?900:520,at);o.frequency.exponentialRampToValueAtTime(j==n?450:160,at+.1);v.gain.setValueAtTime(.5,at);v.gain.exponentialRampToValueAtTime(.001,at+.14);o.connect(v).connect(p);o.start(at);o.stop(at+.15)}}catch(e){return 0}return n*220+350}
+const longClip=stepBuf&&stepBuf.duration>.45,pos=j=>{const i=((from+(dir||1)*j)%40+40)%40,col=i<11?11-i:i<21?1:i<31?i-19:11;return (col-6)/5*.9};
+if(stepBuf&&longClip){const t0=ac.currentTime+.05,sp=stPan(),src=ac.createBufferSource(),v=ac.createGain();src.buffer=stepBuf;for(let j=1;j<=n;j++)sp.set(pos(j),t0+(j-1)*.22);v.gain.setValueAtTime(1,t0);v.gain.setValueAtTime(1,t0+n*.22-.1);v.gain.linearRampToValueAtTime(.001,t0+n*.22+.2);src.connect(v).connect(sp.node);sp.node.connect(ac.destination);src.start(t0);src.stop(t0+n*.22+.25);return n*220+350}
+for(let j=1;j<=n;j++){const at=ac.currentTime+j*.22,sp=stPan();sp.set(pos(j),at);sp.node.connect(ac.destination);
+if(stepBuf){const src=ac.createBufferSource(),v=ac.createGain();src.buffer=stepBuf;v.gain.setValueAtTime(1,at);src.connect(v).connect(sp.node);src.start(at);continue}
+const o=ac.createOscillator(),v=ac.createGain();o.type='triangle';o.frequency.setValueAtTime(j==n?900:520,at);o.frequency.exponentialRampToValueAtTime(j==n?450:160,at+.1);v.gain.setValueAtTime(.5,at);v.gain.exponentialRampToValueAtTime(.001,at+.14);o.connect(v).connect(sp.node);o.start(at);o.stop(at+.15)}}catch(e){return 0}return n*220+350}
 const F='⚀⚁⚂⚃⚄⚅';
 $('#roll').onclick=()=>{if(P.length&&!window.__fromG&&!localTurn())return sayP(`Bukan giliran Anda. Sekarang giliran ${P[turn].name}.`);if(busy)return;busy=true;const dc=$('#dice');$('#msg').textContent='Dadu sedang dikocok...';sfx('kocok_dadu.mp3');dc.style.animation='shake .25s infinite';const spin=setInterval(()=>dc.textContent=F[Math.random()*6|0]+' '+F[Math.random()*6|0],90);setTimeout(()=>{clearInterval(spin);dc.style.animation='';busy=false;throwDice()},1600)};
 function throwDice(){const p=P[turn];const a=1+Math.random()*6|0,b=1+Math.random()*6|0;$('#dice').textContent=F[a-1]+' '+F[b-1];let t=`${p.name} dapat ${a} dan ${b}.`;
@@ -166,7 +171,8 @@ i.onkeydown=e=>{if(e.key!='Enter')return;e.preventDefault();const v=Math.floor(+
 $('#dlg').onkeydown=e=>{if(e.target.tagName=='INPUT')return;const b=$(`#da button[data-n="${e.key}"]`);if(b&&!b.hidden){e.preventDefault();b.click()}};
 {const fb=$('#da button:not([hidden])')||$('#dt');fb.tabIndex=fb.tagName=='BUTTON'?fb.tabIndex:-1;fb.focus()}
 timer=setInterval(()=>{$('#tm').textContent=--left;if(left==10)tell('Lelang sisa 10 detik.');if(left<=0){clearInterval(timer);$('#dlg').close();win?buy(win,s,top):next(pre+'Lelang selesai tanpa tawaran.')}},1000)}
-const pub=m=>{logMsg(m);$('#msg').textContent=m;return m};
+function annO(m){logMsg(m);if(!guest&&!localTurn()){clearTimeout(st);$('#live').textContent='';st=setTimeout(()=>$('#live').textContent=m,350)}}
+const pub=m=>{annO(m);$('#msg').textContent=m;return m};
 const bldTxt=s=>s.lv==5?'ada 1 hotel':s.lv?s.lv+' rumah':'belum ada bangunan';
 function annBuild(p,s){sfx('bangun_rumah.mp3');return pub(`${p.name} membangun ${s.lv==5?'hotel':'rumah'} di ${s.n}. Sekarang ${bldTxt(s)}.`)}
 function manage(back){const p=P[turn],list=mine(turn),again=m=>{draw();manage(back);$('#dl').textContent=m;speak(m)};
@@ -1223,7 +1229,7 @@ const ANDOR=[
 ()=>mk(['Keterangan','Nilai'],[['Nilai ujian',ri(40,100)],['Kehadiran persen',ri(60,100)],['Status','']],'B4','Tulis Lulus jika nilai ujian minimal 70 dan kehadiran minimal 80 persen, selain itu tulis Remedial. Ketik rumusnya di sel B4.','=IF(AND(B2>=70,B3>=80),"Lulus","Remedial")',{fn:['IF','AND']}),
 ()=>mk(['Keterangan','Nilai'],[['Nilai tugas',ri(40,100)],['Nilai ujian',ri(40,100)],['Beasiswa','']],'B4','Tulis Ya jika nilai tugas atau nilai ujian paling sedikit 90, selain itu tulis Tidak. Ketik rumusnya di sel B4.','=IF(OR(B2>=90,B3>=90),"Ya","Tidak")',{fn:['IF','OR']}),
 ()=>mk(['Keterangan','Isi'],[['Umur',ri(12,30)],['Punya SIM',rnd(['Ya','Tidak'])],['Punya KTP',rnd(['Ya','Tidak'])],['Boleh daftar','']],'B5','Tulis Boleh jika umur minimal 17 dan salah satu dari SIM atau KTP berisi Ya, selain itu tulis Tidak. Ketik rumusnya di sel B5.','=IF(AND(B2>=17,OR(B3="Ya",B4="Ya")),"Boleh","Tidak")',{fn:['IF','AND','OR']})];
-const XT=[XT0[0],XT0[1].concat(SCI),NEST,ANDOR.concat(XT0[4])];
+const XT=[XT0[0],XT0[2].concat(SCI),XT0[1].concat(XT0[3].slice(2)),XT0[3].slice(0,2).concat(NEST,ANDOR,XT0[4])];
 /* ---- Excel: lembar kerja seperti Latihan Excel (kursor sel dengan panah, sel jawaban, F2 baca soal, F5 ke sel jawaban, F6 baca rumus) ---- */
 const EX_SYM={'!':'tanda seru','"':'tanda kutip','^':'tanda pangkat',"'":'kutip satu','~':'tilde','`':'aksen','$':'dolar','=':'sama dengan','%':'persen'};
 function exCharName(c){if(c===' ')return 'spasi';if(EX_SYM[c])return EX_SYM[c];if(typeof SYM_NAME!=='undefined'&&SYM_NAME[c])return SYM_NAME[c];if(c!==c.toLowerCase()&&c===c.toUpperCase()&&/[A-Za-z]/.test(c))return 'kapital '+c.toLowerCase();return c}
@@ -1247,10 +1253,10 @@ const exSayV=v=>v==null||v===''?'kosong':exTxt(v);
 const EX_HINT=['Petunjuk menjawab.','Rumus selalu diawali tanda sama dengan.','Contoh penjumlahan sederhana: =A1+B1. Dibaca: sama dengan A satu, tambah, B satu.','Contoh perkalian sederhana: =A1*B1. Dibaca: sama dengan A satu, bintang, B satu.','Setelah itu tekan F5 untuk menuju sel jawaban, ketik rumus, lalu tekan Enter untuk mengirim.'];
 const qWords=t=>{const re=/\S+/g,a=[];let m;while((m=re.exec(t)))a.push({s:m.index,e:m.index+m[0].length,t:m[0]});return a};
 const qWordAt=(t,p)=>{const w=qWords(t);let i=-1;w.forEach((x,k)=>{if(x.s<=p)i=k});return{w,i}};
-function cExcel(T,fq){const remote=!fq&&!!P[turn]&&jauhP(P[turn]),rem=false;const q=fq||mix(XT[T-1])[0]();const tp=exSplitAddr(q.ans),cols=Math.max(q.head.length,...q.rows.map(r=>r.length));
+function cExcel(T,fq){const remote=!fq&&!!P[turn]&&jauhP(P[turn]),rem=!!HPD;const q=fq||mix(XT[T-1])[0]();const tp=exSplitAddr(q.ans),cols=Math.max(q.head.length,...q.rows.map(r=>r.length));
 const R=Math.max(Math.max(q.rows.length+1,tp.r)+1,10),C=Math.max(Math.max(cols,tp.c)+1,6);
 let h='<table class="xl"><thead><tr><th class="xcorner"></th>';for(let c=1;c<=C;c++)h+=`<th>${exColName(c)}</th>`;h+='</tr></thead><tbody>';
-for(let r=1;r<=R;r++){h+=`<tr><th>${r}</th>`;for(let c=1;c<=C;c++){const a=exColName(c)+r;h+=a==q.ans?`<td data-a="${a}" class="xtarget"><input id="exAns" ${rem?'':'readonly tabindex="-1"'} autocomplete="off" spellcheck="false" aria-label="Sel jawaban ${a}. Ketik rumus"></td>`:`<td data-a="${a}">${esc(exTxt(q.cells[a]))}</td>`}h+='</tr>'}
+for(let r=1;r<=R;r++){h+=`<tr><th>${r}</th>`;for(let c=1;c<=C;c++){const a=exColName(c)+r;h+=a==q.ans?`<td data-a="${a}" class="xtarget"><input id="exAns" ${rem?'':'readonly tabindex="-1"'} autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Sel jawaban ${a}. Ketik rumus yang diawali tanda sama dengan"></td>`:`<td data-a="${a}"${HPD?` aria-label="Sel ${a}, ${esc(q.cells[a]===undefined||q.cells[a]===''?'kosong':exSayV(q.cells[a]))}"`:''}>${esc(exTxt(q.cells[a]))}</td>`}h+='</tr>'}
 h+='</tbody></table>';
 const ql=q.text.split(/(?<=[.?!])\s+/).filter(x=>x.trim()).concat(EX_HINT);
 const G={q,r:1,c:1,edit:false,qmode:false,qi:0,qp:0,ql};
@@ -1278,13 +1284,13 @@ if(k=='Home'){if(ctrl)qLine(0);else{G.qp=0;say2('Awal baris, '+exCharName(t.char
 if(k=='End'){if(ctrl)qLine(n-1);else{G.qp=Math.max(0,len-1);say2('Akhir baris, '+exCharName(t.charAt(len-1)))}return}
 if(k==' '||k=='Spacebar'){if(e.shiftKey)return say2(`Eja baris ${G.qi+1}: ${exSpellLine(t)}`);p=qWordAt(t,G.qp);if(p.i<0)return say2('Tidak ada kata di posisi ini.');return say2(`Eja kata ${p.w[p.i].t}: ${exSpellLine(p.w[p.i].t)}`)}
 if(k=='F3'&&o.f3)return o.f3();if(k=='Enter'||k=='F2')return say2(`Baris ${G.qi+1} dari ${n}: ${t}`)};
-const SECX=[90,120,150,180][T-1],BRX=['rumus hitungan sederhana','rumus kalkulator ilmiah atau statistik seperti SUM dan AVERAGE','rumus IF bertingkat','rumus IF yang digabung dengan AND, OR, LEFT, MID, atau RIGHT'][T-1];
-return{title:'Tantangan Excel',remote,xq:{T,q},secs:SECX,brief:`Anda akan menulis 1 ${BRX} di lembar kerja Excel dalam ${SECX} detik.`,info:`Selesaikan 1 soal Excel dalam ${SECX} detik. ${rem?'':`Panah memindah sel. F2 membaca soal. F5 menuju sel jawaban ${q.ans}. `}${rem?`Ketik rumus di kotak Sel jawaban ${q.ans} pada tabel, lalu tekan Enter atau pilih Kirim jawaban. `:''}Ketik rumus yang diawali tanda sama dengan dan memakai alamat sel, bukan angka yang diketik langsung. Enter mengirim.`,
-html:`<p id="xq0" class="t">${esc(q.text)}</p><p id="exBar" aria-hidden="true">Sel <b id="exName">A1</b> <span id="exFx"></span></p><div id="exSheetBox" tabindex="0" role="application" aria-label="Lembar kerja. Panah pindah sel. Enter di sel jawaban untuk mengisi rumus. F2 membaca soal. F5 ke sel jawaban. F6 membaca rumus Anda."><div id="exSheet">${h}</div></div><div id="exQ" hidden tabindex="-1" role="application" aria-label="Membaca soal"><ol id="exQList"></ol></div>`,
+const SECX=[90,120,150,180][T-1],BRX=['rumus hitungan sederhana (tambah, kurang, kali, bagi)','rumus kalkulator ilmiah','rumus statistik seperti SUM, AVERAGE, MAX, MIN, COUNTA, dan COUNTIF','rumus IF, bisa digabung dengan AND, OR, LEFT, MID, atau RIGHT'][T-1];
+return{title:'Tantangan Excel',remote,rep:()=>q.text+' '+EX_HINT.slice(1,4).join(' ')+' Setelah itu ketuk kotak sel jawaban '+q.ans+', ketik rumus, lalu pilih Kirim jawaban.',xq:{T,q},secs:SECX,brief:`Anda akan menulis 1 ${BRX} di lembar kerja Excel dalam ${SECX} detik.`,info:`Selesaikan 1 soal Excel dalam ${SECX} detik. ${rem?'':`Panah memindah sel. F2 membaca soal. F5 menuju sel jawaban ${q.ans}. `}${rem?`Ketik rumus di kotak Sel jawaban ${q.ans} pada tabel, lalu tekan Enter atau pilih Kirim jawaban. `:''}Ketik rumus yang diawali tanda sama dengan dan memakai alamat sel, bukan angka yang diketik langsung. Enter mengirim.`,
+html:`<p id="xq0" class="t">${esc(q.text)}</p><p id="exBar" aria-hidden="true">Sel <b id="exName">A1</b> <span id="exFx"></span></p><div id="exSheetBox" ${HPD?'tabindex="-1" role="group" aria-label="Lembar kerja. Geser untuk membaca sel satu per satu. Ketuk dua kali kotak sel jawaban untuk mengetik rumus."':'tabindex="0" role="application" aria-label="Lembar kerja. Panah pindah sel. Enter di sel jawaban untuk mengisi rumus. F2 membaca soal. F5 ke sel jawaban. F6 membaca rumus Anda."'}><div id="exSheet">${h}</div></div><div id="exQ" hidden tabindex="-1" role="application" aria-label="Membaca soal"><ol id="exQList"></ol></div>`,
 sol:[q.f],
 focus:'#exSheetBox',btn:end=>{const fin=ok=>{fb(ok);setTimeout(()=>end(ok),ok?500:700)};const t=(ans()||'').trim();if(t[0]!='=')return fin(false);const r=exCalc(t,q.cells);if(!r.ok)return fin(false);const inf=exFormulaInfo(t);fin(inf.refs>0&&exSame(r.v,q.expect,false)&&q.fn.every(f=>inf.fns[f])&&(!q.any.length||q.any.some(f=>inf.fns[f])))},
-start(end,go){mark();$('#exSheet').onclick=e=>{const td=e.target.closest&&e.target.closest('td[data-a]');if(!td||G.qmode)return;if(G.edit&&e.target.id=='exAns')return;if(G.edit)editOff(false);const a=exSplitAddr(td.dataset.a);G.r=a.r;G.c=a.c;mark();say2(sayCell(false));$('#exSheetBox').focus()};
-const f=e=>{if(!$('#dlg').open)return;const k=e.key,inp=$('#exAns');
+start(end,go){mark();$('#exSheet').onclick=e=>{if(HPD)return;const td=e.target.closest&&e.target.closest('td[data-a]');if(!td||G.qmode)return;if(G.edit&&e.target.id=='exAns')return;if(G.edit)editOff(false);const a=exSplitAddr(td.dataset.a);G.r=a.r;G.c=a.c;mark();say2(sayCell(false));$('#exSheetBox').focus()};
+const f=e=>{if(!$('#dlg').open)return;const k=e.key,inp=$('#exAns');if(HPD&&e.target&&e.target.id=='exAns'){if(k=='Enter'){e.preventDefault();e.stopPropagation();go()}return}
 if(['Shift','Control','Alt','Meta','CapsLock','Dead','Process'].includes(k))return;
 if(e.altKey&&!e.ctrlKey&&!e.shiftKey&&(k=='ArrowLeft'||k=='ArrowRight'))return;
 if(e.target.tagName=='BUTTON')return;
@@ -1337,8 +1343,8 @@ const NAMA_JENIS={kuis:'kuis pengetahuan komputer',ketik:'mengetik kalimat',exce
 function challenge(p,s,half){p.try++;curP=p;const T=TIER(s),kinds=['kuis','ketik','excel'].concat(jauh(p)?[]:['edit'].concat(HPD?[]:['navigasi'])),kind=rnd(kinds),B=KINDS[kind](T),nm=NAMA_JENIS[kind];
 let left=B.secs,done=false,began=false,cd=3;const opp=isOpp(P.indexOf(p));window.oppQuiet=opp;
 const end=(ok,why)=>{if(done)return;done=true;window.oppQuiet=false;window.xqNow=null;clearInterval(timer);if(B.key)document.removeEventListener('keydown',B.key,true);$('#dlg').close();
-if(ok){sndFor(p,'tantangan_berhasil.mp3');sndFor(p,'pembayaran.mp3');p.win++;buy(p,s,half,true);p.prev=p.money;return}
-if(began&&left<=0)sndFor(p,'waktu_habis.mp3');sndFor(p,'tantangan_gagal.mp3');sndFor(p,'pembayaran.mp3');const fine=s.price/10;p.money-=fine;pot+=fine;p.prev=p.money;draw();auction(s,null,`Tantangan gagal. ${why||(left>0?'Jawaban kurang tepat.':'Waktu habis.')} ${p.name} membayar denda ${rp(fine)}. ${p.name} boleh ikut lelang.`)};
+if(ok){sndQ('tantangan_berhasil.mp3');sndQ('pembayaran.mp3');p.win++;buy(p,s,half,true);p.prev=p.money;return}
+if(began&&left<=0)sndQ('waktu_habis.mp3');sndQ('tantangan_gagal.mp3');sndQ('pembayaran.mp3');const fine=s.price/10;p.money-=fine;pot+=fine;p.prev=p.money;draw();auction(s,null,`Tantangan gagal. ${why||(left>0?'Jawaban kurang tepat.':'Waktu habis.')} ${p.name} membayar denda ${rp(fine)}. ${p.name} boleh ikut lelang.`)};
 const go=()=>B.btn(end);
 /* tahap 1: beri tahu jenis tantangan, lalu jeda 3 detik */
 ask('Tantangan: '+nm,`<p class="t">Jenis tantangan: ${nm}. Tingkat ${NAMA_T[T-1]}. Harga properti ${rp(s.price)}.</p><p>${B.brief}</p><p aria-hidden="true">Mulai dalam <b id="cd">3</b> detik.</p>`,[]);
@@ -1373,13 +1379,14 @@ function sndAll(f){if(typeof conns=='undefined'||!conns.length)return;window.snd
 const jauhP=p=>typeof conns!='undefined'&&conns.some(c=>$$('.nm')[c.seat]&&$$('.nm')[c.seat].value.trim()==p.name);
 /* bunyi untuk pemain: pemain di komputer ini langsung diputar, tamu online dikirim lewat snapshot, bot tidak mendengar apa-apa */
 function sndMoney(f){sq(f);if(conns.length)window.sndLog=window.sndLog.concat([{id:++sndId,p:-1,f}]).slice(-10)}
+function sndQ(f){sq(f);if(typeof conns!='undefined'&&conns.length)window.sndLog=window.sndLog.concat([{id:++sndId,p:-1,f:'q:'+f}]).slice(-10)}
 function sndFor(p,f){if(!p||p.bot!=null)return;if(jauhP(p)){window.sndLog=window.sndLog.concat([{id:++sndId,p:P.indexOf(p),f}]).slice(-10)}else sq(f)}
 
 $('#voice').onclick=e=>{voice=!voice;e.target.textContent='Suara bawaan: '+(voice?'hidup':'mati');e.target.setAttribute('aria-pressed',voice);speak('Suara hidup')};
 const localTurn=()=>{const p=P[turn];return !!p&&p.bot==null&&!jauhP(p)};
 const meLocal=()=>P.findIndex(p=>p.bot==null&&!jauhP(p));
-$('#manage').onclick=()=>{if(localTurn()||window.__fromG)return manage(ready);const i=meLocal();sayP(`Bukan giliran Anda. Sekarang giliran ${P[turn].name}, jadi aset hanya bisa dilihat. ${i<0?'':`Uang Anda ${rp(P[i].money)}. Properti Anda: ${daftarProp(i)}.`}`)};
-$('#trade').onclick=()=>{if(localTurn()||window.__fromG)return trade(ready);sayP(`Penawaran hanya bisa dilakukan saat giliran Anda. Sekarang giliran ${P[turn].name}.`)};
+$('#manage').onclick=()=>{if(localTurn()||window.__fromG){annO(`${P[turn].name} sedang mengatur aset. Mohon tunggu.`);return manage(ready)}const i=meLocal();sayP(`Bukan giliran Anda. Sekarang giliran ${P[turn].name}, jadi aset hanya bisa dilihat. ${i<0?'':`Uang Anda ${rp(P[i].money)}. Properti Anda: ${daftarProp(i)}.`}`)};
+$('#trade').onclick=()=>{if(localTurn()||window.__fromG){annO(`${P[turn].name} sedang membuka menu penawaran. Mohon tunggu.`);return trade(ready)}sayP(`Penawaran hanya bisa dilakukan saat giliran Anda. Sekarang giliran ${P[turn].name}.`)};
 $('#info').onclick=()=>{const me=(conns.length||(P[turn]&&P[turn].bot!=null))?0:turn;sayP(statusTxt(dataLawan()[me]))};
 $('#end').onclick=()=>ask('Akhiri permainan?','<p>Pemenang dihitung dari total kekayaan.</p>',[['Lanjut bermain',ready],['Akhiri',()=>finish('Permainan diakhiri.')]]);
 $('#start').onclick=()=>{const n=$$('.nm').map(e=>e.value.trim()).filter(Boolean);if(n.length<2)return say('Isi minimal 2 nama pemain.');
@@ -1397,7 +1404,7 @@ s.onchange=()=>{if(!s.value){e.value='';return}const n=BOT[s.value][0];e.value=$
 $('.nm:nth-of-type(1)');$$('.nm')[1].value='';
 const q0=new URLSearchParams(location.search),inFrame=window.parent!==window;
 const MYNAME=(q0.get('nama')||'').trim().slice(0,20)||'Pemain';$$('.nm')[0].value=MYNAME;
-$('#back').hidden=!inFrame;$('#back').onclick=()=>parent.postMessage({monopoli:'keluar'},'*');
+$('#back').hidden=!inFrame||HPD;$('#back').onclick=()=>parent.postMessage({monopoli:'keluar'},'*');
 const zoomSet=z=>{z=+z;if(z>=1&&z<=3)document.documentElement.style.zoom=z};zoomSet(q0.get('z'));
 addEventListener('message',e=>{if(e.source===parent&&e.data&&e.data.zoom)zoomSet(e.data.zoom)});
 const start0=$('#start').onclick;
@@ -1479,7 +1486,7 @@ $('#join').onclick=()=>{say('Menyambung ke ruangan.');needPeer().then(joinGo,NET
 $('#code').onkeydown=e=>{if(e.key=='Enter'){e.preventDefault();$('#join').click()}};
 $('#keluar-room').onclick=()=>leaveGuest('Anda keluar dari ruangan.');
 function render(s){window.__pend='';try{render0(s)}finally{const t=(window.__pend||'').trim();window.__pend='';if(t){sayP(t);if($('#dlg').open){$('#dl').textContent='';setTimeout(()=>{if($('#dlg').open)$('#dl').textContent=t},120)}}}}
-function render0(s){window.propTamu=s.prop;$('#setup').hidden=true;if(s.open&&s.title=='Permainan selesai'&&!window.finSav){window.finSav=1;monoSaveGuest(s)}if(s.snd){if(window.lastSnd==null)window.lastSnd=Math.max(0,...s.snd.map(x=>x.id));s.snd.forEach(x=>{if(x.id>window.lastSnd){window.lastSnd=x.id;if(x.p===-1){if(x.f[0]=='@'){const a=x.f.split(':');steps(+a[1],+a[2],+a[3],1)}else sfx(x.f)}else if(x.p===s.you)sq(x.f)}})}if(s.open&&s.title=='Permainan selesai'&&s.win===s.you&&!window.finSfx){window.finSfx=1;sfx('pemenang_monopoly.mp3')}seat=s.you;$('#game').hidden=false;$('#end').hidden=true;$('#board').innerHTML=s.board;$('#dice').textContent=s.dice;$('#players').innerHTML=s.players;window.turnG=s.turn;if(s.ml){if(window.lastMl==null)window.lastMl=Math.max(0,...s.ml.map(x=>x.id))-1;const nw=s.ml.filter(x=>x.id>window.lastMl);if(nw.length){window.lastMl=nw[nw.length-1].id;window.__pend=(window.__pend||'')+' '+nw.map(x=>x.t).join(' ')}}else if($('#msg').textContent!=s.msg)window.__pend=(window.__pend||'')+' '+s.msg;
+function render0(s){window.propTamu=s.prop;$('#setup').hidden=true;if(s.open&&s.title=='Permainan selesai'&&!window.finSav){window.finSav=1;monoSaveGuest(s)}if(s.snd){if(window.lastSnd==null)window.lastSnd=Math.max(0,...s.snd.map(x=>x.id));s.snd.forEach(x=>{if(x.id>window.lastSnd){window.lastSnd=x.id;if(x.p===-1){if(x.f[0]=='@'){const a=x.f.split(':');if(x.f=='@jail')jailSnd(1);else steps(+a[1],+a[2],+a[3],1)}else if(x.f.slice(0,2)=='q:')sq(x.f.slice(2));else sfx(x.f)}else if(x.p===s.you)sq(x.f)}})}if(s.open&&s.title=='Permainan selesai'&&s.win===s.you&&!window.finSfx){window.finSfx=1;sfx('pemenang_monopoly.mp3')}seat=s.you;$('#game').hidden=false;$('#end').hidden=true;$('#board').innerHTML=s.board;$('#dice').textContent=s.dice;$('#players').innerHTML=s.players;window.turnG=s.turn;if(s.ml){if(window.lastMl==null)window.lastMl=Math.max(0,...s.ml.map(x=>x.id))-1;const nw=s.ml.filter(x=>x.id>window.lastMl);if(nw.length){window.lastMl=nw[nw.length-1].id;window.__pend=(window.__pend||'')+' '+nw.map(x=>x.t).join(' ')}}else if($('#msg').textContent!=s.msg)window.__pend=(window.__pend||'')+' '+s.msg;
 if(!window.focusedG){window.focusedG=1;parentFocus();setTimeout(()=>{if(!$('#dlg').open&&$('#roll'))$('#roll').focus()},400)}
 const auc=s.title.startsWith('Lelang'),mineNow=s.open&&(auc?s.btns.some(b=>b.startsWith(seat+1+'. ')):s.actor==seat);if(!mineNow){key='';if(window.gxb){try{document.removeEventListener('keydown',window.gxb.key,true)}catch(e){}window.gxb=null}$('#dlg').close();return}
 const tmp=document.createElement('div');tmp.innerHTML=s.body;const k=s.title+(auc?'':s.body.replace(/id="tm">\d+/,'').replace(/<i id="tbi"[^>]*>/,'<i id="tbi">')+s.btns);
@@ -1528,7 +1535,7 @@ else try{conns.forEach(c=>{try{c.send({tutup:1})}catch(e){}})}catch(e){}try{if(g
 $('#kel-ya').onclick=()=>{$('#kel').close();keluarMono()};
 $('#kel-tidak').onclick=()=>$('#kel').close();
 $('#kel').addEventListener('close',()=>{try{(kelPrev&&document.contains(kelPrev)?kelPrev:$('#roll')).focus()}catch(e){}if($('#kel').returnValue!=='x')tellNow('Permainan dilanjutkan.')});
-document.addEventListener('keydown',e=>{if(e.key!=='Escape'||e.defaultPrevented||e.repeat||$('#kel').open)return;e.preventDefault();
+document.addEventListener('keydown',e=>{if(e.key!=='Escape'||e.defaultPrevented||e.repeat)return;if($('#kel').open){e.preventDefault();$('#kel').close();return}e.preventDefault();
 if(!$('#game').hidden){kelPrev=document.activeElement;$('#kel').showModal();$('#kel-tidak').focus();return}
 const pv=$$('#setup .pg').find(x=>!x.hidden),id=pv&&pv.id;
 if(id=='pg-server')return $('#tutup-room').click();if(id=='pg-tamu')return $('#keluar-room').click();

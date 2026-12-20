@@ -1182,6 +1182,7 @@ body.hp #hpKeys{bottom:4.4rem}
     <li>Belajar Mengetik dan Lomba Mengetik sebaiknya memakai keyboard eksternal, tetapi tetap bisa dimainkan tanpa itu.</li>
     <li>Saat game mengetik berjalan di HP, di bagian bawah layar muncul kolom Papan ketik dan deretan tombol bantu. Ketuk kolom itu agar papan ketik HP muncul, lalu ketik jawaban. Tombol bantu menggantikan tombol keyboard seperti mengulang soal, mengeja, status, dan jeda.</li>
     <li>Pada Mengedit Dokumen, tombol bantu menyediakan Tebal, Miring, Garis bawah, dan rata teks. Pada Latihan Excel, tombol bantu menyediakan panah, Isi atau kirim, dan pindah lembar.</li>
+    <li>Di HP, tombol Kembali bawaan Android (di samping tombol Home) berfungsi sebagai Escape: di dalam game muncul konfirmasi keluar, di luar game kembali ke menu sebelumnya.</li>
     <li>Di HP ada tiga tombol tetap di bagian paling bawah layar: Kembali (pengganti tombol Escape), Musik pelan, dan Musik keras (pengganti Alt+Panah kiri dan Alt+Panah kanan).</li>
     <li>Di HP, game Monopoli tidak memunculkan tantangan Navigasi supaya semua pemain bisa ikut.</li>
   </ul>
@@ -2089,6 +2090,19 @@ function hpToGame(k,alt){
   return false;
 }
 function hpBindDock(){
+  if(window.__HP){
+    var hpArmed=false;
+    var hpArm=function(){try{history.pushState({hp:1},'');hpArmed=true;}catch(e){}};
+    hpArm();
+    window.addEventListener('popstate',function(){
+      hpArmed=false;
+      if(cur==='menu'&&!hpPend)return;
+      hpArm();
+      if(hpPend){hpWarnClose();return;}
+      if(!hpToGame('Escape',false))hpFire('Escape');
+    });
+    setInterval(function(){if(!hpArmed&&cur!=='menu')hpArm();},500);
+  }
   $('#hpBack').addEventListener('click',function(){
     if(hpPend){hpWarnClose();return;}
     if(!hpToGame('Escape',false))hpFire('Escape');
