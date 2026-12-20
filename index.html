@@ -2586,6 +2586,7 @@ function monoBindUI(){
   window.addEventListener('message',function(e){var f=$('#monoFrame'); if(!f||e.source!==f.contentWindow||!e.data||!e.data.monopoli||cur!=='monopoli')return;
     var d=e.data, op=d.monopoli;
     if(op==='keluar'){monoClose();return;}
+    if(op==='fokus'){ try{ f.focus(); f.contentWindow.focus(); }catch(x){} return; }
     if(op==='suara'){ try{ if(d.nama==='masuk')sfx.masuk(); }catch(x){} return; }
     function balas(r){ r=r||{ok:false,pesan:'Tidak ada jawaban dari server.'}; r.id=d.id; try{f.contentWindow.postMessage({monoRes:r},'*');}catch(x){} }
     if(!hasApi()||!AUTH){ if(d.id)balas({ok:false,pesan:'Masuk dengan akun dulu untuk memakai fitur ini.'}); return; }
