@@ -69,7 +69,7 @@ textarea,input[type=text]{width:100%}.t{background:var(--bg);padding:10px;border
 <p><input type="text" class="nm" aria-label="Nama pemain 3"></p><p><input type="text" class="nm" aria-label="Nama pemain 4"></p><button id="start">Mulai permainan</button></div>
 </section>
 <section id="game" hidden>
-<div id="bar" role="application" aria-label="Menu giliran, pilih dengan panah lalu Enter"><button id="roll">Lempar dadu</button><button id="manage">Kelola aset</button><button id="trade">Penawaran</button><button id="info">Status saya</button><button id="props">Properti lawan (V)</button><button id="end">Akhiri</button></div>
+<div id="bar" role="application" aria-label="Menu giliran, pilih dengan panah lalu Enter"><button id="roll">Lempar dadu</button><button id="manage">Kelola aset</button><button id="trade">Penawaran</button><button id="info">Status saya</button><button id="props">Properti lawan (V)</button><button id="end">Akhiri</button><button id="ulang" hidden>Ulangi permainan (F9)</button></div>
 <div class="sc" aria-hidden="true"><div id="board"><div id="mid"><svg viewBox="0 0 200 110" aria-hidden="true"><path d="M0 20H30L45 35M200 25H170L155 40M0 90H35L50 75M200 95H165L150 80" stroke="#e0a526" stroke-width="3" fill="none"/><rect x="48" y="12" width="104" height="70" rx="6" fill="#0b1f2e" stroke="#9fe8d8" stroke-width="4"/><path d="M32 90H168L158 102H42Z" fill="#9fe8d8"/><text x="100" y="43" fill="#ffd35c" font-size="15" text-anchor="middle" font-family="Chakra Petch,sans-serif">TECH</text><text x="100" y="64" fill="#fff" font-size="15" text-anchor="middle" font-family="Chakra Petch,sans-serif">ADVENTURE</text></svg><div id="dice" aria-hidden="true">🎲</div><div id="msg"></div></div></div></div><div id="players"></div><p>Kelompok warna: 🟪 ungu (2 properti), 🩵 biru terang (3), 🩷 pink (3), 🟧 oranye (3), 🟥 merah (3), 🟨 kuning (3), 🟩 hijau (3), 🟦 biru (2). Kumpulkan satu warna lengkap untuk membangun rumah.</p></section>
 <section id="chat" hidden role="application" aria-label="Ruang obrolan"><h2>Ruang obrolan</h2><p id="chatkb">Ctrl+Alt+O ke kotak obrolan. Ctrl+PageDown pesan berikutnya, Ctrl+PageUp pesan sebelumnya. Escape kembali.</p><div id="chatlog" role="log" aria-live="off"></div><p id="chatlive" class="t" aria-live="assertive"></p><p><label>Pesan <input id="chatin" type="text" maxlength="200" autocomplete="off"></label> <button id="chatsend">Kirim</button></p></section><p id="kbhint">Alt + panah kanan atau kiri: volume musik latar. V: lihat properti lawan. Escape: keluar dari menu kelola aset atau penawaran.</p><p><button id="voice" aria-pressed="false">Suara bawaan: mati</button></p><p id="live" class="t" aria-live="assertive"></p></main>
 <dialog id="dlg" aria-labelledby="dt" aria-describedby="db"><div role="application" aria-label="Kotak permainan"><h2 id="dt"></h2><div id="db"></div><div id="da" role="application" aria-label="Pilihan"></div><p id="dl" aria-live="assertive"></p></div></dialog>
@@ -157,8 +157,9 @@ if(s.n=='Masuk Penjara'){jail(p);return next(`${t} ${p.name} masuk penjara.`)}
 if(/^Pajak/.test(s.n)){const n=s.n=='Pajak Data'?100:200;p.money-=n;pot+=n;return next(`${t} ${p.name} membayar pajak ${rp(n)}.`)}
 if(s.n=='Kesempatan'||s.n=='Dana Umum'){const money=(m,n)=>[m,()=>p.money+=n];
 const bm=(m,n)=>[m,()=>p.money+=n],start=['Maju ke Start, terima Rp5.000.000.',()=>move(p,40-p.pos)],virus=['Komputer kena virus, masuk penjara.',()=>jail(p)],btn=['Selamat, Anda mendapat kartu bebas tantangan.',()=>p.free++],jln=(m,n,d)=>[m,()=>{goWalk(p,n(),d,`${t} ${m}`);return 'jalan'}],stasiun=jln('Pergi ke stasiun terdekat. Bidak berjalan otomatis.',()=>Math.min(...[5,15,25,35].map(x=>(x-p.pos+40)%40||40)),1),mundur=jln('Mundur 3 langkah. Bidak berjalan otomatis.',()=>3,-1),jakarta=jln('Liburan ke Jakarta! Bidak berjalan otomatis ke Jakarta.',()=>39-p.pos,1),bpj=['Anda mendapat kartu bebas penjara. Simpan untuk keluar dari penjara tanpa bayar.',()=>{p.bebas=(p.bebas||0)+1}];
-const cards=s.n=='Kesempatan'?[bm('Menang lomba mengetik, terima Rp2.500.000.',100),bm('Servis laptop, bayar Rp1.250.000.',-50),start,virus,bm('Beli antivirus, bayar Rp1.875.000.',-75),btn,bpj,stasiun,mundur,jakarta]:[bm('Honor membuat situs, terima Rp3.750.000.',150),bm('Bonus proyek komputer, terima Rp5.000.000.',200),bm('Ganti keyboard rusak, bayar Rp1.000.000.',-40),bm('Beli paket internet, bayar Rp750.000.',-30),bm('Hadiah ulang tahun, terima Rp1.250.000.',50),start,virus,btn,bpj];
-const [m,f]=rnd(cards);return card(s.n,m,()=>{if(f()==='jalan')return;next(t)})}
+const fromAll=(m,n)=>[m,()=>{let sum=0;P.forEach(q=>{if(q!==p&&!q.out){q.money-=n;sum+=n}});p.money+=sum;return `${p.name} menerima total ${rp(sum)} dari semua pemain lain.`}],toAll=(m,n)=>[m,()=>{let sum=0;P.forEach(q=>{if(q!==p&&!q.out){const x=Math.min(n,Math.max(0,p.money));p.money-=x;q.money+=x;sum+=x}});return `${p.name} membayar total ${rp(sum)} kepada semua pemain lain.`}];
+const cards=s.n=='Kesempatan'?[fromAll('Pesta ulang tahun Anda! Setiap pemain memberi Anda Rp1.000.000 sebagai kado.',40),toAll('Anda mentraktir semua pemain makan siang di kantin kampus. Bayar Rp1.000.000 kepada setiap pemain.',40),bm('Menang lomba mengetik, terima Rp2.500.000.',100),bm('Servis laptop, bayar Rp1.250.000.',-50),start,virus,bm('Beli antivirus, bayar Rp1.875.000.',-75),btn,bpj,stasiun,mundur,jakarta]:[bm('Honor membuat situs, terima Rp3.750.000.',150),bm('Bonus proyek komputer, terima Rp5.000.000.',200),bm('Ganti keyboard rusak, bayar Rp1.000.000.',-40),bm('Beli paket internet, bayar Rp750.000.',-30),bm('Hadiah ulang tahun, terima Rp1.250.000.',50),fromAll('Panitia lomba coding membagi hadiah. Setiap pemain menyumbang Rp1.000.000 untuk Anda.',40),toAll('Anda membuka kursus komputer gratis dan membagikan buku panduan. Bayar Rp625.000 kepada setiap pemain.',25),start,virus,btn,bpj];
+const [m,f]=rnd(cards);return card(s.n,m,()=>{const r=f();if(r==='jalan')return;next(typeof r=='string'?t+' '+r:t)})}
 if(s.n=='Parkir Bebas'){if(pot>0){const n=pot;pot=0;p.money+=n;return next(`${t} Parkir bebas! ${p.name} mendapat ${rp(n)} dari uang parkir bebas.`)}return next(`${t} Parkir bebas masih kosong, ${p.name} tidak mendapat apa-apa.`)}
 next(`${t} Tidak ada tindakan di petak ini.`)}
 function buy(p,s,n,bonus,pre){if(p.out)return next((pre||'')+'Lelang batal karena pemenangnya sudah keluar dari permainan.');p.money-=n;s.own=P.indexOf(p);s.bonus=!!bonus;next(`${pre||''}${bonus?'Tantangan berhasil! ':''}${p.name} membeli ${s.n} dengan harga ${rp(n)}.${bonus?' Sewa naik 100 persen.':''}`)}
@@ -1168,7 +1169,7 @@ hasil.forEach(q=>pernah.add(q));return mix(hasil)}
 function cKuis(T){const n=N_KUIS[T-1],need=Math.ceil(n*.8),qs=pilihKuis(T,n),secs=[60,60,60,75][T-1];
 return{title:'Tantangan kuis',secs,brief:`Anda akan menjawab ${n} soal pilihan ganda tentang ${KUIS_KAT[T-1]} dalam ${secs} detik.`,info:`Jawab ${n} soal dalam ${secs} detik. Minimal ${need} jawaban benar. Pilih jawaban pada tiap soal, lalu tekan Kirim jawaban.`,
 html:qs.map((q,i)=>`<p><label>${i+1}. ${esc(q[0])}<br><select class="q"><option value="">Pilih jawaban</option>${mix(q.slice(1)).map(o=>`<option>${esc(o)}</option>`).join('')}</select></label></p>`).join(''),
-sol:qs.map(q=>q[1]),focus:'.q',btn:end=>{const ok=$$('.q').filter((e,i)=>e.value==qs[i][1]).length>=need;fb(ok);setTimeout(()=>end(ok),ok?500:700)}}}
+sol:qs.map(q=>q[1]),kunci:qs.map((q,i)=>`${q[0]} Jawabannya: ${q[1]}`),focus:'.q',btn:end=>{const ok=$$('.q').filter((e,i)=>e.value==qs[i][1]).length>=need;fb(ok);setTimeout(()=>end(ok),ok?500:700)}}}
 
 /* ---- mengetik ---- */
 function cKetik(T){const n=N_KETIK[T-1],ss=mix(TP[T-1]).slice(0,n);let i=0,wr=0;
@@ -1340,12 +1341,23 @@ say2(`Navigasi cepat. Target ${target} benar dari ${n} perintah. Perintah 1: ${s
 
 const KINDS={kuis:cKuis,ketik:cKetik,excel:cExcel,navigasi:cNav,edit:cEdit};
 const NAMA_JENIS={kuis:'kuis pengetahuan komputer',ketik:'mengetik kalimat',excel:'rumus Excel',navigasi:'navigasi cepat',edit:'mengedit dokumen'};
-function challenge(p,s,half){p.try++;curP=p;const T=TIER(s),kinds=['kuis','ketik','excel'].concat(jauh(p)?[]:['edit'].concat(HPD?[]:['navigasi'])),kind=rnd(kinds),B=KINDS[kind](T),nm=NAMA_JENIS[kind];
+function challenge(p,s,half){p.try++;curP=p;const T=TIER(s),kinds=(HPD||jauh(p))?['kuis','kuis','kuis','kuis','ketik','excel']:['kuis','ketik','excel','edit','navigasi'],kind=rnd(kinds),B=KINDS[kind](T),nm=NAMA_JENIS[kind];
 let left=B.secs,done=false,began=false,cd=3;const opp=isOpp(P.indexOf(p));window.oppQuiet=opp;
 const end=(ok,why)=>{if(done)return;done=true;window.oppQuiet=false;window.xqNow=null;clearInterval(timer);if(B.key)document.removeEventListener('keydown',B.key,true);$('#dlg').close();
 if(ok){sndQ('tantangan_berhasil.mp3');sndQ('pembayaran.mp3');p.win++;buy(p,s,half,true);p.prev=p.money;return}
-if(began&&left<=0)sndQ('waktu_habis.mp3');sndQ('tantangan_gagal.mp3');sndQ('pembayaran.mp3');const fine=s.price/10;p.money-=fine;pot+=fine;p.prev=p.money;draw();auction(s,null,`Tantangan gagal. ${why||(left>0?'Jawaban kurang tepat.':'Waktu habis.')} ${p.name} membayar denda ${rp(fine)}. ${p.name} boleh ikut lelang.`)};
+if(began&&left<=0)sndQ('waktu_habis.mp3');sndQ('tantangan_gagal.mp3');sndQ('pembayaran.mp3');const fine=s.price/10;p.money-=fine;pot+=fine;p.prev=p.money;draw();const alasan=`Tantangan gagal. ${why||(left>0?'Jawaban kurang tepat.':'Waktu habis.')}`,lanjutLelang=()=>auction(s,null,`${alasan} ${p.name} membayar denda ${rp(fine)}. ${p.name} boleh ikut lelang.`);
+if(p.bot!=null||!kunciList().length)lanjutLelang();else showKunci(alasan,lanjutLelang)};
 const go=()=>B.btn(end);
+const KN={arrowright:'Panah kanan',arrowleft:'Panah kiri',arrowup:'Panah atas',arrowdown:'Panah bawah',pageup:'Page Up',pagedown:'Page Down'};
+const kunciList=()=>{if(B.kunci)return B.kunci;return(B.sol||[]).map(x=>{if(Array.isArray(x)){const k=String(x[2]),nk=KN[k]||(k.length==1?k.toUpperCase():k.charAt(0).toUpperCase()+k.slice(1));return x[0][0]+': '+[x[3]?'Ctrl':'',x[4]?'Alt':'',x[5]?'Shift':'',nk].filter(Boolean).join(' + ')}return String(x)})};
+const KINTRO={kuis:'Jawaban yang benar untuk tiap soal.',ketik:'Kalimat yang benar.',excel:'Rumus yang benar.',edit:'Hasil akhir dokumen yang benar.',navigasi:'Tombol yang benar untuk tiap perintah.'};
+const showKunci=(alasan,proceed)=>{let k=30,tm,fin=false;const L=kunciList(),intro=KINTRO[kind]||'Jawaban yang benar.';
+const lanjut=()=>{if(fin)return;fin=true;clearInterval(tm);try{$('#dlg').close()}catch(e){}proceed()};
+const txt=()=>`${intro} ${L.map((x,i)=>L.length>1?`Nomor ${i+1}. ${x}`:x).join(' ')}`;
+ask('Jawaban yang benar',`<div id="kunci" role="region" aria-label="Jawaban yang benar" tabindex="0"><p class="t">${esc(alasan)} ${esc(intro)} Layar ini terbuka 30 detik.</p><ol>${L.map(x=>`<li>${esc(x)}</li>`).join('')}</ol></div><p aria-hidden="true">Menutup otomatis dalam <b id="kc">30</b> detik.</p>`,[['Lanjut',lanjut]]);
+const rb=document.createElement('button');rb.textContent='Baca ulang jawaban';rb.onclick=()=>say2(txt());$('#da').append(rb);
+say2(`${alasan} ${txt()} Tombol Lanjut menutup layar ini.`);
+tm=setInterval(()=>{k--;const e=$('#kc');if(e)e.textContent=Math.max(k,0);if(k<=0)lanjut()},1000)};
 /* tahap 1: beri tahu jenis tantangan, lalu jeda 3 detik */
 ask('Tantangan: '+nm,`<p class="t">Jenis tantangan: ${nm}. Tingkat ${NAMA_T[T-1]}. Harga properti ${rp(s.price)}.</p><p>${B.brief}</p><p aria-hidden="true">Mulai dalam <b id="cd">3</b> detik.</p>`,[]);
 if(opp)say(`${p.name} mengambil tantangan ${nm}.`);else{logMsg(`${p.name} mengambil tantangan ${nm}.`);say2(`Tantangan ${nm}. Tingkat ${NAMA_T[T-1]}. ${B.brief} Bersiaplah, mulai dalam 3 detik.`)}
@@ -1388,6 +1400,16 @@ const meLocal=()=>P.findIndex(p=>p.bot==null&&!jauhP(p));
 $('#manage').onclick=()=>{if(localTurn()||window.__fromG){annO(`${P[turn].name} sedang mengatur aset. Mohon tunggu.`);return manage(ready)}const i=meLocal();sayP(`Bukan giliran Anda. Sekarang giliran ${P[turn].name}, jadi aset hanya bisa dilihat. ${i<0?'':`Uang Anda ${rp(P[i].money)}. Properti Anda: ${daftarProp(i)}.`}`)};
 $('#trade').onclick=()=>{if(localTurn()||window.__fromG){annO(`${P[turn].name} sedang membuka menu penawaran. Mohon tunggu.`);return trade(ready)}sayP(`Penawaran hanya bisa dilakukan saat giliran Anda. Sekarang giliran ${P[turn].name}.`)};
 $('#info').onclick=()=>{const me=(conns.length||(P[turn]&&P[turn].bot!=null))?0:turn;sayP(statusTxt(dataLawan()[me]))};
+function ulangMono(){if(guest)return sayP('Hanya server yang bisa mengulang permainan.');if(!P.length)return;if(gameOver)return sayP('Permainan sudah selesai. Keluar, lalu buat ruangan baru untuk bermain lagi.');
+const t=Date.now();if(!ulangMono.t||t-ulangMono.t>6000){ulangMono.t=t;return sayP('Tekan sekali lagi dalam enam detik untuk mengulang permainan dari awal.')}
+ulangMono.t=0;clearInterval(timer);try{$('#dlg').close()}catch(e){}window.oppQuiet=false;window.xqNow=null;busy=false;pot=0;
+S.forEach(x=>{if(x.price){x.own=null;x.lv=0;x.bonus=false;x.m=false}});
+P.forEach(q=>{Object.assign(q,{money:1500,pos:0,free:0,jail:0,dbl:0,again:false,out:false,win:0,try:0,bebas:0,jq:0,prev:1500});delete q.kalah;delete q.cred;delete q.vis});
+const d2=()=>(1+Math.random()*6|0)+(1+Math.random()*6|0);let cand=P.map((_,i)=>i),ul=[];for(let r=0;r<6&&cand.length>1;r++){const v=cand.map(i=>[i,d2()]),mx=Math.max(...v.map(x=>x[1]));ul.push(v.map(x=>`${P[x[0]].name} dapat ${x[1]}`).join(', '));cand=v.filter(x=>x[1]===mx).map(x=>x[0])}
+turn=cand[0];sfx('kocok_dadu.mp3');say(`Server mengulang permainan dari awal. Semua uang, properti, dan posisi dikembalikan. Undian siapa jalan lebih dulu. ${ul.join('. ')}. ${P[turn].name} jalan lebih dulu.`);ready()}
+$('#ulang').onclick=ulangMono;
+document.addEventListener('keydown',e=>{if(e.key==='F9'&&!e.repeat&&P.length){e.preventDefault();ulangMono()}},true);
+setInterval(()=>{const b=$('#ulang');if(b)b.hidden=!!guest||!P.length||gameOver||$('#game').hidden},700);
 $('#end').onclick=()=>ask('Akhiri permainan?','<p>Pemenang dihitung dari total kekayaan.</p>',[['Lanjut bermain',ready],['Akhiri',()=>finish('Permainan diakhiri.')]]);
 $('#start').onclick=()=>{const n=$$('.nm').map(e=>e.value.trim()).filter(Boolean);if(n.length<2)return say('Isi minimal 2 nama pemain.');
 P=n.map(name=>({name,money:1500,pos:0,free:0,jail:0,dbl:0,again:false,out:false,win:0,try:0}));$('#setup').hidden=true;$('#game').hidden=false;

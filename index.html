@@ -966,7 +966,7 @@ body.hp #hpKeys{bottom:4.4rem}
   <p id="lbStat" aria-hidden="true"></p>
   <ol id="lbMini" aria-hidden="true"></ol>
   <p class="hint" id="lbHint">Enter ulangi kalimat. Panah bawah eja kalimat. Panah atas baca yang sudah diketik. Panah kiri atau F8 status dan posisi. Backspace hapus huruf. Jawaban dikirim dengan spasi setelah kata terakhir. Jika salah, langsung pindah ke kalimat baru. Escape dua kali untuk keluar.</p>
-  <div class="stack"><button class="btn quiet" id="btnLbKeluarB" type="button">Keluar dari lomba</button></div>
+  <div class="stack"><button class="btn" id="btnLbUlangB" type="button" hidden>Ulangi permainan (server, F9)</button><button class="btn quiet" id="btnLbKeluarB" type="button">Keluar dari lomba</button></div>
 </div>
 </section>
 
@@ -985,7 +985,7 @@ body.hp #hpKeys{bottom:4.4rem}
   <p class="hint">Tekan tombol Keluarkan dua kali untuk mengeluarkan peserta dari lomba. Peserta yang dikeluarkan tidak bisa masuk lagi ke ruang ini.</p>
   <ul class="stack" id="lbKickJ"></ul>
   <div class="vcBox" hidden><h2>Obrolan suara</h2><p class="vcInfo" role="status" aria-live="off"></p><div class="stack"><button class="btn vcBtn" type="button">Gabung obrolan suara (Ctrl+Alt+V)</button><button class="btn vcMic" type="button" hidden>Bisukan mikrofon (Ctrl+Alt+M)</button></div></div>
-  <div class="stack"><button class="btn" id="btnLbChat3" type="button">Obrolan ruang (Ctrl+Alt+O)</button><button class="btn quiet" id="btnLbKeluarJ" type="button">Tinggalkan layar juri</button></div>
+  <div class="stack"><button class="btn" id="btnLbChat3" type="button">Obrolan ruang (Ctrl+Alt+O)</button><button class="btn" id="btnLbUlangJ" type="button" hidden>Ulangi permainan (server, F9)</button><button class="btn quiet" id="btnLbKeluarJ" type="button">Tinggalkan layar juri</button></div>
 </section>
 
 <section class="view" id="v-hasil" hidden>
@@ -1179,7 +1179,7 @@ body.hp #hpKeys{bottom:4.4rem}
   <ul class="kbd-list">
     <li>Sebagian besar game bisa dimainkan di HP, termasuk dengan pembaca layar TalkBack. Semua yang dibacakan NVDA di komputer juga dibacakan lewat wilayah pengumuman yang dikenali TalkBack.</li>
     <li>Berlatih Cara Navigasi dan Latihan Kecepatan Navigasi DIBLOKIR di HP kecuali memakai keyboard eksternal, karena jawabannya memakai kombinasi tombol Ctrl, Alt, dan Shift. Game akan meminta Anda menekan sembarang tombol pada keyboard eksternal sebelum bisa dimulai.</li>
-    <li>Belajar Mengetik dan Lomba Mengetik sebaiknya memakai keyboard eksternal, tetapi tetap bisa dimainkan tanpa itu.</li>
+    <li>Belajar Mengetik, Mengedit Dokumen, Latihan Excel, Lomba Mengetik, dan Lomba Mengedit Dokumen sebaiknya memakai keyboard eksternal, tetapi tetap bisa dimainkan tanpa itu. Game akan memberi peringatan sebelum dimulai. Hanya Kuis Pengetahuan Komputer yang nyaman tanpa keyboard eksternal.</li>
     <li>Saat game mengetik berjalan di HP, di bagian bawah layar muncul kolom Papan ketik dan deretan tombol bantu. Ketuk kolom itu agar papan ketik HP muncul, lalu ketik jawaban. Tombol bantu menggantikan tombol keyboard seperti mengulang soal, mengeja, status, dan jeda.</li>
     <li>Pada Mengedit Dokumen, tombol bantu menyediakan Tebal, Miring, Garis bawah, dan rata teks. Pada Latihan Excel, tombol bantu menyediakan panah, Isi atau kirim, dan pindah lembar.</li>
     <li>Di HP, tombol Kembali bawaan Android (di samping tombol Home) berfungsi sebagai Escape: di dalam game muncul konfirmasi keluar, di luar game kembali ke menu sebelumnya.</li>
@@ -1230,7 +1230,7 @@ body.hp #hpKeys{bottom:4.4rem}
   <h2>Latihan Excel</h2>
   <ul class="kbd-list">
     <li>Game melatih rumus Excel. Komputer membacakan soal, di layar ada lembar kerja seperti Excel: kolom A, B, C, baris 1, 2, 3, kotak nama sel, dan kotak rumus. Anda berpindah sel dengan panah dan menulis rumus di sel jawaban.</li>
-    <li>Setiap level berisi 5 soal yang diambil acak dari bank 50 soal. Level 1: hitungan seperti kalkulator ilmiah. Level 2: alamat absolut total dan campuran. Level 3: fungsi statistik seperti SUM, AVERAGE, MIN, MAX, MEDIAN, LARGE, SMALL, COUNT, COUNTA, COUNTIF, SUMIF, dan AVERAGEIF. Level 4: IF dan IF bertingkat. Level 5: IF dengan AND, OR, dan gabungan AND serta OR. Level 6: LEFT, MID, RIGHT dan kombinasinya. Level 7: VLOOKUP dan HLOOKUP. Level 8: beberapa lembar dengan INDEX MATCH, serta VLOOKUP atau HLOOKUP dengan MATCH. Level 9 dan 10: kombinasi rumus yang lebih sulit, termasuk beberapa lembar. Mulai level 4, soal boleh menggabungkan rumus dari level sebelumnya.</li>
+    <li>Setiap level berisi 5 soal yang diambil acak dari bank 50 soal. Level 1: hitungan paling sederhana (satu operasi). Level 2: hitungan kalkulator ilmiah. Level 3: alamat absolut total dan campuran. Level 4: fungsi statistik seperti SUM, AVERAGE, MIN, MAX, MEDIAN, LARGE, SMALL, COUNT, COUNTA, COUNTIF, SUMIF, dan AVERAGEIF. Level 5: dua soal IF biasa, lalu tiga soal IF bertingkat. Level 6: IF dengan AND atau OR digabung dengan LEFT, MID, RIGHT, minimal dua rumus. Level 7: VLOOKUP dan HLOOKUP digabung dengan rumus sebelumnya. Level 8 sampai 10: beberapa lembar (sheet) dengan kombinasi rumus yang makin sulit, termasuk INDEX MATCH. Pindah lembar dengan Alt+Panah atas dan Alt+Panah bawah. Soal boleh menggabungkan rumus dari level sebelumnya.</li>
     <li>Menjelajah: panah kiri, kanan, atas, bawah pindah sel dan membacakan alamat serta isinya. Home dan End ke kolom pertama dan terakhir, Control Home ke A1, Control panah ke tepi lembar. Enter atau Spasi pada sel biasa membacakan isi lengkap dan judul kolomnya. Shift Spasi membaca satu baris, Control Spasi membaca satu kolom.</li>
     <li>Mengisi jawaban: pindah ke sel jawaban (F5 membawa Anda ke sana), lalu langsung ketik rumus atau tekan Enter. Tekan Enter lagi untuk mengirim. Escape keluar dari pengisian tanpa menghapus isi sel. Escape di luar pengisian menjeda permainan.</li>
     <li>Rumus diawali tanda sama dengan. Pemisah boleh koma atau titik koma. Rumus lain yang hasilnya sama juga benar. Beberapa soal meminta fungsi, alamat absolut, atau data dari lembar tertentu.</li>
@@ -1286,6 +1286,7 @@ body.hp #hpKeys{bottom:4.4rem}
   <h2>Lomba Mengetik Cepat Online</h2>
   <ul class="kbd-list">
     <li>Satu pemain menjadi server dan membuat ruang, memilih waktu lomba 2, 3, 5, 7, atau 10 menit, dan boleh memilih hanya menjadi juri. Peserta lain memasukkan kode 6 huruf dan angka dari server. Maksimal 20 peserta, lomba bisa dimulai jika ada minimal 2 peserta.</li>
+    <li>Server (pembuat ruang) bisa mengulang permainan sebelum lomba selesai: tekan F9 dua kali dalam enam detik, atau tombol Ulangi permainan. Semua peserta kembali ke lobi ruang yang sama dan skor ronde itu tidak dihitung.</li>
     <li>Semua peserta mengetik kalimat yang sama, terdiri dari 1 sampai 5 kata, lengkap dengan tanda baca seperti titik, koma, tanda tanya, dan tanda seru. Huruf besar atau kecil tidak dibedakan, jadi peserta tidak perlu menekan Shift untuk huruf kapital. Tombolnya sama seperti Mengetik Mahir: Enter ulang kalimat, panah bawah eja, panah atas baca yang sudah diketik, panah kiri status, Backspace hapus. Jawaban dikirim dengan spasi: tekan spasi sebanyak jumlah kata soal (soal 1 kata cukup 1 spasi, soal 4 kata spasi ke-4 mengirim jawaban). Tidak perlu Enter. Jika salah, langsung pindah ke kalimat baru dan dihitung salah. F2 mengulang kalimat, Escape dua kali untuk keluar. Selama lomba, sisa waktu dan posisi Anda tidak disebut otomatis: tekan panah kiri atau F8 kapan pun Anda ingin mendengarnya. Hanya server yang menjadi juri yang mendengar posisi dan sisa waktu secara otomatis.</li>
     <li>Pemenang adalah peserta dengan huruf benar terbanyak. Jika peserta minimal 5, juara 1 sampai 3 mendapat gambar dan musik pemenang. Jika kurang dari 5, hanya juara 1.</li>
     <li>Juri melihat lintasan lomba, posisi tiap peserta, dan grafik yang bergerak langsung. Posisi juga dibacakan setiap 30 detik.</li>
@@ -2114,12 +2115,15 @@ var HP_GUARD=[
   ['navigasi','wajib','Berlatih Cara Navigasi'],
   ['lombanav','wajib','Latihan Kecepatan Navigasi'],
   ['typing','saran','Belajar Mengetik'],
+  ['edit','saran','Mengedit Dokumen'],
+  ['excel','saran','Latihan Excel'],
+  ['lombaedit','saran','Lomba Mengedit Dokumen'],
   ['lomba','saran','Lomba Mengetik Cepat Online']
 ];
 var hpPend=null, hpKbSeen=false;
-function hpWarnShow(btn,tipe,nama){
+function hpWarnShow(btn,tipe,nama,vk){
   var w=$('#hpWarn'),p=$('#hpWarnP'),go=$('#hpWarnGo'),st=$('#hpWarnS');
-  hpPend={btn:btn,tipe:tipe,nama:nama};
+  hpPend={btn:btn,tipe:tipe,nama:nama,vk:vk};
   $('#hpWarnH').textContent=tipe==='wajib'?'Diblokir di HP tanpa keyboard eksternal':'Sebaiknya memakai keyboard eksternal';
   if(tipe==='wajib'){
     p.textContent=nama+' diblokir untuk pengguna HP, kecuali memakai keyboard eksternal, karena jawabannya memakai kombinasi tombol seperti Ctrl, Alt, dan Shift yang tidak ada di papan ketik layar HP. Sambungkan keyboard eksternal lewat Bluetooth atau kabel, lalu tekan sembarang tombol pada keyboard itu. Tombol Lanjutkan baru aktif setelah keyboard terdeteksi.';
@@ -2144,16 +2148,18 @@ function hpBindGuard(){
   document.addEventListener('click',function(e){
     if(!window.__HP||hpPend)return;
     var b=e.target&&e.target.closest?e.target.closest('button'):null; if(!b)return;
-    var v=b.getAttribute('data-go'); if(!v)return;
+    var v=b.getAttribute('data-go');
+    if(!v&&b.id==='btnResume'&&typeof lastGame==='string'){ v=(lastGame==='pemula'||lastGame==='mahir')?'typing':lastGame; }
+    if(!v)return;
     for(var i=0;i<HP_GUARD.length;i++){
       var g=HP_GUARD[i]; if(v!==g[0])continue;
       if(HP_OK[v])return;
-      e.stopImmediatePropagation(); e.preventDefault(); hpWarnShow(b,g[1],g[2]); return;
+      e.stopImmediatePropagation(); e.preventDefault(); hpWarnShow(b,g[1],g[2],v); return;
     }
   },true);
   $('#hpWarnBack').addEventListener('click',hpWarnClose);
   $('#hpWarnGo').addEventListener('click',function(){
-    if(!hpPend)return; var b=hpPend.btn,v=b.getAttribute('data-go'); HP_OK[v]=true; hpWarnClose(); b.click();
+    if(!hpPend)return; var b=hpPend.btn,v=hpPend.vk||b.getAttribute('data-go'); HP_OK[v]=true; hpWarnClose(); b.click();
   });
 }
 
@@ -2546,7 +2552,7 @@ function clockLeft(){ return clock.paused?clock.remaining:(clock.id?Math.max(0,c
 /* ================== NAVIGASI ================== */
 var cur='menu', curGame=null, curLevel=1, G=null;
 function show(id,focusSel){
-  if(cur==='monopoli'&&id!=='monopoli'){var mf=$('#monoFrame'); if(mf){mf.onload=null; mf.src='about:blank';} $('#v-monopoli').classList.remove('full'); document.body.classList.remove('monofull');}   // keluar dari Monopoli = permainan dihentikan
+  if(cur==='monopoli'&&id!=='monopoli'){monoKill(); $('#v-monopoli').classList.remove('full'); document.body.classList.remove('monofull');}   // keluar dari Monopoli = permainan dihentikan
   cur=id;
   if(id==='menu'){$('#saveMsg').textContent='';applyAccountUI();}
   if(id==='report')$('#saveMsgReport').textContent='';
@@ -2585,7 +2591,7 @@ function goBack(){
 function monoOpen(kode){
   if(!PLAYER){askName();return;}
   show('monopoli','#btnMonoBack');
-  var f=$('#monoFrame'); $('#v-monopoli').classList.add('full'); document.body.classList.add('monofull');
+  var f=monoFresh(); $('#v-monopoli').classList.add('full'); document.body.classList.add('monofull');
   f.onload=function(){
     if(f.getAttribute('src')==='about:blank'||cur!=='monopoli')return;
     try{f.contentWindow.focus(); var b1=f.contentDocument.querySelector('#m-solo'); if(b1)b1.focus(); else{var h1=f.contentDocument.querySelector('h1'); if(h1)h1.focus();}}catch(e){}
@@ -2593,6 +2599,8 @@ function monoOpen(kode){
   f.src='monopoli.html?nama='+encodeURIComponent(cleanName(ME.nama||PLAYER)||'')+'&z='+ZOOMS[zoomIdx()]+'&t='+(S.tema||'auto')+(kode&&/^[A-Za-z0-9]{6}$/.test(kode)?'&gabung='+String(kode).toUpperCase():'');
   say(kode?'Bergabung ke ruangan Monopoli sesuai undangan.':'Membuka Monopoli Tech-Adventure.');
 }
+function monoKill(){ var mf=$('#monoFrame'); if(mf){ mf.onload=null; try{mf.contentWindow.stop();}catch(e){} if(mf.parentNode)mf.parentNode.removeChild(mf); } }
+function monoFresh(){ monoKill(); var f=document.createElement('iframe'); f.id='monoFrame'; f.title='Permainan Monopoli Tech-Adventure'; f.setAttribute('allow','microphone; autoplay'); f.style.cssText='width:100%;height:78vh;min-height:520px;border:3px solid var(--line);border-radius:14px'; $('#v-monopoli').appendChild(f); return f; }
 function monoClose(){ show('multi'); }
 function monoTema(){ if(cur!=='monopoli')return; try{$('#monoFrame').contentWindow.postMessage({tema:S.tema||'auto'},'*');}catch(e){} }
 function monoZoom(){ if(cur!=='monopoli')return; try{$('#monoFrame').contentWindow.postMessage({zoom:ZOOMS[zoomIdx()]},'*');}catch(e){} }
@@ -4544,6 +4552,7 @@ function edGlobalKey(e){
     return;
   }
   if(E.race&&k==='F8'){e.preventDefault();say(lbStatusText());return;}
+  if(E.race&&k==='F9'){e.preventDefault();lbUlangMain();return;}
   if(E.qmode){edQKey(e);return;}
   if(E.race&&k==='Escape'){e.preventDefault();lbEdEsc();return;}
   if(k==='Escape'){e.preventDefault();edPause();return;}
@@ -4908,6 +4917,7 @@ function lbApply(r){
   if(r.ditendang){ var kb=LB; lbStop(); show('multi'); try{sfx.salah();}catch(e){} say('Anda dikeluarkan dari ruang oleh server.'); return; }
   var rm=LB.room=r.room; if(r.prog)LB.prog=r.prog;
   try{vcSync(r.vc);}catch(e){}
+  if(LB.phase!=='selesai'&&LB.phase!=='lobi'&&rm.status==='lobi'&&(rm.ronde||1)>LB.ronde){ lbClearRound(); lbNewRound(rm,'Server mengulang permainan dari awal. Semua peserta kembali ke lobi ruang yang sama, dan skor ronde tadi tidak dihitung. Kode ruang tetap '); return; }
   if(LB.phase==='selesai'){
     if(rm.status==='batal'){ if(!LB.dead){LB.dead=true;say('Server meninggalkan ruang. Tidak ada ronde berikutnya.');} return; }
     if((rm.ronde||1)>LB.ronde){ lbNewRound(rm); } else return;
@@ -4919,12 +4929,31 @@ function lbApply(r){
   if(rm.status==='lomba'&&(LB.phase==='lomba'||LB.phase==='tunggu'||LB.phase==='jeda')){ lbSample(); if(LB.juri&&LB.phase!=='hitung')lbRenderJuri(); }
   if(rm.status==='selesai'&&LB.phase!=='selesai'){ lbShowResult(); }
 }
-function lbNewRound(rm){
+function lbClearRound(){
+  if(!LB)return; var keep=LB.pollT;
+  (LB.timers||[]).forEach(function(t){ if(t!==keep){clearTimeout(t);clearInterval(t);} });
+  LB.timers=keep?[keep]:[]; clearTimeout(LB.itT); LB.locked=false; LB.ulangAt=0;
+  try{ if(lbEd())lbEdStop(); }catch(e){}
+  try{ bsStop(); }catch(e){}
+  try{ $('#lbCount').textContent=''; $('#lbCountJ').textContent=''; }catch(e){}
+}
+function lbUlangMain(){
+  if(!LB||!LB.isHost)return;
+  if(LB.phase==='lobi'||LB.phase==='selesai')return;
+  var n=Date.now();
+  if(!LB.ulangAt||n-LB.ulangAt>6000){ LB.ulangAt=n; say('Tekan tombol ulangi permainan sekali lagi dalam enam detik untuk mengulang dari awal. Semua peserta kembali ke lobi dan skor ronde ini tidak dihitung.'); return; }
+  LB.ulangAt=0;
+  lbCall({aksi:'lomba_ulang',kode:LB.kode}).then(function(r){
+    if(!r||!r.ok){ say((r&&r.pesan)||'Gagal mengulang permainan.'); return; }
+    lbApply(r);
+  }).catch(function(){ say('Tidak dapat terhubung ke server.'); });
+}
+function lbNewRound(rm,msg){
   LB.phase='lobi'; LB.ronde=rm.ronde||1; LB.seq=lbSeq(rm.seed); LB.idx=0; LB.c=0; LB.w=0; LB.e=0; LB.hist=[]; LB.marks={}; LB.log=[]; LB.buf='';
   LB.keys=0; LB.backs=0; LB.hints=0; LB.repeats=0; LB.lastNames=null; LB.lastLeader=''; LB.lastSum=0; LB.prog={}; LB.target=''; LB.edCache=null; LB.edOrd=null; lbNavReset();
   if(LB.winAudio){try{LB.winAudio.pause();}catch(e){}}
   show('lobi','#lbKode'); lbRenderLobi(true);
-  say('Ronde baru dibuka oleh server. Kode ruang tetap '+lbSpellCode(rm.kode)+'. Menunggu lomba dimulai.');
+  say((msg||'Ronde baru dibuka oleh server. Kode ruang tetap ')+lbSpellCode(rm.kode)+'. Menunggu lomba dimulai.');
 }
 /* ---------- lobi ---------- */
 function lbRenderLobi(first){
@@ -5005,6 +5034,7 @@ function lbPrepare(){
     $('#lbHint').textContent='F2 membuka soal per baris. F3 atau F8 status. Escape dua kali untuk keluar.';
   }
   if(LB.juri){ show('juri','#lbJuriH'); lbBuildJuri(); } else { show('balap','#lbBalapH'); }
+  $('#btnLbUlangB').hidden=!LB.isHost; $('#btnLbUlangJ').hidden=!LB.isHost;
   $('#lbTarget').textContent='Bersiaplah! Permainan akan segera dimulai!'; $('#lbTyped').textContent=''; LB.buf='';
   say('Bersiaplah! Permainan akan segera dimulai!');
   var last=-1;
@@ -5182,6 +5212,7 @@ function lbGlobalKey(e){
   var k=e.key;
   if(k==='F2'){e.preventDefault();if(lbAct()&&LB.target)say(LB.target);return;}
   if(k==='F8'){e.preventDefault();if(LB.phase==='lomba'||LB.phase==='tunggu')say(lbStatusText());return;}
+  if(k==='F9'){e.preventDefault();if(LB.isHost)lbUlangMain();return;}
   if(k==='Escape'){
     e.preventDefault(); var n=Date.now();
     if(n-LB.escAt<2500){lbKeluar();return;}
@@ -5350,6 +5381,8 @@ function lbBindUI(){
   $('#btnLbKeluarB').addEventListener('click',lbKeluar);
   $('#btnLbPulang').addEventListener('click',lbPulang);
   $('#btnLbUlang').addEventListener('click',lbUlang);
+  $('#btnLbUlangB').addEventListener('click',lbUlangMain);
+  $('#btnLbUlangJ').addEventListener('click',lbUlangMain);
   $('#btnLbBagikan').addEventListener('click',lbBagikan);
 }
 
@@ -7274,19 +7307,19 @@ function exShow(v){
    10 level, setiap level 50 soal (dibuat deterministik dari templat, jadi bank selalu sama), tiap permainan memilih 5 soal acak.
    Setiap soal: lembar kerja (kotak seperti Excel), sel jawaban, instruksi, dan rumus acuan (f). Jawaban peserta dinilai dari HASIL rumusnya,
    jadi rumus lain yang menghasilkan nilai sama tetap benar. Syarat tambahan: fn (fungsi yang diminta) dan abs (alamat absolut yang diminta). */
-var EX_TOTAL=5, EX_MAXWRONG=2, EX_BANK_SIZE=50;
+var EX_TOTAL=5, EX_MAXWRONG=2, EX_BANK_SIZE=50, EX_L5A=[];
 var EX_SECS=[180,210,210,210,240,240,270,300,330,360];   // batas waktu per soal (detik), level 1 sampai 10
 var EX_LEVEL_DESC=[null,
- 'Hitung-hitungan seperti memakai kalkulator ilmiah: tambah, kurang, kali, bagi, pangkat, akar, persen, dan tanda kurung, termasuk perkalian yang digabung dengan penjumlahan.',
+ 'Hitungan paling sederhana, satu operasi saja: penjumlahan, pengurangan, perkalian, atau pembagian.',
+ 'Hitungan seperti kalkulator ilmiah: urutan operasi dengan tanda kurung, pangkat, akar, persen, serta perkalian yang digabung dengan penjumlahan.',
  'Alamat sel absolut dan campuran: $F$1 (absolut total) serta $A2 dan B$1 (absolut campuran), agar rumus bisa disalin ke kanan dan ke bawah.',
  'Fungsi statistik: SUM, AVERAGE, MIN, MAX, MEDIAN, LARGE, SMALL, COUNT, COUNTA, COUNTIF, SUMIF, AVERAGEIF, COUNTIFS, dan SUMIFS.',
- 'Fungsi IF dengan dua pilihan hasil, serta IF bertingkat (IF di dalam IF), dikombinasikan dengan fungsi statistik.',
- 'IF dengan AND, IF dengan OR, dan gabungan IF dengan AND serta OR.',
- 'Fungsi teks LEFT, MID, dan RIGHT, dikombinasikan dengan IF, LEN, FIND, VALUE, UPPER, dan penggabung teks.',
- 'VLOOKUP dan HLOOKUP, dikombinasikan dengan IF, IFERROR, ROUND, LEFT, dan alamat absolut.',
+ 'Fungsi IF. Dua soal pertama memakai IF biasa dengan dua pilihan hasil, tiga soal berikutnya memakai IF bertingkat (IF di dalam IF).',
+ 'Gabungan IF dengan AND atau OR serta fungsi teks LEFT, MID, dan RIGHT. Setiap soal menggabungkan minimal dua fungsi.',
+ 'VLOOKUP dan HLOOKUP, digabung dengan rumus sebelumnya seperti IF, IFERROR, ROUND, LEFT, dan alamat absolut.',
  'Beberapa lembar (sheet): mengambil data lembar lain dengan penulisan NamaLembar!Sel, memakai INDEX dengan MATCH, serta VLOOKUP atau HLOOKUP dengan MATCH.',
  'Beberapa lembar dengan kombinasi lebih sulit: VLOOKUP dengan SUMIF, ROUND, COUNTIFS, HLOOKUP, SUMPRODUCT, dan IF.',
- 'Level tersulit, di satu lembar maupun beberapa lembar: INDEX MATCH dengan MAX atau MIN, SUMPRODUCT bersyarat, RANK, SUMIFS, AVERAGEIF, dan IFERROR.'];
+ 'Level tersulit dengan beberapa lembar: INDEX MATCH dengan MAX atau MIN, SUMPRODUCT bersyarat, RANK, SUMIFS, AVERAGEIF, dan IFERROR.'];
 function exRng(seed){
   var a=seed>>>0;
   return function(){a=(a+0x6D2B79F5)>>>0;var t=a;t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);return((t^(t>>>14))>>>0)/4294967296;};
@@ -8135,19 +8168,79 @@ function exMakeTpl(){
       for(k=0;k<n;k++)g.row(k+2,[pk(pre)+'-'+ri(100,999)]);
       return {qg:['Hasilnya Faktur besar atau Biasa.','Tentukan jenis dokumen pertama.'],g:g,t:'B2',f:'=IF(AND(LEFT(A2,3)="INV",VALUE(RIGHT(A2,3))>500),"Faktur besar","Biasa")',fn:['IF','AND','LEFT','VALUE','RIGHT'],i:['Kode dokumen berbentuk tiga huruf jenis, tanda strip, lalu tiga angka nomor urut. Dokumen disebut faktur besar jika jenisnya INV dan nomor urutnya lebih dari 500.','Tulis IF dengan AND untuk kode di A2: syarat pertama memeriksa tiga huruf pertama dengan LEFT, syarat kedua memeriksa nomor urut. Ambil tiga angka terakhir dengan RIGHT dan ubah menjadi angka dengan VALUE. Jika keduanya terpenuhi hasilnya Faktur besar, jika tidak hasilnya Biasa.','Tulis rumus di sel B2.'],how:'AND menggabungkan LEFT(A2,3)="INV" dengan VALUE(RIGHT(A2,3))>500. VALUE perlu agar teks angka bisa dibandingkan sebagai bilangan.'};}
   ];
+  /* ---- tambahan: level 1 paling sederhana (satu operasi), level 2 kalkulator ilmiah ---- */
+  var N0=[
+    function(){var n=ri(3,5),g=exGrid().row(1,['Siswa','Nilai UTS','Nilai UAS','Jumlah Nilai']),nm=pkn(EX_P.siswa,n);
+      nm.forEach(function(x,k){g.row(k+2,[x,ri(40,60),ri(40,60)]);});
+      return {qg:['Hitung jumlah nilai UTS dan UAS milik '+g.get('A2')+'.'],g:g,t:'D2',f:'=B2+C2',i:['Guru mencatat nilai ujian siswa.','Hitung jumlah nilai '+g.get('A2')+'.','Tulis rumus di sel D2.'],how:'Jumlah nilai adalah nilai UTS ditambah nilai UAS.'};},
+    function(){var n=ri(3,5),g=exGrid().row(1,['Bulan','Pemasukan','Pengeluaran','Selisih']),b=bul(n);
+      b.forEach(function(x,k){g.row(k+2,[x,rs(5000000,9000000,100000),rs(2000000,4900000,100000)]);});
+      return {qg:['Hitung selisih pemasukan dan pengeluaran bulan '+g.get('A2')+'.'],g:g,t:'D2',f:'=B2-C2',i:['Sebuah toko mencatat uang masuk dan keluar.','Hitung selisih bulan '+g.get('A2')+'.','Tulis rumus di sel D2.'],how:'Selisih adalah pemasukan dikurangi pengeluaran.'};},
+    function(){var n=ri(3,5),g=exGrid().row(1,['Barang','Harga Satuan','Jumlah','Total Harga']),it=pkn(EX_P.barang,n);
+      it.forEach(function(x,k){g.row(k+2,[x[0],x[1],ri(2,12)]);});
+      return {qg:['Hitung total harga '+g.get('A2')+'.'],g:g,t:'D2',f:'=B2*C2',i:['Sebuah toko mencatat penjualan barang.','Hitung total harga '+g.get('A2')+'.','Tulis rumus di sel D2.'],how:'Total harga adalah harga satuan dikali jumlah barang.'};},
+    function(){var n=ri(3,4),g=exGrid().row(1,['Kegiatan','Total Biaya','Jumlah Orang','Biaya per Orang']),k,tg=['Piknik','Seminar','Lomba','Kerja Bakti','Wisata'],jo,pb;
+      for(k=0;k<n;k++){jo=pk([4,5,8,10,12,20,25]);pb=rs(5000,50000,5000);g.row(k+2,[tg[k],jo*pb,jo]);}
+      return {qg:['Hitung biaya per orang untuk kegiatan '+g.get('A2')+'.'],g:g,t:'D2',f:'=B2/C2',i:['Panitia membagi biaya kegiatan kepada peserta.','Hitung biaya per orang.','Tulis rumus di sel D2.'],how:'Biaya per orang adalah total biaya dibagi jumlah orang.'};},
+    function(){var n=ri(3,5),g=exGrid().row(1,['Barang','Stok Awal','Terjual','Sisa Stok']),it=pkn(EX_P.barang,n);
+      it.forEach(function(x,k){var a=ri(30,90);g.row(k+2,[x[0],a,ri(5,a-5)]);});
+      return {qg:['Hitung sisa stok '+g.get('A2')+'.'],g:g,t:'D2',f:'=B2-C2',i:['Gudang toko mencatat stok barang.','Hitung sisa stok '+g.get('A2')+'.','Tulis rumus di sel D2.'],how:'Sisa stok adalah stok awal dikurangi barang yang terjual.'};},
+    function(){var n=ri(3,4),g=exGrid().row(1,['Ruangan','Panjang (m)','Lebar (m)','Luas (m2)']),nm=pkn(['Kelas','Aula','Kantin','Perpustakaan','Laboratorium','Gudang'],n);
+      nm.forEach(function(x,k){g.row(k+2,[x,ri(4,15),ri(3,9)]);});
+      return {qg:['Hitung luas ruang '+g.get('A2')+'.'],g:g,t:'D2',f:'=B2*C2',i:['Sekolah mengukur ruangan.','Hitung luas ruang '+g.get('A2')+'.','Tulis rumus di sel D2.'],how:'Luas adalah panjang dikali lebar.'};},
+    function(){var n=ri(3,4),g=exGrid().row(1,['Perjalanan','Jarak (km)','Waktu (jam)','Kecepatan (km/jam)']),k,tj=['Bandung','Cirebon','Semarang','Malang','Bogor'],w,v;
+      for(k=0;k<n;k++){w=pk([2,3,4,5]);v=pk([40,50,60,70,80]);g.row(k+2,[tj[k],w*v,w]);}
+      return {qg:['Hitung kecepatan rata-rata perjalanan ke '+g.get('A2')+'.'],g:g,t:'D2',f:'=B2/C2',i:['Sebuah bus mencatat perjalanan.','Hitung kecepatan rata-rata.','Tulis rumus di sel D2.'],how:'Kecepatan adalah jarak dibagi waktu.'};},
+    function(){var n=ri(3,5),g=exGrid().row(1,['Nama','Tabungan Lama','Setoran Baru','Tabungan Sekarang']),nm=pkn(EX_P.siswa,n);
+      nm.forEach(function(x,k){g.row(k+2,[x,rs(100000,500000,10000),rs(20000,100000,10000)]);});
+      return {qg:['Hitung tabungan '+g.get('A2')+' sekarang.'],g:g,t:'D2',f:'=B2+C2',i:['Koperasi sekolah mencatat tabungan siswa.','Hitung tabungan '+g.get('A2')+' sekarang.','Tulis rumus di sel D2.'],how:'Tabungan sekarang adalah tabungan lama ditambah setoran baru.'};}
+  ];
+  var N0S=[
+    function(){var n=ri(3,4),g=exGrid().row(1,['Kebun','Luas Persegi (m2)','Panjang Sisi (m)']),k,tg=['Kebun A','Kebun B','Kebun C','Kebun D'],sd;
+      for(k=0;k<n;k++){sd=pk([4,5,6,7,8,9,10,12]);g.row(k+2,[tg[k],sd*sd]);}
+      return {qg:['Hitung panjang sisi '+g.get('A2')+'.'],g:g,t:'C2',f:'=SQRT(B2)',fn:['SQRT'],i:['Petani mengukur kebun berbentuk persegi.','Hitung panjang sisinya, yaitu akar dari luas.','Tulis rumus di sel C2.'],how:'Panjang sisi persegi adalah akar kuadrat dari luasnya.'};},
+    function(){var n=ri(3,4),g=exGrid().row(1,['Kotak','Panjang Rusuk (cm)','Volume (cm3)']),k,tg=['Kotak A','Kotak B','Kotak C','Kotak D'];
+      for(k=0;k<n;k++)g.row(k+2,[tg[k],ri(2,9)]);
+      return {qg:['Hitung volume '+g.get('A2')+' yang berbentuk kubus.'],g:g,t:'C2',f:'=B2^3',i:['Pabrik membuat kotak berbentuk kubus.','Hitung volume kubus, yaitu rusuk pangkat tiga.','Tulis rumus di sel C2.'],how:'Volume kubus adalah rusuk dipangkatkan tiga.'};},
+    function(){var tr=[[3,4],[6,8],[5,12],[9,12],[8,15]],n=ri(3,4),g=exGrid().row(1,['Tangga','Tinggi Dinding (m)','Jarak Kaki (m)','Panjang Tangga (m)']),k,t;
+      pkn(tr,n).forEach(function(x,k){g.row(k+2,['Tangga '+(k+1),x[0],x[1]]);});
+      return {qg:['Hitung panjang tangga pertama dengan rumus Pythagoras.'],g:g,t:'D2',f:'=SQRT(B2^2+C2^2)',fn:['SQRT'],i:['Tukang menyandarkan tangga ke dinding.','Panjang tangga adalah akar dari tinggi kuadrat ditambah jarak kuadrat.','Tulis rumus di sel D2.'],how:'Panjang tangga adalah akar dari tinggi pangkat dua ditambah jarak pangkat dua.'};},
+    function(){var n=ri(3,4),g=exGrid().row(1,['Pinjaman','Pokok','Bunga (persen)','Total Dibayar']),k,tg=['Pinjaman A','Pinjaman B','Pinjaman C','Pinjaman D'];
+      for(k=0;k<n;k++)g.row(k+2,[tg[k],rs(1000000,5000000,500000),pk([2,4,5,8,10])]);
+      return {qg:['Hitung total yang dibayar untuk Pinjaman A.'],g:g,t:'D2',f:'=B2+B2*C2/100',i:['Koperasi mencatat pinjaman anggota.','Total dibayar adalah pokok ditambah bunga dalam persen.','Tulis rumus di sel D2.'],how:'Total adalah pokok ditambah pokok dikali bunga dibagi seratus.'};}
+  ];
   var O=T.slice();
   function pick(a,ix){return ix.map(function(k){return a[k];});}
+  function cs(g){R=exRng(97);try{return g()}catch(e){return null}}
+  function ff(g){var q=cs(g);return q?String(q.f):''}
+  function nf(g){var m=ff(g).match(/[A-Z]{2,}(?=\()/g)||[],o={};m.forEach(function(x){o[x]=1});return Object.keys(o).length}
+  function simple(g){return /^=\$?[A-Z]+\$?\d+[-+*\/]\$?[A-Z]+\$?\d+$/.test(ff(g))}
+  function nIf(g){return (ff(g).match(/IF\(/g)||[]).length-(ff(g).match(/(SUM|AVERAGE|COUNT|SUMPRODUCT)IFS?\(|IFERROR\(/g)||[]).length}
+  function multi(g){var q=cs(g);return !!(q&&q.x&&q.x.length)}
+  function sel(a,fn){return a.filter(fn)}
+  var L2old=O[1].concat(pick(O[4],[2,3,4,5,8]),N1),
+      L4old=O[6].concat(pick(O[7],[0,1,4,6,8]),pick(O[10],[1,7])),
+      L5old=pick(O[7],[2,3,5,7]).concat(pick(O[10],[9]),N5),
+      L6old=O[9].concat(N6),
+      L7old=pick(O[10],[0,5,4]).concat(N7),
+      L10old=N10;
+  var ifPlain=sel(L4old,function(g){var f=ff(g);return nIf(g)<=1&&!/AND\(|OR\(/.test(f)&&/IF\(/.test(f)}),
+      ifNest=sel(L4old,function(g){var f=ff(g);return nIf(g)>=2&&!/AND\(|OR\(/.test(f)}),
+      n8=N8.concat([M[6]]),n9=N9.concat([M[7],M[9],M[10]]);
+  var l10=sel(L10old.concat(n9.slice(-4)),multi);
+  var P5a=ifPlain,P5b=ifNest;
   T=[null,
-    O[1].concat(pick(O[4],[2,3,4,5,8]),N1),                                   // 1: hitungan seperti kalkulator ilmiah
-    pick(O[5],[0,1,2,3,4,5,6,8]).concat(N2),                                  // 2: alamat absolut total dan campuran
-    O[2].concat(O[3],pick(O[4],[0,1,6,7]),O[8],pick(O[10],[2,3,6,8])),         // 3: statistik (SUM, AVERAGE, COUNT, COUNTIF, SUMIF, ...)
-    O[6].concat(pick(O[7],[0,1,4,6,8]),pick(O[10],[1,7])),                     // 4: IF dan IF bertingkat
-    pick(O[7],[2,3,5,7]).concat(pick(O[10],[9]),N5),                          // 5: IF dengan AND, OR, AND-OR
-    O[9].concat(N6),                                                          // 6: LEFT, MID, RIGHT dan kombinasi
-    pick(O[10],[0,5,4]).concat(N7),                                           // 7: VLOOKUP dan HLOOKUP
-    N8.concat([M[6]]),                                                        // 8: beberapa lembar, INDEX MATCH, VLOOKUP/HLOOKUP MATCH
-    N9.concat([M[7],M[9],M[10]]),                                             // 9: beberapa lembar, kombinasi lebih sulit
-    N10];                                                                     // 10: kombinasi tersulit
+    N0,                                                                       // 1: hitungan paling sederhana, satu operasi
+    sel(L2old,function(g){return !simple(g)}).concat(N0S),                    // 2: hitungan kalkulator ilmiah
+    pick(O[5],[0,1,2,3,4,5,6,8]).concat(N2),                                  // 3: alamat absolut total dan campuran
+    O[2].concat(O[3],pick(O[4],[0,1,6,7]),O[8],pick(O[10],[2,3,6,8])),         // 4: statistik (SUM, AVERAGE, COUNT, COUNTIF, SUMIF, ...)
+    P5a.concat(P5b),                                                          // 5: dua soal IF biasa, tiga soal IF bertingkat
+    sel(L5old.concat(L6old),function(g){return nf(g)>=2}),                    // 6: IF dengan AND, OR, LEFT, MID, RIGHT (minimal dua rumus digabung)
+    sel(L7old,function(g){var f=ff(g);return /LOOKUP/.test(f)&&(nf(g)>=2||/[*+\/]/.test(f.replace(/"[^"]*"/g,'')))}), // 7: VLOOKUP dan HLOOKUP digabung dengan rumus sebelumnya
+    n8,                                                                       // 8: beberapa lembar
+    n9,                                                                       // 9: beberapa lembar, kombinasi lebih sulit
+    l10];                                                                     // 10: beberapa lembar, kombinasi tersulit
+  EX_L5A=P5a;
   return {
     T:T,
     gen:function(lv){
@@ -8178,7 +8271,7 @@ function exMakeTpl(){
         if(lx.cross)layout=lx.text; else if(lx.text)layout=(layout?layout+' ':'')+lx.text;
         var need=[],si=exFormulaInfo(q.f).shs;
         sheets.forEach(function(x,ix){if(ix>0&&si[x.name.toLowerCase()])need.push(x.name);});
-        out.push({lv:lv,rows:rows,sheets:sheets,needSh:need,cells:cells,t:q.t,f:q.f,fn:q.fn||[],abs:q.abs||[],cs:!!q.cs,instr:q.i,how:q.how||'',expect:res.v,layout:layout});
+        out.push({lv:lv,grp:(lv===5?(EX_L5A.indexOf(t)>=0?'a':'b'):''),rows:rows,sheets:sheets,needSh:need,cells:cells,t:q.t,f:q.f,fn:q.fn||[],abs:q.abs||[],cs:!!q.cs,instr:q.i,how:q.how||'',expect:res.v,layout:layout});
       }
       return out;
     }
@@ -8380,7 +8473,9 @@ function exEditOff(sayIt){
 /* ---- alur permainan ---- */
 function exBegin(){
   audio();
-  var l=curLevel,items=shuffle(exBank(l)).slice(0,EX_TOTAL);
+  var l=curLevel,bk=exBank(l),items;
+  if(l===5){var pa=shuffle(bk.filter(function(x){return x.grp==='a';})),pb=shuffle(bk.filter(function(x){return x.grp==='b';}));items=pa.slice(0,2).concat(pb.slice(0,3));if(items.length<EX_TOTAL)items=shuffle(bk).slice(0,EX_TOTAL);}   // level 5: dua soal IF biasa, lalu tiga soal IF bertingkat
+  else items=shuffle(bk).slice(0,EX_TOTAL);
   EXG={lv:l,total:EX_TOTAL,idx:0,items:items,res:[],wrong:0,paused:false,locked:true,over:false,keys:0,hints:0,repeats:0,qStart:0,gap:null,phase:'idle',secs:EX_SECS[l-1],qmode:false,mode:'nav',xs:0,pos:[{r:1,c:1}]};
   $('#exTitle').textContent='Latihan Excel - Level '+l;
   $('#exFb').textContent=''; $('#pauseBoxEx').hidden=true; $('#exSheet').innerHTML=''; $('#exTabs').innerHTML=''; $('#exInstr').innerHTML='';
