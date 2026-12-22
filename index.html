@@ -376,6 +376,17 @@ input:-webkit-autofill,input:-webkit-autofill:focus{-webkit-text-fill-color:#000
 #edDoc{background:#fff;color:#000;border:4px solid var(--line);border-radius:.8rem;padding:1rem 1.2rem;font-family:Georgia,'Times New Roman',serif;font-size:1.35rem;line-height:1.7;min-height:9rem;margin:.6rem 0 1rem}
 #edDoc:focus{outline:4px solid var(--focus);outline-offset:3px}
 #edDoc p{margin:0 0 .8rem}
+.klamp{position:relative}
+.klamp.klamp-tutup{max-height:var(--kh,9rem);overflow:hidden}
+.klamp.klamp-tutup::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3rem;background:linear-gradient(rgba(255,255,255,0),var(--surface,#fff));pointer-events:none}
+.klamp-btn{margin:.2rem 0 1.2rem}
+#introRules li:nth-child(-n+2){font-weight:700}
+.prog{height:.8rem;border-radius:1rem;background:var(--tint,#e6e9ff);overflow:hidden;margin:.6rem 0 1.1rem;border:2px solid var(--line,#aab)}
+.prog>span{display:block;height:100%;background:linear-gradient(90deg,#2330B5,#F58220)}
+ul#levelList.stack{grid-template-columns:repeat(auto-fill,minmax(15rem,1fr));gap:.8rem}
+@media (max-width:640px){.hero img{max-height:32vh;object-fit:cover}}
+@media (prefers-reduced-motion:no-preference){.btn{transition:transform .12s ease,box-shadow .12s ease}.btn:active{transform:translateY(2px)}}
+
 #edDoc [data-h]{border-left:6px solid #2330B5;padding-left:.7rem}
 #edDoc [data-h="1"]{font-size:1.7em}#edDoc [data-h="2"]{font-size:1.4em}#edDoc [data-h="3"]{font-size:1.2em}
 #edDoc font[size="1"]{font-size:.65em}#edDoc font[size="2"]{font-size:.8em}#edDoc font[size="3"]{font-size:1em}#edDoc font[size="4"]{font-size:1.25em}#edDoc font[size="5"]{font-size:1.5em}#edDoc font[size="6"]{font-size:1.9em}#edDoc font[size="7"]{font-size:2.4em}
@@ -2133,7 +2144,25 @@ var HP_GUARD=[
   ['lombaedit','saran','Lomba Word'],
   ['lomba','saran','Lomba Mengetik Cepat Online']
 ];
-var hpPend=null, hpKbSeen=false;
+function hpKbLoad(){ try{ var t=parseInt(localStorage.getItem('kbEks')||'0',10); return !!t&&(Date.now()-t)<43200000; }catch(e){ return false; } }
+var hpPend=null, hpKbSeen=hpKbLoad();
+/* Tombol yang hanya bisa datang dari keyboard fisik. Papan ketik layar HP biasanya mengirim kode 229 atau Unidentified,
+   dan hanya Enter, Backspace, serta Spasi yang kadang mengirim kode asli, jadi ketiganya tidak dihitung. */
+function hpInfoLaptop(){ var n=$('#infoLaptop'); if(n&&hpKbSeen)n.hidden=true; }
+function hpHwKey(e){
+  if(!e.isTrusted||e.keyCode===229||e.key==='Unidentified'||!e.code)return false;
+  if(/^(Volume|Media|Audio|Launch|Browser|Enter|NumpadEnter|Backspace|Space|Unidentified)/.test(e.code))return false;
+  return true;
+}
+function hpKbFound(){
+  if(hpKbSeen)return; hpKbSeen=true; hpInfoLaptop();
+  try{ localStorage.setItem('kbEks',String(Date.now())); }catch(e){}
+  if(hpPend){
+    var go=$('#hpWarnGo'),st=$('#hpWarnS');
+    go.disabled=false; go.textContent='Lanjutkan'; st.textContent='Keyboard eksternal terdeteksi. Silakan lanjutkan.';
+    say('Keyboard eksternal terdeteksi. Tombol Lanjutkan sudah aktif.');
+  }
+}
 function hpWarnShow(btn,tipe,nama,vk){
   var w=$('#hpWarn'),p=$('#hpWarnP'),go=$('#hpWarnGo'),st=$('#hpWarnS');
   hpPend={btn:btn,tipe:tipe,nama:nama,vk:vk};
@@ -2151,15 +2180,14 @@ function hpWarnShow(btn,tipe,nama,vk){
 }
 function hpWarnClose(){ $('#hpWarn').hidden=true; hpPend=null; }
 function hpBindGuard(){
+  if(window.__HP)hpInfoLaptop();
   document.addEventListener('keydown',function(e){
     if(!window.__HP)return;
-    if(e.isTrusted&&e.code&&e.key!=='Unidentified'&&e.keyCode!==229&&!/^(Volume|Media|Audio)/.test(e.code)){
-      if(!hpKbSeen){hpKbSeen=true; if(hpPend&&hpPend.tipe==='wajib'){$('#hpWarnGo').disabled=false;$('#hpWarnS').textContent='Keyboard eksternal terdeteksi. Silakan lanjutkan.';say('Keyboard eksternal terdeteksi. Tombol Lanjutkan sudah aktif.');}}
-    }
+    if(hpHwKey(e))hpKbFound();
     if(hpPend&&e.key==='Escape'){e.preventDefault();e.stopPropagation();hpWarnClose();}
   },true);
   document.addEventListener('click',function(e){
-    if(!window.__HP||hpPend)return;
+    if(!window.__HP||hpPend||hpKbSeen)return;
     var b=e.target&&e.target.closest?e.target.closest('button'):null; if(!b)return;
     var v=b.getAttribute('data-go');
     if(!v&&b.id==='btnResume'&&typeof lastGame==='string'){ v=(lastGame==='pemula'||lastGame==='mahir')?'typing':lastGame; }
@@ -2564,7 +2592,7 @@ function clockLeft(){ return clock.paused?clock.remaining:(clock.id?Math.max(0,c
 
 /* ================== NAVIGASI ================== */
 var cur='menu', curGame=null, curLevel=1, G=null;
-function show(id,focusSel){
+function show_old(id,focusSel){
   if(cur==='monopoli'&&id!=='monopoli'){monoKill(); $('#v-monopoli').classList.remove('full'); document.body.classList.remove('monofull');}   // keluar dari Monopoli = permainan dihentikan
   cur=id;
   if(id==='menu'){$('#saveMsg').textContent='';applyAccountUI();}
@@ -9257,6 +9285,58 @@ document.addEventListener('click',function(e){
   var b=e.target.closest&&e.target.closest('[data-bn]'); if(b){e.preventDefault();bnBuka(b);return;}
   if(e.target.id==='bnBack')bnTutup();
 });
+
+/* ===== TAMPILAN LEBIH RINGKAS UNTUK YANG BISA MELIHAT, TANPA MENGUBAH ISI UNTUK PEMBACA LAYAR =====
+   Prinsip: semua teks tetap ada di pohon aksesibilitas dan urutan DOM tidak berubah. Teks panjang hanya dipotong secara
+   visual (max-height) dan dibuka dengan tombol berstatus aria-expanded. Dekorasi memakai aria-hidden. Tidak ada display:none. */
+var KL_N=0;
+function klampa(el,tinggi,bukaTxt,tutupTxt){
+  if(!el||el.getAttribute('data-kl'))return;
+  el.setAttribute('data-kl','1');
+  if(!el.id)el.id='kl'+(++KL_N);
+  el.classList.add('klamp','klamp-tutup');el.style.setProperty('--kh',tinggi);
+  var b=document.createElement('button');b.type='button';b.className='btn quiet klamp-btn';
+  b.setAttribute('aria-expanded','false');b.setAttribute('aria-controls',el.id);b.textContent=bukaTxt;
+  b.addEventListener('click',function(){
+    var buka=el.classList.contains('klamp-tutup');
+    el.classList.toggle('klamp-tutup',!buka);
+    b.setAttribute('aria-expanded',buka?'true':'false');b.textContent=buka?tutupTxt:bukaTxt;
+  });
+  el.parentNode.insertBefore(b,el.nextSibling);
+}
+function klReset(el){
+  if(!el||!el.getAttribute('data-kl'))return;
+  var b=el.nextSibling;el.classList.add('klamp-tutup');
+  if(b&&b.classList&&b.classList.contains('klamp-btn')){b.setAttribute('aria-expanded','false');b.textContent=b.getAttribute('data-buka')||b.textContent;}
+}
+function tmpMenu(){
+  var v=$('#v-menu');if(!v||$('#welcomeBox'))return;
+  var h2=$('h2',v);if(!h2)return;
+  var box=document.createElement('div');box.id='welcomeBox';
+  h2.parentNode.insertBefore(box,h2);
+  var n=h2;while(n&&!(n.classList&&n.classList.contains('namebox'))){var nx=n.nextSibling;box.appendChild(n);n=nx;}
+  klampa(box,'9rem','Baca selengkapnya tentang Tech Adventure','Tutup penjelasan');
+  var b=box.nextSibling;if(b)b.setAttribute('data-buka','Baca selengkapnya tentang Tech Adventure');
+}
+function tmpIntro(){
+  var ul=$('#introRules');if(!ul)return;
+  if(!ul.getAttribute('data-kl')){klampa(ul,'12rem','Tampilkan semua aturan','Ringkas aturan');ul.nextSibling.setAttribute('data-buka','Tampilkan semua aturan');}
+  else{ul.classList.add('klamp-tutup');var b=ul.nextSibling;if(b&&b.classList&&b.classList.contains('klamp-btn')){b.setAttribute('aria-expanded','false');b.textContent='Tampilkan semua aturan';}}
+}
+function tmpLevels(){
+  var info=$('#levelsInfo'),ul=$('#levelList'),bar=$('#levelsProg');
+  if(!ul||!info||typeof P==='undefined'||!curGame)return;
+  if(!bar){bar=document.createElement('div');bar.id='levelsProg';bar.className='prog';bar.setAttribute('aria-hidden','true');bar.innerHTML='<span></span>';info.parentNode.insertBefore(bar,ul);}
+  var buka=Math.max(1,Math.min(10,P[curGame]||1));bar.firstChild.style.width=(buka*10)+'%';
+}
+function show(id,focusSel){
+  show_old(id,focusSel);
+  try{
+    if(id==='menu'){tmpMenu();var w=$('#welcomeBox');if(w){w.classList.add('klamp-tutup');var b=w.nextSibling;if(b&&b.classList&&b.classList.contains('klamp-btn')){b.setAttribute('aria-expanded','false');b.textContent=b.getAttribute('data-buka');}}}
+    else if(id==='intro')tmpIntro();
+    else if(id==='levels')tmpLevels();
+  }catch(e){}
+}
 
 loadAll(); bindUI(); startApp();
 })();
