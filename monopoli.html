@@ -1114,7 +1114,7 @@ if(!q)throw new Error('soal edit T4');return edFinalize(q)}
 function mkReader(ql,o){const G={on:false,qi:0,qp:0};
 const line=(i,pre)=>{G.qi=i;G.qp=0;$$(o.list+' li').forEach((l,k)=>l.style.fontWeight=k==i?'700':'');say2((pre||'')+`Baris ${i+1} dari ${ql.length}: ${ql[i]}`)};
 const open=()=>{G.on=true;G.qi=0;G.qp=0;$(o.list).innerHTML=ql.map(t=>`<li>${esc(t)}</li>`).join('');$(o.box).inert=true;$(o.q).hidden=false;$(o.q).focus();
-say2(`Soal ada ${ql.length} baris. Panah atas dan bawah pindah baris. Control panah kiri dan kanan pindah kata. Panah kiri dan kanan pindah huruf. Spasi mengeja kata. Escape kembali ke lembar jawaban. Baris 1: ${ql[0]}`)};
+say2(`Soal ada ${ql.length} baris. Panah atas dan bawah pindah baris. Control panah kiri dan kanan pindah kata. Panah kiri dan kanan pindah huruf. Escape kembali ke lembar jawaban. Baris 1: ${ql[0]}`)};
 const close=()=>{G.on=false;$(o.q).hidden=true;$(o.box).inert=false;o.back();say2('Kembali ke lembar jawaban.')};
 const key=e=>{const k=e.key,n=ql.length,t=ql[G.qi],ctrl=e.ctrlKey,len=t.length;let p,x;e.preventDefault();e.stopPropagation();
 if(k=='Escape')return close();
@@ -1314,7 +1314,7 @@ const editOff=sayIt=>{const inp=$('#exAns');G.edit=false;inp.readOnly=true;inp.t
 const goT=()=>{G.r=tp.r;G.c=tp.c;mark();say2(sayCell(false))};
 const lock=on=>{$('#exSheetBox').inert=on;$('#exBar').hidden=on};
 const qLine=(i,pre)=>{G.qi=i;G.qp=0;$$('#exQList li').forEach((l,k)=>l.style.fontWeight=k==i?'700':'');say2((pre||'')+`Baris ${i+1} dari ${G.ql.length}: ${G.ql[i]}`)};
-const qOpen=()=>{G.qmode=true;G.qi=0;G.qp=0;$('#exQList').innerHTML=G.ql.map(t=>`<li>${esc(t)}</li>`).join('');lock(true);$('#exQ').hidden=false;$('#exQ').focus();say2(`Soal ada ${G.ql.length} baris. Panah atas dan bawah pindah baris. Control panah kiri dan kanan pindah kata. Panah kiri dan kanan pindah huruf. Spasi mengeja kata. Escape kembali ke lembar kerja. Baris 1: ${G.ql[0]}`)};
+const qOpen=()=>{G.qmode=true;G.qi=0;G.qp=0;$('#exQList').innerHTML=G.ql.map(t=>`<li>${esc(t)}</li>`).join('');lock(true);$('#exQ').hidden=false;$('#exQ').focus();say2(`Soal ada ${G.ql.length} baris. Panah atas dan bawah pindah baris. Control panah kiri dan kanan pindah kata. Panah kiri dan kanan pindah huruf. Escape kembali ke lembar kerja. Baris 1: ${G.ql[0]}`)};
 const qClose=()=>{G.qmode=false;$('#exQ').hidden=true;lock(false);$('#exSheetBox').focus();say2('Kembali ke lembar kerja.')};
 const qKey=e=>{const k=e.key,n=G.ql.length,t=G.ql[G.qi],ctrl=e.ctrlKey,len=t.length;let p,x;e.preventDefault();e.stopPropagation();
 if(k=='Escape')return qClose();

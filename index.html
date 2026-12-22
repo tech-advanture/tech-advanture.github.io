@@ -376,6 +376,9 @@ input:-webkit-autofill,input:-webkit-autofill:focus{-webkit-text-fill-color:#000
 #edDoc{background:#fff;color:#000;border:4px solid var(--line);border-radius:.8rem;padding:1rem 1.2rem;font-family:Georgia,'Times New Roman',serif;font-size:1.35rem;line-height:1.7;min-height:9rem;margin:.6rem 0 1rem}
 #edDoc:focus{outline:4px solid var(--focus);outline-offset:3px}
 #edDoc p{margin:0 0 .8rem}
+#edDoc [data-h]{border-left:6px solid #2330B5;padding-left:.7rem}
+#edDoc [data-h="1"]{font-size:1.7em}#edDoc [data-h="2"]{font-size:1.4em}#edDoc [data-h="3"]{font-size:1.2em}
+#edDoc font[size="1"]{font-size:.65em}#edDoc font[size="2"]{font-size:.8em}#edDoc font[size="3"]{font-size:1em}#edDoc font[size="4"]{font-size:1.25em}#edDoc font[size="5"]{font-size:1.5em}#edDoc font[size="6"]{font-size:1.9em}#edDoc font[size="7"]{font-size:2.4em}
 #exSheetBox{overflow:auto;max-height:24rem;border:3px solid var(--line);border-radius:.4rem;background:#fff;margin:0 0 .2rem}
 #exSheetBox:focus{outline:4px solid var(--focus);outline-offset:3px}
 .xbar{display:flex;align-items:stretch;border:3px solid var(--line);border-bottom:0;border-radius:.4rem .4rem 0 0;background:#f3f5f9;color:#000;font:1.1rem Calibri,Arial,sans-serif;margin-top:.6rem}
@@ -861,7 +864,7 @@ body.hp #hpKeys{bottom:4.4rem}
   <p id="edTimeText" aria-hidden="true"></p>
   <h2>Instruksi</h2>
   <ol id="edInstr"></ol>
-  <div id="edQ" role="application" tabindex="-1" aria-label="Soal" hidden><h2 aria-hidden="true">Soal per baris</h2><ul id="edQList" aria-hidden="true"></ul><p aria-hidden="true">Panah atas dan bawah pindah baris. Ctrl+panah kiri atau kanan pindah kata. Panah kiri atau kanan pindah huruf. Spasi mengeja kata, Shift+Spasi mengeja baris. Escape kembali ke lembar jawaban.</p></div>
+  <div id="edQ" role="application" tabindex="-1" aria-label="Soal" hidden><h2 aria-hidden="true">Soal per baris</h2><ul id="edQList" aria-hidden="true"></ul><p aria-hidden="true">Panah atas dan bawah pindah baris. Ctrl+panah kiri atau kanan pindah kata. Panah kiri atau kanan pindah huruf. Escape kembali ke lembar jawaban.</p></div>
   <p id="edDocLabel"><strong>Dokumen. Sunting di sini, lalu tekan Enter.</strong></p>
   <div id="edDoc" contenteditable="false" role="textbox" aria-multiline="true" aria-labelledby="edDocLabel" spellcheck="false" autocapitalize="off" autocorrect="off" translate="no"></div>
   <p id="edFb" role="status"></p>
@@ -885,7 +888,7 @@ body.hp #hpKeys{bottom:4.4rem}
   <p id="exTimeText" aria-hidden="true"></p>
   <h2>Soal</h2>
   <ol id="exInstr"></ol>
-  <div id="exQ" role="application" tabindex="-1" aria-label="Soal" hidden><h2 aria-hidden="true">Soal per baris</h2><ul id="exQList" aria-hidden="true"></ul><p aria-hidden="true">Panah atas dan bawah pindah baris. Ctrl+panah kiri atau kanan pindah kata. Panah kiri atau kanan pindah huruf. Spasi mengeja kata, Shift+Spasi mengeja baris. Escape kembali ke kotak rumus.</p></div>
+  <div id="exQ" role="application" tabindex="-1" aria-label="Soal" hidden><h2 aria-hidden="true">Soal per baris</h2><ul id="exQList" aria-hidden="true"></ul><p aria-hidden="true">Panah atas dan bawah pindah baris. Ctrl+panah kiri atau kanan pindah kata. Panah kiri atau kanan pindah huruf. Escape kembali ke kotak rumus.</p></div>
   <div id="exWork">
     <div class="xbar" aria-hidden="true"><span id="exName" class="xname"></span><span class="xfx">fx</span><span id="exFx" class="xfxv"></span></div>
     <div id="exSheetBox" tabindex="0" role="application" aria-label="Lembar kerja. Gunakan tombol panah untuk berpindah sel seperti di Excel. Di sel jawaban, ketik rumus lalu tekan Enter."><div id="exSheet" aria-hidden="true"></div></div>
@@ -1231,8 +1234,9 @@ body.hp #hpKeys{bottom:4.4rem}
   <ul class="kbd-list">
     <li>Game praktik menyunting dokumen. Komputer membacakan instruksi, lalu Anda menyunting teks di editor dan menekan Enter untuk mengirim.</li>
     <li>Setiap level berisi 5 soal yang diambil acak dari bank 50 soal. Level 1: menyisipkan huruf yang hilang pada kata. Level 2: menghapus huruf dan kata yang salah. Level 3: menyisipkan dan menghapus. Level 4: memindahkan dan menyalin teks. Level 5: cetak tebal dan miring. Level 6: judul rata tengah, isi rata kiri dan kanan, serta tebal, garis bawah, miring. Level 7 sampai 10: gabungan yang makin sulit.</li>
-    <li>F2: buka soal per baris. Panah atas dan bawah pindah baris, Ctrl+panah kiri atau kanan pindah kata, panah kiri atau kanan pindah huruf, Spasi mengeja kata, Shift+Spasi mengeja baris, Escape kembali ke lembar jawaban. Selama soal dibaca, lembar jawaban tidak ikut terbaca. Tab: dengar hasil yang benar (dihitung sebagai bantuan). F4: baca dokumen Anda. F3: status dan sisa waktu. Escape: jeda.</li>
+    <li>F2: buka soal per baris. Panah atas dan bawah pindah baris, Ctrl+panah kiri atau kanan pindah kata, panah kiri atau kanan pindah huruf, Escape kembali ke lembar jawaban. Selama soal dibaca, lembar jawaban tidak ikut terbaca. Tab: dengar hasil yang benar (dihitung sebagai bantuan). F4: baca dokumen Anda. F3: status dan sisa waktu. Escape: jeda.</li>
     <li>Format: Ctrl+B tebal, Ctrl+I miring (mulai level 5). Ctrl+U garis bawah, Ctrl+E rata tengah, Ctrl+J rata kiri dan kanan, Ctrl+L rata kiri, Ctrl+R rata kanan (mulai level 6).</li>
+    <li>Mulai level 7 ada tambahan: Ctrl+Alt+1, Ctrl+Alt+2, dan Ctrl+Alt+3 mengatur Heading 1, 2, dan 3 (pakai angka di baris atas keyboard). Ctrl+1 spasi baris satu, Ctrl+5 satu setengah, Ctrl+2 dua. Ctrl+Shift+> memperbesar dan Ctrl+Shift+< memperkecil ukuran huruf kata yang dipilih, satu tingkat setiap ditekan. Level 7 sampai 10 punya bank 70 soal, sedikitnya 3 dari 5 soal memakai tambahan ini.</li>
     <li>Waktu per soal: level 1 tiga menit, level 2 sampai 4 dua setengah menit, level 5 tiga menit, level 6 empat menit, level 7 empat setengah menit, level 8 sampai 10 lima menit.</li>
     <li>Salah atau waktu habis paling banyak 2 kali per level. Jika belum lulus, di akhir level Anda diajari langkah mengerjakan soal yang salah.</li>
   </ul>
@@ -1271,7 +1275,7 @@ body.hp #hpKeys{bottom:4.4rem}
   <ul class="kbd-list">
     <li>Cara membuat ruang, kode, juri, dan peringkat sama seperti lomba lainnya. Waktu lomba 3, 5, 7, 10, atau 15 menit. Semua peserta mendapat soal yang sama.</li>
     <li>Tidak ada batas waktu per soal, hanya waktu lomba. Soal pertama serupa level 3, soal kedua serupa level 5, lalu terus meningkat sampai level 10. Setiap tahap punya 100 soal serupa. Jawaban benar diberi poin sesuai level soalnya, jadi soal yang lebih sulit bernilai lebih besar.</li>
-    <li>Tombolnya sama seperti latihan: Enter kirim jawaban, F2 membuka soal per baris (panah atas dan bawah pindah baris, Ctrl+panah kiri atau kanan pindah kata, panah kiri atau kanan pindah huruf, Spasi mengeja kata, Escape kembali ke lembar jawaban), Tab dengar hasil yang benar, F4 baca dokumen. F3 menyebut posisi, poin, dan sisa waktu. Tidak ada jeda. Escape dua kali untuk keluar dari lomba.</li>
+    <li>Tombolnya sama seperti latihan: Enter kirim jawaban, F2 membuka soal per baris (panah atas dan bawah pindah baris, Ctrl+panah kiri atau kanan pindah kata, panah kiri atau kanan pindah huruf, Escape kembali ke lembar jawaban), Tab dengar hasil yang benar, F4 baca dokumen. F3 menyebut posisi, poin, dan sisa waktu. Tidak ada jeda. Escape dua kali untuk keluar dari lomba.</li>
     <li>Salah tidak menghentikan lomba. Peserta yang macet bisa menekan Enter untuk mengirim jawabannya dan pindah ke soal berikutnya. Pemenang adalah peserta dengan poin terbanyak. Jika poin sama, yang salahnya lebih sedikit menang.</li>
   </ul>
   <h2>Monopoli Tech-Adventure (Multi Player Game)</h2>
@@ -4077,7 +4081,7 @@ function edMovePart(tri,dir,role){
 function edTitleWord(t){var best='';edWords(t).forEach(function(w){if(/^[A-Za-z]+$/.test(w)&&w.length>best.length)best=w;});return best;}
 
 /* ---- pembangun per level ---- */
-function edBuild(lv,i){
+function edBuild_old(lv,i){
   var r=edRng(7000+lv*977+i*131),S1=ED_S1,S2=ED_S2,S3=ED_S3,q,spec,res,parts,fmt,tries;
   function wc(s){return s.split(' ').length;}
   for(tries=0;tries<60;tries++){
@@ -4220,7 +4224,7 @@ function edLocWord(q,pi){
   return ' pada paragraf ke-'+(pi+1);
 }
 function edFmtName(f){var o=[];if(f.indexOf('b')>=0)o.push('tebal');if(f.indexOf('i')>=0)o.push('miring');if(f.indexOf('u')>=0)o.push('garis bawah');return o;}
-function edInstrOf(q){
+function edInstrOf_old(q){
   var lv=q.lv,L=[],ops=q.ops;
   if(lv===1){L.push('Sisipkan huruf yang hilang pada kata-kata yang salah ketik di dokumen, sehingga kalimatnya benar. Tidak ada huruf yang perlu dihapus.');}
   else if(lv===2){L.push('Hapus huruf yang berlebih dan kata yang tidak sesuai atau ganda pada kalimat di dokumen, sehingga kalimatnya benar.');}
@@ -4269,7 +4273,7 @@ function edNav(pi,word){
   return l;
 }
 var ED_SELECT='Tekan Ctrl+Shift+Panah Kanan untuk memilih kata itu. Jika spasi ikut terpilih, tekan Shift+Panah Kiri satu kali untuk melepasnya.';
-function edStepsOf(q){
+function edStepsOf_old(q){
   var S=[];
   q.ops.forEach(function(o){
     var l,t;
@@ -4359,8 +4363,8 @@ var ED_LEVEL_DESC=[null,
  'Lebih sulit lagi: tiga paragraf isi, baris Kata kunci, baris penutup rata kanan, serta format gabungan tebal dan miring.',
  'Level tertinggi: banyak kesalahan di tiga paragraf isi, salin ke Kata kunci, rata kanan, dan format gabungan tebal dan garis bawah.'];
 function edFmtSec(sec){var m=Math.floor(sec/60),s=sec%60;return (m?m+' menit':'')+(m&&s?' ':'')+(s?s+' detik':'');}
-function edKeysNote(l){
-  var t='Enter mengirim jawaban. F2 membuka soal per baris. Panah atas dan bawah pindah baris, Ctrl+panah kiri atau kanan pindah kata, panah kiri atau kanan pindah huruf, Spasi mengeja kata, dan Escape kembali ke lembar jawaban. Tab membacakan hasil yang benar. F4 membacakan dokumen Anda. F3 menyebut status dan sisa waktu. Escape menjeda.';
+function edKeysNote_old(l){
+  var t='Enter mengirim jawaban. F2 membuka soal per baris. Panah atas dan bawah pindah baris, Ctrl+panah kiri atau kanan pindah kata, panah kiri atau kanan pindah huruf, dan Escape kembali ke lembar jawaban. Tab membacakan hasil yang benar. F4 membacakan dokumen Anda. F3 menyebut status dan sisa waktu. Escape menjeda.';
   if(l>=5)t+=' Format: Ctrl+B cetak tebal, Ctrl+I cetak miring.';
   if(l>=6)t+=' Ctrl+U garis bawah, Ctrl+E rata tengah, Ctrl+J rata kiri dan kanan, Ctrl+L rata kiri, Ctrl+R rata kanan.';
   if(l>=4)t+=' Ctrl+X potong, Ctrl+C salin, Ctrl+V tempel.';
@@ -4426,9 +4430,9 @@ function edClockText(){
 }
 setInterval(function(){if(cur==='edit'&&E)edClockText();},200);
 /* ---- alur permainan ---- */
-function edBegin(){
+function edBegin_old(){
   audio();
-  var l=curLevel,items=shuffle(edBank(l)).slice(0,ED_TOTAL);
+  var l=curLevel,items=edPickItems(l);
   E={lv:l,total:ED_TOTAL,idx:0,items:items,res:[],wrong:0,paused:false,locked:true,over:false,keys:0,hints:0,repeats:0,qStart:0,gap:null,phase:'idle',secs:ED_SECS[l-1]};
   $('#edTitle').textContent='Latihan Word - Level '+l;
   $('#btnEdPause').textContent='Jeda (Escape)'; $('#edQ').hidden=true; $('#edFb').textContent=''; $('#pauseBoxEd').hidden=true; $('#edDoc').innerHTML=''; $('#edInstr').innerHTML='';
@@ -4551,7 +4555,7 @@ function edFormat(cmd,msg){
   else st=msg;
   say(st+'.');
 }
-function edGlobalKey(e){
+function edGlobalKey_old(e){
   if(!E||E.over)return;
   var k=e.key,doc=$('#edDoc'),inDoc=(e.target===doc||(doc&&doc.contains(e.target)));
   if(k==='Shift'||k==='Control'||k==='Alt'||k==='Meta'||k==='CapsLock'||k==='Dead'||k==='Process')return;
@@ -4646,7 +4650,7 @@ function edReportBody(info,ul,wl){
 function edPlainSafe(paras){return paras.map(function(p){return p.x.replace(/<[^>]+>/g,'');}).join(' | ');}
 
 function edIntro(l,ul){
-  addLi(ul,'Jumlah soal: '+ED_TOTAL+'. Soal dipilih acak dari bank '+ED_BANK_SIZE+' soal pada level ini.');
+  addLi(ul,'Jumlah soal: '+ED_TOTAL+'. Soal dipilih acak dari bank '+edBankSize(l)+' soal pada level ini.'+(l>=7?' Sedikitnya 3 dari 5 soal memakai heading, spasi baris, atau ukuran huruf.':''));
   addLi(ul,'Batas waktu setiap soal: '+edFmtSec(ED_SECS[l-1])+'.');
   addLi(ul,'Tugas level ini: '+ED_LEVEL_DESC[l]);
   addLi(ul,'Cara bermain: komputer membacakan instruksi, lalu kursor berada di dalam dokumen. Sunting dokumen sesuai instruksi, lalu tekan Enter untuk mengirim jawaban.');
@@ -5611,7 +5615,7 @@ function edQOpen(){
   edQLock(true);
   $('#edQ').hidden=false;
   try{$('#edQ').focus();}catch(e){}
-  say('Soal ada '+E.ql.length+' baris. Panah atas dan bawah pindah baris. Control panah kiri dan kanan pindah kata. Panah kiri dan kanan pindah huruf. Spasi mengeja kata. Escape kembali ke lembar jawaban. Baris 1: '+E.ql[0]);
+  say('Soal ada '+E.ql.length+' baris. Panah atas dan bawah pindah baris. Control panah kiri dan kanan pindah kata. Panah kiri dan kanan pindah huruf. Escape kembali ke lembar jawaban. Baris 1: '+E.ql[0]);
   edQMark();
 }
 function edQMark(){
@@ -8635,7 +8639,7 @@ function exQOpen(){
   var ul=$('#exQList'); ul.innerHTML=''; EXG.ql.forEach(function(t){addLi(ul,t);});
   exLock(true); $('#exQ').hidden=false;
   try{$('#exQ').focus();}catch(e){}
-  say('Soal ada '+EXG.ql.length+' baris. Panah atas dan bawah pindah baris. Control panah kiri dan kanan pindah kata. Panah kiri dan kanan pindah huruf. Spasi mengeja kata. Escape kembali ke lembar kerja. Baris 1: '+EXG.ql[0]);
+  say('Soal ada '+EXG.ql.length+' baris. Panah atas dan bawah pindah baris. Control panah kiri dan kanan pindah kata. Panah kiri dan kanan pindah huruf. Escape kembali ke lembar kerja. Baris 1: '+EXG.ql[0]);
   exQMark();
 }
 function exQMark(){var lis=$('#exQList').children;for(var i=0;i<lis.length;i++){lis[i].style.fontWeight=(i===EXG.qi)?'700':'';}}
@@ -8869,6 +8873,308 @@ function bindUI(){
   });
 }
 
+/* ===== LATIHAN WORD LEVEL 7 SAMPAI 10: HEADING, SPASI BARIS, UKURAN HURUF =====
+   Ditambahkan sesudah kode Latihan Word lama. Fungsi bernama sama di bawah ini menggantikan yang lama,
+   dan fungsi lama yang masih dipakai diberi akhiran _old oleh final_patch.py.
+   Model dokumen sekarang: paragraf {a: perataan, h: tingkat heading 0 sampai 3, ls: spasi baris 1, 1.5, atau 2, ch: huruf}
+   dan huruf {c, b, i, u, z: ukuran relatif -2 sampai +4}. Soal baru memakai penanda <z+> dan <z-> untuk ukuran. */
+var ED_NEW_N=20, ED_NEW_FROM=50;
+var ED_LS_NAME={1:'satu',1.5:'satu setengah',2:'dua'}, ED_LS_VIS={1:'1.3',1.5:'1.9',2:'2.5'};
+function edBankSize(l){return ED_BANK_SIZE+(l>=7?ED_NEW_N:0);}
+
+/* ---- model dan penilaian ---- */
+function edParse(x){
+  var re=/<(\/?)(b|i|u|z\+|z-)>|([^<]+)/g,m,st={b:0,i:0,u:0,z:0},out=[];
+  while((m=re.exec(x))){
+    if(m[2]){var d=m[1]?-1:1;if(m[2]==='z+')st.z+=d;else if(m[2]==='z-')st.z-=d;else st[m[2]]+=d;}
+    else{for(var k=0;k<m[3].length;k++)out.push({c:m[3].charAt(k),b:st.b>0,i:st.i>0,u:st.u>0,z:st.z});}
+  }
+  return out;
+}
+function edModelOf(paras){return paras.map(function(p){return {a:p.a,h:p.h||0,ls:p.ls||1,ch:edParse(p.x)};});}
+function edNorm(model){
+  var out=model.map(function(p){
+    var ch=[],prevSp=true;
+    p.ch.forEach(function(x){
+      var c=(x.c===' '||x.c==='\t'||x.c==='​')?' ':x.c;
+      if(c==='​')return;
+      if(c===' '){if(prevSp)return;prevSp=true;ch.push({c:' ',b:false,i:false,u:false,z:0});}
+      else{prevSp=false;ch.push({c:c,b:x.b,i:x.i,u:x.u,z:x.z||0});}
+    });
+    while(ch.length&&ch[ch.length-1].c===' ')ch.pop();
+    return {a:p.a,h:p.h||0,ls:p.ls||1,ch:ch};
+  });
+  while(out.length&&!out[out.length-1].ch.length)out.pop();
+  return out;
+}
+function edCompare(ans,tgt){
+  var A=edNorm(ans),T=edNorm(tgt);
+  if(A.length!==T.length)return {ok:false,why:'jumlah paragraf berbeda'};
+  for(var i=0;i<T.length;i++){
+    var a=A[i],t=T[i];
+    if(edText(a)!==edText(t))return {ok:false,why:'teks paragraf '+(i+1)+' belum sesuai',pi:i};
+    if(a.a!==t.a)return {ok:false,why:'perataan paragraf '+(i+1)+' belum sesuai',pi:i};
+    if(a.h!==t.h)return {ok:false,why:'tingkat heading paragraf '+(i+1)+' belum sesuai',pi:i};
+    if(a.ls!==t.ls)return {ok:false,why:'spasi baris paragraf '+(i+1)+' belum sesuai',pi:i};
+    for(var k=0;k<t.ch.length;k++){
+      if(t.ch[k].c===' ')continue;
+      if(a.ch[k].b!==t.ch[k].b||a.ch[k].i!==t.ch[k].i||a.ch[k].u!==t.ch[k].u)return {ok:false,why:'format paragraf '+(i+1)+' belum sesuai',pi:i};
+      if((a.ch[k].z||0)!==(t.ch[k].z||0))return {ok:false,why:'ukuran huruf paragraf '+(i+1)+' belum sesuai',pi:i};
+    }
+  }
+  return {ok:true};
+}
+function edDescribe(model){
+  var M=edNorm(model);
+  if(!M.length)return 'Dokumen kosong.';
+  return M.map(function(p,pi){
+    var out=[],cur=null,buf='';
+    function flush(){if(!buf)return;var f=[];if(cur&&cur.b)f.push('tebal');if(cur&&cur.i)f.push('miring');if(cur&&cur.u)f.push('garis bawah');
+      if(cur&&cur.z>0)f.push('ukuran lebih besar '+cur.z+' tingkat');if(cur&&cur.z<0)f.push('ukuran lebih kecil '+(-cur.z)+' tingkat');
+      out.push(f.length?(buf.trim()+' ('+f.join(' dan ')+')'):buf);buf='';}
+    p.ch.forEach(function(x){
+      var fm={b:x.b,i:x.i,u:x.u,z:x.z||0};
+      if(x.c===' '){buf+=' ';return;}
+      if(!cur||cur.b!==fm.b||cur.i!==fm.i||cur.u!==fm.u||cur.z!==fm.z){flush();cur=fm;}
+      buf+=x.c;
+    });
+    flush();
+    var head='Paragraf '+(pi+1)+', '+(p.h?'Heading '+p.h+', ':'')+ED_ALIGN_NAME[p.a]+(p.ls!==1?', spasi baris '+ED_LS_NAME[p.ls]:'');
+    return head+': '+out.join(' ').replace(/\s+/g,' ').trim();
+  }).join(' ');
+}
+
+/* ---- dokumen di editor: baca dari DOM dan tampilkan ---- */
+function edFlags(el,st){
+  var f={b:st.b,i:st.i,u:st.u,z:st.z||0},t=el.tagName;
+  if(t==='B'||t==='STRONG')f.b=true; if(t==='I'||t==='EM')f.i=true; if(t==='U')f.u=true;
+  if(t==='FONT'&&el.getAttribute('size')){var sz=parseInt(el.getAttribute('size'),10);if(sz>=1&&sz<=7)f.z=sz-3;}
+  var s=el.style;
+  if(s){
+    if(s.fontWeight){f.b=(s.fontWeight==='bold'||s.fontWeight==='bolder'||parseInt(s.fontWeight,10)>=600);}
+    if(s.fontStyle){f.i=(s.fontStyle==='italic'||s.fontStyle==='oblique');}
+    var td=(s.textDecorationLine||s.textDecoration||'');if(td.indexOf('underline')>=0)f.u=true;
+  }
+  return f;
+}
+function edHeadOf(el){
+  var d=el.getAttribute&&el.getAttribute('data-h');if(d)return parseInt(d,10)||0;
+  var m=/^H([1-3])$/.exec(el.tagName);return m?parseInt(m[1],10):0;
+}
+function edLsOf(el,par){
+  var d=el.getAttribute&&el.getAttribute('data-ls');if(d){var v=parseFloat(d);return v===1.5||v===2?v:1;}
+  return par||1;
+}
+function edDomModel(root){
+  var paras=[],curp=null;
+  function np(a,h,ls){curp={a:a,h:h||0,ls:ls||1,ch:[]};paras.push(curp);return curp;}
+  function walk(n,st,align,ls){
+    for(var c=n.firstChild;c;c=c.nextSibling){
+      if(c.nodeType===3){
+        if(!curp)np(align,0,ls);
+        var tx=c.nodeValue;for(var k=0;k<tx.length;k++)curp.ch.push({c:tx.charAt(k),b:st.b,i:st.i,u:st.u,z:st.z||0});
+      }else if(c.nodeType===1){
+        if(c.tagName==='BR')continue;
+        if(ED_BLOCK[c.tagName]){curp=null;var a=edAlignOf(c),l2=edLsOf(c,ls);np(a,edHeadOf(c),l2);walk(c,edFlags(c,st),a,l2);curp=null;}
+        else walk(c,edFlags(c,st),align,ls);
+      }
+    }
+  }
+  walk(root,{b:false,i:false,u:false,z:0},'l',1);
+  return paras;
+}
+function edRender(paras){
+  var d=$('#edDoc'),css={l:'left',c:'center',j:'justify',r:'right'};
+  d.innerHTML=paras.map(function(p){
+    var h=p.h||0,ls=p.ls||1;
+    return '<p style="text-align:'+css[p.a]+';line-height:'+ED_LS_VIS[ls]+'"'+(h?' data-h="'+h+'" role="heading" aria-level="'+h+'"':'')+(ls!==1?' data-ls="'+ls+'"':'')+'>'+(p.x||'<br>')+'</p>';
+  }).join('');
+}
+
+/* ---- tombol heading, spasi baris, ukuran huruf (mulai level 7) ---- */
+function edBlocksInSel(){
+  var d=$('#edDoc'),sel=window.getSelection(),out=[];
+  if(!sel||!sel.rangeCount)return out;
+  var r=sel.getRangeAt(0);
+  for(var c=d.firstElementChild;c;c=c.nextElementSibling){try{if(r.intersectsNode(c))out.push(c);}catch(e){}}
+  return out;
+}
+function edSetHead(n){
+  var bl=edBlocksInSel();if(!bl.length){say('Tidak ada paragraf yang dipilih.');return;}
+  bl.forEach(function(b){b.setAttribute('data-h',String(n));b.setAttribute('role','heading');b.setAttribute('aria-level',String(n));});
+  say('Heading '+n+'.');
+}
+function edSetLs(v){
+  var bl=edBlocksInSel();if(!bl.length){say('Tidak ada paragraf yang dipilih.');return;}
+  bl.forEach(function(b){if(v===1)b.removeAttribute('data-ls');else b.setAttribute('data-ls',String(v));b.style.lineHeight=ED_LS_VIS[v];});
+  say('Spasi baris '+ED_LS_NAME[v]+'.');
+}
+function edSizeNow(){   // ukuran huruf (1 sampai 7, 3 = normal) pada awal pilihan, dibaca dari tag font terdekat
+  var d=$('#edDoc'),sel=window.getSelection(),n=null;
+  if(sel&&sel.rangeCount){var r=sel.getRangeAt(0);n=r.startContainer;if(n.nodeType===1&&n.childNodes[r.startOffset]&&!r.collapsed)n=n.childNodes[r.startOffset];}
+  while(n&&n!==d){
+    if(n.nodeType===1&&n.tagName==='FONT'&&n.getAttribute('size')){var v=parseInt(n.getAttribute('size'),10);if(v>=1&&v<=7)return v;}
+    n=n.parentNode;
+  }
+  return 3;
+}
+function edSetSize(d){
+  document.execCommand('styleWithCSS',false,false);
+  var cur=edSizeNow(),nv=Math.max(1,Math.min(7,cur+d));
+  if(nv===cur){say('Ukuran huruf sudah paling '+(d>0?'besar':'kecil')+'.');return;}
+  document.execCommand('fontSize',false,String(nv));
+  var z=nv-3;
+  say('Ukuran huruf '+(d>0?'diperbesar':'diperkecil')+', sekarang '+(z===0?'normal':(z>0?'lebih besar '+z+' tingkat':'lebih kecil '+(-z)+' tingkat'))+'.');
+}
+function edNewKey(e){
+  var k=e.key,c=e.code||'';
+  function dig(n){return k===n||c==='Digit'+n||c==='Numpad'+n;}
+  if(e.metaKey)return false;
+  if(e.ctrlKey&&e.altKey&&!e.shiftKey){
+    for(var n=1;n<=3;n++){if(dig(String(n))){e.preventDefault();E.keys++;edSetHead(n);return true;}}
+    return false;
+  }
+  if(e.ctrlKey&&!e.altKey&&!e.shiftKey){
+    if(dig('1')){e.preventDefault();E.keys++;edSetLs(1);return true;}
+    if(dig('2')){e.preventDefault();E.keys++;edSetLs(2);return true;}
+    if(dig('5')){e.preventDefault();E.keys++;edSetLs(1.5);return true;}
+    if(k===']'||c==='BracketRight'){e.preventDefault();E.keys++;edSetSize(1);return true;}
+    if(k==='['||c==='BracketLeft'){e.preventDefault();E.keys++;edSetSize(-1);return true;}
+    return false;
+  }
+  if(e.ctrlKey&&e.shiftKey&&!e.altKey){
+    if(k==='>'||k==='.'||c==='Period'){e.preventDefault();E.keys++;edSetSize(1);return true;}
+    if(k==='<'||k===','||c==='Comma'){e.preventDefault();E.keys++;edSetSize(-1);return true;}
+  }
+  return false;
+}
+function edGlobalKey(e){
+  if(E&&!E.over&&!E.paused&&!E.locked&&!E.race&&!E.qmode&&E.lv>=7){
+    var doc=$('#edDoc');
+    if(doc&&(e.target===doc||doc.contains(e.target))&&edNewKey(e))return;
+  }
+  return edGlobalKey_old(e);
+}
+
+/* ---- pembuat soal ---- */
+function edMark(text,flags,zf){
+  return edWords(text).map(function(t){var s=edSplit(t);if(!s)return t;var f=flags[s.w.toLowerCase()],d=zf&&zf[s.w.toLowerCase()];if(!f&&!d)return t;
+    var o=s.w;if(f){if(f.indexOf('u')>=0)o='<u>'+o+'</u>';if(f.indexOf('i')>=0)o='<i>'+o+'</i>';if(f.indexOf('b')>=0)o='<b>'+o+'</b>';}
+    for(var k=0;k<Math.abs(d||0);k++)o=(d>0)?'<z+>'+o+'</z+>':'<z->'+o+'</z->';
+    return o+s.p;}).join(' ');
+}
+/* extra = {h:{pi:tingkat}, ls:{pi:spasi}, sz:[{w,d,pi}]} */
+function edAssemble(lv,n,parts,fmt,align,extra){
+  extra=extra||{};
+  var H=extra.h||{},L=extra.ls||{},Z=extra.sz||[];
+  var flags=parts.map(function(){return {};}),zf=parts.map(function(){return {};}),target=[],start=[],ops=[];
+  fmt.forEach(function(x){flags[x.pi][x.w.toLowerCase()]=x.f;});
+  Z.forEach(function(x){zf[x.pi][x.w.toLowerCase()]=x.d;});
+  parts.forEach(function(p,pi){
+    target.push({a:align[p.role]||'l',h:H[pi]||0,ls:L[pi]||1,x:edMark(p.text,flags[pi],zf[pi])});
+    start.push({a:'l',h:0,ls:1,x:p.startText===undefined?p.text:p.startText});
+    (p.ops||[]).forEach(function(o){o.pi=pi;ops.push(o);});
+  });
+  parts.forEach(function(p,pi){if(align[p.role]&&align[p.role]!=='l')ops.push({k:'align',a:align[p.role],pi:pi});});
+  fmt.forEach(function(x){ops.push({k:'fmt',w:x.w,f:x.f,pi:x.pi});});
+  parts.forEach(function(p,pi){if(H[pi])ops.push({k:'head',n:H[pi],pi:pi,role:p.role});});
+  parts.forEach(function(p,pi){if(L[pi])ops.push({k:'ls',v:L[pi],pi:pi,role:p.role});});
+  Z.forEach(function(x){ops.push({k:'size',w:x.w,d:x.d,pi:x.pi});});
+  return {lv:lv,n:n,start:start,target:target,ops:ops};
+}
+var ED_SZ_SET={7:[[1],[2],[-1],[-2]],8:[[1,-1],[2,-1],[-1,2],[1,-2]],9:[[1,-1,2],[2,-2,1],[-1,1,2]],10:[[2,-1,1,-2],[1,2,-1,-2],[-1,2,-2,1]]};
+var ED_FMT_SET={7:['b','i'],8:['b','i','u'],9:['bi','b','i','u'],10:['bu','b','i','u']};
+function edBuildNew(lv,j){
+  var r=edRng(9100+lv*977+j*131),S3=ED_S3,T=ED_TITLES,q=null,tries;
+  for(tries=0;tries<120&&!q;tries++){
+    var t=T[(j*3+lv*5)%50],a=S3[(j*3+lv*7+5)%50],b=S3[(j*3+lv*11+23)%50];
+    var specA=lv===7?{typo:['del'],miss:1,junk:1}:(lv===8?{typo:['del','swap'],miss:1,junk:1}:{typo:['del','swap','ldup'],miss:1,junk:1});
+    var rA=edCorrupt(a,r,specA,1);if(!rA)continue;
+    var parts=[{role:'title',text:t}],H={},L={};
+    H[0]=lv===7?(j%3)+1:1;
+    if(lv>=8){parts.push({role:'sub',text:T[(j*3+lv*5+17)%50]});H[parts.length-1]=(j%2)+2;}
+    var ia=parts.length;parts.push({role:'body',text:a,startText:rA.start,ops:rA.ops});L[ia]=(j%2)?2:1.5;
+    if(lv===10){parts.push({role:'sub',text:T[(j*3+lv*5+31)%50]});H[parts.length-1]=3;}
+    if(lv>=9){
+      var rB=edCorrupt(b,r,lv===9?{typo:['ldup'],miss:1,junk:1}:{typo:['del','ldup'],miss:1,dup:1},parts.length);if(!rB)continue;
+      var ib=parts.length;parts.push({role:'body',text:b,startText:rB.start,ops:rB.ops});L[ib]=(j%2)?1.5:2;
+    }
+    parts.push(edMovePart(ED_MOVE[(j*2+lv)%25],(j+lv)%2===0?'end':'after'));
+    var tw=edTitleWord(t);
+    if(lv>=8)parts.push({role:'key',text:'Kata kunci: '+tw+'.',startText:'Kata kunci: .',ops:[{k:'copy',word:tw,anchor:'kunci',fromPi:0}]});
+    if(lv>=9)parts.push({role:'sig',text:'Disusun oleh peserta pelatihan.'});
+    var bodyPis=[];parts.forEach(function(p,pi){if(p.role==='body'&&p.text.length>40)bodyPis.push(pi);});
+    var fs=ED_FMT_SET[lv],szs=ED_SZ_SET[lv][j%ED_SZ_SET[lv].length],spec=fs.concat(szs.map(function(){return 'b';}));
+    var av=edTouched(parts);av[tw.toLowerCase()]=1;
+    var pk=edPickFmt(r,parts.map(function(p){return p.text;}),bodyPis,av,spec);if(!pk)continue;
+    var fmt=pk.slice(0,fs.length),sz=pk.slice(fs.length).map(function(x,k){return {w:x.w,pi:x.pi,d:szs[k]};});
+    q=edAssemble(lv,j,parts,fmt,{title:'c',body:'j',sig:'r'},{h:H,ls:L,sz:sz});
+  }
+  if(!q)throw new Error('Gagal membangun soal baru level '+lv+' nomor '+j);
+  q.nw=true;
+  return edFinalize(q);
+}
+function edBuild(lv,i){
+  if(lv>=7&&i>=ED_NEW_FROM)return edBuildNew(lv,i-ED_NEW_FROM);
+  return edBuild_old(lv,i);
+}
+function edBank(lv){
+  if(!ED_CACHE[lv]){var a=[],n=edBankSize(lv);for(var i=0;i<n;i++)a.push(edBuild(lv,i));ED_CACHE[lv]=a;}
+  return ED_CACHE[lv];
+}
+/* lima soal tiap permainan; mulai level 7 sedikitnya tiga memakai heading, spasi baris, atau ukuran huruf */
+function edPickItems(l){
+  var bank=edBank(l);
+  if(l<7)return shuffle(bank).slice(0,ED_TOTAL);
+  var nw=shuffle(bank.filter(function(x){return x.nw;})).slice(0,3),old=shuffle(bank.filter(function(x){return !x.nw;})).slice(0,ED_TOTAL-3);
+  return shuffle(nw.concat(old));
+}
+
+/* ---- instruksi dan pembahasan untuk perintah baru ---- */
+function edParaName(o){return (o.role==='title'?'judul, yaitu paragraf ke-':(o.role==='sub'?'subjudul, yaitu paragraf ke-':'paragraf ke-'))+(o.pi+1);}
+function edInstrOf(q){
+  var base=edInstrOf_old({lv:q.lv,ops:q.ops.filter(function(o){return o.k!=='head'&&o.k!=='ls'&&o.k!=='size';})});
+  var head=[],ls=[],sz=[];
+  q.ops.forEach(function(o){
+    if(o.k==='head')head.push('Jadikan '+edParaName(o)+' sebagai Heading '+o.n+'.');
+    else if(o.k==='ls')ls.push('Atur spasi baris '+edParaName(o)+' menjadi '+ED_LS_NAME[o.v]+' ('+String(o.v).replace('.',',')+').');
+    else if(o.k==='size')sz.push((o.d>0?'Perbesar':'Perkecil')+' ukuran huruf kata '+edQ(o.w)+' sebanyak '+Math.abs(o.d)+' tingkat pada paragraf ke-'+(o.pi+1)+'.');
+  });
+  return base.concat(head,ls,sz);
+}
+function edStepsOf(q){
+  var S=[];
+  q.ops.forEach(function(o){
+    if(o.k==='head'){
+      S.push({t:'Atur '+edParaName(o)+' menjadi Heading '+o.n,l:edNav(o.pi,null).concat(['Tekan Ctrl+Alt+'+o.n+' memakai angka '+o.n+' di baris angka atas keyboard, bukan di tombol angka sebelah kanan. NVDA akan mengumumkan Heading '+o.n+'.'])});
+    }else if(o.k==='ls'){
+      var key=o.v===1.5?'Ctrl+5':(o.v===2?'Ctrl+2':'Ctrl+1');
+      S.push({t:'Atur spasi baris '+edParaName(o)+' menjadi '+ED_LS_NAME[o.v],l:edNav(o.pi,null).concat(['Tekan '+key+' untuk spasi baris '+ED_LS_NAME[o.v]+'. Pengingat: Ctrl+1 satu spasi, Ctrl+5 satu setengah spasi, Ctrl+2 dua spasi.'])});
+    }else if(o.k==='size'){
+      var kk=o.d>0?'Ctrl+Shift+> (tanda lebih besar, yaitu Ctrl+Shift+titik)':'Ctrl+Shift+< (tanda lebih kecil, yaitu Ctrl+Shift+koma)';
+      S.push({t:(o.d>0?'Perbesar':'Perkecil')+' ukuran huruf kata '+edQ(o.w),l:edNav(o.pi,o.w).concat([ED_SELECT,'Tekan '+kk+' sebanyak '+Math.abs(o.d)+' kali. Setiap tekan mengubah ukuran satu tingkat dan NVDA mengumumkan tingkatnya.','Tekan Panah Kanan untuk melepas pilihan.'])});
+    }else S.push(edStepsOf_old({lv:q.lv,ops:[o]})[0]);
+  });
+  S.push(edStepsOf_old({lv:q.lv,ops:[]})[0]);
+  return S;
+}
+function edKeysNote(l){
+  var t=edKeysNote_old(l);
+  if(l>=7)t+=' Heading: Ctrl+Alt+1 untuk Heading 1, Ctrl+Alt+2 untuk Heading 2, Ctrl+Alt+3 untuk Heading 3, memakai angka di baris atas keyboard. Spasi baris: Ctrl+1 satu spasi, Ctrl+5 satu setengah spasi, Ctrl+2 dua spasi. Ukuran huruf pada kata yang dipilih: Ctrl+Shift+> memperbesar satu tingkat, Ctrl+Shift+< memperkecil satu tingkat.';
+  return t;
+}
+ED_LEVEL_DESC[7]='Gabungan memperbaiki teks, memindahkan kata, perataan, dan format kata, ditambah heading pada judul, spasi baris isi, dan ukuran huruf satu kata.';
+ED_LEVEL_DESC[8]='Gabungan yang lebih sulit: judul dan subjudul dengan heading, spasi baris isi, ukuran huruf dua kata, baris Kata kunci, dan tiga format kata.';
+ED_LEVEL_DESC[9]='Lebih sulit lagi: dua paragraf isi dengan spasi baris berbeda, heading judul dan subjudul, ukuran huruf tiga kata, baris Kata kunci, baris penutup rata kanan, serta format gabungan tebal dan miring.';
+ED_LEVEL_DESC[10]='Level tertinggi: judul dengan Heading 1, dua subjudul dengan Heading 2 dan 3, spasi baris tiap paragraf, ukuran huruf empat kata, salin ke Kata kunci, rata kanan, serta format gabungan tebal dan garis bawah.';
+/* tombol bantu HP: heading, spasi baris, dan ukuran huruf hanya muncul mulai level 7 */
+var HP_FMT7=[['Heading 1','1',{ctrl:1,alt:1}],['Heading 2','2',{ctrl:1,alt:1}],['Heading 3','3',{ctrl:1,alt:1}],['Spasi satu','1',{ctrl:1}],['Spasi satu setengah','5',{ctrl:1}],['Spasi dua','2',{ctrl:1}],['Huruf lebih besar','>',{ctrl:1,shift:1}],['Huruf lebih kecil','<',{ctrl:1,shift:1}]];
+var HP_EDIT0=HP_BAR.edit.b.slice();
+function edBegin(){
+  HP_BAR.edit.b=(curLevel>=7)?HP_EDIT0.slice(0,-1).concat(HP_FMT7,[HP_EDIT0[HP_EDIT0.length-1]]):HP_EDIT0.slice();
+  edBegin_old();
+}
+
 /* ===== Tombol "Cara bermain dan pintasan keyboard" di menu tiap permainan ===== */
 var BN_HP='Di HP: tombol Kembali di bagian bawah layar menggantikan Escape. Tombol Musik pelan dan Musik keras menggantikan Alt+Panah kiri dan kanan. Di keyboard, Alt+Panah kiri atau kanan mengatur volume musik latar.';
 var BN_LB_CARA=[
@@ -8885,9 +9191,10 @@ var BN_LB_KUNCI=[
 var BN_KETIK_KUNCI=['Enter: ulangi kalimat.','Panah bawah: eja kalimat.','Panah atas: bacakan yang sudah diketik.','Panah kiri atau F3: dengar status.','Backspace: hapus huruf terakhir.','Spasi setelah kata terakhir: kirim jawaban. Jika salah, Anda langsung pindah ke kalimat baru.'];
 var BN_WORD_KUNCI=[
  'Enter: kirim jawaban.',
- 'F2: buka soal per baris. Panah atas dan bawah pindah baris, Ctrl+Panah kiri atau kanan pindah kata, panah kiri atau kanan pindah huruf, Spasi mengeja kata, Shift+Spasi mengeja baris, Escape kembali ke lembar jawaban.',
+ 'F2: buka soal per baris. Panah atas dan bawah pindah baris, Ctrl+Panah kiri atau kanan pindah kata, panah kiri atau kanan pindah huruf, Escape kembali ke lembar jawaban.',
  'F4: baca dokumen Anda. F3: status dan sisa waktu.',
  'Ctrl+B tebal, Ctrl+I miring (mulai level 5). Ctrl+U garis bawah, Ctrl+E rata tengah, Ctrl+J rata kiri dan kanan, Ctrl+L rata kiri, Ctrl+R rata kanan (mulai level 6).',
+ 'Mulai level 7: Ctrl+Alt+1, Ctrl+Alt+2, Ctrl+Alt+3 mengatur Heading 1, 2, 3 (angka di baris atas keyboard). Ctrl+1 spasi baris satu, Ctrl+5 satu setengah, Ctrl+2 dua. Ctrl+Shift+> memperbesar dan Ctrl+Shift+< memperkecil ukuran huruf kata yang dipilih, satu tingkat setiap ditekan.',
  'Ctrl+X potong, Ctrl+C salin, Ctrl+V tempel. Ctrl+Panah dan Ctrl+Shift+Panah untuk pindah dan memilih kata.'];
 var BN={
  pemula:{nama:'Mengetik Pemula',
@@ -8904,7 +9211,7 @@ var BN={
   kunci:['A, B, C, D atau angka 1 sampai 4: pilih jawaban.','Tab atau panah bawah: telusuri soal dan pilihan satu per satu, lalu Spasi pada pilihan yang dipilih.','R: ulangi soal dan pilihan. W: sisa waktu. S: status dan skor.','Enter: soal berikutnya setelah umpan balik.','Escape: jeda.']},
  edit:{nama:'Latihan Word',
   cara:['Komputer membacakan instruksi menyunting dokumen. Anda menyunting teks di editor sesuai instruksi lalu menekan Enter untuk mengirim.','Setiap level berisi 5 soal acak dari bank 50 soal: menyisipkan dan menghapus huruf atau kata, memindah dan menyalin teks, lalu format seperti tebal, miring, garis bawah, dan rata tulisan.','Salah atau waktu habis paling banyak 2 kali per level. Selama soal berlangsung, hasil yang benar tidak ditampilkan, tetapi Tab memberi bantuan yang dihitung.'],
-  kunci:['Enter: kirim jawaban.','F2: buka soal per baris. Panah atas dan bawah pindah baris, Ctrl+Panah kiri atau kanan pindah kata, panah kiri atau kanan pindah huruf, Spasi mengeja kata, Shift+Spasi mengeja baris, Escape kembali ke lembar jawaban.','Tab: dengar hasil yang benar (dihitung sebagai bantuan).','F4: baca dokumen Anda. F3: status dan sisa waktu.','Ctrl+B tebal, Ctrl+I miring (mulai level 5). Ctrl+U garis bawah, Ctrl+E rata tengah, Ctrl+J rata kiri dan kanan, Ctrl+L rata kiri, Ctrl+R rata kanan (mulai level 6).','Escape: jeda. Latihan ini sebaiknya memakai keyboard eksternal jika Anda bermain di HP.']},
+  kunci:['Enter: kirim jawaban.','F2: buka soal per baris. Panah atas dan bawah pindah baris, Ctrl+Panah kiri atau kanan pindah kata, panah kiri atau kanan pindah huruf, Escape kembali ke lembar jawaban.','Tab: dengar hasil yang benar (dihitung sebagai bantuan).','F4: baca dokumen Anda. F3: status dan sisa waktu.','Ctrl+B tebal, Ctrl+I miring (mulai level 5). Ctrl+U garis bawah, Ctrl+E rata tengah, Ctrl+J rata kiri dan kanan, Ctrl+L rata kiri, Ctrl+R rata kanan (mulai level 6).','Escape: jeda. Latihan ini sebaiknya memakai keyboard eksternal jika Anda bermain di HP.']},
  excel:{nama:'Latihan Excel',
   cara:['Game melatih rumus Excel. Di layar ada lembar kerja seperti Excel dengan kolom A, B, C, baris 1, 2, 3, kotak nama sel, dan kotak rumus. Anda berpindah sel dengan panah dan menulis rumus di sel jawaban.','Setiap level berisi 5 soal acak dari bank 50 soal, dari hitungan sederhana, alamat absolut, fungsi statistik, IF, LEFT MID RIGHT, VLOOKUP dan HLOOKUP, sampai beberapa lembar dengan INDEX MATCH.','Rumus diawali tanda sama dengan. Pemisah boleh koma atau titik koma. Rumus lain yang hasilnya sama juga benar. Salah atau waktu habis paling banyak 2 kali per level.'],
   kunci:['Panah: pindah sel dan baca alamat serta isinya. Home dan End: kolom pertama dan terakhir. Ctrl+Home: A1. Ctrl+Panah: ke tepi lembar.','Enter atau Spasi pada sel biasa: baca isi lengkap dan judul kolom. Shift+Spasi baca satu baris, Ctrl+Spasi baca satu kolom.','F5: pindah ke sel jawaban. Di sel jawaban langsung ketik rumus atau tekan Enter, lalu Enter lagi untuk mengirim. Escape keluar dari pengisian tanpa menghapus isi sel.','Alt+Panah bawah dan Alt+Panah atas: pindah antar lembar jika soal punya beberapa lembar. Data lembar lain ditulis NamaLembar!Sel, misalnya Januari!B2. Jawaban selalu di lembar pertama.','F2: baca soal per baris, kata, dan huruf. F6: baca rumus yang sudah Anda ketik. F3: status dan sisa waktu.','Escape di luar pengisian: jeda. Latihan ini sebaiknya memakai keyboard eksternal jika Anda bermain di HP.']},
