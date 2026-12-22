@@ -2554,12 +2554,13 @@ function idVoice(){
   return idVoiceCache;
 }
 if(ttsOk){try{speechSynthesis.onvoiceschanged=function(){idVoiceCache=null;};}catch(e){}}
+var liveAt=0;
 function say(text){
   if(!text)return; var t=sp(text);
   if(S.voice!=='app'){
     var el=liveFlip?$('#liveB'):$('#liveA'), other=liveFlip?$('#liveA'):$('#liveB');
     liveFlip^=1; other.textContent=''; el.textContent='';
-    setTimeout(function(){el.textContent=t;},40);
+    liveAt=Date.now();setTimeout(function(){el.textContent=t;setTimeout(function(){if(el.textContent===t)el.textContent='';},8000);},40);
   }
   if(S.voice!=='nvda'&&ttsOk){
     try{
@@ -9232,8 +9233,8 @@ var BN={
   cara:['Komputer menyebut sebuah kata Bahasa Indonesia. Ketik kata itu lalu tekan Spasi untuk mengirim jawaban.','Ada 10 level. Level 1 memakai huruf kecil. Mulai level 2 ada kata yang diawali huruf besar, tekan Shift bersama huruf pertamanya.'],
   kunci:['Enter: ulangi kata.','Panah bawah: eja kata huruf demi huruf.','Panah atas: bacakan huruf yang sudah diketik.','Panah kiri: dengar status.','Backspace: hapus huruf terakhir.','Spasi: kirim jawaban.','Escape: jeda.']},
  navigasi:{nama:'Berlatih Cara Navigasi',
-  cara:['Komputer menyebut perintah navigasi seperti saat memakai NVDA, misalnya "Karakter selanjutnya". Tekan tombol atau kombinasi tombol yang sesuai, seperti di dokumen atau halaman web.','Mulai dari karakter dan kata, lalu baris, kalimat, paragraf, awal dan akhir dokumen, grafik, tabel, judul, kotak edit, link, tombol, dan kotak centang. Waktu per soal makin pendek di level yang lebih tinggi.','Tombol lain dianggap sebagai jawaban, jadi jawablah setelah perintah selesai dibacakan. Latihan ini wajib memakai keyboard eksternal jika Anda bermain di HP.'],
-  kunci:['Enter: ulangi perintah.','F3: dengar status.','Escape: jeda.','Kombinasi seperti Ctrl plus panah kanan: tahan Ctrl lalu tekan panah kanan.']},
+  cara:['Alur permainan: 1. Komputer membacakan satu perintah, misalnya "Karakter selanjutnya". 2. Anda menekan tombol keyboard yang sesuai dengan perintah itu, seperti saat memakai pembaca layar NVDA di dokumen atau halaman web. 3. Komputer langsung memberi tahu benar atau salah, lalu membacakan perintah berikutnya. 4. Setelah semua soal selesai, laporan menunjukkan nilai dan soal yang salah.','Setiap soal punya batas waktu. Makin tinggi level, makin pendek waktunya dan makin banyak jenis perintah. Soal diacak di setiap level. Jika waktu habis, soal dihitung salah dan permainan lanjut.','Tombol lain dianggap sebagai jawaban, jadi tunggu perintah selesai dibacakan sebelum menekan tombol. Jika belum jelas, tekan Enter untuk mendengar perintah lagi. Bila Anda bermain di HP, latihan ini wajib memakai keyboard eksternal.','Bacalah daftar pintasan di bawah sebelum mulai. Level 1 hanya karakter dan kata. Perintah baru ditambahkan di level berikutnya, dan setiap level juga memuat semua perintah level sebelumnya.'],
+  kunci:['Tombol permainan. Enter: ulangi perintah. F3: dengar status. Escape: jeda.','Level 1, karakter: karakter selanjutnya = panah kanan. Karakter sebelumnya = panah kiri.','Level 1, kata: kata berikutnya = Ctrl + panah kanan. Kata sebelumnya = Ctrl + panah kiri.','Level 2, baris: baris selanjutnya = panah bawah. Baris sebelumnya = panah atas.','Level 3, kalimat: kalimat selanjutnya = Alt + panah bawah. Kalimat sebelumnya = Alt + panah atas.','Level 3, paragraf: paragraf selanjutnya = Ctrl + panah bawah. Paragraf sebelumnya = Ctrl + panah atas.','Level 4: awal baris = Home. Akhir baris = End. Awal dokumen = Ctrl + Home. Akhir dokumen = Ctrl + End.','Level 5, grafik: grafik berikutnya = G. Grafik sebelumnya = Shift + G. Tabel berikutnya = T. Tabel sebelumnya = Shift + T.','Level 6: judul selanjutnya = H. Judul sebelumnya = Shift + H. Kotak edit selanjutnya = E. Kotak edit sebelumnya = Shift + E.','Level 7: link selanjutnya = K. Link sebelumnya = Shift + K. Tombol berikutnya = B. Tombol sebelumnya = Shift + B.','Level 8 sampai 10: kotak centang selanjutnya = X. Kotak centang sebelumnya = Shift + X.','Pola yang mudah diingat: huruf saja berarti berikutnya, Shift plus huruf yang sama berarti sebelumnya. Ctrl memperbesar lompatan menjadi kata atau paragraf, Alt menjadi kalimat.','Cara menekan kombinasi: tahan tombol pertama (Ctrl, Alt, atau Shift), tekan tombol kedua, lalu lepas keduanya.']},
  kuis:{nama:'Kuis Pengetahuan Komputer',
   cara:['Jawab soal pilihan ganda tentang komputer. Setiap level berisi 15 soal acak dari bank soal, dengan waktu 5 menit untuk seluruh level. Waktu berhenti saat umpan balik dibacakan.','Jawaban benar plus 10 dan salah minus 5. Naik level jika nilai minimal 100. Level 1 khusus navigasi keyboard dan shortcut NVDA.'],
   kunci:['A, B, C, D atau angka 1 sampai 4: pilih jawaban.','Tab atau panah bawah: telusuri soal dan pilihan satu per satu, lalu Spasi pada pilihan yang dipilih.','R: ulangi soal dan pilihan. W: sisa waktu. S: status dan skor.','Enter: soal berikutnya setelah umpan balik.','Escape: jeda.']},
@@ -9286,6 +9287,9 @@ document.addEventListener('click',function(e){
   if(e.target.id==='bnBack')bnTutup();
 });
 
+/* Lomba navigasi memakai perintah yang sama dengan Latihan Navigasi: daftar pintasannya ikut ditampilkan */
+try{BN.lomba_nav.kunci=BN.lomba_nav.kunci.concat(BN.navigasi.kunci.slice(1,12));}catch(e){}
+
 /* ===== TAMPILAN LEBIH RINGKAS UNTUK YANG BISA MELIHAT, TANPA MENGUBAH ISI UNTUK PEMBACA LAYAR =====
    Prinsip: semua teks tetap ada di pohon aksesibilitas dan urutan DOM tidak berubah. Teks panjang hanya dipotong secara
    visual (max-height) dan dibuka dengan tombol berstatus aria-expanded. Dekorasi memakai aria-hidden. Tidak ada display:none. */
@@ -9330,6 +9334,7 @@ function tmpLevels(){
   var buka=Math.max(1,Math.min(10,P[curGame]||1));bar.firstChild.style.width=(buka*10)+'%';
 }
 function show(id,focusSel){
+  if(Date.now()-liveAt>3000){var la=$('#liveA'),lb=$('#liveB');if(la)la.textContent='';if(lb)lb.textContent='';}
   show_old(id,focusSel);
   try{
     if(id==='menu'){tmpMenu();var w=$('#welcomeBox');if(w){w.classList.add('klamp-tutup');var b=w.nextSibling;if(b&&b.classList&&b.classList.contains('klamp-btn')){b.setAttribute('aria-expanded','false');b.textContent=b.getAttribute('data-buka');}}}
@@ -9337,6 +9342,60 @@ function show(id,focusSel){
     else if(id==='levels')tmpLevels();
   }catch(e){}
 }
+
+/* ---- ikon SVG seragam untuk tombol menu (dekoratif, aria-hidden; teks tombol tidak berubah) ---- */
+var IKON_SVG={
+ latihan:'<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
+ multi:'<circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.4"/><path d="M3 19c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5M15.5 14c3 0 5.5 1.7 5.5 4.5"/>',
+ typing:'<rect x="2.5" y="6" width="19" height="12" rx="2"/><path d="M6 10h.01M9 10h.01M12 10h.01M15 10h.01M18 10h.01M7 14h10"/>',
+ navigasi:'<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>',
+ kuis:'<path d="M9.5 9a2.5 2.5 0 1 1 3.6 2.2c-.8.4-1.1 1-1.1 1.8M12 17h.01"/><circle cx="12" cy="12" r="9"/>',
+ edit:'<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/>',
+ excel:'<rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M3.5 10h17M3.5 15h17M10 4.5v15"/>',
+ lomba:'<path d="M5 21V4M5 5h13l-2.5 4 2.5 4H5"/>',
+ lombanav:'<circle cx="12" cy="13" r="8"/><path d="M12 13V8M9.5 3h5"/>',
+ lombaedit:'<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 14l2 2 4-4"/>',
+ monopoli:'<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8.5 8.5h.01M15.5 8.5h.01M12 12h.01M8.5 15.5h.01M15.5 15.5h.01"/>'
+};
+function tmpIkon(){
+  try{
+    document.querySelectorAll('.btn[data-go]').forEach(function(b){
+      var k=b.getAttribute('data-go'),p=IKON_SVG[k],ic=b.querySelector('.ico');
+      if(!p||!ic||ic.getAttribute('data-svg'))return;
+      if(ic.textContent.trim()==='↩️')return;
+      ic.innerHTML='<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">'+p+'</svg>';
+      ic.setAttribute('data-svg','1');
+    });
+  }catch(e){}
+}
+/* ---- konfeti naik level: hanya hiasan, tidak membuat pengumuman, mati bila pemain memilih kurangi gerakan ---- */
+function tmpKonfeti(besar){
+  try{
+    if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+    var old=document.getElementById('konfeti');if(old)old.remove();
+    var c=document.createElement('canvas');c.id='konfeti';c.setAttribute('aria-hidden','true');
+    c.style.cssText='position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50';
+    document.body.appendChild(c);
+    var W=c.width=innerWidth,H=c.height=innerHeight,x=c.getContext('2d');
+    var warna=['#e53935','#fdd835','#43a047','#1e88e5','#8e24aa','#fb8c00'],n=besar?200:110,P=[];
+    for(var i=0;i<n;i++)P.push({x:Math.random()*W,y:-20-Math.random()*H*.5,w:6+Math.random()*7,h:9+Math.random()*9,vx:(Math.random()-.5)*2.4,vy:2+Math.random()*3.5,r:Math.random()*6,vr:(Math.random()-.5)*.3,c:warna[i%6]});
+    var t0=Date.now(),dur=besar?4500:2800;
+    (function f(){
+      var t=Date.now()-t0;x.clearRect(0,0,W,H);
+      P.forEach(function(p){p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;x.globalAlpha=Math.max(0,1-t/dur);x.fillRect(-p.w/2,-p.h/2,p.w,p.h);x.restore();});
+      if(t<dur&&document.getElementById('konfeti')===c)requestAnimationFrame(f);else c.remove();
+    })();
+  }catch(e){}
+}
+var show_k=show;
+show=function(id,focusSel){
+  var r=show_k(id,focusSel);
+  tmpIkon();
+  if(id==='report'){setTimeout(function(){var s=$('#reportSummary');if(s&&/\bok\b/.test(s.className)){var t=($('#reportTitle')||{}).textContent||'';tmpKonfeti(/Level 10/.test(t));}},250);}
+  else{var k=document.getElementById('konfeti');if(k)k.remove();}
+  return r;
+};
+tmpIkon();
 
 loadAll(); bindUI(); startApp();
 })();
