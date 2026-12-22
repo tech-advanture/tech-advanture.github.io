@@ -735,7 +735,7 @@ body.hp #hpKeys{bottom:4.4rem}
     <li><button class="btn g4" data-go="typing"><span class="ico" aria-hidden="true">⌨️</span><span>Belajar Mengetik</span></button></li>
     <li><button class="btn g3" data-go="navigasi"><span class="ico" aria-hidden="true">🧭</span><span>Berlatih Cara Navigasi</span></button></li>
     <li><button class="btn g2" data-go="kuis"><span class="ico" aria-hidden="true">🧠</span><span>Kuis Pengetahuan Komputer</span></button></li>
-    <li><button class="btn g1" data-go="edit"><span class="ico" aria-hidden="true">📝</span><span>Mengedit Dokumen</span></button></li>
+    <li><button class="btn g1" data-go="edit"><span class="ico" aria-hidden="true">📝</span><span>Latihan Word</span></button></li>
     <li><button class="btn g5" data-go="excel"><span class="ico" aria-hidden="true">📊</span><span>Latihan Excel</span></button></li>
     <li><button class="btn quiet" data-go="menu"><span class="ico" aria-hidden="true">↩️</span><span>Kembali ke menu utama</span></button></li>
   </ul>
@@ -805,7 +805,7 @@ body.hp #hpKeys{bottom:4.4rem}
   <ul class="stack">
     <li><button class="btn g1" data-go="lomba"><span class="ico" aria-hidden="true">🏁</span><span>Lomba Mengetik Cepat Online</span></button></li>
     <li><button class="btn g3" data-go="lombanav"><span class="ico" aria-hidden="true">🧭</span><span>Latihan Kecepatan Navigasi</span></button></li>
-    <li><button class="btn g2" data-go="lombaedit"><span class="ico" aria-hidden="true">📝</span><span>Lomba Mengedit Dokumen</span></button></li>
+    <li><button class="btn g2" data-go="lombaedit"><span class="ico" aria-hidden="true">📝</span><span>Lomba Word</span></button></li>
     <li><button class="btn g1" data-go="monopoli"><span class="ico" aria-hidden="true">🎲</span><span>Monopoli Tech-Adventure (bisa melawan komputer)</span></button></li>
     <li><button class="btn quiet" data-go="menu"><span class="ico" aria-hidden="true">↩️</span><span>Kembali ke menu utama</span></button></li>
   </ul>
@@ -847,7 +847,7 @@ body.hp #hpKeys{bottom:4.4rem}
 <!-- LAYAR GAME MENGEDIT DOKUMEN -->
 <section class="view" id="v-edit" hidden>
 <div id="edApp" role="application">
-  <h1 tabindex="-1" id="edTitle">Mengedit Dokumen</h1>
+  <h1 tabindex="-1" id="edTitle">Latihan Word</h1>
   <div class="hud-row"><span id="edProg"></span><span id="edScore"></span></div>
   <div class="timer" aria-hidden="true"><span id="edTimeBar" style="display:block;height:100%;width:100%;background:var(--focus)"></span></div>
   <p id="edTimeText" aria-hidden="true"></p>
@@ -965,7 +965,7 @@ body.hp #hpKeys{bottom:4.4rem}
   <p class="lbtarget lbtyped" id="lbTyped" aria-hidden="true"></p>
   <p id="lbStat" aria-hidden="true"></p>
   <ol id="lbMini" aria-hidden="true"></ol>
-  <p class="hint" id="lbHint">Enter ulangi kalimat. Panah bawah eja kalimat. Panah atas baca yang sudah diketik. Panah kiri atau F8 status dan posisi. Backspace hapus huruf. Jawaban dikirim dengan spasi setelah kata terakhir. Jika salah, langsung pindah ke kalimat baru. Escape dua kali untuk keluar.</p>
+  <p class="hint" id="lbHint">Enter ulangi kalimat. Panah bawah eja kalimat. Panah atas baca yang sudah diketik. Panah kiri atau F3 status dan posisi. Backspace hapus huruf. Jawaban dikirim dengan spasi setelah kata terakhir. Jika salah, langsung pindah ke kalimat baru. Escape dua kali untuk keluar.</p>
   <div class="stack"><button class="btn" id="btnLbUlangB" type="button" hidden>Ulangi permainan (server, F9)</button><button class="btn quiet" id="btnLbKeluarB" type="button">Keluar dari lomba</button></div>
 </div>
 </section>
@@ -978,9 +978,9 @@ body.hp #hpKeys{bottom:4.4rem}
   <h2>Lintasan lomba</h2>
   <div id="lbLanes" class="lanes" aria-hidden="true"></div>
   <h2>Grafik huruf yang berhasil diketik</h2>
-  <canvas id="lbChart" class="lbchart" role="img" aria-label="Grafik garis jumlah huruf benar setiap peserta terhadap waktu. Ringkasan posisi dibacakan setiap 30 detik, atau tekan F8."></canvas>
+  <canvas id="lbChart" class="lbchart" role="img" aria-label="Grafik garis jumlah huruf benar setiap peserta terhadap waktu. Ringkasan posisi dibacakan setiap 30 detik, atau tekan F3."></canvas>
   <div id="lbLegend" class="lblegend" aria-hidden="true"></div>
-  <p class="hint">F8: dengar posisi saat ini. Ringkasan posisi dibacakan otomatis setiap 30 detik.</p>
+  <p class="hint">F3: dengar posisi saat ini. Ringkasan posisi dibacakan otomatis setiap 30 detik.</p>
   <h2>Kelola peserta</h2>
   <p class="hint">Tekan tombol Keluarkan dua kali untuk mengeluarkan peserta dari lomba. Peserta yang dikeluarkan tidak bisa masuk lagi ke ruang ini.</p>
   <ul class="stack" id="lbKickJ"></ul>
@@ -1179,9 +1179,9 @@ body.hp #hpKeys{bottom:4.4rem}
   <ul class="kbd-list">
     <li>Sebagian besar game bisa dimainkan di HP, termasuk dengan pembaca layar TalkBack. Semua yang dibacakan NVDA di komputer juga dibacakan lewat wilayah pengumuman yang dikenali TalkBack.</li>
     <li>Berlatih Cara Navigasi dan Latihan Kecepatan Navigasi DIBLOKIR di HP kecuali memakai keyboard eksternal, karena jawabannya memakai kombinasi tombol Ctrl, Alt, dan Shift. Game akan meminta Anda menekan sembarang tombol pada keyboard eksternal sebelum bisa dimulai.</li>
-    <li>Belajar Mengetik, Mengedit Dokumen, Latihan Excel, Lomba Mengetik, dan Lomba Mengedit Dokumen sebaiknya memakai keyboard eksternal, tetapi tetap bisa dimainkan tanpa itu. Game akan memberi peringatan sebelum dimulai. Hanya Kuis Pengetahuan Komputer yang nyaman tanpa keyboard eksternal.</li>
+    <li>Belajar Mengetik, Latihan Word, Latihan Excel, Lomba Mengetik, dan Lomba Word sebaiknya memakai keyboard eksternal, tetapi tetap bisa dimainkan tanpa itu. Game akan memberi peringatan sebelum dimulai. Hanya Kuis Pengetahuan Komputer yang nyaman tanpa keyboard eksternal.</li>
     <li>Saat game mengetik berjalan di HP, di bagian bawah layar muncul kolom Papan ketik dan deretan tombol bantu. Ketuk kolom itu agar papan ketik HP muncul, lalu ketik jawaban. Tombol bantu menggantikan tombol keyboard seperti mengulang soal, mengeja, status, dan jeda.</li>
-    <li>Pada Mengedit Dokumen, tombol bantu menyediakan Tebal, Miring, Garis bawah, dan rata teks. Pada Latihan Excel, tombol bantu menyediakan panah, Isi atau kirim, dan pindah lembar.</li>
+    <li>Pada Latihan Word, tombol bantu menyediakan Tebal, Miring, Garis bawah, dan rata teks. Pada Latihan Excel, tombol bantu menyediakan panah, Isi atau kirim, dan pindah lembar.</li>
     <li>Di HP, tombol Kembali bawaan Android (di samping tombol Home) berfungsi sebagai Escape: di dalam game muncul konfirmasi keluar, di luar game kembali ke menu sebelumnya.</li>
     <li>Di HP ada tiga tombol tetap di bagian paling bawah layar: Kembali (pengganti tombol Escape), Musik pelan, dan Musik keras (pengganti Alt+Panah kiri dan Alt+Panah kanan).</li>
     <li>Di HP, game Monopoli tidak memunculkan tantangan Navigasi supaya semua pemain bisa ikut.</li>
@@ -1218,7 +1218,7 @@ body.hp #hpKeys{bottom:4.4rem}
     <li>Waktu 5 menit untuk seluruh level. Waktu berhenti saat umpan balik dibacakan.</li>
     <li>Jawaban benar plus 10, jawaban salah minus 5. Naik level jika nilai minimal 100, artinya salah paling banyak 3 soal.</li>
   </ul>
-  <h2>Mengedit Dokumen</h2>
+  <h2>Latihan Word</h2>
   <ul class="kbd-list">
     <li>Game praktik menyunting dokumen. Komputer membacakan instruksi, lalu Anda menyunting teks di editor dan menekan Enter untuk mengirim.</li>
     <li>Setiap level berisi 5 soal yang diambil acak dari bank 50 soal. Level 1: menyisipkan huruf yang hilang pada kata. Level 2: menghapus huruf dan kata yang salah. Level 3: menyisipkan dan menghapus. Level 4: memindahkan dan menyalin teks. Level 5: cetak tebal dan miring. Level 6: judul rata tengah, isi rata kiri dan kanan, serta tebal, garis bawah, miring. Level 7 sampai 10: gabungan yang makin sulit.</li>
@@ -1235,7 +1235,7 @@ body.hp #hpKeys{bottom:4.4rem}
     <li>Mengisi jawaban: pindah ke sel jawaban (F5 membawa Anda ke sana), lalu langsung ketik rumus atau tekan Enter. Tekan Enter lagi untuk mengirim. Escape keluar dari pengisian tanpa menghapus isi sel. Escape di luar pengisian menjeda permainan.</li>
     <li>Rumus diawali tanda sama dengan. Pemisah boleh koma atau titik koma. Rumus lain yang hasilnya sama juga benar. Beberapa soal meminta fungsi, alamat absolut, atau data dari lembar tertentu.</li>
     <li>Beberapa lembar: Alt panah bawah pindah ke lembar berikutnya dan Alt panah atas ke lembar sebelumnya. Data lembar lain ditulis NamaLembar!Sel, misalnya Januari!B2. Jawaban selalu di lembar pertama.</li>
-    <li>F2: soal per baris, per kata, dan per huruf seperti di Mengedit Dokumen. F6: membaca rumus yang sudah Anda ketik. F3: status dan sisa waktu. Tidak ada petunjuk jawaban saat soal berlangsung, rumus yang benar dibahas setelah level selesai.</li>
+    <li>F2: soal per baris, per kata, dan per huruf seperti di Latihan Word. F6: membaca rumus yang sudah Anda ketik. F3: status dan sisa waktu. Tidak ada petunjuk jawaban saat soal berlangsung, rumus yang benar dibahas setelah level selesai.</li>
     <li>Waktu per soal: level 1 tiga menit, level 2 sampai 4 tiga setengah menit, level 5 dan 6 empat menit, level 7 empat setengah menit, level 8 lima menit, level 9 lima setengah menit, dan level 10 enam menit. Tombol F2 membacakan soal dan petunjuk menjawab dengan contoh rumus penjumlahan dan perkalian sederhana.</li>
     <li>Salah atau waktu habis paling banyak 2 kali per level. Jika belum lulus, di akhir level Anda diajari langkah mengerjakan soal yang salah.</li>
   </ul>
@@ -1255,14 +1255,14 @@ body.hp #hpKeys{bottom:4.4rem}
   <h2>Latihan Kecepatan Navigasi (Multi Player Game)</h2>
   <ul class="kbd-list">
     <li>Cara membuat ruang, kode, juri, waktu 2 sampai 10 menit, dan peringkat sama seperti Lomba Mengetik Cepat Online. Semua peserta mendapat soal navigasi yang sama, misalnya "Karakter selanjutnya", dan menjawabnya dengan menekan tombol keyboard yang sesuai.</li>
-    <li>Batas waktu tiap soal acak antara 1,6 sampai 3,5 detik, dihitung setelah soal selesai dibacakan, dan sama untuk semua peserta. Jawaban benar, salah, atau waktu habis langsung berganti ke perintah baru. Enter atau F2 mengulang perintah, F8 menyebut status dan posisi Anda, Escape dua kali untuk keluar.</li>
+    <li>Batas waktu tiap soal acak antara 1,6 sampai 3,5 detik, dihitung setelah soal selesai dibacakan, dan sama untuk semua peserta. Jawaban benar, salah, atau waktu habis langsung berganti ke perintah baru. Enter atau F2 mengulang perintah, F3 menyebut status dan posisi Anda, Escape dua kali untuk keluar.</li>
     <li>Pemenang adalah peserta dengan jawaban benar terbanyak. Jika jumlah benar sama, yang salahnya lebih sedikit menang.</li>
   </ul>
-  <h2>Lomba Mengedit Dokumen (Multi Player Game)</h2>
+  <h2>Lomba Word (Multi Player Game)</h2>
   <ul class="kbd-list">
     <li>Cara membuat ruang, kode, juri, dan peringkat sama seperti lomba lainnya. Waktu lomba 3, 5, 7, 10, atau 15 menit. Semua peserta mendapat soal yang sama.</li>
     <li>Tidak ada batas waktu per soal, hanya waktu lomba. Soal pertama serupa level 3, soal kedua serupa level 5, lalu terus meningkat sampai level 10. Setiap tahap punya 100 soal serupa. Jawaban benar diberi poin sesuai level soalnya, jadi soal yang lebih sulit bernilai lebih besar.</li>
-    <li>Tombolnya sama seperti latihan: Enter kirim jawaban, F2 membuka soal per baris (panah atas dan bawah pindah baris, Ctrl+panah kiri atau kanan pindah kata, panah kiri atau kanan pindah huruf, Spasi mengeja kata, Escape kembali ke lembar jawaban), Tab dengar hasil yang benar, F4 baca dokumen. F3 atau F8 menyebut posisi, poin, dan sisa waktu. Tidak ada jeda. Escape dua kali untuk keluar dari lomba.</li>
+    <li>Tombolnya sama seperti latihan: Enter kirim jawaban, F2 membuka soal per baris (panah atas dan bawah pindah baris, Ctrl+panah kiri atau kanan pindah kata, panah kiri atau kanan pindah huruf, Spasi mengeja kata, Escape kembali ke lembar jawaban), Tab dengar hasil yang benar, F4 baca dokumen. F3 menyebut posisi, poin, dan sisa waktu. Tidak ada jeda. Escape dua kali untuk keluar dari lomba.</li>
     <li>Salah tidak menghentikan lomba. Peserta yang macet bisa menekan Enter untuk mengirim jawabannya dan pindah ke soal berikutnya. Pemenang adalah peserta dengan poin terbanyak. Jika poin sama, yang salahnya lebih sedikit menang.</li>
   </ul>
   <h2>Monopoli Tech-Adventure (Multi Player Game)</h2>
@@ -1287,7 +1287,7 @@ body.hp #hpKeys{bottom:4.4rem}
   <ul class="kbd-list">
     <li>Satu pemain menjadi server dan membuat ruang, memilih waktu lomba 2, 3, 5, 7, atau 10 menit, dan boleh memilih hanya menjadi juri. Peserta lain memasukkan kode 6 huruf dan angka dari server. Maksimal 20 peserta, lomba bisa dimulai jika ada minimal 2 peserta.</li>
     <li>Server (pembuat ruang) bisa mengulang permainan sebelum lomba selesai: tekan F9 dua kali dalam enam detik, atau tombol Ulangi permainan. Semua peserta kembali ke lobi ruang yang sama dan skor ronde itu tidak dihitung.</li>
-    <li>Semua peserta mengetik kalimat yang sama, terdiri dari 1 sampai 5 kata, lengkap dengan tanda baca seperti titik, koma, tanda tanya, dan tanda seru. Huruf besar atau kecil tidak dibedakan, jadi peserta tidak perlu menekan Shift untuk huruf kapital. Tombolnya sama seperti Mengetik Mahir: Enter ulang kalimat, panah bawah eja, panah atas baca yang sudah diketik, panah kiri status, Backspace hapus. Jawaban dikirim dengan spasi: tekan spasi sebanyak jumlah kata soal (soal 1 kata cukup 1 spasi, soal 4 kata spasi ke-4 mengirim jawaban). Tidak perlu Enter. Jika salah, langsung pindah ke kalimat baru dan dihitung salah. F2 mengulang kalimat, Escape dua kali untuk keluar. Selama lomba, sisa waktu dan posisi Anda tidak disebut otomatis: tekan panah kiri atau F8 kapan pun Anda ingin mendengarnya. Hanya server yang menjadi juri yang mendengar posisi dan sisa waktu secara otomatis.</li>
+    <li>Semua peserta mengetik kalimat yang sama, terdiri dari 1 sampai 5 kata, lengkap dengan tanda baca seperti titik, koma, tanda tanya, dan tanda seru. Huruf besar atau kecil tidak dibedakan, jadi peserta tidak perlu menekan Shift untuk huruf kapital. Tombolnya sama seperti Mengetik Mahir: Enter ulang kalimat, panah bawah eja, panah atas baca yang sudah diketik, panah kiri status, Backspace hapus. Jawaban dikirim dengan spasi: tekan spasi sebanyak jumlah kata soal (soal 1 kata cukup 1 spasi, soal 4 kata spasi ke-4 mengirim jawaban). Tidak perlu Enter. Jika salah, langsung pindah ke kalimat baru dan dihitung salah. F2 mengulang kalimat, Escape dua kali untuk keluar. Selama lomba, sisa waktu dan posisi Anda tidak disebut otomatis: tekan panah kiri atau F3 kapan pun Anda ingin mendengarnya. Hanya server yang menjadi juri yang mendengar posisi dan sisa waktu secara otomatis.</li>
     <li>Pemenang adalah peserta dengan huruf benar terbanyak. Jika peserta minimal 5, juara 1 sampai 3 mendapat gambar dan musik pemenang. Jika kurang dari 5, hanya juara 1.</li>
     <li>Juri melihat lintasan lomba, posisi tiap peserta, dan grafik yang bergerak langsung. Posisi juga dibacakan setiap 30 detik.</li>
   </ul>
@@ -1892,7 +1892,7 @@ var CFG={
   // Navigasi: level 1 = 20 soal, lalu bertambah 5 soal tiap level (level 10 = 65 soal). Waktu per soal level 1 sampai 10.
   navigasi:{name:'Berlatih Cara Navigasi',total:function(l){return 20+5*(l-1);},secs:function(l){return [15,12,10,8,6,5,4,2.5,2,1.5][l-1];}},
   kuis:{name:'Kuis Pengetahuan Komputer',total:function(){return 15;},secs:function(){return 300;}},
-  edit:{name:'Mengedit Dokumen',total:function(){return ED_TOTAL;},secs:function(l){return ED_SECS[l-1];}},
+  edit:{name:'Latihan Word',total:function(){return ED_TOTAL;},secs:function(l){return ED_SECS[l-1];}},
   excel:{name:'Latihan Excel',total:function(){return EX_TOTAL;},secs:function(l){return EX_SECS[l-1];}}
 };
 var QUIZ_PASS=100;
@@ -2002,9 +2002,9 @@ var HP_BAR={
   kuis:{b:[['Jawaban A','a'],['Jawaban B','b'],['Jawaban C','c'],['Jawaban D','d'],['Baca soal','r'],['Sisa waktu','w'],['Status','s'],['Lanjut','Enter'],['Jeda','Escape']]},
   edit:{tgt:'#edDoc',b:[['Baca soal','F2'],['Baca dokumen','F4'],['Status','F3'],['Kirim jawaban','Enter']].concat(HP_FMT,[['Jeda','Escape']])},
   excel:{b:[['Baca soal','F2'],['Status','F3'],['Ke sel jawaban','F5'],['Baca rumus','F6'],['Atas','ArrowUp'],['Bawah','ArrowDown'],['Kiri','ArrowLeft'],['Kanan','ArrowRight'],['Isi atau kirim','Enter'],['Lembar berikutnya','ArrowDown',{alt:1}],['Lembar sebelumnya','ArrowUp',{alt:1}],['Batal','Escape']]},
-  ltype:{keypad:true,b:[['Baca soal','F2'],['Status','F8'],['Hapus','Backspace'],['Ulangi soal','Enter'],['Keluar','Escape']]},
-  ledit:{tgt:'#edDoc',b:[['Baca soal','F2'],['Baca dokumen','F4'],['Status','F8'],['Kirim jawaban','Enter']].concat(HP_FMT,[['Keluar','Escape']])},
-  lnav:{b:[['Baca soal','F2'],['Status','F8'],['Keluar','Escape']]},
+  ltype:{keypad:true,b:[['Baca soal','F2'],['Status','F3'],['Hapus','Backspace'],['Ulangi soal','Enter'],['Keluar','Escape']]},
+  ledit:{tgt:'#edDoc',b:[['Baca soal','F2'],['Baca dokumen','F4'],['Status','F3'],['Kirim jawaban','Enter']].concat(HP_FMT,[['Keluar','Escape']])},
+  lnav:{b:[['Baca soal','F2'],['Status','F3'],['Keluar','Escape']]},
   jeda:{b:[['Lanjutkan','Enter'],['Keluar dari game','Escape']]}
 };
 var hpShown='';
@@ -2115,9 +2115,9 @@ var HP_GUARD=[
   ['navigasi','wajib','Berlatih Cara Navigasi'],
   ['lombanav','wajib','Latihan Kecepatan Navigasi'],
   ['typing','saran','Belajar Mengetik'],
-  ['edit','saran','Mengedit Dokumen'],
+  ['edit','saran','Latihan Word'],
   ['excel','saran','Latihan Excel'],
-  ['lombaedit','saran','Lomba Mengedit Dokumen'],
+  ['lombaedit','saran','Lomba Word'],
   ['lomba','saran','Lomba Mengetik Cepat Online']
 ];
 var hpPend=null, hpKbSeen=false;
@@ -2208,7 +2208,7 @@ function buildZoomList(){
    Isi file: level tertinggi yang terbuka pada Pemula, Mahir, dan Kuis (teks JSON, bisa dibuka di Notepad).
    Untuk melanjutkan, peserta memilih Muat permainan dari file lalu memilih file tersebut. */
 var SAVE_APP='tech-adventure';
-function saveSummary(d){return 'Mengetik Pemula level '+d.pemula+', Mengetik Mahir level '+d.mahir+', Berlatih Cara Navigasi level '+d.navigasi+', Kuis Pengetahuan Komputer level '+d.kuis+', Mengedit Dokumen level '+d.edit+', Latihan Excel level '+(d.excel||1);}
+function saveSummary(d){return 'Mengetik Pemula level '+d.pemula+', Mengetik Mahir level '+d.mahir+', Berlatih Cara Navigasi level '+d.navigasi+', Kuis Pengetahuan Komputer level '+d.kuis+', Latihan Word level '+d.edit+', Latihan Excel level '+(d.excel||1);}
 function saveNote(msg,report){
   var el=$(report?'#saveMsgReport':'#saveMsg'); if(el)el.textContent=msg;
   say(msg);
@@ -3697,7 +3697,7 @@ function cardSpec(c){
     alt='Kartu peringkat Tech Adventure. Pengguna '+cardUser()+'. Peringkat '+r.peringkat+' dari '+r.jumlah+' pemain pada '+gn+', level '+lv+'.';
   }else{
     var p=c.P; gn='Progres belajar'; lv=null; badge='TERUS BELAJAR';
-    bars=[['Mengetik Pemula',p.pemula],['Mengetik Mahir',p.mahir],['Navigasi',p.navigasi],['Kuis Pengetahuan Komputer',p.kuis],['Mengedit Dokumen',p.edit],['Latihan Excel',p.excel||1]];
+    bars=[['Mengetik Pemula',p.pemula],['Mengetik Mahir',p.mahir],['Navigasi',p.navigasi],['Kuis Pengetahuan Komputer',p.kuis],['Latihan Word',p.edit],['Latihan Excel',p.excel||1]];
     alt='Kartu progres Tech Adventure. Pengguna '+cardUser()+'. '+bars.map(function(b){return b[0]+' level '+b[1];}).join(', ')+'.';
   }
   return {gn:gn,lv:lv,lvl:lvl,badge:badge,stats:stats,bars:bars,alt:alt};
@@ -4420,7 +4420,7 @@ function edBegin(){
   audio();
   var l=curLevel,items=shuffle(edBank(l)).slice(0,ED_TOTAL);
   E={lv:l,total:ED_TOTAL,idx:0,items:items,res:[],wrong:0,paused:false,locked:true,over:false,keys:0,hints:0,repeats:0,qStart:0,gap:null,phase:'idle',secs:ED_SECS[l-1]};
-  $('#edTitle').textContent='Mengedit Dokumen - Level '+l;
+  $('#edTitle').textContent='Latihan Word - Level '+l;
   $('#btnEdPause').textContent='Jeda (Escape)'; $('#edQ').hidden=true; $('#edFb').textContent=''; $('#pauseBoxEd').hidden=true; $('#edDoc').innerHTML=''; $('#edInstr').innerHTML='';
   edEditable(false); edHud(); $('#edTimeBar').style.width='100%'; $('#edTimeText').textContent='';
   show('edit','#edTitle');
@@ -4551,7 +4551,7 @@ function edGlobalKey(e){
     else if(k===' '||k==='Tab'||k.indexOf('Arrow')===0){e.preventDefault();}
     return;
   }
-  if(E.race&&k==='F8'){e.preventDefault();say(lbStatusText());return;}
+  if(E.race&&k==='F3'){e.preventDefault();say(lbStatusText());return;}
   if(E.race&&k==='F9'){e.preventDefault();lbUlangMain();return;}
   if(E.qmode){edQKey(e);return;}
   if(E.race&&k==='Escape'){e.preventDefault();lbEdEsc();return;}
@@ -4680,8 +4680,8 @@ sfx.uang=function(){
 document.addEventListener('pointerdown',uangMuat,{once:true,capture:true});
 document.addEventListener('keydown',uangMuat,{once:true,capture:true});
 
-/* ===== Bank soal Lomba Mengedit Dokumen =====
-   Soal lomba memakai pembuat soal yang sama dengan latihan Mengedit Dokumen, tetapi tiap tahap (level 3, 5, 6, 7, 8, 9, 10) punya 100 soal serupa.
+/* ===== Bank soal Lomba Word =====
+   Soal lomba memakai pembuat soal yang sama dengan latihan Latihan Word, tetapi tiap tahap (level 3, 5, 6, 7, 8, 9, 10) punya 100 soal serupa.
    Untuk itu daftar kalimat dan judul diperpanjang dari 50 menjadi 100 hanya saat membuat bank lomba; bank latihan tidak berubah. */
 var ED_N=50;
 var ED_S3X=['Pada hari Minggu pagi, seluruh keluarga berkumpul untuk sarapan bersama di teras rumah.','Dengan alat bantu yang tepat, siswa tunanetra dapat belajar menulis dan membaca dengan lancar.','Penjual sayur di ujung gang selalu menata dagangannya dengan rapi sebelum matahari terbit.','Sebelum membeli sepatu baru, ayah membandingkan harga di beberapa toko yang berbeda.','Pengurus koperasi mencatat setiap simpanan anggota dengan teliti agar tidak terjadi kesalahan hitung.','Kami belajar bahwa uang saku sebaiknya disisihkan sebagian untuk ditabung setiap minggu.','Setelah selesai mengetik laporan, periksa kembali ejaan dan tanda baca pada setiap kalimat.','Para nelayan berangkat melaut pada dini hari dan pulang membawa ikan segar ke pasar.','Perpustakaan sekolah menyediakan banyak buku cerita yang dapat dipinjam siswa selama dua minggu.','Ketika listrik padam, ibu menyalakan lilin supaya kami tetap bisa belajar dengan tenang.','Guru ekonomi menjelaskan bahwa kebutuhan manusia tidak terbatas sedangkan alat pemuas kebutuhan terbatas.','Kakak mengikuti pelatihan komputer selama tiga bulan agar mudah mendapatkan pekerjaan di kantor.','Di akhir pekan, warga kampung bekerja sama membersihkan saluran air di sepanjang jalan.','Pedagang kue keliling menjajakan dagangannya dari rumah ke rumah sejak pagi hari.','Dengan disiplin dan kerja keras, siswa dapat meraih prestasi yang membanggakan keluarga dan sekolah.','Kami berlatih menggunakan papan ketik setiap sore supaya jari semakin terbiasa menekan tombol.','Toko kelontong di dekat sekolah menjual alat tulis dengan harga yang terjangkau bagi siswa.','Kepala sekolah mengumumkan bahwa ujian akan dilaksanakan setelah libur panjang berakhir bulan depan.','Petani membutuhkan air yang cukup agar tanaman padi dapat tumbuh subur dan menghasilkan panen melimpah.','Saat belajar kelompok, setiap anggota mendapat tugas yang berbeda supaya pekerjaan cepat selesai.','Ibu membuat daftar belanja mingguan agar pengeluaran keluarga tetap sesuai dengan anggaran yang disiapkan.','Sebagian besar penduduk desa itu bekerja sebagai petani dan peternak sejak puluhan tahun lalu.','Untuk menjaga kesehatan, kita perlu makan teratur, tidur cukup, dan berolahraga setiap pagi.','Setiap kali menerima gaji, paman menyimpan sebagian uangnya di bank untuk kebutuhan masa depan.','Peserta pelatihan diminta menyimpan hasil pekerjaan dengan nama berkas yang jelas dan mudah diingat.','Pemilik warung mencatat barang yang terjual dan barang yang tersisa di buku catatan kecil.','Hujan yang turun semalaman membuat jalan menuju sekolah menjadi licin dan penuh genangan air.','Pasar swalayan baru di pusat kota menyediakan aneka kebutuhan rumah tangga dengan harga bersaing.','Pengusaha muda itu memulai usahanya dari rumah dengan modal kecil dan semangat yang besar.','Adik sangat senang ketika mendapat hadiah buku cerita dari nenek pada hari ulang tahunnya.','Dengan menghemat air dan listrik, keluarga kami dapat mengurangi pengeluaran setiap bulan secara nyata.','Pembaca layar akan membacakan setiap huruf dan kata yang diketik oleh pengguna di dokumen.','Sebelum menyimpan dokumen, pastikan semua kalimat sudah benar dan tidak ada kata yang tertinggal.','Lapangan di belakang sekolah dipakai siswa untuk bermain bola setiap sore sepulang pelajaran.','Dalam kegiatan jual beli, penjual dan pembeli sama sama memperoleh manfaat dari kesepakatan harga.','Bapak guru menasihati kami agar selalu jujur dan bertanggung jawab dalam setiap pekerjaan yang diberikan.','Perjalanan menuju rumah nenek memakan waktu dua jam dengan kereta api dari stasiun kota.','Pedagang buah menawarkan jeruk manis dan mangga matang kepada setiap orang yang lewat di depan kios.','Kemampuan mengetik dengan cepat dan tepat sangat membantu pekerjaan di kantor maupun di sekolah.','Kebersihan kelas menjadi tanggung jawab bersama sehingga setiap siswa mendapat jadwal piket yang adil.','Warung makan itu selalu ramai pada jam istirahat karena masakannya enak dan harganya murah.','Setelah menabung selama setahun, kakak akhirnya dapat membeli komputer jinjing untuk keperluan belajar.','Bank menyediakan layanan tabungan agar masyarakat dapat menyimpan uang dengan aman dan terencana.','Selama liburan sekolah, kami membantu orang tua berjualan di toko kecil milik keluarga.','Tukang kebun merawat tanaman hias di halaman sekolah dengan menyiram dan memangkas daun setiap hari.','Sebelum menandatangani perjanjian jual beli, bacalah semua isi surat dengan teliti dan penuh perhatian.','Siswa kelas sepuluh mengikuti lomba mengetik antar sekolah yang diadakan di aula pada hari Kamis.','Ketika harga cabai naik, banyak ibu rumah tangga mengurangi jumlah pembelian di pasar.','Pelatihan keterampilan digital membantu penyandang disabilitas netra mengikuti perkembangan teknologi dengan lebih percaya diri.','Dengan sabar dan tekun berlatih, kita pasti dapat menguasai cara menyunting dokumen yang rumit.'];
@@ -4698,7 +4698,7 @@ function edRaceBank(lv){
 }
 var ED_RACE_CACHE={};
 
-/* ---------- Lomba Mengedit Dokumen (jenis 'edit') ----------
+/* ---------- Lomba Word (jenis 'edit') ----------
    Semua peserta mendapat urutan soal yang sama (dari benih ruang). Soal 1 serupa level 3, soal 2 serupa level 5, lalu level 6, 7, 8, 9, 10,
    dan seterusnya level 10. Tidak ada batas waktu per soal, hanya waktu lomba. Jawaban benar diberi poin sesuai levelnya, jadi soal yang
    lebih sulit bernilai lebih besar. Peringkat: poin terbanyak, lalu salah paling sedikit. Peserta memakai editor dan tombol yang sama dengan latihan. */
@@ -4732,7 +4732,7 @@ function lbEdItem(i){
 }
 function lbEdBegin(){
   E={race:true,lv:3,total:Infinity,idx:0,items:[],res:[],wrong:0,paused:false,locked:true,over:false,keys:0,hints:0,repeats:0,qStart:0,gap:null,phase:'idle',secs:ED_SECS[2]};
-  $('#edTitle').textContent='Lomba Mengedit Dokumen';
+  $('#edTitle').textContent='Lomba Word';
   $('#edFb').textContent=''; $('#pauseBoxEd').hidden=true; $('#edQ').hidden=true; $('#edDoc').innerHTML=''; $('#edInstr').innerHTML='';
   $('#btnEdPause').textContent='Keluar dari lomba (Escape dua kali)';
   edEditable(false); edHud(); $('#edTimeBar').style.width='100%'; $('#edTimeText').textContent='';
@@ -4764,7 +4764,7 @@ function lbEdStatusText(){
   return 'Sisa waktu lomba '+sisa+'. Posisi Anda ke '+(rk?rk.p:'-')+' dari '+a.length+'. '+LB.c+' poin, '+LB.w+' soal benar, '+LB.e+' salah. Pemimpin: '+(a[0]?a[0].nm+' dengan '+a[0].c+' poin':'belum ada')+'.';
 }
 function lbShowResultEd(me,rm,h,n,maxWin){
-  show('hasil','#lbHasilH'); $('#lbHasilH').textContent='Hasil lomba mengedit dokumen';
+  show('hasil','#lbHasilH'); $('#lbHasilH').textContent='Hasil lomba Word';
   var ol=$('#lbHasilList'); ol.innerHTML='';
   h.forEach(function(x){addLi(ol,'Peringkat '+x.p+': '+cleanName(x.nm)+(x.u===me.me?' (Anda)':'')+', '+x.c+' poin, '+x.w+' soal benar, '+x.e+' salah.');});
   var imgs=$('#lbPodium'); imgs.innerHTML=''; var img=$('#lbHasilImg'), txt='', shareTxt='', card=null;
@@ -4779,7 +4779,7 @@ function lbShowResultEd(me,rm,h,n,maxWin){
     txt=ws.length?('Lomba selesai. '+ws.map(function(x){return 'Juara '+x.p+', '+cleanName(x.nm)+', '+x.c+' poin';}).join('. ')+'.'):'Lomba selesai. Belum ada pemenang karena tidak ada soal yang dijawab benar.';
     if(ws.length)lbPlayWinner();
     card={type:'lomba',badge:'JURI',rank:0,n:n,huruf:ws[0]?ws[0].c:0,juara:ws[0]?cleanName(ws[0].nm):'-',durasi:rm.durasi};
-    shareTxt='Saya menjadi juri Lomba Mengedit Dokumen di Tech Adventure. '+(ws[0]?'Juara 1: '+cleanName(ws[0].nm)+' dengan '+ws[0].c+' poin dari '+n+' peserta.':'Lomba diikuti '+n+' peserta.');
+    shareTxt='Saya menjadi juri Lomba Word di Tech Adventure. '+(ws[0]?'Juara 1: '+cleanName(ws[0].nm)+' dengan '+ws[0].c+' poin dari '+n+' peserta.':'Lomba diikuti '+n+' peserta.');
   }else{
     var log=me.log||[], ok=log.filter(function(x){return x.ok;}).length, salah=log.length-ok, tmo=log.filter(function(x){return x.timeout;}).length;
     var ms=log.reduce(function(a,x){return a+x.ms;},0), c=mine?mine.c:me.c, w=mine?mine.w:me.w;
@@ -4809,7 +4809,7 @@ function lbShowResultEd(me,rm,h,n,maxWin){
     txt+=badTxt;
     var jw=mine&&winner(mine);
     card={type:'lomba',badge:jw?('JUARA '+mine.p):'PESERTA',rank:mine?mine.p:0,n:n,huruf:c,kpm:0,durasi:rm.durasi};
-    shareTxt='Saya '+(jw?'juara '+mine.p:'peringkat '+(mine?mine.p:'-'))+' dari '+n+' peserta di Lomba Mengedit Dokumen Tech Adventure, '+c+' poin dengan '+w+' soal benar dalam '+rm.durasi+' menit.';
+    shareTxt='Saya '+(jw?'juara '+mine.p:'peringkat '+(mine?mine.p:'-'))+' dari '+n+' peserta di Lomba Word Tech Adventure, '+c+' poin dengan '+w+' soal benar dalam '+rm.durasi+' menit.';
   }
   me.shareTxt=shareTxt; me.shareCard=card;
   $('#lbHasilTeks').textContent=txt;
@@ -4822,7 +4822,7 @@ function lbShowResultEd(me,rm,h,n,maxWin){
    Satu pemain menjadi server (membuat ruang), peserta lain masuk dengan kode 6 angka. Semua pemain mengetik daftar kalimat yang sama
    (urutan diacak dari satu benih). Kemajuan dikirim ke Apps Script tiap ~1,5 detik dan dibaca kembali oleh semua pemain dan juri. */
 var LB=null, LB_JENIS='ketik', LB_DEF=null, lbOff=0, LB_COLORS=['#e6194b','#3cb44b','#4363d8','#f58231','#911eb4','#0aa6c2','#f032e6','#9a6324','#808000','#008080','#800000','#2b3a8c','#d2691e','#2e8b57','#c71585','#ff6347','#4682b4','#6b8e23','#b8860b','#708090'];
-var LB_NAMA={monopoli:'Monopoli Tech-Adventure',ketik:'Lomba Mengetik Cepat Online',nav:'Latihan Kecepatan Navigasi',edit:'Lomba Mengedit Dokumen'};
+var LB_NAMA={monopoli:'Monopoli Tech-Adventure',ketik:'Lomba Mengetik Cepat Online',nav:'Latihan Kecepatan Navigasi',edit:'Lomba Word'};
 function lbNav(){return !!(LB&&LB.room&&LB.room.jenis==='nav');}
 function lbJudul(){return LB_NAMA[(LB&&LB.room&&LB.room.jenis)||LB_JENIS]||LB_NAMA.ketik;}
 function lbBenar(x){return lbEd()?(x+' poin'):(lbNav()?(x+' benar'):(x+' huruf'));}
@@ -4850,7 +4850,7 @@ function lbOpenMenu(j){
   $('#lbLead').textContent=(LB_JENIS==='nav')
     ?'Berlomba menjawab soal navigasi bersama teman di ruang yang sama, paling banyak 20 peserta. Satu orang menjadi server dan membuat ruang, peserta lain masuk memakai kode 6 huruf dan angka dari server. Lomba bisa dimulai jika ada minimal 2 peserta. Soal berupa perintah navigasi, misalnya "Karakter selanjutnya", yang dijawab dengan menekan tombol keyboard yang sesuai. Setiap soal punya batas waktu acak antara 1,6 sampai 3,5 detik, sama untuk semua peserta. Pemenang adalah peserta dengan jawaban benar terbanyak.'
     :LB_DEF.lead;
-  if(LB_JENIS==='edit')$('#lbLead').textContent='Berlomba mengedit dokumen bersama teman di ruang yang sama, paling banyak 20 peserta. Satu orang menjadi server dan membuat ruang, peserta lain masuk memakai kode 6 huruf dan angka dari server. Lomba bisa dimulai jika ada minimal 2 peserta. Soal pertama serupa level 3, soal kedua serupa level 5, lalu terus meningkat sampai level 10. Soal yang lebih sulit bernilai poin lebih besar. Tidak ada batas waktu per soal, hanya waktu lomba.';
+  if(LB_JENIS==='edit')$('#lbLead').textContent='Berlomba Word bersama teman di ruang yang sama, paling banyak 20 peserta. Satu orang menjadi server dan membuat ruang, peserta lain masuk memakai kode 6 huruf dan angka dari server. Lomba bisa dimulai jika ada minimal 2 peserta. Soal pertama serupa level 3, soal kedua serupa level 5, lalu terus meningkat sampai level 10. Soal yang lebih sulit bernilai poin lebih besar. Tidak ada batas waktu per soal, hanya waktu lomba.';
   lbFillDur('#lbDur',LB_JENIS==='edit'?LB_DUR_ED:LB_DUR_STD,5);
   setNote('#lbMsg','',false,false); show('lomba','#btnLbPeranS'); say(LB_NAMA[LB_JENIS]+'. Pilih peran Anda: server untuk membuat ruang, atau client untuk bergabung dengan kode.');
 }
@@ -4959,7 +4959,7 @@ function lbNewRound(rm,msg){
 function lbRenderLobi(first){
   var rm=LB.room, ul=$('#lbList'), names=rm.pemain.map(function(p){return cleanName(p.nm);});
   $('#lbKode').textContent=rm.kode; $('#lbKode').setAttribute('aria-label','Kode ruang: '+lbSpellCode(rm.kode));
-  $('#lbInfo').textContent=(rm.jenis==='nav'?'Latihan Kecepatan Navigasi. ':(rm.jenis==='edit'?'Lomba Mengedit Dokumen. ':''))+'Waktu lomba '+rm.durasi+' menit. Server: '+cleanName(rm.hostNama)+(rm.juri?(rm.jenis==='nav'?' (juri, tidak ikut menjawab).':(rm.jenis==='edit'?' (juri, tidak ikut mengedit).':' (juri, tidak ikut mengetik).')):' (ikut bermain).');
+  $('#lbInfo').textContent=(rm.jenis==='nav'?'Latihan Kecepatan Navigasi. ':(rm.jenis==='edit'?'Lomba Word. ':''))+'Waktu lomba '+rm.durasi+' menit. Server: '+cleanName(rm.hostNama)+(rm.juri?(rm.jenis==='nav'?' (juri, tidak ikut menjawab).':(rm.jenis==='edit'?' (juri, tidak ikut mengedit).':' (juri, tidak ikut mengetik).')):' (ikut bermain).');
   $('#lbJumlah').textContent='Peserta ('+rm.pemain.length+' dari 20)';
   var sig=rm.pemain.map(function(p){return p.u;}).join('|')+(LB.isHost?'#h':'');
   if(first||LB.rosterSig!==sig){   // daftar hanya dibangun ulang jika berubah, supaya fokus tombol tidak hilang
@@ -5028,10 +5028,10 @@ function lbPrepare(){
   if(!LB_DEF)LB_DEF={lead:'',intro:$('#lbIntro').textContent,hint:$('#lbHint').textContent};
   $('#lbBalapH').textContent=lbJudul();
   $('#lbIntro').textContent=lbNav()?'Tekan tombol keyboard yang sesuai dengan perintah navigasi berikut. Batas waktu tiap soal acak antara 1,6 sampai 3,5 detik:':LB_DEF.intro;
-  $('#lbHint').textContent=lbNav()?'Enter atau F2 ulangi perintah. F8 status dan posisi. Jika salah atau waktu habis, langsung pindah ke perintah baru. Escape dua kali untuk keluar.':LB_DEF.hint;
+  $('#lbHint').textContent=lbNav()?'Enter atau F2 ulangi perintah. F3 status dan posisi. Jika salah atau waktu habis, langsung pindah ke perintah baru. Escape dua kali untuk keluar.':LB_DEF.hint;
   if(lbEd()){
     $('#lbIntro').textContent='Edit dokumen sesuai instruksi, lalu tekan Enter untuk mengirim jawaban. Soal makin sulit, dan soal yang lebih sulit bernilai poin lebih besar.';
-    $('#lbHint').textContent='F2 membuka soal per baris. F3 atau F8 status. Escape dua kali untuk keluar.';
+    $('#lbHint').textContent='F2 membuka soal per baris. F3 status. Escape dua kali untuk keluar.';
   }
   if(LB.juri){ show('juri','#lbJuriH'); lbBuildJuri(); } else { show('balap','#lbBalapH'); }
   $('#btnLbUlangB').hidden=!LB.isHost; $('#btnLbUlangJ').hidden=!LB.isHost;
@@ -5211,7 +5211,7 @@ function lbGlobalKey(e){
   if(!LB){return;}
   var k=e.key;
   if(k==='F2'){e.preventDefault();if(lbAct()&&LB.target)say(LB.target);return;}
-  if(k==='F8'){e.preventDefault();if(LB.phase==='lomba'||LB.phase==='tunggu')say(lbStatusText());return;}
+  if(k==='F3'){e.preventDefault();if(LB.phase==='lomba'||LB.phase==='tunggu')say(lbStatusText());return;}
   if(k==='F9'){e.preventDefault();if(LB.isHost)lbUlangMain();return;}
   if(k==='Escape'){
     e.preventDefault(); var n=Date.now();
@@ -5570,7 +5570,7 @@ window.addEventListener('keydown',function(e){
 },true);
 
 
-/* ---- F2: soal dibaca per baris, per kata, dan per huruf (Mengedit Dokumen) ----
+/* ---- F2: soal dibaca per baris, per kata, dan per huruf (Latihan Word) ----
    Saat panel soal terbuka, fokus dipindah dari lembar jawaban ke panel ini dan lembar jawaban dibuat tidak terbaca (inert),
    jadi pembaca layar hanya membacakan soal. Escape menutup panel dan mengembalikan fokus ke lembar jawaban. */
 function edCharName(c){
