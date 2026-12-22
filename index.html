@@ -832,8 +832,15 @@ body.hp #hpKeys{bottom:4.4rem}
   <ul class="stack">
     <li><button class="btn g1" data-mode="pemula"><span class="ico" aria-hidden="true">🌱</span><span>Level Pemula: menekan huruf, angka, dan simbol yang diminta</span></button></li>
     <li><button class="btn g2" data-mode="mahir"><span class="ico" aria-hidden="true">🚀</span><span>Level Mahir: mengetik kata Bahasa Indonesia</span></button></li>
+    <li><button class="btn" data-bn="typing" type="button"><span class="ico" aria-hidden="true">❓</span><span>Cara bermain dan pintasan keyboard</span></button></li>
     <li><button class="btn quiet" data-go="menu">Kembali ke menu utama</button></li>
   </ul>
+</section>
+
+<section class="view" id="v-bantuan" hidden>
+  <h1 tabindex="-1" id="bnH">Cara bermain</h1>
+  <div id="bnBody"></div>
+  <div class="stack"><button class="btn quiet" id="bnBack" type="button">Kembali</button></div>
 </section>
 
 <!-- DAFTAR LEVEL -->
@@ -841,6 +848,7 @@ body.hp #hpKeys{bottom:4.4rem}
   <h1 tabindex="-1" id="levelsTitle">Pilih level</h1>
   <p id="levelsInfo"></p>
   <ul class="stack" id="levelList"></ul>
+  <div class="stack"><button class="btn" data-bn="levels" type="button"><span class="ico" aria-hidden="true">❓</span><span>Cara bermain dan pintasan keyboard</span></button></div>
   <button class="btn quiet" id="btnLevelsBack">Kembali</button>
 </section>
 
@@ -904,6 +912,7 @@ body.hp #hpKeys{bottom:4.4rem}
   <ul class="stack">
     <li><button class="btn primary" id="btnLbPeranS" type="button"><span class="ico" aria-hidden="true">🖥️</span><span>Server: membuat ruang dan mengatur lomba</span></button></li>
     <li><button class="btn" id="btnLbPeranC" type="button"><span class="ico" aria-hidden="true">🎮</span><span>Client: bergabung ke ruang dengan kode</span></button></li>
+    <li><button class="btn" data-bn="lomba" type="button"><span class="ico" aria-hidden="true">❓</span><span>Cara bermain dan pintasan keyboard</span></button></li>
     <li><button class="btn quiet" data-go="multi" type="button"><span class="ico" aria-hidden="true">↩️</span><span>Kembali ke Multi Player Game</span></button></li>
   </ul>
   <p id="lbMsg" class="note" role="status"></p>
@@ -1204,7 +1213,7 @@ body.hp #hpKeys{bottom:4.4rem}
   <ul class="kbd-list">
     <li>Komputer menyebut perintah navigasi, misalnya Karakter selanjutnya. Tekan tombol atau kombinasi tombol yang sesuai, seperti saat memakai NVDA di dokumen atau halaman web. Untuk kombinasi seperti Ctrl plus panah kanan, tahan Ctrl lalu tekan panah kanan.</li>
     <li>Level 1: karakter dan kata. Level 2 menambah baris. Level 3 menambah kalimat dan paragraf. Level 4 menambah awal baris, akhir baris, awal dokumen, dan akhir dokumen. Level 5 menambah grafik (G dan Shift+G) dan tabel (T dan Shift+T). Level 6 menambah judul dan kotak edit. Level 7 menambah link dan tombol. Level 8 sampai 10 menambah kotak centang.</li>
-    <li>Enter: ulangi perintah. F8: dengar status. Escape: jeda. Tombol lain dianggap sebagai jawaban.</li>
+    <li>Enter: ulangi perintah. F3: dengar status. Escape: jeda. Tombol lain dianggap sebagai jawaban.</li>
     <li>Batas waktu per soal: level 1 lima belas detik, level 2 dua belas detik, level 3 sepuluh detik, level 4 delapan detik, level 5 enam detik, level 6 lima detik, level 7 empat detik, level 8 dua setengah detik, level 9 dua detik, level 10 satu setengah detik.</li>
     <li>Jumlah soal level 1 adalah 20, lalu bertambah 5 soal di setiap level sampai 65 soal di level 10. Urutan soal diacak di setiap level.</li>
     <li>Batas waktu per soal: level 1 sebelas detik, level 2 dan 3 delapan detik, level 4 enam detik, level 5 dan 6 lima detik, level 7 empat setengah detik, level 8 empat detik, level 9 tiga setengah detik, level 10 tiga detik.</li>
@@ -2558,7 +2567,7 @@ function show(id,focusSel){
   if(id==='report')$('#saveMsgReport').textContent='';
   // Backsound 1 menyala sejak layar pilihan Game 1 (Pemula/Mahir), lalu pilih level dan aturan level; semua layar lain menghentikannya.
   // (Backsound 2 dan 3 dimulai oleh startCountdown setelah lonceng, bukan di sini.)
-  if(id==='lomba'||id==='lbserver'||id==='lbclient'||id==='lobi')bsPlay('bs4'); else if(id==='typing'||id==='levels'||id==='intro')bsPlay('bs1'); else bsStop();
+  if(id==='bantuan'){} else if(id==='lomba'||id==='lbserver'||id==='lbclient'||id==='lobi')bsPlay('bs4'); else if(id==='typing'||id==='levels'||id==='intro')bsPlay('bs1'); else if(['menu','latihan','multi','profil','rangkuman','users','bagikan','rank','settings','help','zoom','chat','pemain','report'].indexOf(id)>=0)bsPlay('bs6'); else bsStop();
   $$('.view').forEach(function(v){v.hidden=(v.id!=='v-'+id);});
   var zt=$('#zTools'); if(zt)zt.hidden=(id==='play'||id==='edit'||id==='excel'||id==='balap'||id==='misi'||id==='monopoli');
   var _zm=null;   // tombol Atur membuka layar lain dan menghentikan Monopoli; A+ dan A- tetap bisa dipakai   // bilah ukuran tulisan disembunyikan saat bermain agar tidak mengganggu
@@ -2569,6 +2578,7 @@ function show(id,focusSel){
   setTimeout(function(){ if(t){try{t.focus();}catch(e){}} },30);
 }
 function goBack(){
+  if(cur==='bantuan')return bnTutup();
   if(cur==='pettokoh'||cur==='pettoko')return show('pet','#v-pet h1');
   if(cur==='pet')return goMenu();
   if(cur==='pemain')return $('#btnPmBack').click();
@@ -2712,7 +2722,7 @@ function openIntro(game,l){
     addLi(ul,'Bunyi naik berarti benar. Bunyi rendah berarti salah atau waktu habis.');
     addLi(ul,'Syarat naik level: benar minimal '+typingPass(l)+' persen, yaitu '+typingNeed(n,l)+' dari '+n+' soal.');
     addLi(ul,'Batas kesalahan: salah atau waktu habis paling banyak '+typingMaxWrong(n,l)+' kali. Pada kesalahan berikutnya permainan langsung dihentikan dan Anda dinyatakan belum lulus.');
-    addLi(ul,'Enter mengulang perintah. F8 menyebut status. Escape menjeda permainan. Tombol lain dianggap jawaban.');
+    addLi(ul,'Enter mengulang perintah. F3 menyebut status. Escape menjeda permainan. Tombol lain dianggap jawaban.');
   }else{
     addLi(ul,'15 soal pilihan ganda tentang '+KUIS_INFO[l]+'.');
     if(l>=6)addLi(ul,'Soal kode memakai bahasa Python dan dibacakan baris demi baris.');
@@ -2877,7 +2887,7 @@ function sayNavWhenFree(txt,tries){
 function keyNavigasi(e){
   var k=e.key, mod=e.ctrlKey||e.altKey||e.shiftKey;
   if(k==='Enter'&&!mod){e.preventDefault();if(!G.locked){G.repeats++;say(G.cur.q);}return;}   // Enter mengulang perintah
-  if(k==='F8'){e.preventDefault();typingStatus();return;}                                     // F8 menyebut status
+  if(k==='F3'){e.preventDefault();typingStatus();return;}                                     // F8 menyebut status
   if(k===' '&&!mod){e.preventDefault();return;}                                               // spasi diabaikan, bukan jawaban
   if(!isNavAnswerKey(k))return;          // tombol fungsi dan sejenisnya dibiarkan
   e.preventDefault();                    // cegah gulir halaman, kembali halaman, dan sejenisnya
@@ -4656,6 +4666,7 @@ var LB_IMG={"juara3":"","juara2":"","juara1":""};
 var LB_WIN_SRC='';
 
 BS_GAIN.bs4=.12; window.MEDIA_BS.bs4='audio/backsound_masuk_menu_game_lomba_mengetik_online.mp3';
+BS_GAIN.bs6=.12; window.MEDIA_BS.bs6='audio/backsound_masuk_tech-advanture.mp3';
 sfx.masuk=function(){ if(!playClip('masuk',.9,false))synth.benar(); };
 
 window.MEDIA_BS.bs5='audio/backsound_saat_lomba.mp3';
@@ -8857,6 +8868,88 @@ function bindUI(){
     audio(); say('Ini contoh suara perintah. Huruf A.'); sfx.benar(); setTimeout(sfx.salah,700);
   });
 }
+
+/* ===== Tombol "Cara bermain dan pintasan keyboard" di menu tiap permainan ===== */
+var BN_HP='Di HP: tombol Kembali di bagian bawah layar menggantikan Escape. Tombol Musik pelan dan Musik keras menggantikan Alt+Panah kiri dan kanan. Di keyboard, Alt+Panah kiri atau kanan mengatur volume musik latar.';
+var BN_LB_CARA=[
+ 'Lomba online bersama teman di ruang yang sama. Paling banyak 20 peserta, dan lomba baru bisa dimulai jika ada minimal 2 peserta.',
+ 'Satu pemain memilih Server: membuat ruang, memilih lama lomba 2 sampai 10 menit, lalu membagikan kode 6 huruf dan angka. Server boleh memilih hanya menjadi juri. Pemain lain memilih Client lalu memasukkan kode itu, atau menerima undangan dari server.',
+ 'Server menekan mulai setelah semua siap. Semua peserta mendapat soal yang sama. Setelah waktu habis muncul peringkat, dan juri melihat lintasan lomba serta posisi tiap peserta.'];
+var BN_LB_KUNCI=[
+ 'F3: dengar status dan posisi Anda.',
+ 'F9 dua kali dalam enam detik (khusus server): ulangi permainan sebelum lomba selesai. Semua peserta kembali ke lobi.',
+ 'Escape dua kali: keluar dari lomba.',
+ 'Ctrl+Alt+O: obrolan ruang. Ctrl+Alt+P: cari pemain aktif dan kirim pesan pribadi. Ctrl+Alt+U: undang pemain aktif (di lobi). Ctrl+Alt+Y: terima undangan atau balas pesan. Ctrl+Alt+X: hapus notifikasi.',
+ 'Ctrl+PageDown dan Ctrl+PageUp: pesan atau notifikasi berikutnya dan sebelumnya. Jika peramban memakai tombol itu untuk pindah tab, pakai Alt+PageDown dan Alt+PageUp.',
+ 'Ctrl+Alt+V: nyalakan atau matikan obrolan suara. Ctrl+Alt+M: bisukan mikrofon. Ctrl+Alt+B: siapa saja yang ada di obrolan suara.'];
+var BN_KETIK_KUNCI=['Enter: ulangi kalimat.','Panah bawah: eja kalimat.','Panah atas: bacakan yang sudah diketik.','Panah kiri atau F3: dengar status.','Backspace: hapus huruf terakhir.','Spasi setelah kata terakhir: kirim jawaban. Jika salah, Anda langsung pindah ke kalimat baru.'];
+var BN_WORD_KUNCI=[
+ 'Enter: kirim jawaban.',
+ 'F2: buka soal per baris. Panah atas dan bawah pindah baris, Ctrl+Panah kiri atau kanan pindah kata, panah kiri atau kanan pindah huruf, Spasi mengeja kata, Shift+Spasi mengeja baris, Escape kembali ke lembar jawaban.',
+ 'F4: baca dokumen Anda. F3: status dan sisa waktu.',
+ 'Ctrl+B tebal, Ctrl+I miring (mulai level 5). Ctrl+U garis bawah, Ctrl+E rata tengah, Ctrl+J rata kiri dan kanan, Ctrl+L rata kiri, Ctrl+R rata kanan (mulai level 6).',
+ 'Ctrl+X potong, Ctrl+C salin, Ctrl+V tempel. Ctrl+Panah dan Ctrl+Shift+Panah untuk pindah dan memilih kata.'];
+var BN={
+ pemula:{nama:'Mengetik Pemula',
+  cara:['Komputer menyebut sebuah huruf, angka, atau simbol. Tekan tombol yang sama di keyboard sebelum waktu per soal habis.','Ada 10 level. Level 1 hanya huruf baris tengah (A S D F G H J K L), lalu bertambah baris atas, baris bawah, angka, dan simbol. Untuk simbol di atas angka, tekan Shift bersama angkanya. Huruf kapital baru muncul mulai level 5, tekan Shift bersama hurufnya.','Waktu per soal makin pendek di level yang lebih tinggi. Nilai minimal untuk naik level juga makin tinggi.'],
+  kunci:['Enter: ulangi perintah.','Panah atas: dengar status.','Escape: jeda, lalu pilih lanjut atau keluar.']},
+ mahir:{nama:'Mengetik Mahir',
+  cara:['Komputer menyebut sebuah kata Bahasa Indonesia. Ketik kata itu lalu tekan Spasi untuk mengirim jawaban.','Ada 10 level. Level 1 memakai huruf kecil. Mulai level 2 ada kata yang diawali huruf besar, tekan Shift bersama huruf pertamanya.'],
+  kunci:['Enter: ulangi kata.','Panah bawah: eja kata huruf demi huruf.','Panah atas: bacakan huruf yang sudah diketik.','Panah kiri: dengar status.','Backspace: hapus huruf terakhir.','Spasi: kirim jawaban.','Escape: jeda.']},
+ navigasi:{nama:'Berlatih Cara Navigasi',
+  cara:['Komputer menyebut perintah navigasi seperti saat memakai NVDA, misalnya "Karakter selanjutnya". Tekan tombol atau kombinasi tombol yang sesuai, seperti di dokumen atau halaman web.','Mulai dari karakter dan kata, lalu baris, kalimat, paragraf, awal dan akhir dokumen, grafik, tabel, judul, kotak edit, link, tombol, dan kotak centang. Waktu per soal makin pendek di level yang lebih tinggi.','Tombol lain dianggap sebagai jawaban, jadi jawablah setelah perintah selesai dibacakan. Latihan ini wajib memakai keyboard eksternal jika Anda bermain di HP.'],
+  kunci:['Enter: ulangi perintah.','F3: dengar status.','Escape: jeda.','Kombinasi seperti Ctrl plus panah kanan: tahan Ctrl lalu tekan panah kanan.']},
+ kuis:{nama:'Kuis Pengetahuan Komputer',
+  cara:['Jawab soal pilihan ganda tentang komputer. Setiap level berisi 15 soal acak dari bank soal, dengan waktu 5 menit untuk seluruh level. Waktu berhenti saat umpan balik dibacakan.','Jawaban benar plus 10 dan salah minus 5. Naik level jika nilai minimal 100. Level 1 khusus navigasi keyboard dan shortcut NVDA.'],
+  kunci:['A, B, C, D atau angka 1 sampai 4: pilih jawaban.','Tab atau panah bawah: telusuri soal dan pilihan satu per satu, lalu Spasi pada pilihan yang dipilih.','R: ulangi soal dan pilihan. W: sisa waktu. S: status dan skor.','Enter: soal berikutnya setelah umpan balik.','Escape: jeda.']},
+ edit:{nama:'Latihan Word',
+  cara:['Komputer membacakan instruksi menyunting dokumen. Anda menyunting teks di editor sesuai instruksi lalu menekan Enter untuk mengirim.','Setiap level berisi 5 soal acak dari bank 50 soal: menyisipkan dan menghapus huruf atau kata, memindah dan menyalin teks, lalu format seperti tebal, miring, garis bawah, dan rata tulisan.','Salah atau waktu habis paling banyak 2 kali per level. Selama soal berlangsung, hasil yang benar tidak ditampilkan, tetapi Tab memberi bantuan yang dihitung.'],
+  kunci:['Enter: kirim jawaban.','F2: buka soal per baris. Panah atas dan bawah pindah baris, Ctrl+Panah kiri atau kanan pindah kata, panah kiri atau kanan pindah huruf, Spasi mengeja kata, Shift+Spasi mengeja baris, Escape kembali ke lembar jawaban.','Tab: dengar hasil yang benar (dihitung sebagai bantuan).','F4: baca dokumen Anda. F3: status dan sisa waktu.','Ctrl+B tebal, Ctrl+I miring (mulai level 5). Ctrl+U garis bawah, Ctrl+E rata tengah, Ctrl+J rata kiri dan kanan, Ctrl+L rata kiri, Ctrl+R rata kanan (mulai level 6).','Escape: jeda. Latihan ini sebaiknya memakai keyboard eksternal jika Anda bermain di HP.']},
+ excel:{nama:'Latihan Excel',
+  cara:['Game melatih rumus Excel. Di layar ada lembar kerja seperti Excel dengan kolom A, B, C, baris 1, 2, 3, kotak nama sel, dan kotak rumus. Anda berpindah sel dengan panah dan menulis rumus di sel jawaban.','Setiap level berisi 5 soal acak dari bank 50 soal, dari hitungan sederhana, alamat absolut, fungsi statistik, IF, LEFT MID RIGHT, VLOOKUP dan HLOOKUP, sampai beberapa lembar dengan INDEX MATCH.','Rumus diawali tanda sama dengan. Pemisah boleh koma atau titik koma. Rumus lain yang hasilnya sama juga benar. Salah atau waktu habis paling banyak 2 kali per level.'],
+  kunci:['Panah: pindah sel dan baca alamat serta isinya. Home dan End: kolom pertama dan terakhir. Ctrl+Home: A1. Ctrl+Panah: ke tepi lembar.','Enter atau Spasi pada sel biasa: baca isi lengkap dan judul kolom. Shift+Spasi baca satu baris, Ctrl+Spasi baca satu kolom.','F5: pindah ke sel jawaban. Di sel jawaban langsung ketik rumus atau tekan Enter, lalu Enter lagi untuk mengirim. Escape keluar dari pengisian tanpa menghapus isi sel.','Alt+Panah bawah dan Alt+Panah atas: pindah antar lembar jika soal punya beberapa lembar. Data lembar lain ditulis NamaLembar!Sel, misalnya Januari!B2. Jawaban selalu di lembar pertama.','F2: baca soal per baris, kata, dan huruf. F6: baca rumus yang sudah Anda ketik. F3: status dan sisa waktu.','Escape di luar pengisian: jeda. Latihan ini sebaiknya memakai keyboard eksternal jika Anda bermain di HP.']},
+ lomba_ketik:{nama:'Lomba Mengetik Cepat Online',
+  cara:BN_LB_CARA.concat(['Semua peserta mengetik kalimat yang sama, 1 sampai 5 kata, lengkap dengan tanda baca. Huruf besar atau kecil tidak dibedakan. Pemenang adalah peserta dengan huruf benar terbanyak.']),
+  kunci:BN_KETIK_KUNCI.concat(BN_LB_KUNCI)},
+ lomba_nav:{nama:'Latihan Kecepatan Navigasi',
+  cara:BN_LB_CARA.concat(['Semua peserta mendapat perintah navigasi yang sama, misalnya "Karakter selanjutnya", lalu menekan tombol keyboard yang sesuai. Batas waktu tiap soal acak antara 1,6 sampai 3,5 detik dan sama untuk semua peserta. Lomba ini wajib memakai keyboard eksternal jika Anda bermain di HP.']),
+  kunci:['Enter atau F2: ulangi perintah.'].concat(BN_LB_KUNCI)},
+ lomba_edit:{nama:'Lomba Word',
+  cara:BN_LB_CARA.concat(['Semua peserta mendapat soal menyunting dokumen yang sama dan mengerjakannya di editor. Lomba ini sebaiknya memakai keyboard eksternal jika Anda bermain di HP.']),
+  kunci:BN_WORD_KUNCI.concat(BN_LB_KUNCI)}
+};
+var bnPrev='menu',bnSel='';
+function bnTopik(sumber){
+  if(sumber==='typing')return ['pemula','mahir'];
+  if(sumber==='levels')return [curGame];
+  if(sumber==='lomba')return ['lomba_'+LB_JENIS];
+  return [sumber];
+}
+function bnRender(sumber){
+  var ks=bnTopik(sumber).filter(function(k){return BN[k];}), box=$('#bnBody'); box.innerHTML='';
+  function el(t,tx,p){var e=document.createElement(t);e.textContent=tx;(p||box).appendChild(e);return e;}
+  $('#bnH').textContent='Cara bermain: '+ks.map(function(k){return BN[k].nama;}).join(' dan ');
+  ks.forEach(function(k){
+    var d=BN[k];
+    if(ks.length>1)el('h2',d.nama);
+    el(ks.length>1?'h3':'h2','Cara bermain');
+    d.cara.forEach(function(t){el('p',t);});
+    el(ks.length>1?'h3':'h2','Pintasan keyboard');
+    var ul=document.createElement('ul');ul.className='kbd-list';box.appendChild(ul);
+    d.kunci.forEach(function(t){el('li',t,ul);});
+  });
+  el('h2','Di HP');el('p',BN_HP);
+}
+function bnBuka(btn){
+  bnPrev=cur; bnSel='[data-bn="'+btn.getAttribute('data-bn')+'"]';
+  bnRender(btn.getAttribute('data-bn'));
+  show('bantuan');
+}
+function bnTutup(){ show(bnPrev,bnSel); }
+document.addEventListener('click',function(e){
+  var b=e.target.closest&&e.target.closest('[data-bn]'); if(b){e.preventDefault();bnBuka(b);return;}
+  if(e.target.id==='bnBack')bnTutup();
+});
 
 loadAll(); bindUI(); startApp();
 })();
