@@ -821,6 +821,7 @@ body.hp #hpKeys{bottom:4.4rem}
     <li><button class="btn g3" data-go="lombanav"><span class="ico" aria-hidden="true">🧭</span><span>Latihan Kecepatan Navigasi</span></button></li>
     <li><button class="btn g2" data-go="lombaedit"><span class="ico" aria-hidden="true">📝</span><span>Lomba Word</span></button></li>
     <li><button class="btn g1" data-go="monopoli"><span class="ico" aria-hidden="true">🎲</span><span>Monopoli Tech-Adventure (bisa melawan komputer)</span></button></li>
+    <li><button class="btn g2" data-go="uno"><span class="ico" aria-hidden="true">🃏</span><span>UNO Technology Challenge (bisa melawan komputer)</span></button></li>
     <li><button class="btn quiet" data-go="menu"><span class="ico" aria-hidden="true">↩️</span><span>Kembali ke menu utama</span></button></li>
   </ul>
 </section>
@@ -2634,7 +2635,8 @@ function goBack(){
 }
 /* ---------- Monopoli Tech-Adventure (Multi Player Game) ----------
    Permainan ada di berkas sendiri (monopoli.html) dan baru dimuat, di dalam bingkai, ketika pemain membukanya, supaya game utama tetap ringan. */
-function monoOpen(kode){
+function monoOpen(kode,game){
+  game=(game==='uno')?'uno':'monopoli'; var GN=(game==='uno')?'UNO Technology Challenge':'Monopoli Tech-Adventure';
   if(!PLAYER){askName();return;}
   show('monopoli','#btnMonoBack');
   var f=monoFresh(); $('#v-monopoli').classList.add('full'); document.body.classList.add('monofull');
@@ -2642,8 +2644,9 @@ function monoOpen(kode){
     if(f.getAttribute('src')==='about:blank'||cur!=='monopoli')return;
     try{f.contentWindow.focus(); var b1=f.contentDocument.querySelector('#m-solo'); if(b1)b1.focus(); else{var h1=f.contentDocument.querySelector('h1'); if(h1)h1.focus();}}catch(e){}
   };
-  f.src='monopoli.html?nama='+encodeURIComponent(cleanName(ME.nama||PLAYER)||'')+'&z='+ZOOMS[zoomIdx()]+'&t='+(S.tema||'auto')+(kode&&/^[A-Za-z0-9]{6}$/.test(kode)?'&gabung='+String(kode).toUpperCase():'');
-  say(kode?'Bergabung ke ruangan Monopoli sesuai undangan.':'Membuka Monopoli Tech-Adventure.');
+  try{var _h=$('#v-monopoli>h1'); if(_h)_h.textContent=GN; f.title='Permainan '+GN;}catch(e){}
+  f.src=game+(game==='uno'?'.html':'.html')+'?nama='+encodeURIComponent(cleanName(ME.nama||PLAYER)||'')+'&z='+ZOOMS[zoomIdx()]+'&t='+(S.tema||'auto')+(kode&&/^[A-Za-z0-9]{6}$/.test(kode)?'&gabung='+String(kode).toUpperCase():'');
+  say(kode?'Bergabung ke ruangan '+GN+' sesuai undangan.':'Membuka '+GN+'.');
 }
 function monoKill(){ var mf=$('#monoFrame'); if(mf){ mf.onload=null; try{mf.contentWindow.stop();}catch(e){} if(mf.parentNode)mf.parentNode.removeChild(mf); } }
 function monoFresh(){ monoKill(); var f=document.createElement('iframe'); f.id='monoFrame'; f.title='Permainan Monopoli Tech-Adventure'; f.setAttribute('allow','microphone; autoplay'); f.style.cssText='width:100%;height:78vh;min-height:520px;border:3px solid var(--line);border-radius:14px'; (window.__HP?document.body:$('#v-monopoli')).appendChild(f); return f; }
@@ -2651,7 +2654,7 @@ function monoClose(){ show('multi'); }
 function monoTema(){ if(cur!=='monopoli')return; try{$('#monoFrame').contentWindow.postMessage({tema:S.tema||'auto'},'*');}catch(e){} }
 function monoZoom(){ if(cur!=='monopoli')return; try{$('#monoFrame').contentWindow.postMessage({zoom:ZOOMS[zoomIdx()]},'*');}catch(e){} }
 function monoBindUI(){
-  var b=$('[data-go="monopoli"]'); if(b)b.addEventListener('click',function(){monoOpen();});
+  var b=$('[data-go="monopoli"]'); if(b)b.addEventListener('click',function(){monoOpen();}); var bu=$('[data-go="uno"]'); if(bu)bu.addEventListener('click',function(){monoOpen(null,'uno');});
   $('#btnMonoBack').addEventListener('click',monoClose);
   window.addEventListener('message',function(e){var f=$('#monoFrame'); if(!f||e.source!==f.contentWindow||!e.data||!e.data.monopoli||cur!=='monopoli')return;
     var d=e.data, op=d.monopoli;
@@ -2661,9 +2664,9 @@ function monoBindUI(){
     function balas(r){ r=r||{ok:false,pesan:'Tidak ada jawaban dari server.'}; r.id=d.id; try{f.contentWindow.postMessage({monoRes:r},'*');}catch(x){} }
     if(!hasApi()||!AUTH){ if(d.id)balas({ok:false,pesan:'Masuk dengan akun dulu untuk memakai fitur ini.'}); return; }
     if(op==='aktif'){ chPing().then(function(){ balas({ok:true,aktif:CH.on||[]}); }); }
-    else if(op==='undang'){ api({aksi:'mono_undang',ke:String(d.ke||''),kode:String(d.kode||'')}).then(balas).catch(function(){balas({ok:false,pesan:'Tidak dapat terhubung ke server.'});}); }
+    else if(op==='undang'){ api({aksi:'mono_undang',ke:String(d.ke||''),kode:String(d.kode||''),jenis:String(d.jenis||'monopoli')}).then(balas).catch(function(){balas({ok:false,pesan:'Tidak dapat terhubung ke server.'});}); }
     else if(op==='dm'){ api({aksi:'chat_kirim',ruang:'dm',ke:String(d.ke||''),teks:String(d.teks||'')}).then(balas).catch(function(){balas({ok:false,pesan:'Tidak dapat terhubung ke server.'});}); }
-    else if(op==='hasil'){ api(Object.assign({aksi:'mono_simpan'},d.data||{})).then(balas).catch(function(){balas({ok:false,pesan:'Tidak dapat terhubung ke server.'});}); }
+    else if(op==='hasil'){ api(Object.assign({aksi:((d.data&&d.data.game)==='uno'?'uno_simpan':'mono_simpan')},d.data||{})).then(balas).catch(function(){balas({ok:false,pesan:'Tidak dapat terhubung ke server.'});}); }
     else if(op==='notif'){ monoNotif(d.op,d.d); }
   });
   setInterval(function(){ if(cur==='monopoli')chPing(); },10000);
@@ -2674,7 +2677,7 @@ function monoNotif(op,dd){
   if(op==='del'){ chNotifDel(); return; }
   if(!CH.notif.length){ say('Tidak ada notifikasi untuk diproses.'); return; }
   var i=CH.np>=0?CH.np:CH.notif.length-1, n=CH.notif[i];
-  if(n.k==='inv'&&n.jenis==='monopoli'){ CH.notif.splice(i,1); CH.np=-1; monoOpen(n.kode); return; }
+  if(n.k==='inv'&&(n.jenis==='monopoli'||n.jenis==='uno')){ CH.notif.splice(i,1); CH.np=-1; monoOpen(n.kode,n.jenis); return; }
   if(n.k==='dm'){ CH.notif.splice(i,1); CH.np=-1; delete CH.unread[n.u]; try{$('#monoFrame').contentWindow.postMessage({monoDm:{u:n.u,nm:n.nm}},'*');}catch(x){} return; }
   say('Undangan ruang lomba dari '+n.nm+' hanya bisa diterima di luar Monopoli. Keluar dari Monopoli dulu, lalu tekan Control Alt Y.');
 }
@@ -3897,8 +3900,18 @@ function loadRankMono(){
     setNote('#rankSum',msg,false);
   }).catch(function(e){setNote('#rankSum',errMsg(e,'Tidak dapat terhubung ke server. Coba lagi nanti.'),true);});
 }
+function loadRankUno(){
+  var out=$('#rankOut'); out.innerHTML=''; RANK_SHARE=null; $('#btnShareRank').hidden=true; setNote('#rankSum','Memuat peringkat UNO, mohon tunggu.');
+  api({aksi:'uno_peringkat'}).then(function(r){
+    if(!r||!r.ok){setNote('#rankSum',(r&&r.pesan)||'Peringkat tidak dapat dimuat.',true);return;}
+    var msg=!r.jumlah?'Peringkat UNO: belum ada permainan yang tersimpan.':'Peringkat UNO: '+r.jumlah+' pemain. '+(r.saya?'Anda di peringkat '+r.saya.peringkat+' dari '+r.jumlah+' pemain, '+r.saya.poin+' poin.':'Anda belum punya peringkat karena belum menyelesaikan permainan.');
+    r.daftar.forEach(function(x){var li=document.createElement('li'); if(x.saya)li.className='me'; li.textContent='Peringkat '+x.peringkat+': '+x.nama+(x.saya?' (Anda)':'')+', '+x.poin+' poin, '+x.main+' permainan, '+x.menang+' menang.'; out.appendChild(li);});
+    setNote('#rankSum',msg,false);
+  }).catch(function(e){setNote('#rankSum',errMsg(e,'Tidak dapat terhubung ke server. Coba lagi nanti.'),true);});
+}
 function loadRank(){
   if($('#rankGame').value==='monopoli'){ flushOutbox(); loadRankMono(); return; }
+  if($('#rankGame').value==='uno'){ flushOutbox(); loadRankUno(); return; }
   var g=$('#rankGame').value, l=Number($('#rankLevel').value), out=$('#rankOut'), ttl=CFG[g].name+', level '+l;
   out.innerHTML=''; RANK_SHARE=null; $('#btnShareRank').hidden=true; setNote('#rankSum','Memuat ranking '+ttl+', mohon tunggu.');
   flushOutbox();
@@ -3930,8 +3943,8 @@ function startApp(){
 function bindAccount(){
   var gs=$('#rankGame'), ls=$('#rankLevel');
   ['pemula','mahir','navigasi','kuis','edit','excel'].forEach(function(k){var o=document.createElement('option');o.value=k;o.textContent=CFG[k].name;gs.appendChild(o);});
-  (function(){var o=document.createElement('option');o.value='monopoli';o.textContent='Monopoli Tech-Adventure (Multi Player Game)';gs.appendChild(o);})();
-  gs.addEventListener('change',function(){var m=gs.value==='monopoli'; ls.hidden=m; var lb=$('label[for="rankLevel"]'); if(lb)lb.hidden=m;});
+  (function(){var o=document.createElement('option');o.value='monopoli';o.textContent='Monopoli Tech-Adventure (Multi Player Game)';gs.appendChild(o);var o2=document.createElement('option');o2.value='uno';o2.textContent='UNO Technology Challenge (Multi Player Game)';gs.appendChild(o2);})();
+  gs.addEventListener('change',function(){var m=gs.value==='monopoli'||gs.value==='uno'; ls.hidden=m; var lb=$('label[for="rankLevel"]'); if(lb)lb.hidden=m;});
   for(var i=1;i<=10;i++){var o=document.createElement('option');o.value=String(i);o.textContent='Level '+i;ls.appendChild(o);}
   $('#btnLogin').addEventListener('click',doLogin);
   $('#btnLupaWa').addEventListener('click',lupaWa);
@@ -4869,7 +4882,7 @@ function lbShowResultEd(me,rm,h,n,maxWin){
    Satu pemain menjadi server (membuat ruang), peserta lain masuk dengan kode 6 angka. Semua pemain mengetik daftar kalimat yang sama
    (urutan diacak dari satu benih). Kemajuan dikirim ke Apps Script tiap ~1,5 detik dan dibaca kembali oleh semua pemain dan juri. */
 var LB=null, LB_JENIS='ketik', LB_DEF=null, lbOff=0, LB_COLORS=['#e6194b','#3cb44b','#4363d8','#f58231','#911eb4','#0aa6c2','#f032e6','#9a6324','#808000','#008080','#800000','#2b3a8c','#d2691e','#2e8b57','#c71585','#ff6347','#4682b4','#6b8e23','#b8860b','#708090'];
-var LB_NAMA={monopoli:'Monopoli Tech-Adventure',ketik:'Lomba Mengetik Cepat Online',nav:'Latihan Kecepatan Navigasi',edit:'Lomba Word'};
+var LB_NAMA={monopoli:'Monopoli Tech-Adventure',uno:'UNO Technology Challenge',ketik:'Lomba Mengetik Cepat Online',nav:'Latihan Kecepatan Navigasi',edit:'Lomba Word'};
 function lbNav(){return !!(LB&&LB.room&&LB.room.jenis==='nav');}
 function lbJudul(){return LB_NAMA[(LB&&LB.room&&LB.room.jenis)||LB_JENIS]||LB_NAMA.ketik;}
 function lbBenar(x){return lbEd()?(x+' poin'):(lbNav()?(x+' benar'):(x+' huruf'));}
@@ -5582,7 +5595,7 @@ function chNotifAct(){
   if(!CH.notif.length){ say('Tidak ada notifikasi untuk diproses.'); return; }
   var i=CH.np>=0?CH.np:CH.notif.length-1, n=CH.notif.splice(i,1)[0]; CH.np=-1;
   if(n.k==='dm'){ delete CH.unread[n.u]; chOpen('dm',(cur==='chat'?CH.back:cur),'Pesan pribadi dengan '+n.nm,n.u); return; }
-  if(n.jenis==='monopoli'&&typeof monoOpen==='function'){ if(LB&&LB.phase==='lobi')lbCall({aksi:'lomba_keluar',kode:LB.kode}).catch(function(){}); clearTimeout(CH.timer); CH.gen++; clearInterval(CH.pt); say('Bergabung ke ruangan Monopoli dari '+n.nm+'.'); monoOpen(n.kode); return; }
+  if((n.jenis==='monopoli'||n.jenis==='uno')&&typeof monoOpen==='function'){ if(LB&&LB.phase==='lobi')lbCall({aksi:'lomba_keluar',kode:LB.kode}).catch(function(){}); clearTimeout(CH.timer); CH.gen++; clearInterval(CH.pt); say('Bergabung ke ruangan '+(n.jenis==='uno'?'UNO':'Monopoli')+' dari '+n.nm+'.'); monoOpen(n.kode,n.jenis); return; }
   say('Menghubungkan ke ruang '+n.nm+'.');
   if(LB&&LB.phase==='lobi'&&LB.kode!==n.kode)lbCall({aksi:'lomba_keluar',kode:LB.kode}).catch(function(){});
   lbCall({aksi:'lomba_gabung',kode:n.kode}).then(function(r){

@@ -1,0 +1,889 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>UNO Technology Challenge</title>
+<style>
+:root{color-scheme:light;--bg:#f3efe6;--card:#fff;--ink:#1a1a1a;--line:#6d28d9;--btn:#6d28d9;--on:#fff;--R:#c62828;--B:#1565c0;--G:#2e7d32;--Y:#f9a825;--W:#37474f;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0f0b1d;--card:#1b1530;--ink:#f1ecff;--line:#a78bfa;--btn:#fbbf24;--on:#1a1200}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0f0b1d;--card:#1b1530;--ink:#f1ecff;--line:#a78bfa;--btn:#fbbf24;--on:#1a1200}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:1000px;margin:auto;padding:12px 16px 60px}h1,h2,h3{margin:.3em 0 .5em;line-height:1.2}
+button,input,select{font:inherit;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:10px;padding:9px 14px;max-width:100%}
+button{cursor:pointer;min-height:44px}button.p{background:var(--btn);color:var(--on);border-color:var(--btn);font-weight:700}button[disabled]{opacity:.45;cursor:default}
+:focus-visible{outline:4px solid var(--btn);outline-offset:3px}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin:.6em 0}.card{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:12px 16px;margin:.6em 0}
+.sr{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.pg[hidden],#game[hidden]{display:none}
+#bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;color:#fff;font-weight:700;border:3px solid var(--ink)}
+.c-R{background:var(--R)}.c-B{background:var(--B)}.c-G{background:var(--G)}.c-Y{background:var(--Y);color:#1a1200}.c-N{background:var(--W)}
+#top{font-size:1.5em}
+#players{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px}
+#players li{border:2px solid var(--line);border-radius:10px;padding:6px 12px;background:var(--card)}#players li.now{background:var(--btn);color:var(--on);font-weight:700}
+#hand{list-style:none;padding:8px;margin:.4em 0;display:flex;flex-wrap:wrap;gap:8px;border:2px dashed var(--line);border-radius:12px;min-height:70px}
+#hand li{min-width:92px;padding:12px 10px;border-radius:12px;color:#fff;font-weight:700;text-align:center;border:4px solid transparent;cursor:pointer;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+#hand li.c-Y{color:#1a1200}#hand li.ok{border-color:var(--ink);box-shadow:0 0 0 3px var(--btn)}#hand li[aria-selected=true]{border-style:dashed;border-color:#fff;outline:4px solid var(--btn)}#hand li.mk::before{content:"✔ "}
+#hand:focus-visible{outline:4px solid var(--btn)}
+#hand li.act{outline:4px solid var(--ink);outline-offset:2px}
+.box{position:fixed;inset:0;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:14px;z-index:20}.box[hidden]{display:none}
+.box>div{background:var(--card);border:3px solid var(--line);border-radius:16px;padding:18px;max-width:560px;width:100%;max-height:92vh;overflow:auto}
+.opt{display:block;width:100%;text-align:left;margin:6px 0}
+#log{max-height:200px;overflow:auto;padding-left:20px}
+.tm{font-size:1.4em;font-weight:700}
+@media(max-width:560px){#hand li{min-width:80px}body{font-size:18px}}
+</style></head><body>
+<div id="live" class="sr" role="status" aria-live="polite" aria-atomic="true"></div>
+<main>
+<h1 id="judul">UNO Technology Challenge</h1>
+
+<section id="setup">
+ <div class="pg" id="pg-menu"><h2>UNO Technology Challenge</h2>
+  <div class="row"><button class="p" id="m-solo">Main sendiri melawan bot</button><button class="p" id="m-teman">Main bersama teman</button><button id="m-bantuan">Cara bermain dan pintasan</button><button id="m-terima" hidden>Terima undangan</button><button id="m-kembali" data-kembali>Kembali</button></div></div>
+ <div class="pg" id="pg-solo" hidden><h2>Main sendiri</h2>
+  <p><label>Jumlah bot <select id="s-bot"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option><option>6</option></select></label></p>
+  <p><label>Waktu tantangan <select id="s-waktu"><option value="30">30 detik</option><option value="60" selected>60 detik</option><option value="90">90 detik</option><option value="120">120 detik</option></select></label></p>
+  <div class="row"><button class="p" id="s-mulai">Mulai permainan</button><button data-back="pg-menu">Kembali</button></div></div>
+ <div class="pg" id="pg-peran" hidden><h2>Main bersama teman</h2>
+  <div class="row"><button class="p" id="peran-server">Buat ruangan (jadi server)</button><button class="p" id="peran-client">Masuk ke ruangan teman (jadi client)</button><button data-back="pg-menu">Kembali</button></div></div>
+ <div class="pg" id="pg-client" hidden><h2>Masuk ke ruangan</h2>
+  <p><label>Kode ruangan, 6 huruf atau angka <input id="code" maxlength="6" autocapitalize="characters" autocomplete="off"></label></p>
+  <div class="row"><button class="p" id="join">Masuk</button><button data-back="pg-peran">Kembali</button></div></div>
+ <div class="pg" id="pg-lobby" hidden><h2 id="lobby-h">Ruang tunggu</h2>
+  <p>Kode ruangan: <strong id="kode" style="font-size:1.6em;letter-spacing:.15em"></strong> <button id="salin">Salin kode</button></p>
+  <p id="lobby-info"></p><ul id="seat-list"></ul>
+  <div class="row" id="lobby-host">
+   <button id="add-bot">Tambah bot</button>
+   <label>Waktu tantangan <select id="l-waktu"><option value="30">30 detik</option><option value="60" selected>60 detik</option><option value="90">90 detik</option><option value="120">120 detik</option></select></label>
+   <button id="undang">Undang pemain</button><button class="p" id="l-mulai">Mulai permainan</button></div>
+  <div class="row"><button id="terima" hidden>Terima undangan</button><button id="l-keluar">Keluar dari ruangan</button></div></div>
+ <div class="pg" id="pg-bantuan" hidden><h2>Cara bermain UNO Technology Challenge</h2>
+  <div class="card"><h3>Tujuan</h3><p>Habiskan semua kartu di tangan Anda lebih dulu. Kartu yang Anda mainkan harus sama warna, sama angka, atau sama jenisnya dengan kartu teratas. Joker boleh dimainkan kapan saja dan Anda memilih warna berikutnya. Saat kartu Anda tinggal satu, tekan U untuk berseru UNO. Boleh ditekan sebelum memainkan kartu kedua dari terakhir, atau sesudahnya selama belum ada pemain lain yang bertindak. Kalau lupa, lawan bisa menangkap Anda dan Anda mengambil dua kartu.</p><p>Permainan berlangsung beberapa ronde. Pemenang ronde mendapat poin dari kartu sisa lawan: kartu angka sesuai angkanya, Lewati, Balik arah, dan Ambil dua bernilai 20, Joker 50. Server menentukan skor target sebelum mulai. Siapa yang lebih dulu mencapai skor target memenangkan pertandingan.</p></div>
+  <div class="card"><h3>Challenge Attack</h3><p>Di awal pertandingan, komputer mengacak satu kartu pemicu, misalnya Hijau 9. Semua pemain diberi tahu. Saat Anda memainkan kartu itu, Anda boleh mengaktifkan Challenge Attack. Pemain berikutnya harus menjawab tiga soal komputer dalam waktu tertentu, semuanya harus benar. Jika berhasil, dia boleh menyerahkan sampai dua kartunya kepada Anda. Jika gagal atau waktu habis, Anda boleh menyerahkan sampai dua kartu Anda kepadanya.</p></div>
+  <div class="card"><h3>Misi Rahasia</h3><p>Setiap pemain punya satu senjata rahasia yang hanya dia sendiri yang tahu. Tekan W untuk mendengarnya. Kumpulkan empat kartu yang sesuai, tandai, lalu tekan Enter untuk melepasnya. Pemain lain harus melawan dengan empat kartu senjata mereka sendiri, atau mengambil empat kartu. Setiap lawan yang berhasil melawan membuat Anda mengambil lima kartu. Senjata semua pemain berganti setiap satu putaran penuh.</p></div>
+  <div class="card"><h3>Pintasan keyboard</h3><ul>
+   <li>Panah kiri dan kanan: pindah antar kartu di tangan. Home dan End: kartu pertama dan terakhir.</li>
+   <li>Spasi: tandai atau batalkan tanda kartu, untuk memainkan beberapa kartu sekaligus.</li>
+   <li>Enter: mainkan kartu yang ditandai, atau kartu yang sedang dipilih.</li>
+   <li>D: ambil kartu. P: lewati giliran setelah mengambil kartu. U: serukan UNO. K: tangkap pemain yang lupa UNO.</li>
+   <li>W: dengar senjata rahasia Anda. T: giliran siapa. C: jumlah kartu Anda sendiri. L: baca riwayat terakhir. Y: sisa waktu tantangan.</li>
+   <li>F3: status lengkap, termasuk jumlah kartu semua pemain. Ctrl+Alt+U: undang pemain. Ctrl+Alt+V: obrolan suara. Ctrl+Alt+M: bisukan mikrofon. Ctrl+Alt+B: siapa di obrolan suara. Ctrl+Alt+Y: terima undangan. Ctrl+PageDown dan Ctrl+PageUp: baca notifikasi. Escape: keluar dengan konfirmasi.</li></ul>
+   <p>Di handphone, ketuk kartu untuk memainkannya dan tahan kartu untuk menandai. Tombol Kembali di bawah layar berfungsi seperti Escape.</p></div>
+  <div class="row"><button data-back="pg-menu">Kembali</button></div></div>
+</section>
+
+<section id="game" hidden>
+ <h2 id="g-h" tabindex="-1">Permainan UNO</h2>
+ <div class="card" id="bar" aria-label="Keadaan permainan">
+  <span>Kartu teratas: <strong id="top"></strong></span><span id="warna" class="chip"></span><span id="arah"></span><span id="putar"></span>
+  <div id="pemicu" style="flex-basis:100%"></div></div>
+ <div class="card"><h3>Pemain</h3><ul id="players"></ul></div>
+ <div class="card"><h3 id="hand-h">Kartu Anda</h3>
+  <p id="giliran" style="font-weight:700"></p>
+  <ul id="hand" role="listbox" aria-multiselectable="true" tabindex="0" aria-labelledby="hand-h"></ul>
+  <div class="row"><button class="p" id="b-main">Mainkan kartu</button><button id="b-ambil">Ambil kartu</button><button id="b-lewat" hidden>Lewati giliran</button><button id="b-seru">Seru UNO (U)</button><button id="b-uno" hidden>Tangkap UNO</button><button id="b-senjata">Senjata saya</button><button id="b-status">Status</button></div></div>
+ <div class="card"><h3>Riwayat</h3><ol id="log"></ol></div>
+ <div class="row"><button id="b-chat">Obrolan</button><button id="b-suara">Nyalakan obrolan suara</button><button id="b-bisu" hidden>Bisukan mikrofon</button><button id="b-ulang" hidden>Ulang permainan</button><button id="b-keluar">Keluar</button></div>
+</section>
+</main>
+<div class="box" id="box" hidden><div id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlg-h"></div></div>
+<script>
+globalThis.UNO_SOAL=[["Untuk menyalakan atau mematikan Lacak Perubahan (Track Changes), tekan...", "Ctrl + Shift + E", "Ctrl + Shift + T", "Ctrl + Shift + R", "Ctrl + Shift + L"], ["Menekan tombol Enter saat mengetik berfungsi untuk...", "Membuat paragraf baru", "Menyimpan dokumen", "Menutup dokumen", "Mencetak dokumen"], ["Tab menu yang dipakai untuk menyisipkan tabel, gambar, dan nomor halaman adalah...", "Insert", "Review", "View", "References"], ["Untuk menghapus satu kata di sebelah kiri kursor sekaligus, tekan...", "Ctrl + Backspace", "Ctrl + Delete", "Shift + Backspace", "Alt + Backspace"], ["Untuk pindah ke baris baru tanpa membuat paragraf baru, tekan...", "Shift + Enter", "Ctrl + Enter", "Alt + Enter", "Tab"], ["Untuk menyalin format (bukan isi) dari teks terpilih, tekan...", "Ctrl + Shift + C", "Ctrl + C", "Ctrl + Alt + C", "Ctrl + D"], ["Untuk langsung menuju kotak pencarian perintah Word (Tell Me atau Search), tekan...", "Alt + Q", "Alt + F", "Alt + H", "Alt + N"], ["Untuk melompat ke halaman tertentu lewat kotak dialog Go To, tekan...", "Ctrl + G", "Ctrl + F", "Ctrl + J", "Ctrl + K"], ["Untuk membuka tab Insert dengan keyboard, tekan...", "Alt + N", "Alt + H", "Alt + P", "Alt + W"], ["Pintasan keyboard untuk memotong (cut) teks adalah...", "Ctrl + X", "Ctrl + C", "Ctrl + V", "Ctrl + Z"], ["Untuk menempelkan format yang sudah disalin ke teks lain, tekan...", "Ctrl + Shift + V", "Ctrl + V", "Ctrl + Alt + V", "Ctrl + Shift + P"], ["Untuk mengganti kata tertentu dengan kata lain di seluruh dokumen (Replace), tekan...", "Ctrl + H", "Ctrl + F", "Ctrl + G", "Ctrl + R"], ["Untuk mencari kata di dalam dokumen, tekan...", "Ctrl + F", "Ctrl + H", "Ctrl + P", "Ctrl + K"], ["Fitur yang memungkinkan nomor halaman atau orientasi berbeda pada bagian dokumen yang berbeda adalah...", "Section Break (pemisah bagian)", "Page Break biasa", "Drop Cap", "Watermark"], ["Untuk menyisipkan komentar pada teks terpilih, tekan...", "Ctrl + Alt + M", "Ctrl + Alt + C", "Ctrl + Alt + K", "Ctrl + Alt + L"], ["Untuk membuat paragraf rata kanan, tekan...", "Ctrl + R", "Ctrl + L", "Ctrl + E", "Ctrl + J"], ["Untuk memulai halaman baru (page break), tekan...", "Ctrl + Enter", "Shift + Enter", "Alt + Enter", "Ctrl + Tab"], ["Untuk menampilkan atau menyembunyikan tanda format (tanda paragraf dan spasi), tekan...", "Ctrl + Shift + 8", "Ctrl + Shift + 7", "Ctrl + Shift + 9", "Ctrl + Shift + 0"], ["Pintasan keyboard untuk menempel (paste) teks adalah...", "Ctrl + V", "Ctrl + C", "Ctrl + X", "Ctrl + Z"], ["Posisi kertas yang memanjang ke samping disebut orientasi...", "Landscape", "Portrait", "Justify", "Footer"], ["Menekan Shift + F3 berulang kali pada teks terpilih akan...", "Mengganti huruf antara kapital semua, huruf kecil semua, dan kapital di awal kata", "Menyimpan dokumen", "Mencetak dokumen", "Menutup program"], ["Untuk membuka tab File (tampilan Backstage) dengan keyboard, tekan...", "Alt + F", "Alt + H", "Alt + N", "Alt + Q"], ["Untuk membuat paragraf rata kiri dan kanan (justify), tekan...", "Ctrl + J", "Ctrl + L", "Ctrl + R", "Ctrl + E"], ["Untuk mengubah teks terpilih menjadi huruf kapital semua, tekan...", "Ctrl + Shift + A", "Ctrl + Shift + L", "Ctrl + Shift + E", "Ctrl + Shift + N"], ["Untuk mencetak dokumen, tekan...", "Ctrl + P", "Ctrl + S", "Ctrl + O", "Ctrl + N"], ["Bagian di bawah halaman, misalnya untuk nomor halaman, disebut...", "Footer", "Header", "Margin", "Tab"], ["Bagian di atas halaman yang isinya berulang pada setiap halaman disebut...", "Header", "Footer", "Margin", "Bookmark"], ["Tombol Delete menghapus...", "Karakter di sebelah kanan kursor", "Karakter di sebelah kiri kursor", "Seluruh paragraf", "Seluruh halaman"], ["Ruang kosong di tepi halaman, di antara teks dan pinggir kertas, disebut...", "Margin", "Header", "Footer", "Bullet"], ["Untuk mengatur spasi baris ganda (double) pada paragraf terpilih, tekan...", "Ctrl + 2", "Ctrl + 1", "Ctrl + 0", "Ctrl + 9"], ["Untuk menerapkan gaya Heading 1 pada paragraf, tekan...", "Ctrl + Alt + 1", "Ctrl + 1", "Ctrl + Shift + 1", "Alt + 1"], ["Untuk memberi garis bawah pada teks, tekan...", "Ctrl + U", "Ctrl + B", "Ctrl + I", "Ctrl + E"], ["Untuk menghapus satu kata di sebelah kanan kursor sekaligus, tekan...", "Ctrl + Delete", "Ctrl + Backspace", "Shift + Delete", "Alt + Delete"], ["Jenis huruf, misalnya Arial atau Times New Roman, disebut...", "Font", "Margin", "Layout", "Style"], ["Pintasan keyboard untuk membatalkan tindakan terakhir (undo) adalah...", "Ctrl + Z", "Ctrl + Y", "Ctrl + A", "Ctrl + X"], ["Tombol Backspace menghapus...", "Karakter di sebelah kiri kursor", "Karakter di sebelah kanan kursor", "Seluruh baris", "Seluruh dokumen"], ["Untuk membuka kotak dialog Font, tekan...", "Ctrl + D", "Ctrl + F", "Ctrl + T", "Ctrl + G"], ["Daftar yang setiap butirnya diawali titik atau simbol disebut...", "Bullets (daftar berpoin)", "Numbering (daftar bernomor)", "Table (tabel)", "Footnote (catatan kaki)"], ["Pintasan keyboard untuk mengulangi tindakan yang dibatalkan (redo) adalah...", "Ctrl + Y", "Ctrl + Z", "Ctrl + V", "Ctrl + P"], ["Untuk menjalankan pemeriksaan ejaan dan tata bahasa, tekan...", "F7", "F5", "F9", "F11"], ["Untuk menyisipkan tautan (hyperlink) pada teks terpilih di Word, tekan...", "Ctrl + K", "Ctrl + H", "Ctrl + L", "Ctrl + T"], ["Untuk membuat daftar berpoin (bullets), tekan...", "Ctrl + Shift + L", "Ctrl + Shift + M", "Ctrl + Shift + N", "Ctrl + Shift + Q"], ["Untuk membuat paragraf rata kiri, tekan...", "Ctrl + L", "Ctrl + R", "Ctrl + E", "Ctrl + J"], ["Aplikasi bawaan Windows yang dipakai untuk berhitung adalah...", "Calculator (Kalkulator)", "Notepad", "File Explorer", "Task Manager"], ["Bilah di tepi bawah layar yang berisi tombol Start dan ikon aplikasi disebut...", "Taskbar", "Recycle Bin", "Folder", "Wallpaper"], ["Untuk langsung menampilkan desktop dengan menyembunyikan semua jendela, tekan...", "Windows + D", "Windows + E", "Windows + L", "Windows + R"], ["Ekstensi file presentasi Microsoft PowerPoint adalah...", ".pptx", ".docx", ".xlsx", ".pdf"], ["Untuk membuka File Explorer, tekan...", "Windows + E", "Windows + D", "Windows + L", "Windows + R"], ["Menekan Alt + F4 saat fokus berada di desktop dan tidak ada jendela aktif akan...", "Menampilkan kotak dialog Shut Down Windows", "Membuka Task Manager", "Mengunci komputer", "Membuka menu Start"], ["Untuk membuka kotak dialog Run, tekan...", "Windows + R", "Windows + E", "Windows + D", "Windows + L"], ["Untuk menutup kotak dialog atau membatalkan tugas yang sedang berjalan, tekan...", "Escape", "Tab", "Home", "Spasi"], ["Untuk membuka Task View yang menampilkan semua jendela terbuka, tekan...", "Windows + Tab", "Alt + Tab", "Ctrl + Tab", "Windows + T"], ["Untuk mencentang atau menghapus centang pada kotak centang (checkbox) yang difokuskan, tekan...", "Spasi", "Tab", "Escape", "Home"], ["Untuk membuka menu klik kanan (context menu) dari keyboard, tekan...", "Shift + F10", "Ctrl + F10", "Alt + F10", "Ctrl + Alt + F10"], ["Untuk membuka riwayat papan klip (clipboard history), tekan...", "Windows + V", "Windows + C", "Windows + H", "Windows + K"], ["Untuk memperkecil (minimize) semua jendela sekaligus, tekan...", "Windows + M", "Windows + P", "Windows + X", "Windows + B"], ["Untuk memindahkan kursor satu layar ke bawah pada dokumen, tekan...", "Page Down", "End", "Ctrl + End", "Home"], ["Untuk memaksimalkan (memperbesar) jendela aktif, tekan...", "Windows + panah atas", "Windows + panah bawah", "Windows + panah kiri", "Windows + D"], ["Tempat penampungan sementara file yang dihapus di Windows adalah...", "Recycle Bin", "Desktop", "Taskbar", "Start Menu"], ["Menekan Delete pada file terpilih di File Explorer komputer akan...", "Memindahkan file ke Recycle Bin", "Menghapus file secara permanen seketika", "Menyalin file", "Menggandakan file"], ["Untuk memindahkan kursor satu layar ke atas pada dokumen, tekan...", "Page Up", "Home", "Ctrl + Home", "End"], ["Untuk mengganti nama file atau folder yang dipilih, tekan...", "F2", "F4", "F5", "F7"], ["Untuk berpindah antar jendela atau aplikasi yang sedang terbuka, tekan...", "Alt + Tab", "Ctrl + Tab", "Alt + F4", "Windows + L"], ["Untuk mengunci komputer dengan cepat, tekan...", "Windows + L", "Windows + D", "Windows + E", "Windows + R"], ["Untuk berpindah antar bagian (panel) di dalam sebuah jendela, misalnya di File Explorer, tekan...", "F6", "F2", "F10", "F12"], ["Menekan tombol Windows saja akan...", "Membuka menu Start", "Mengunci komputer", "Menutup semua aplikasi", "Membuka Task Manager"], ["Untuk berpindah ke kontrol sebelumnya pada jendela atau kotak dialog, tekan...", "Shift + Tab", "Ctrl + Tab", "Alt + Tab", "Backspace"], ["Untuk membuka Pengaturan (Settings) Windows, tekan...", "Windows + I", "Windows + S", "Windows + K", "Windows + N"], ["File dengan ekstensi .exe adalah...", "Program yang dapat dijalankan", "Dokumen teks", "Gambar", "Arsip terkompresi"], ["Untuk menyalakan atau mematikan Narrator (pembaca layar bawaan Windows), tekan...", "Windows + Ctrl + Enter", "Windows + Ctrl + N", "Windows + Shift + Enter", "Alt + Enter"], ["Layar keamanan berisi pilihan Lock, Sign out, dan Task Manager muncul dengan menekan...", "Ctrl + Alt + Delete", "Ctrl + Shift + Esc", "Windows + L", "Alt + F4"], ["Untuk mengambil tangkapan sebagian layar dengan alat Snipping, tekan...", "Windows + Shift + S", "Windows + Shift + D", "Windows + Ctrl + S", "Alt + S"], ["Untuk menempelkan jendela aktif ke sisi kiri layar, tekan...", "Windows + panah kiri", "Windows + panah kanan", "Windows + panah atas", "Windows + panah bawah"], ["Untuk membuka Task Manager langsung, tekan...", "Ctrl + Shift + Esc", "Ctrl + Alt + Tab", "Alt + Esc", "Windows + T"], ["Untuk memilih mode tampilan ke proyektor atau layar kedua, tekan...", "Windows + P", "Windows + O", "Windows + Q", "Windows + Z"], ["File dengan ekstensi .zip adalah...", "Arsip terkompresi", "Dokumen Word", "Presentasi", "File audio"], ["Ekstensi file teks polos yang dibuat dengan Notepad adalah...", ".txt", ".docx", ".xlsx", ".pptx"], ["Untuk membuka daftar pilihan pada kotak pilihan (combo box) yang difokuskan, tekan...", "Alt + panah bawah", "Ctrl + panah bawah", "Shift + panah bawah", "Alt + Tab"], ["Untuk membuka Magnifier (kaca pembesar) Windows, tekan Windows bersama tombol...", "Plus (+)", "Tab", "Spasi", "Koma"], ["Ekstensi file dokumen Microsoft Word adalah...", ".docx", ".xlsx", ".pptx", ".txt"], ["Aplikasi untuk melihat dan mengelola file serta folder adalah...", "File Explorer", "Task Manager", "Notepad", "Calculator"], ["Untuk menghapus file secara permanen tanpa melewati Recycle Bin, tekan...", "Shift + Delete", "Ctrl + Delete", "Alt + Delete", "Delete saja"], ["Untuk membuka Properties (properti) file yang dipilih, tekan...", "Alt + Enter", "Ctrl + Enter", "Shift + Enter", "F2"], ["Untuk mengaktifkan bilah menu (menu bar) pada jendela aplikasi yang sedang aktif, tekan...", "F10", "F2", "F5", "F7"], ["Untuk membuat desktop virtual baru, tekan...", "Windows + Ctrl + D", "Windows + Ctrl + N", "Windows + Shift + D", "Alt + Ctrl + D"], ["Untuk berpindah ke kontrol (tombol, kotak isian, tautan) berikutnya pada jendela atau kotak dialog, tekan...", "Tab", "Spasi", "Home", "Page Down"], ["Ekstensi file buku kerja Microsoft Excel adalah...", ".xlsx", ".docx", ".pptx", ".txt"], ["Aplikasi bawaan Windows untuk menulis teks polos sederhana adalah...", "Notepad", "Excel", "PowerPoint", "Paint"], ["Pada halaman web dengan mode penjelajahan, untuk melompat ke gambar (graphic) berikutnya, tekan huruf...", "G", "B", "K", "H"], ["Terdapat kalimat: \"jangan pernah menyerah sampai kita mendapatkan apa yang kita inginkan!\" Cara memberikan cetak tebal pada kata \"menyerah\" adalah...", "Navigasikan per kata sampai kata \"menyerah\", blok per kata dengan Ctrl + Shift + panah kanan, lalu tekan Ctrl + B", "Navigasikan per kata sampai kata \"menyerah\", lalu langsung tekan Ctrl + B tanpa memblok kata tersebut", "Navigasikan per kata sampai kata \"menyerah\", blok per kata dengan Ctrl + Shift + panah kanan, lalu tekan Ctrl + I", "Tekan Ctrl + A untuk memblok semua tulisan, lalu tekan Ctrl + B"], ["Pada halaman web dengan mode penjelajahan, untuk melompat ke judul (heading) berikutnya, tekan huruf...", "H", "K", "F", "B"], ["Untuk memblok tulisan per baris, tekan...", "Shift + panah bawah atau atas", "Ctrl + panah bawah atau atas", "Shift + Ctrl + panah bawah atau atas", "Alt + panah bawah atau atas"], ["Pada halaman web dengan mode penjelajahan, untuk melompat ke daftar (list) berikutnya, tekan huruf...", "L", "T", "D", "K"], ["Untuk menanyakan kepada NVDA elemen mana yang sedang memegang fokus, tekan...", "NVDA + Tab", "NVDA + T", "NVDA + F7", "NVDA + N"], ["Kita ingin mengetahui apakah kata yang berada di posisi kursor sudah bercetak tebal. Agar NVDA membacakan informasi pemformatan teks di posisi kursor, tekan...", "NVDA + F", "NVDA + T", "NVDA + N", "NVDA + Q"], ["Untuk berpindah ke halaman berikutnya di Word, tekan...", "Ctrl + Page Down", "Ctrl + Page Up", "Ctrl + End", "Ctrl + Home"], ["Pada dokumen, untuk membaca per paragraf, tombol yang ditekan adalah...", "Ctrl + panah bawah atau atas", "Alt + panah bawah atau atas", "Shift + panah bawah atau atas", "Tab"], ["Untuk menempatkan kursor di awal baris, tekan...", "Home", "End", "Ctrl + Home", "Page Up"], ["Untuk memblok seluruh tulisan, tekan...", "Ctrl + A", "Ctrl + S", "Ctrl + E", "Ctrl + Shift + End"], ["Pada halaman web dengan mode penjelajahan, untuk melompat ke tombol (button) berikutnya, tekan huruf...", "B", "F", "K", "T"], ["Pada halaman web dengan mode penjelajahan, untuk melompat ke kolom isian formulir (form field) berikutnya, tekan huruf...", "F", "H", "K", "D"], ["Terdapat kalimat: \"pergi ke pasar membeli sayur.\" Kalimat tersebut harus diedit menjadi: \"ibu pergi ke pasar membeli sayur.\" Cara menambahkan kata \"ibu\" di awal kalimat adalah...", "Tekan Home untuk pindah ke awal baris, lalu ketik kata \"ibu\" dan spasi", "Tekan End untuk pindah ke akhir baris, lalu ketik kata \"ibu\" dan spasi", "Tekan Ctrl + A untuk memblok semua tulisan, lalu ketik kata \"ibu\"", "Tekan Ctrl + Delete sampai semua kata terhapus, lalu ketik kata \"ibu\""], ["Untuk memblok tulisan per huruf, tekan...", "Shift + panah kanan atau kiri", "Ctrl + panah kanan atau kiri", "Alt + panah kanan atau kiri", "Shift + Ctrl + panah kanan atau kiri"], ["Terdapat kalimat: \"mari belajar agar menjadi pandai!\" Kalimat tersebut harus diedit menjadi: \"mari kita belajar agar menjadi pandai!\" Cara menambahkan kata \"kita\" pada kalimat ini adalah...", "Navigasikan per kata dengan Ctrl + panah kanan sampai pembaca layar menyebut kata \"belajar\", lalu ketik kata \"kita\" dan spasi", "Tekan Ctrl + End sampai ke akhir kalimat, lalu ketik kata \"kita\"", "Tekan Ctrl + A untuk memblok semua tulisan, lalu ketik kata \"kita\"", "Hapus kata \"belajar\" dengan Ctrl + Delete, lalu ketik kata \"kita\""], ["Pada tabel di halaman web, untuk berpindah ke sel di sebelah kanan tanpa meninggalkan baris, tekan...", "Ctrl + Alt + panah kanan", "Ctrl + panah kanan", "Alt + panah kanan", "Tab"], ["Untuk membacakan baris tempat kursor berada pada tata letak desktop NVDA, tekan...", "NVDA + panah atas", "NVDA + panah bawah", "NVDA + L", "NVDA + A"], ["Tombol yang dapat berfungsi sebagai tombol NVDA (tombol modifier NVDA) adalah...", "Insert atau Caps Lock", "Windows atau Alt", "Tab atau Escape", "Ctrl atau Shift"], ["Untuk memblok dari posisi kursor sampai akhir paragraf di Microsoft Word, tekan...", "Shift + Ctrl + panah bawah", "Shift + panah bawah", "Ctrl + panah bawah", "Shift + Ctrl + End"], ["Terdapat kalimat: \"aku harus banyak makan, sehingga tubuhku menjadi gemuk.\" Kalimat yang seharusnya adalah: \"aku banyak makan, sehingga tubuhku menjadi gemuk.\" Cara menghilangkan kata \"harus\" untuk memperbaiki kalimat ini adalah...", "Navigasikan per kata sampai pembaca layar menyebut kata \"harus\", lalu tekan Ctrl + Delete untuk menghapus kata tersebut", "Navigasikan per kata sampai pembaca layar menyebut kata \"harus\", lalu tekan Ctrl + Backspace", "Tekan Ctrl + A untuk memblok semua tulisan, lalu tekan Delete", "Tekan Ctrl + Home ke awal dokumen, lalu tekan Delete satu kali"], ["Pada halaman web dengan mode penjelajahan, untuk melompat ke tautan (link) berikutnya, tekan huruf...", "K", "H", "L", "T"], ["Pada dokumen, untuk membaca per kalimat, tombol yang ditekan adalah...", "Alt + panah bawah atau atas", "Ctrl + panah bawah atau atas", "Shift + panah bawah atau atas", "Panah bawah atau panah atas"], ["Untuk menempatkan kursor di akhir dokumen, tekan...", "Ctrl + End", "End", "Ctrl + Home", "Ctrl + Page Down"], ["Untuk berpindah antara mode penjelajahan (browse mode) dan mode fokus (focus mode) pada NVDA, tekan...", "NVDA + Spasi", "NVDA + Tab", "NVDA + Enter", "NVDA + Escape"], ["Untuk memblok tulisan per kata, tekan...", "Shift + Ctrl + panah kanan atau kiri", "Shift + panah kanan atau kiri", "Ctrl + panah kanan atau kiri", "Alt + Shift + panah kanan atau kiri"], ["Untuk membaca terus dari posisi kursor sampai akhir dokumen, pada tata letak papan ketik laptop NVDA, tekan...", "NVDA + A", "NVDA + Q", "NVDA + T", "NVDA + N"], ["Untuk menghidupkan atau mematikan pengucapan kata yang diketik, tekan...", "NVDA + 3", "NVDA + 2", "NVDA + 1", "NVDA + W"], ["Untuk mendengar jam saat ini, tekan...", "NVDA + F12", "NVDA + T", "NVDA + Q", "NVDA + N"], ["Untuk membuka menu NVDA, tekan...", "NVDA + N", "NVDA + Q", "NVDA + Space", "NVDA + F12"], ["Untuk membacakan seluruh isi jendela yang sedang aktif, tekan...", "NVDA + B", "NVDA + T", "NVDA + Tab", "NVDA + C"], ["Untuk berganti mode bicara NVDA (misalnya bicara, bip, atau mati), tekan...", "NVDA + S", "NVDA + N", "NVDA + 1", "NVDA + Q"], ["Untuk membuka kotak pencarian teks pada mode penjelajahan NVDA, tekan...", "NVDA + Ctrl + F", "NVDA + F7", "NVDA + F12", "NVDA + N"], ["Untuk memblok dari posisi kursor sampai awal dokumen, tekan...", "Shift + Ctrl + Home", "Shift + Ctrl + End", "Ctrl + Home", "Shift + Home"], ["Pada halaman web dengan mode penjelajahan, untuk melompat ke landmark (wilayah halaman) berikutnya, tekan huruf...", "D", "L", "T", "H"], ["Untuk mengaktifkan mode bantuan input (NVDA menyebutkan fungsi tombol yang ditekan tanpa menjalankannya), tekan...", "NVDA + 1", "NVDA + 2", "NVDA + F1", "NVDA + H"], ["Untuk membacakan judul jendela yang sedang aktif, tekan...", "NVDA + T", "NVDA + B", "NVDA + N", "NVDA + Q"], ["Untuk menghidupkan atau mematikan pengucapan huruf yang diketik, tekan...", "NVDA + 2", "NVDA + 3", "NVDA + 1", "NVDA + S"], ["Untuk menempatkan kursor di akhir baris, tekan...", "End", "Home", "Ctrl + End", "Page Down"], ["Untuk menghentikan ucapan NVDA seketika, tekan...", "Ctrl", "Escape", "Alt", "Tab"], ["Pada halaman web dengan mode penjelajahan, untuk melompat ke kolom isian teks (edit field) berikutnya, tekan huruf...", "E", "F", "B", "G"], ["Untuk keluar dari NVDA, tekan...", "NVDA + Q", "NVDA + N", "NVDA + T", "NVDA + Space"], ["Untuk membacakan format teks (misalnya jenis huruf, ukuran, tebal, miring) pada posisi kursor, tekan...", "NVDA + F", "NVDA + T", "NVDA + B", "NVDA + 2"], ["Pada tabel di halaman web, untuk berpindah ke sel di bawahnya pada kolom yang sama, tekan...", "Ctrl + Alt + panah bawah", "Ctrl + panah bawah", "Alt + panah bawah", "Shift + panah bawah"], ["Untuk membacakan teks yang sedang tersimpan di clipboard, tekan...", "NVDA + C", "NVDA + V", "NVDA + T", "NVDA + B"], ["Fungsi COUNTIF dipakai untuk...", "Menghitung sel yang memenuhi satu kriteria", "Menjumlahkan semua sel", "Membulatkan angka", "Menggabungkan teks"], ["Fungsi IFERROR mengembalikan...", "Nilai pengganti yang kita tentukan jika rumus menghasilkan error", "Jumlah semua error", "Warna merah pada sel", "Nama kolom yang salah"], ["Fungsi Excel untuk menghitung nilai rata-rata adalah...", "AVERAGE", "SUM", "COUNT", "MIN"], ["Setiap rumus di Excel diawali dengan tanda...", "Tanda sama dengan (=)", "Tanda pagar (#)", "Tanda dolar ($)", "Tanda persen (%)"], ["Alamat sel pada kolom C baris 5 ditulis...", "C5", "5C", "C:5", "CC5"], ["Fungsi Excel untuk mengambil nilai terkecil adalah...", "MIN", "MAX", "AVERAGE", "COUNT"], ["Untuk memasukkan tanggal hari ini ke sel, tekan...", "Ctrl + titik koma (;)", "Ctrl + Shift + titik koma (;)", "Ctrl + D", "Ctrl + T"], ["Untuk mengubah referensi sel menjadi absolut seperti $A$1 saat mengedit rumus, tekan...", "F4", "F2", "F5", "F9"], ["Referensi sel yang sama sekali tidak berubah saat rumus disalin ditulis...", "$A$1", "A1", "$A1", "A$1"], ["Untuk masuk ke mode edit isi sel yang dipilih, tekan...", "F2", "F4", "F5", "F7"], ["Fungsi Excel untuk mengambil nilai terbesar adalah...", "MAX", "MIN", "SUM", "COUNT"], ["Satu file Excel disebut...", "Workbook (buku kerja)", "Slide", "Paragraf", "Footnote"], ["Fungsi SUMIF dipakai untuk...", "Menjumlahkan sel yang memenuhi satu kriteria", "Menghitung jumlah sel kosong", "Mencari nilai tertinggi", "Mengurutkan data"], ["Fungsi Excel untuk menjumlahkan angka adalah...", "SUM", "COUNT", "AVERAGE", "MAX"], ["PivotTable dipakai untuk...", "Meringkas dan menganalisis data besar dengan mengelompokkan dan menghitungnya", "Mengunci sel agar tidak bisa diubah", "Menyisipkan gambar", "Mencetak amplop"], ["Fungsi VLOOKUP dipakai untuk...", "Mencari nilai di kolom paling kiri tabel lalu mengambil data dari kolom lain pada baris yang sama", "Menjumlahkan kolom secara vertikal", "Membuat grafik batang", "Memutar tabel 90 derajat"], ["Fungsi COUNTA menghitung...", "Jumlah sel yang tidak kosong", "Jumlah sel yang berisi angka saja", "Jumlah baris tersembunyi", "Jumlah huruf A"], ["Untuk mengubah rentang data menjadi tabel Excel (Format as Table), tekan...", "Ctrl + T", "Ctrl + Shift + T", "Alt + T", "Ctrl + Alt + T"], ["Pesan error #DIV/0! di Excel muncul karena...", "Ada pembagian dengan nol", "Nama fungsi salah ketik", "Sel terkunci", "File terlalu besar"], ["Sekumpulan sel yang berdekatan, misalnya A1 sampai A10 yang ditulis A1:A10, disebut...", "Range", "Cell", "Workbook", "Footer"], ["Pesan error #NAME? biasanya muncul karena...", "Nama fungsi atau nama range tidak dikenali", "Ada pembagian dengan nol", "Referensi sel sudah dihapus", "Hasilnya terlalu panjang"], ["Untuk menyalakan atau mematikan filter pada tabel data, tekan...", "Ctrl + Shift + L", "Ctrl + L", "Alt + F", "Ctrl + Shift + F"], ["Untuk berpindah ke lembar kerja (sheet) berikutnya, tekan...", "Ctrl + Page Down", "Ctrl + Page Up", "Ctrl + Tab", "Alt + Page Down"], ["Pertemuan antara satu kolom dan satu baris disebut...", "Sel (cell)", "Range", "Workbook", "Rumus"], ["Pesan error #REF! muncul ketika...", "Rumus merujuk ke sel yang sudah dihapus atau tidak valid", "Ada pembagian dengan nol", "Nama fungsi salah ketik", "Sel diberi warna"], ["Untuk kembali langsung ke sel A1, tekan...", "Ctrl + Home", "Ctrl + End", "Home", "Ctrl + A"], ["Fungsi Excel untuk menghitung banyaknya sel yang berisi angka adalah...", "COUNT", "SUM", "AVERAGE", "MAX"], ["Lembar yang berisi kolom dan baris di dalam sebuah workbook disebut...", "Worksheet (lembar kerja)", "Slide", "Section", "Folder"], ["Sel A1 berisi 12 dan B1 berisi 8. Apa hasil =IF(OR(A1>10,B1>10),\"Ya\",\"Tidak\") ?", "Ya", "Tidak", "TRUE", "FALSE"], ["Fungsi FILTER pada Excel versi baru dipakai untuk...", "Menampilkan baris data yang memenuhi syarat tertentu", "Menghapus baris permanen", "Mengganti font", "Mengunci sel"], ["Fungsi INDIRECT mengubah...", "Teks menjadi referensi sel", "Angka menjadi huruf", "Tanggal menjadi hari", "Rumus menjadi nilai tetap"], ["Fungsi SUMIFS dipakai untuk...", "Menjumlahkan dengan beberapa kriteria sekaligus", "Menjumlahkan tanpa kriteria", "Menghitung jumlah huruf", "Mengurutkan data"], ["Fitur Goal Seek berguna untuk...", "Mencari nilai masukan agar sebuah rumus menghasilkan target yang diinginkan", "Mengurutkan data", "Menyembunyikan kolom", "Membuat PivotTable"], ["Pesan error #SPILL! muncul ketika...", "Hasil rumus array tumpah ke sel yang tidak kosong", "Terjadi pembagian nol", "Nama fungsi salah", "Sel dihapus"], ["Berapa hasil rumus =INT(9/2) ?", "4", "5", "4,5", "9"], ["Kombinasi INDEX dan MATCH dipakai untuk...", "Mencari nilai berdasarkan posisi yang ditemukan, fleksibel ke segala arah", "Menjumlahkan kolom", "Membuat grafik", "Mengunci lembar kerja"], ["Fungsi LET pada Excel berguna untuk...", "Memberi nama pada hasil hitungan di dalam rumus agar lebih ringkas dan cepat", "Mengunci sel", "Membuat grafik", "Mengubah format tanggal"], ["Sel A1 berisi 7. Apa hasil rumus =IF(A1>5,\"Lulus\",\"Gagal\") ?", "Lulus", "Gagal", "7", "TRUE"], ["Argumen terakhir VLOOKUP berisi FALSE agar...", "Pencarian dilakukan dengan kecocokan persis", "Hasil selalu error", "Data otomatis terurut", "Pencarian memakai tebakan terdekat"], ["Sel A1 berisi Halo dan B1 berisi Dunia. Apa hasil rumus =A1&B1 ?", "HaloDunia", "Halo Dunia", "Halo&Dunia", "DuniaHalo"], ["Sel A1 berisi 5. Sel B1 berisi =A1+3, sel C1 berisi =B1*2, dan sel D1 berisi =C1-A1. Berapa nilai D1 ?", "11", "16", "8", "13"], ["Fungsi COUNTIFS dipakai untuk...", "Menghitung sel yang memenuhi beberapa kriteria sekaligus", "Menghitung semua sel kosong", "Menjumlahkan angka", "Membulatkan angka"], ["Sel A1 sampai A4 berisi 2, 5, 7, 3. Berapa hasil =LARGE(A1:A4,2) ?", "5", "7", "3", "2"], ["Sel A1 berisi 6 dan B1 berisi 4. Berapa hasil rumus =A1*B1 ?", "24", "10", "64", "2"], ["Data Model atau Power Pivot memungkinkan...", "Menghubungkan beberapa tabel dan menganalisisnya bersama dalam PivotTable", "Menyembunyikan lembar", "Menulis surat massal", "Membuat kata sandi"], ["Berapa hasil rumus =AND(5>3,10>20) ?", "FALSE", "TRUE", "5", "0"], ["Sel A1 berisi 12 dan B1 berisi 8. Apa hasil =IF(AND(A1>10,B1>10),\"Ya\",\"Tidak\") ?", "Tidak", "Ya", "TRUE", "FALSE"], ["Berapa hasil rumus =AVERAGE(10,20,30) ?", "20", "60", "30", "10"], ["Sel A1 berisi 12. Berapa hasil =IF(AND(A1>10,MOD(A1,4)=0),A1/2,A1*2) ?", "6", "24", "12", "3"], ["Sel A1 sampai A3 berisi 10, 20, 30 dan B1 sampai B3 berisi 2, 3, 4. Berapa hasil =SUMPRODUCT(A1:A3,B1:B3) ?", "200", "69", "540", "180"], ["Sel B2 berisi =A2*$C$1. Jika rumus ini disalin ke sel B3, rumusnya menjadi...", "=A3*$C$1", "=A3*$C$2", "=A2*$C$1", "=B3*$C$1"], ["Berapa hasil rumus =OR(5>3,10>20) ?", "TRUE", "FALSE", "10", "0"], ["Bahasa pemrograman yang dipakai untuk membuat makro di Excel adalah...", "VBA (Visual Basic for Applications)", "HTML", "Swift", "Pascal"], ["Berapa hasil rumus =MAX(3,9,4)-MIN(3,9,4) ?", "6", "12", "9", "4"], ["Fungsi EOMONTH menghasilkan...", "Tanggal terakhir bulan, dengan penggeseran sejumlah bulan", "Jumlah bulan dalam setahun", "Nama bulan", "Hari pertama minggu"], ["Power Query berguna untuk...", "Mengambil, membersihkan, dan mengubah data dari berbagai sumber secara otomatis", "Mengetik rumus statistik", "Membuat animasi", "Mencetak slide"], ["Berapa hasil rumus =ROUND(25/4,0) ?", "6", "7", "25", "4"], ["Fungsi UNIQUE pada Excel versi baru menghasilkan...", "Daftar nilai yang tidak berulang", "Jumlah semua nilai", "Nilai terbesar", "Nilai acak"], ["Sel A1 berisi 85. Apa hasil =IF(A1>=90,\"A\",IF(A1>=80,\"B\",\"C\")) ?", "B", "A", "C", "85"], ["Keunggulan XLOOKUP dibanding VLOOKUP adalah...", "Dapat mencari ke kiri maupun ke kanan dan tidak bergantung pada nomor kolom", "Hanya dapat mencari angka", "Hanya bekerja di satu lembar", "Tidak membutuhkan nilai yang dicari"], ["Referensi campuran $A1 berarti...", "Kolom terkunci, baris dapat berubah saat disalin", "Baris terkunci, kolom berubah", "Keduanya terkunci", "Keduanya berubah"], ["Argumen ketiga fungsi MATCH bernilai 0 berarti...", "Mencari kecocokan persis", "Mencari nilai terdekat yang lebih kecil", "Mencari nilai terdekat yang lebih besar", "Mengurutkan hasil"], ["Sel A1 sampai A4 berisi 5, 10, 15, dan 20. Berapa hasil =SUM(A1:A4) ?", "50", "30", "45", "20"], ["Berapa hasil rumus =LEN(\"komputer\") ?", "8", "7", "9", "1"], ["Fungsi TRANSPOSE dipakai untuk...", "Menukar baris menjadi kolom dan sebaliknya", "Menjumlahkan kolom", "Mengurutkan huruf", "Menghapus ganda"], ["Fungsi SWITCH dipakai untuk...", "Mencocokkan satu nilai dengan beberapa kemungkinan lalu mengembalikan hasil yang sesuai", "Mengganti lembar kerja", "Menyalakan filter", "Mengunci rumus"], ["Fungsi IFS dipakai untuk...", "Memeriksa beberapa kondisi berurutan tanpa menumpuk banyak IF", "Menghitung sel kosong", "Membuat PivotTable", "Menggabungkan teks"], ["Fitur Data Validation berguna untuk...", "Membatasi isian sel, misalnya hanya daftar pilihan tertentu", "Menghapus data ganda", "Mencetak lembar kerja", "Mewarnai sel otomatis"], ["Fungsi TEXTJOIN dipakai untuk...", "Menggabungkan banyak teks dengan pemisah tertentu", "Memecah teks menjadi kolom", "Menghitung huruf", "Mengubah huruf menjadi besar"], ["Berapa hasil rumus =2+3*4 ?", "14", "20", "9", "24"], ["Berapa hasil rumus =MOD(17,5) ?", "2", "3", "12", "5"], ["Sel A1 sampai A5 berisi 3, 8, 8, 5, 8. Berapa hasil =SUMIF(A1:A5,8) ?", "24", "3", "8", "32"], ["Sel A1 berisi 9, A2 berisi 4, A3 berisi 7. Berapa hasil =LARGE(A1:A3,2) ?", "7", "9", "4", "20"], ["Saat Slide Show berjalan, tombol untuk kembali ke slide sebelumnya adalah...", "Page Up", "Page Down", "Esc", "End"], ["Bagian untuk menulis catatan pembicara di bawah slide disebut...", "Notes (catatan)", "Slide Sorter", "Reading View", "Outline"], ["Kumpulan warna, huruf, dan efek yang diterapkan seragam ke seluruh slide disebut...", "Theme (tema)", "Transition", "Animation", "Handout"], ["Pintasan keyboard untuk menggandakan (duplikat) slide terpilih adalah...", "Ctrl + D", "Ctrl + M", "Ctrl + C", "Ctrl + G"], ["Rasio layar standar slide widescreen adalah...", "16:9", "4:3", "1:1", "3:2"], ["Tombol F7 pada PowerPoint berfungsi untuk...", "Memeriksa ejaan", "Memulai Slide Show", "Membuka Simpan Sebagai", "Mencetak"], ["Satu halaman pada presentasi PowerPoint disebut...", "Slide", "Sel", "Paragraf", "Worksheet"], ["Pintasan keyboard untuk memecah kelompok objek (ungroup) adalah...", "Ctrl + Shift + G", "Ctrl + G", "Ctrl + U", "Ctrl + Shift + U"], ["Saat Slide Show berjalan, untuk langsung ke slide nomor 7 caranya adalah...", "Ketik 7 lalu tekan Enter", "Tekan F7", "Tekan Ctrl + 7", "Tekan Alt + 7"], ["Pintasan keyboard untuk menambah slide baru adalah...", "Ctrl + M", "Ctrl + N", "Ctrl + S", "Ctrl + P"], ["Tombol untuk memulai Slide Show dari slide yang sedang dipilih adalah...", "Shift + F5", "F5", "Ctrl + F5", "Alt + F5"], ["Presenter View menampilkan...", "Catatan pembicara dan pratinjau slide berikutnya hanya untuk penyaji", "Daftar semua file di komputer", "Hasil pemeriksaan ejaan", "Grafik penjualan otomatis"], ["Ekstensi file yang langsung berjalan sebagai Slide Show saat dibuka adalah...", ".ppsx", ".pptx", ".potx", ".docx"], ["Perbedaan Transition dan Animation adalah...", "Transition untuk perpindahan antar slide, Animation untuk gerak objek di dalam slide", "Transition untuk gerak objek, Animation untuk perpindahan antar slide", "Keduanya sama persis", "Transition hanya untuk suara, Animation hanya untuk gambar"], ["Agar pembaca layar membaca isi slide dengan urutan yang benar, kita mengatur...", "Urutan baca (reading order) di Selection Pane", "Ukuran font", "Warna latar slide", "Jumlah animasi"], ["Tombol untuk memulai Slide Show dari slide pertama adalah...", "F5", "F1", "F7", "F12"], ["Tombol F12 pada PowerPoint berfungsi untuk...", "Membuka kotak dialog Simpan Sebagai", "Memulai Slide Show", "Memeriksa ejaan", "Menambah slide"], ["Slide Master berguna untuk...", "Mengatur tata letak dan format dasar yang berlaku untuk seluruh slide", "Mengunci presentasi dengan kata sandi", "Mencetak catatan pembicara", "Menghitung jumlah slide"], ["Saat Slide Show berjalan, menekan tombol B akan...", "Membuat layar menjadi hitam sementara", "Menutup presentasi", "Menyimpan presentasi", "Pindah ke slide berikutnya"], ["Fitur Section pada PowerPoint berguna untuk...", "Mengelompokkan slide ke dalam bagian-bagian", "Mengunci slide", "Menghapus animasi", "Mengubah rasio layar"], ["Saat Slide Show berjalan, tombol untuk maju ke slide berikutnya adalah...", "Spasi", "Esc", "Home", "End"], ["Jika video hanya ditautkan (linked) dan tidak disematkan, maka...", "File video harus ikut dibawa bersama presentasi agar dapat diputar", "Video otomatis ikut di dalam file presentasi", "Video tidak akan pernah bisa diputar", "Video berubah menjadi gambar"], ["Pintasan keyboard untuk memulai Slide Show dengan Presenter View adalah...", "Alt + F5", "Shift + F5", "F5", "Ctrl + F5"], ["Kotak pada slide tempat mengetik judul atau isi disebut...", "Placeholder", "Footer", "Notes", "Transition"], ["Pintasan keyboard untuk menyisipkan tautan (hyperlink) pada teks di PowerPoint adalah...", "Ctrl + K", "Ctrl + L", "Ctrl + H", "Ctrl + T"], ["Tombol untuk keluar dari Slide Show adalah...", "Esc", "F5", "Tab", "Caps Lock"], ["Teks alternatif (alt text) pada gambar berguna untuk...", "Menjelaskan isi gambar kepada pengguna pembaca layar", "Mengecilkan ukuran file", "Menambah efek gerak", "Mengganti warna gambar"], ["Fitur Rehearse Timings berguna untuk...", "Merekam durasi tiap slide agar dapat berpindah otomatis saat presentasi", "Memeriksa ejaan", "Mengganti tema", "Mengompres gambar"], ["Pintasan keyboard untuk mengelompokkan (group) beberapa objek terpilih adalah...", "Ctrl + G", "Ctrl + Shift + G", "Ctrl + K", "Ctrl + D"], ["Accessibility Checker (Periksa Aksesibilitas) berguna untuk...", "Menemukan masalah yang menyulitkan pengguna pembaca layar, misalnya gambar tanpa teks alternatif", "Mempercepat animasi", "Mengganti font otomatis", "Menghapus slide kosong"], ["Judul yang unik pada setiap slide penting karena...", "Pembaca layar dan navigasi memakai judul untuk mengenali dan berpindah antar slide", "Membuat file lebih kecil", "Mempercepat internet", "Mengubah nada suara"], ["Tampilan yang menunjukkan semua slide sebagai gambar kecil untuk mengatur urutan disebut...", "Slide Sorter", "Notes Page", "Reading View", "Outline"], ["Protokol TCP bertugas...", "Memastikan data terkirim lengkap dan berurutan", "Menampilkan gambar", "Mengelola kata sandi", "Mengatur warna situs"], ["Serangan DDoS bertujuan...", "Membuat layanan tidak dapat diakses dengan membanjirinya permintaan", "Mencuri foto", "Mengubah warna situs", "Mempercepat server"], ["Saat mencari di mesin pencari, menaruh frasa di dalam tanda kutip berarti...", "Mencari frasa persis seperti yang ditulis", "Mengabaikan frasa itu", "Mencari gambar saja", "Mencari situs berbahasa asing"], ["Perangkat yang meneruskan lalu lintas data antara jaringan rumah dan internet disebut...", "Router", "Printer", "Monitor", "Speaker"], ["Alamat MAC adalah...", "Pengenal unik perangkat keras jaringan", "Kata sandi Wi-Fi", "Nama situs", "Versi peramban"], ["Kode status HTTP 500 berarti...", "Terjadi kesalahan di sisi server", "Halaman tidak ditemukan", "Dialihkan sementara", "Berhasil"], ["CDN (Content Delivery Network) berguna untuk...", "Menyajikan konten dari server yang dekat dengan pengguna agar lebih cepat", "Menghapus virus", "Membuat kata sandi", "Mencetak halaman"], ["WCAG adalah pedoman internasional untuk...", "Aksesibilitas konten web bagi penyandang disabilitas", "Kecepatan unduhan", "Penamaan domain", "Enkripsi email"], ["Verifikasi dua langkah (2FA) berguna untuk...", "Menambah lapisan keamanan akun selain kata sandi", "Mempercepat unduhan", "Menghapus virus", "Mengubah alamat email"], ["Nomor port bawaan untuk HTTPS adalah...", "443", "80", "21", "25"], ["JSON adalah...", "Format teks ringan untuk pertukaran data", "Bahasa pembaca layar", "Jenis kabel", "Merek peramban"], ["IPv6 dibuat karena...", "Alamat IPv4 hampir habis dan IPv6 menyediakan jauh lebih banyak alamat", "IPv4 tidak boleh dipakai", "Lebih mudah dihafal", "Hanya untuk telepon"], ["Alamat IPv4 terdiri dari...", "Empat angka yang dipisahkan titik", "Enam huruf", "Dua kelompok teks", "Sebuah kata sandi"], ["Kode status HTTP 404 berarti...", "Halaman tidak ditemukan", "Permintaan berhasil", "Server rusak", "Akses dilarang karena kata sandi"], ["Cookie pada peramban adalah...", "Berkas kecil yang menyimpan informasi kunjungan situs", "Virus komputer", "Jenis kabel jaringan", "Program antivirus"], ["Kode status HTTP 301 berarti...", "Halaman dipindahkan secara permanen", "Halaman tidak ditemukan", "Permintaan berhasil", "Kesalahan server"], ["DNS berfungsi untuk...", "Menerjemahkan nama domain menjadi alamat IP", "Menyimpan kata sandi", "Mempercepat printer", "Membuat situs web"], ["Standar keamanan Wi-Fi yang lebih baru dan lebih aman dibanding WPA2 adalah...", "WPA3", "WEP", "WPA1", "WAP"], ["HTTPS berbeda dari HTTP karena HTTPS...", "Mengenkripsi data antara peramban dan situs", "Lebih lambat selalu", "Hanya untuk situs pemerintah", "Tidak memakai alamat domain"], ["Pada alamat belajar.contoh.co.id, bagian paling akhir yang menunjukkan negara adalah...", ".id", ".co", ".contoh", "belajar"], ["VPN berguna untuk...", "Membuat koneksi terenkripsi melalui jaringan lain", "Memperbesar layar", "Menulis dokumen", "Membersihkan keyboard"], ["Pada email, kolom BCC dipakai untuk...", "Mengirim salinan tanpa terlihat oleh penerima lain", "Melampirkan berkas", "Menghapus email", "Mengubah subjek"], ["Phishing adalah...", "Penipuan yang menyamar sebagai pihak tepercaya untuk mencuri data", "Cara mempercepat internet", "Jenis pembaca layar", "Aplikasi pengolah kata"], ["DHCP berfungsi untuk...", "Memberikan alamat IP secara otomatis kepada perangkat di jaringan", "Mengenkripsi email", "Mengurutkan situs", "Menghapus cookie"], ["Operator pencarian site:contoh.com dipakai untuk...", "Membatasi pencarian hanya pada satu situs", "Mencari gambar", "Menghapus hasil lama", "Menerjemahkan halaman"], ["Kode status HTTP 200 berarti...", "Permintaan berhasil", "Halaman tidak ditemukan", "Server error", "Dialihkan ke alamat lain"], ["Apa hasil keluaran kode Python berikut?\na = [1, 2, 3, 4]\nprint(a[-2:])", "[3, 4]", "[2, 3]", "[1, 2]", "[4]"], ["Apa hasil keluaran kode Python berikut?\ns = \"mantap\"\nprint(s.count(\"a\"))", "2", "1", "3", "0"], ["Apa hasil keluaran kode Python berikut?\na = [3, 1, 2]\na.sort(reverse=True)\nprint(a)", "[3, 2, 1]", "[1, 2, 3]", "[3, 1, 2]", "[2, 1, 3]"], ["Dibanding array, keunggulan linked list (senarai berantai) adalah...", "Menyisipkan atau menghapus elemen tidak perlu menggeser banyak elemen", "Akses indeks selalu lebih cepat", "Memakai memori lebih sedikit selalu", "Tidak membutuhkan pointer"], ["Apa hasil keluaran kode Python berikut?\nt = \"abracadabra\"\nc = {}\nfor h in t:\n    c[h] = c.get(h, 0) + 1\nprint(c[\"a\"])", "5", "4", "3", "11"], ["Apa hasil keluaran kode Python berikut?\ndef f(x):\n    return x * x\nprint(f(f(2)))", "16", "8", "4", "32"], ["Apa hasil keluaran kode Python berikut?\nprint([x * 2 for x in range(4)])", "[0, 2, 4, 6]", "[2, 4, 6, 8]", "[0, 1, 2, 3]", "[0, 2, 4]"], ["Pada fungsi rekursif, kondisi yang menghentikan pemanggilan diri sendiri disebut...", "Base case (kasus dasar)", "Loop invariant", "Overflow", "Constructor"], ["Pada protokol HTTP, metode GET dipakai untuk...", "Meminta atau mengambil data dari server", "Menghapus akun", "Mengirim berkas besar secara rahasia", "Menutup koneksi"], ["Pencarian biner hanya dapat dipakai jika data...", "Sudah terurut", "Berisi angka genap saja", "Berjumlah ganjil", "Disimpan dalam tuple"], ["Di Python, komentar satu baris diawali dengan tanda...", "Pagar (#)", "Garis miring ganda (//)", "Bintang (*)", "Titik koma (;)"], ["Apa hasil keluaran kode Python berikut?\nprint(sum(x * x for x in range(1, 6) if x % 2 == 1))", "35", "55", "9", "25"], ["Apa hasil keluaran kode Python berikut?\nprint([x for x in range(10) if x % 3 == 0])", "[0, 3, 6, 9]", "[3, 6, 9]", "[0, 3, 6]", "[1, 4, 7]"], ["Apa hasil keluaran kode Python berikut?\nprint(len(\"komputer\"))", "8", "7", "9", "6"], ["Operator // di Python berarti...", "Pembagian bulat", "Pembagian biasa", "Perpangkatan", "Sisa bagi"], ["Apa hasil keluaran kode Python berikut?\ns = \"belajar\"\nprint(s[-1])", "r", "b", "a", "j"], ["Apa hasil keluaran kode Python berikut?\nprint(\"-\".join([\"x\", \"y\", \"z\"]))", "x-y-z", "xyz", "x - y - z", "-x-y-z-"], ["Kata kunci return pada fungsi berguna untuk...", "Mengembalikan nilai hasil dari fungsi", "Menghentikan komputer", "Mencetak ke layar", "Membuat variabel global"], ["Normalisasi pada basis data bertujuan...", "Mengurangi duplikasi data dan menjaga konsistensi", "Mempercepat internet", "Mengubah warna tabel", "Menghapus semua tabel"], ["Apa hasil keluaran kode Python berikut?\na = 4\nb = 9\na, b = b, a\nprint(a, b)", "9 4", "4 9", "9 9", "4 4"], ["Apa hasil keluaran kode Python berikut?\ndef f(n):\n    if n < 2:\n        return 1\n    return f(n - 1) + f(n - 2)\nprint(f(5))", "8", "5", "13", "10"], ["Unit testing adalah pengujian...", "Bagian terkecil kode, seperti fungsi, secara terpisah", "Seluruh jaringan komputer", "Tampilan warna aplikasi", "Kecepatan internet pengguna"], ["Diagram yang menggambarkan alur algoritma dengan simbol-simbol disebut...", "Flowchart (diagram alir)", "Spreadsheet", "Slide master", "Pivot table"], ["Satu tanda sama dengan (=) pada Python dipakai untuk...", "Memberi nilai ke variabel", "Membandingkan dua nilai", "Menambah angka", "Mengakhiri program"], ["Apa hasil keluaran kode Python berikut?\nfor i in range(0, 10, 3):\n    print(i)", "0 3 6 9", "0 3 6", "3 6 9", "0 1 2 3"], ["Apa hasil keluaran kode Python berikut?\nprint(\"komputer\"[::-1])", "retupmok", "komputer", "ret", "rekomput"], ["Metode khusus __init__ pada kelas berfungsi sebagai...", "Konstruktor yang berjalan saat objek dibuat", "Penghapus objek", "Pencetak layar", "Pengimpor modul"], ["Apa hasil keluaran kode Python berikut?\nprint(\"komputer\".upper())", "KOMPUTER", "komputer", "Komputer", "kOMPUTER"], ["Apa hasil keluaran kode Python berikut?\na = {1, 2, 2, 3, 3, 3}\nprint(len(a))", "3", "6", "2", "1"], ["Struktur data Python yang isinya tidak dapat diubah setelah dibuat adalah...", "Tuple", "List", "Dictionary", "Set"], ["Apa hasil keluaran kode Python berikut?\ns = \"Python\"\nprint(s[1:4])", "yth", "Pyt", "ytho", "tho"], ["Apa hasil keluaran kode Python berikut?\nn = 3\nwhile n > 0:\n    print(n)\n    n = n - 1", "3 2 1", "3 2 1 0", "1 2 3", "2 1 0"], ["Apa hasil keluaran kode Python berikut?\ndef sapa(n):\n    return \"Halo \" + n\nprint(sapa(\"Budi\"))", "Halo Budi", "HaloBudi", "Halo n", "Budi"], ["Apa hasil keluaran kode Python berikut?\na = [4, 8, 15]\nprint(sum(a))", "27", "23", "12", "15"], ["Apa hasil keluaran kode Python berikut?\na = [2, 4, 6]\nb = [x + 1 for x in a]\nprint(b)", "[3, 5, 7]", "[2, 4, 6]", "[1, 3, 5]", "[3, 4, 6]"], ["Apa hasil keluaran kode Python berikut?\nprint(\"Ha\" * 3)", "HaHaHa", "Ha3", "Ha Ha Ha", "HHH"], ["Apa hasil keluaran kode Python berikut?\nd = {\"a\": 1, \"b\": 2}\nprint(d[\"b\"])", "2", "1", "b", "a"], ["Apa hasil keluaran kode Python berikut?\na = [1, 2]\nb = a.copy()\nb.append(3)\nprint(a)", "[1, 2]", "[1, 2, 3]", "[3]", "[1, 2, 2]"], ["Dua tanda sama dengan (==) pada Python dipakai untuk...", "Membandingkan apakah dua nilai sama", "Memberi nilai ke variabel", "Membagi angka", "Membuat komentar"], ["Apa hasil keluaran kode Python berikut?\nfor i in range(1, 6):\n    if i == 3:\n        continue\n    print(i)", "1 2 4 5", "1 2 3 4 5", "1 2", "4 5"], ["Nilai None pada Python berarti...", "Tidak ada nilai", "Angka nol", "Teks kosong", "Nilai salah"], ["Indeks pertama pada list atau teks di Python dimulai dari angka...", "0", "1", "-1", "2"], ["Apa hasil keluaran kode Python berikut?\na = [4, 8, 15]\nprint(a[1])", "8", "4", "15", "1"], ["Apa hasil keluaran kode Python berikut?\nprint(2 ** 5)", "32", "10", "25", "7"], ["Apa hasil keluaran kode Python berikut?\nx = 17\nprint(x % 5)", "2", "3", "3.4", "12"], ["Di halaman web dengan mode penjelajahan, untuk melompat ke judul (heading) berikutnya, tekan huruf...", "H", "J", "K", "L"], ["Untuk membuka daftar elemen (tautan, judul, dan lainnya) pada NVDA, tekan...", "NVDA + F7", "NVDA + F1", "NVDA + F12", "NVDA + F4"], ["Untuk membuka File Explorer di Windows, tekan...", "Windows + E", "Windows + R", "Windows + F", "Windows + X"], ["Untuk membuat folder baru di File Explorer, tekan...", "Ctrl + Shift + N", "Ctrl + N", "Alt + N", "Ctrl + Shift + F"], ["Di Microsoft Word, untuk memeriksa ejaan dan tata bahasa, tekan...", "F7", "F5", "F2", "F9"], ["Di Microsoft Word, untuk pindah baris tanpa membuat paragraf baru, tekan...", "Shift + Enter", "Ctrl + Enter", "Alt + Enter", "Tab"], ["Pesan palsu yang menipu agar kita memberikan kata sandi disebut...", "Phishing", "Streaming", "Caching", "Hosting"], ["Saat menyunting rumus Excel, tombol untuk mengubah alamat sel menjadi absolut (memakai tanda $) adalah...", "F4", "F2", "F7", "F9"], ["Di Excel, untuk membuat baris baru di dalam satu sel, tekan...", "Alt + Enter", "Shift + Enter", "Ctrl + Enter", "Tab"], ["Pintasan AutoSum di Excel adalah...", "Alt + sama dengan", "Ctrl + sama dengan", "Alt + S", "Ctrl + Shift + S"], ["Untuk membuka Task Manager secara langsung, tekan...", "Ctrl + Shift + Escape", "Ctrl + Alt + Escape", "Windows + T", "Alt + Shift + T"], ["Untuk membuka jendela Properties dari file yang dipilih, tekan...", "Alt + Enter", "Ctrl + Enter", "Shift + Enter", "Ctrl + P"], ["Di Microsoft Word, untuk menerapkan gaya Heading 1, tekan...", "Ctrl + Alt + 1", "Ctrl + 1", "Alt + 1", "Ctrl + Shift + H"], ["Di Microsoft Word, untuk membuka jendela Save As, tekan...", "F12", "F1", "F10", "F6"], ["Di PowerPoint, untuk menambahkan slide baru, tekan...", "Ctrl + M", "Ctrl + N", "Ctrl + T", "Alt + M"], ["Untuk memulai Slide Show dari slide yang sedang aktif, tekan...", "Shift + F5", "F5", "Ctrl + F5", "Alt + F4"], ["Di halaman web, untuk berpindah antar sel tabel dengan NVDA, tekan...", "Ctrl + Alt + tombol panah", "Ctrl + Shift + tombol panah", "Alt + Shift + tombol panah", "Windows + tombol panah"], ["Pada NVDA, untuk mengetahui format tulisan di posisi kursor, tekan...", "NVDA + F", "NVDA + T", "NVDA + B", "NVDA + S"], ["Menekan Shift + Delete pada file di Windows akan...", "Menghapus file tanpa masuk Recycle Bin", "Memindahkan file ke Recycle Bin", "Menyalin file", "Mengganti nama file"], ["Untuk membuat virtual desktop baru di Windows, tekan...", "Windows + Ctrl + D", "Windows + D", "Ctrl + Shift + D", "Alt + D"], ["Fitur Mail Merge pada Word berguna untuk...", "Membuat banyak surat dengan data penerima yang berbeda", "Menggabungkan dua gambar", "Mengirim virus lewat email", "Mengunci dokumen"], ["Agar daftar isi Word dapat dibuat otomatis, judul bab perlu diberi...", "Gaya Heading", "Huruf tebal saja", "Garis bawah", "Warna merah"], ["Slide Master pada PowerPoint berguna untuk...", "Mengatur tampilan banyak slide sekaligus", "Menghapus semua slide", "Merekam layar", "Mencetak catatan saja"]],QT=["d", "d", "d", "d", "d", "d", "d", "d", "d", "d", "d", "d", "d", "d", "d", "d", "d", "d", "d", "d", "d", "d", "d", "d", "d", "d", "d", "d", "d", "d", "d", "d", "d", "d", "d", "d", "d", "d", "d", "d", "d", "d", "d", "w", "w", "w", "w", "w", "w", "w", "w", "w", "w", "w", "w", "w", "w", "w", "w", "w", "w", "w", "w", "w", "w", "w", "w", "w", "w", "w", "w", "w", "w", "w", "w", "w", "w", "w", "w", "w", "w", "w", "w", "w", "w", "w", "w", "w", "n", "n", "n", "n", "n", "n", "n", "n", "n", "n", "n", "n", "n", "n", "n", "n", "n", "n", "n", "n", "n", "n", "n", "n", "n", "n", "n", "n", "n", "n", "n", "n", "n", "n", "n", "n", "n", "n", "n", "n", "n", "n", "n", "n", "n", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "p", "p", "p", "p", "p", "p", "p", "p", "p", "p", "p", "p", "p", "p", "p", "p", "p", "p", "p", "p", "p", "p", "p", "p", "p", "p", "p", "p", "p", "p", "p", "p", "i", "i", "i", "i", "i", "i", "i", "i", "i", "i", "i", "i", "i", "i", "i", "i", "i", "i", "i", "i", "i", "i", "i", "i", "i", "i", "y", "y", "y", "y", "y", "y", "y", "y", "y", "y", "y", "y", "y", "y", "y", "y", "y", "y", "y", "y", "y", "y", "y", "y", "y", "y", "y", "y", "y", "y", "y", "y", "y", "y", "y", "y", "y", "y", "y", "y", "y", "y", "y", "y", "y", "n", "n", "w", "w", "d", "d", "i", "x", "x", "x", "w", "w", "d", "d", "p", "p", "n", "n", "w", "w", "d", "d", "p"],KT=[[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 313, 314, 321, 322, 329, 330, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 311, 312, 319, 320, 327, 328, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 309, 310, 325, 326], [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 313, 314, 321, 322, 329, 330, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 160, 316, 317, 318], [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 313, 314, 321, 322, 329, 330, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 160, 316, 317, 318, 161, 162, 163, 164, 165, 166, 167, 168, 169, 170, 171, 172, 173, 174, 175, 176, 177, 178, 179, 180, 181, 182, 183, 184, 185, 186, 187, 188, 189, 190, 191, 192, 193, 194, 195, 196, 197, 198, 199, 200, 201, 202, 203, 204, 205, 206, 207, 208, 209, 210, 211, 212, 213, 214, 215, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225, 226, 227, 228, 229, 230, 231, 232, 233, 234, 235, 236, 237, 323, 324, 331, 238, 239, 240, 241, 242, 243, 244, 245, 246, 247, 248, 249, 250, 251, 252, 253, 254, 255, 256, 257, 258, 259, 260, 261, 262, 263, 315], [133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 160, 316, 317, 318, 161, 162, 163, 164, 165, 166, 167, 168, 169, 170, 171, 172, 173, 174, 175, 176, 177, 178, 179, 180, 181, 182, 183, 184, 185, 186, 187, 188, 189, 190, 191, 192, 193, 194, 195, 196, 197, 198, 199, 200, 201, 202, 203, 204, 205, 206, 207, 208, 209, 210, 211, 212, 213, 214, 215, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225, 226, 227, 228, 229, 230, 231, 232, 233, 234, 235, 236, 237, 323, 324, 331, 238, 239, 240, 241, 242, 243, 244, 245, 246, 247, 248, 249, 250, 251, 252, 253, 254, 255, 256, 257, 258, 259, 260, 261, 262, 263, 315, 264, 265, 266, 267, 268, 269, 270, 271, 272, 273, 274, 275, 276, 277, 278, 279, 280, 281, 282, 283, 284, 285, 286, 287, 288, 289, 290, 291, 292, 293, 294, 295, 296, 297, 298, 299, 300, 301, 302, 303, 304, 305, 306, 307, 308]],TP=[["Tono belajar.", "Kamu mau kemana?", "Kapan berangkat?", "Ratna berjalan.", "Ayah tidur.", "Kiki menjaga kebun.", "Wawan minum.", "Dewi bekerja.", "Pantai itu sepi.", "Pantai itu indah.", "Joko tidur.", "Yanti bersorak.", "Dewi berlatih.", "Maya istirahat.", "Adik tidak takut.", "Bibi istirahat.", "Kakak sedang mandi.", "Mira menata meja.", "Bibi bekerja.", "Doni tidur."], ["Rudi memperbaiki lampu.", "Baju itu sangat bersih.", "Mega sedang berdiri.", "Kiki mendorong motor.", "Rumah itu sangat rapi.", "Agus membagikan makanan.", "Vina menata rak sepatu.", "Hasan menyalakan televisi.", "Ayo mengambil kunci!", "Jangan mengirim pesan!", "Yanti mengunci motor.", "Pagi itu sangat tenang.", "Mega menangkap kupu-kupu.", "Jangan menerima hadiah!", "Lestari menggoreng telur.", "Yanti sedang tertawa.", "Budi menghafal lagu.", "Qori memakan sate ayam.", "Intan mengetik surat.", "Citra mengantar adik."], ["Kata ibu, saya harus tertib.", "Okta sedang mengupas mangga.", "Qori sedang melukis pemandangan.", "Siapa yang mencuci baju kotor?", "Taufik sedang memanggil kakak.", "Kata ibu, saya harus mandiri.", "Apakah Siti membantu nenek?", "Bolehkah saya masuk sekarang?", "Mira sedang mengundang tetangga.", "Apakah Bayu menjelaskan pelajaran?", "Kata bibi, saya harus santun.", "Apakah Umar menanyakan harga?", "Apakah Hasan menulis catatan?", "Ayo menyetrika kemeja putih!", "Hasan sedang mengajak kakek.", "Kamar itu terlihat sangat luas.", "Apakah Vina membuat layang-layang?", "Fitri membuka pintu pagar.", "Wah, kuenya sangat enak sekali!", "Hasan memperbaiki pagar kayu."], ["Besok pagi kita berangkat bersama.", "Apakah Nenek sudah mematikan komputer?", "Apakah Citra sudah merebus mie?", "Andi sedang memakan bubur kacang.", "Ibu memakai kacamata bersama nenek.", "Lukman mengumpulkan buku bersama kakak.", "Lagu itu terlihat sangat pelan.", "Apakah Bibi sudah menolong teman?", "Bagaimana cara membuka pintu ini?", "Jawaban itu terlihat sangat singkat.", "Apakah Rudi sudah merawat nenek?", "Yusuf sedang menjemur pakaian basah.", "Setelah makan, kita belajar bersama.", "Apakah Bima sudah menaiki kereta?", "Rumah itu terlihat sangat rapi.", "Kakek sedang menyetrika celana panjang.", "Yanti menyiram bunga bersama bibi.", "Kata kakek, saya harus mandiri.", "Apakah Ratna sudah menghitung bintang?", "Soal itu terlihat sangat pendek."]],NVI=[[["Karakter selanjutnya", "Pindah ke karakter selanjutnya", "Menuju karakter selanjutnya", "Perintah: karakter selanjutnya"], 1, "arrowright", 0, 0, 0], [["Karakter sebelumnya", "Pindah ke karakter sebelumnya", "Menuju karakter sebelumnya", "Perintah: karakter sebelumnya"], 1, "arrowleft", 0, 0, 0], [["Kata berikutnya", "Pindah ke kata berikutnya", "Menuju kata berikutnya", "Perintah: kata berikutnya"], 1, "arrowright", 1, 0, 0], [["Kata sebelumnya", "Pindah ke kata sebelumnya", "Menuju kata sebelumnya", "Perintah: kata sebelumnya"], 1, "arrowleft", 1, 0, 0], [["Baris selanjutnya", "Pindah ke baris selanjutnya", "Menuju baris selanjutnya", "Perintah: baris selanjutnya"], 2, "arrowdown", 0, 0, 0], [["Baris sebelumnya", "Pindah ke baris sebelumnya", "Menuju baris sebelumnya", "Perintah: baris sebelumnya"], 2, "arrowup", 0, 0, 0], [["Kalimat selanjutnya", "Pindah ke kalimat selanjutnya", "Menuju kalimat selanjutnya", "Perintah: kalimat selanjutnya"], 3, "arrowdown", 0, 1, 0], [["Kalimat sebelumnya", "Pindah ke kalimat sebelumnya", "Menuju kalimat sebelumnya", "Perintah: kalimat sebelumnya"], 3, "arrowup", 0, 1, 0], [["Paragraf selanjutnya", "Pindah ke paragraf selanjutnya", "Menuju paragraf selanjutnya", "Perintah: paragraf selanjutnya"], 3, "arrowdown", 1, 0, 0], [["Paragraf sebelumnya", "Pindah ke paragraf sebelumnya", "Menuju paragraf sebelumnya", "Perintah: paragraf sebelumnya"], 3, "arrowup", 1, 0, 0], [["Akhir baris", "Pindah ke akhir baris", "Menuju akhir baris", "Perintah: akhir baris"], 4, "end", 0, 0, 0], [["Awal baris", "Pindah ke awal baris", "Menuju awal baris", "Perintah: awal baris"], 4, "home", 0, 0, 0], [["Akhir dokumen", "Pindah ke akhir dokumen", "Menuju akhir dokumen", "Perintah: akhir dokumen"], 4, "end", 1, 0, 0], [["Awal dokumen", "Pindah ke awal dokumen", "Menuju awal dokumen", "Perintah: awal dokumen"], 4, "home", 1, 0, 0], [["Grafik berikutnya", "Pindah ke grafik berikutnya", "Menuju grafik berikutnya", "Perintah: grafik berikutnya"], 5, "g", 0, 0, 0], [["Grafik sebelumnya", "Pindah ke grafik sebelumnya", "Menuju grafik sebelumnya", "Perintah: grafik sebelumnya"], 5, "g", 0, 0, 1], [["Tabel berikutnya", "Pindah ke tabel berikutnya", "Menuju tabel berikutnya", "Perintah: tabel berikutnya"], 5, "t", 0, 0, 0], [["Tabel sebelumnya", "Pindah ke tabel sebelumnya", "Menuju tabel sebelumnya", "Perintah: tabel sebelumnya"], 5, "t", 0, 0, 1], [["Judul selanjutnya", "Pindah ke judul selanjutnya", "Menuju judul selanjutnya", "Perintah: judul selanjutnya"], 6, "h", 0, 0, 0], [["Judul sebelumnya", "Pindah ke judul sebelumnya", "Menuju judul sebelumnya", "Perintah: judul sebelumnya"], 6, "h", 0, 0, 1], [["Kotak edit selanjutnya", "Pindah ke kotak edit selanjutnya", "Menuju kotak edit selanjutnya", "Perintah: kotak edit selanjutnya"], 6, "e", 0, 0, 0], [["Kotak edit sebelumnya", "Pindah ke kotak edit sebelumnya", "Menuju kotak edit sebelumnya", "Perintah: kotak edit sebelumnya"], 6, "e", 0, 0, 1], [["Link selanjutnya", "Pindah ke link selanjutnya", "Menuju link selanjutnya", "Perintah: link selanjutnya"], 7, "k", 0, 0, 0], [["Link sebelumnya", "Pindah ke link sebelumnya", "Menuju link sebelumnya", "Perintah: link sebelumnya"], 7, "k", 0, 0, 1], [["Tombol berikutnya", "Pindah ke tombol berikutnya", "Menuju tombol berikutnya", "Perintah: tombol berikutnya"], 7, "b", 0, 0, 0], [["Tombol sebelumnya", "Pindah ke tombol sebelumnya", "Menuju tombol sebelumnya", "Perintah: tombol sebelumnya"], 7, "b", 0, 0, 1], [["Kotak centang selanjutnya", "Pindah ke kotak centang selanjutnya", "Menuju kotak centang selanjutnya", "Perintah: kotak centang selanjutnya"], 8, "x", 0, 0, 0], [["Kotak centang sebelumnya", "Pindah ke kotak centang sebelumnya", "Menuju kotak centang sebelumnya", "Perintah: kotak centang sebelumnya"], 8, "x", 0, 0, 1]];
+
+</script>
+<script>
+/* ===== UNO Technology Challenge: mesin aturan (dijalankan di host; bisa diuji di Node) =====
+   Aturan yang disepakati dengan pembuat:
+   - Dek UNO standar 108 kartu, 7 kartu per pemain, 2 sampai 7 pemain.
+   - Challenge Attack dipicu satu kartu (angka + warna) yang diacak komputer tiap pertandingan.
+   - Tantangan: 3 soal pengetahuan komputer, semua harus benar dalam batas waktu.
+   - Misi Rahasia: tiap pemain memegang satu senjata rahasia, diganti tiap satu putaran penuh.
+   - Angka kembar boleh dimainkan sekaligus. Draw Two dan Wild Draw Four tidak bisa ditumpuk.
+*/
+(function(root){
+const WARNA={R:'Merah',B:'Biru',G:'Hijau',Y:'Kuning'},WARNA_KODE=['R','B','G','Y'];
+const JENIS={s:'Lewati',r:'Balik arah',d:'Ambil dua',w:'Joker pilih warna',f:'Joker ambil empat'};
+const SENJATA={
+ pair2:{nama:'Pasangan Berurutan',desc:'Keluarkan empat kartu: dua kartu angka yang sama dan dua kartu angka berikutnya, semuanya satu warna. Contoh: dua 3 biru dan dua 4 biru.'},
+ genap:{nama:'Special Genap',desc:'Keluarkan empat kartu angka genap dengan warna yang sama.'},
+ ganjil:{nama:'Special Ganjil',desc:'Keluarkan empat kartu angka ganjil dengan warna yang sama.'},
+ seri:{nama:'Angka Seri',desc:'Keluarkan empat kartu angka berurutan dengan warna yang sama. Contoh: 3, 4, 5, 6 hijau.'},
+ skip4:{nama:'Lompatan Mematikan',desc:'Keluarkan empat kartu Lewati dengan warna yang berbeda-beda.'},
+ rev4:{nama:'Putaran Mematikan',desc:'Keluarkan empat kartu Balik arah dengan warna yang berbeda-beda.'},
+ sakti:{nama:'Angka Sakti',desc:'Keluarkan empat kartu dengan angka yang sama dan warna yang berbeda-beda.'}
+};
+const TIPE_SENJATA=Object.keys(SENJATA);
+const rnd=a=>a[Math.random()*a.length|0];
+function mix(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a}
+
+function labelKartu(c){
+ if(c.t==='w'||c.t==='f')return JENIS[c.t];
+ return WARNA[c.c]+' '+(c.t==='n'?c.n:JENIS[c.t]);
+}
+function buatDek(){
+ const d=[];let id=0;
+ WARNA_KODE.forEach(c=>{
+  d.push({id:id++,c,t:'n',n:0});
+  for(let n=1;n<=9;n++){d.push({id:id++,c,t:'n',n});d.push({id:id++,c,t:'n',n})}
+  ['s','r','d'].forEach(t=>{d.push({id:id++,c,t});d.push({id:id++,c,t})});
+ });
+ for(let i=0;i<4;i++){d.push({id:id++,c:null,t:'w'});d.push({id:id++,c:null,t:'f'})}
+ return d;
+}
+
+/* ---------- senjata ---------- */
+const angka=c=>c.t==='n';
+function cocokSenjata(tipe,cs){
+ if(cs.length!==4)return false;
+ const ids=new Set(cs.map(c=>c.id));if(ids.size!==4)return false;
+ if(tipe==='skip4'||tipe==='rev4'){const t=tipe==='skip4'?'s':'r';return cs.every(c=>c.t===t)&&new Set(cs.map(c=>c.c)).size===4}
+ if(!cs.every(angka))return false;
+ const w=new Set(cs.map(c=>c.c)),ns=cs.map(c=>c.n).sort((a,b)=>a-b);
+ if(tipe==='sakti')return w.size===4&&ns.every(n=>n===ns[0]);
+ if(w.size!==1)return false;
+ if(tipe==='genap')return ns.every(n=>n%2===0);
+ if(tipe==='ganjil')return ns.every(n=>n%2===1);
+ if(tipe==='seri')return ns.every((n,i)=>i===0||n===ns[i-1]+1);
+ if(tipe==='pair2')return ns[0]===ns[1]&&ns[2]===ns[3]&&ns[2]===ns[0]+1;
+ return false;
+}
+function cariSenjata(tipe,hand){
+ const by=(f)=>hand.filter(f);
+ if(tipe==='skip4'||tipe==='rev4'){const t=tipe==='skip4'?'s':'r',o=[];for(const k of WARNA_KODE){const c=hand.find(x=>x.t===t&&x.c===k);if(!c)return null;o.push(c)}return o.map(c=>c.id)}
+ const nums=by(angka);
+ if(tipe==='sakti'){for(let n=0;n<=9;n++){const o=[];for(const k of WARNA_KODE){const c=nums.find(x=>x.n===n&&x.c===k);if(c)o.push(c)}if(o.length===4)return o.map(c=>c.id)}return null}
+ for(const k of WARNA_KODE){
+  const same=nums.filter(x=>x.c===k);
+  if(tipe==='genap'||tipe==='ganjil'){const par=tipe==='genap'?0:1,o=same.filter(x=>x.n%2===par);if(o.length>=4)return o.slice(0,4).map(c=>c.id)}
+  if(tipe==='seri'){for(let n=0;n<=6;n++){const o=[];for(let m=n;m<n+4;m++){const c=same.find(x=>x.n===m);if(c)o.push(c)}if(o.length===4)return o.map(c=>c.id)}}
+  if(tipe==='pair2'){for(let n=0;n<=8;n++){const a=same.filter(x=>x.n===n),b=same.filter(x=>x.n===n+1);if(a.length>=2&&b.length>=2)return [a[0],a[1],b[0],b[1]].map(c=>c.id)}}
+ }
+ return null;
+}
+
+/* ---------- permainan ---------- */
+function baru(daftar,opsi){
+ opsi=opsi||{};
+ const G={
+  v:1,players:daftar.map((p,i)=>({i,name:p.name,bot:p.bot==null?null:p.bot,hand:[],weapon:null,out:!!p.out})),
+  skor:opsi.skor||null,target:opsi.target||0,ronde:opsi.ronde||1,
+  draw:[],disc:[],color:null,dir:1,turn:0,phase:'turn',
+  trigger:{c:rnd(WARNA_KODE),n:Math.random()*10|0},
+  limit:opsi.waktuTantangan||60,
+  log:[],lid:0,sfx:[],sid:0,
+  lapTurns:0,lap:1,unoMiss:null,drawn:null,q:null,give:null,ctr:null,winner:null,hasil:null,
+  ms:()=>Date.now()
+ };
+ delete G.ms;
+ G.draw=mix(buatDek());
+ G.players.forEach(p=>{if(p.out)return;for(let k=0;k<7;k++)p.hand.push(G.draw.pop());p.weapon=rnd(TIPE_SENJATA)});
+ // kartu awal harus kartu angka
+ let top;do{top=G.draw.pop();if(top.t!=='n'){G.draw.unshift(top);top=null}}while(!top);
+ G.disc.push(top);G.color=top.c;
+ {const a=G.players.filter(p=>!p.out);G.turn=a[Math.random()*a.length|0].i}
+ sfx(G,'bagi_kartu.mp3');
+ return G;
+}
+const aktif=G=>G.players.filter(p=>!p.out);
+function sfx(G,f,only){G.sfx.push({id:++G.sid,f,only:only||null});if(G.sfx.length>30)G.sfx.shift()}
+function log(G,txt,opt){opt=opt||{};G.log.push({id:++G.lid,t:txt,only:opt.only||null});if(G.log.length>60)G.log.shift()}
+const nama=(G,i)=>G.players[i].name;
+function top(G){return G.disc[G.disc.length-1]}
+function ambilDek(G){
+ if(!G.draw.length){
+  const t=G.disc.pop();G.draw=mix(G.disc);G.disc=[t];
+  if(G.draw.length)log(G,'Tumpukan ambil habis, kartu buangan dikocok ulang.');
+ }
+ return G.draw.pop()||null;
+}
+function tarik(G,i,n){let k=0;for(let j=0;j<n;j++){const c=ambilDek(G);if(!c)break;G.players[i].hand.push(c);k++}return k}
+function berikut(G,i,langkah){
+ const n=G.players.length;let p=i;
+ for(let k=0;k<(langkah||1);k++){do{p=(p+G.dir+n)%n}while(G.players[p].out)}
+ return p;
+}
+function bisaMain(G,c){
+ const t=top(G);
+ if(c.t==='w'||c.t==='f')return true;
+ if(c.c===G.color)return true;
+ if(c.t==='n'&&t.t==='n'&&c.n===t.n)return true;
+ if(c.t!=='n'&&t.t===c.t)return true;
+ return false;
+}
+function adaTrigger(G,c){return c.t==='n'&&c.c===G.trigger.c&&c.n===G.trigger.n}
+
+function acakSenjataBaru(G,i){
+ const lama=G.players[i].weapon,p=TIPE_SENJATA.filter(t=>t!==lama);
+ G.players[i].weapon=rnd(p);
+ log(G,'Senjata rahasia baru Anda: '+SENJATA[G.players[i].weapon].nama+'. '+SENJATA[G.players[i].weapon].desc,{only:[i]});
+}
+/* dipanggil setiap satu giliran selesai; setelah semua pemain aktif mendapat satu giliran, senjata diganti */
+function hitungPutaran(G){
+ G.lapTurns++;
+ if(G.lapTurns>=aktif(G).length){
+  G.lapTurns=0;G.lap++;
+  G.players.forEach(p=>{if(!p.out)acakSenjataBaru(G,p.i)});
+  log(G,'Putaran '+G.lap+' dimulai. Setiap pemain mendapat senjata rahasia baru.');
+ }
+}
+
+function cekMenang(G,i){
+ if(G.players[i].hand.length===0){selesai(G,i);return true}
+ return false;
+}
+const nilaiKartu=c=>c.t==='n'?c.n:(c.t==='w'||c.t==='f')?50:20;
+function selesai(G,w){
+ G.phase='over';G.winner=w;
+ G.poinRonde=G.players.reduce((a,p)=>a+(p.i===w?0:p.hand.reduce((b,c)=>b+nilaiKartu(c),0)),0);
+ const urut=G.players.slice().sort((a,b)=>(a.i===w?-1:b.i===w?1:0)||a.hand.length-b.hand.length);
+ G.hasil=urut.map((p,k)=>({i:p.i,n:p.name,k:k+1,sisa:p.hand.length,bot:p.bot!=null}));
+ log(G,'Ronde selesai. '+nama(G,w)+' menang karena kartunya habis lebih dulu dan mendapat '+G.poinRonde+' poin dari kartu lawan.');
+ sfx(G,'pemenang_monopoly.mp3');
+}
+
+/* ---------- validasi dan aksi pemain ---------- */
+function validasiMain(G,i,ids){
+ const p=G.players[i];
+ if(G.phase!=='turn'&&G.phase!=='drawn')return {err:'Sekarang bukan saatnya memainkan kartu.'};
+ if(G.turn!==i)return {err:'Bukan giliran Anda.'};
+ if(!Array.isArray(ids)||!ids.length)return {err:'Pilih kartu dulu.'};
+ const cs=[];for(const id of ids){const c=p.hand.find(x=>x.id===id);if(!c||cs.includes(c))return {err:'Kartu tidak ditemukan di tangan Anda.'};cs.push(c)}
+ if(G.phase==='drawn'){if(cs.length!==1||cs[0].id!==G.drawn)return {err:'Setelah mengambil kartu, Anda hanya boleh memainkan kartu yang baru diambil atau melewati giliran.'}}
+ if(cs.length===1){
+  if(!bisaMain(G,cs[0]))return {err:'Kartu '+labelKartu(cs[0])+' tidak cocok dengan '+labelKartu(top(G))+(top(G).c?'':' warna '+WARNA[G.color])+'.'};
+  return {ok:true,jenis:'satu',cs};
+ }
+ if(cs.length===4&&cocokSenjata(p.weapon,cs)&&G.phase==='turn')return {ok:true,jenis:'senjata',cs};
+ if(cs.every(c=>c.t==='n'&&c.n===cs[0].n)){
+  if(!cs.some(c=>bisaMain(G,c)))return {err:'Tidak ada satu pun kartu yang dipilih cocok dengan kartu teratas.'};
+  if(G.phase==='drawn')return {err:'Setelah mengambil kartu, hanya kartu yang baru diambil yang boleh dimainkan.'};
+  return {ok:true,jenis:'kembar',cs};
+ }
+ if(cs.length===4)return {err:'Empat kartu yang dipilih bukan senjata rahasia Anda ('+SENJATA[p.weapon].nama+') dan bukan angka kembar.'};
+ return {err:'Beberapa kartu hanya boleh dimainkan bersamaan jika angkanya sama, atau berupa empat kartu senjata rahasia Anda.'};
+}
+function butuhWarna(cs){const l=cs[cs.length-1];return cs.length===1&&(l.t==='w'||l.t==='f')}
+function butuhTrigger(G,cs){return cs.some(c=>adaTrigger(G,c))}
+
+function main(G,i,ids,o){
+ o=o||{};
+ const v=validasiMain(G,i,ids);if(v.err)return v;
+ const p=G.players[i];
+ if(v.jenis==='senjata')return lepasSenjata(G,i,v.cs);
+ const cs=v.cs;
+ if(butuhWarna(cs)&&!WARNA_KODE.includes(o.color))return {err:'Pilih warna dulu.',needColor:true};
+ // keluarkan kartu
+ const urut=cs.length>1?orderKembar(G,cs):cs;
+ urut.forEach(c=>{p.hand.splice(p.hand.indexOf(c),1);G.disc.push(c)});
+ const l=urut[urut.length-1];
+ G.color=l.c||o.color;G.drawn=null;
+ G.unoMiss=null;
+ log(G,nama(G,i)+' memainkan '+urut.map(labelKartu).join(' dan ')+(l.c?'':', memilih warna '+WARNA[G.color])+'.');
+ sfx(G,'taro_kartu.mp3');
+ if(p.hand.length===1){
+  if(o.uno){log(G,nama(G,i)+' berseru UNO!');sfx(G,'bell_tanda_mulai_setiap_level.mp3')}
+  else{G.unoMiss=i;log(G,nama(G,i)+' lupa berseru UNO.')}
+ }
+ let lompat=1,berikutnya=berikut(G,i),ev='';
+ if(l.t==='s'){lompat=2;ev=nama(G,berikutnya)+' dilewati.'}
+ else if(l.t==='r'){
+  if(aktif(G).length===2){lompat=2;ev='Balik arah, jadi '+nama(G,berikutnya)+' dilewati.'}
+  else{G.dir=-G.dir;berikutnya=berikut(G,i);ev='Arah permainan berbalik.'}
+ }
+ else if(l.t==='d'){tarik(G,berikutnya,2);lompat=2;ev=nama(G,berikutnya)+' mengambil dua kartu dan dilewati.'}
+ else if(l.t==='f'){tarik(G,berikutnya,4);lompat=2;ev=nama(G,berikutnya)+' mengambil empat kartu dan dilewati.'}
+ if(ev)log(G,ev);
+ if(cekMenang(G,i))return {ok:true};
+ const ca=o.ca&&butuhTrigger(G,cs);
+ hitungPutaran(G);
+ if(ca){
+  const b=berikut(G,i);
+  G.turn=b;mulaiTantangan(G,i,b);
+  return {ok:true};
+ }
+ G.turn=berikut(G,i,lompat);
+ G.phase='turn';
+ return {ok:true};
+}
+/* kartu yang ditandai terakhir menjadi kartu teratas; kartu pertama yang dimainkan harus cocok */
+function orderKembar(G,cs){
+ const c=cs.slice();
+ if(!bisaMain(G,c[0])){const k=c.findIndex(x=>bisaMain(G,x));if(k>0){const [m]=c.splice(k,1);c.unshift(m)}}
+ return c;
+}
+function ambilKartu(G,i){
+ if(G.phase!=='turn')return {err:'Sekarang bukan saatnya mengambil kartu.'};
+ if(G.turn!==i)return {err:'Bukan giliran Anda.'};
+ const c=ambilDek(G);
+ if(!c){log(G,'Tumpukan kosong. '+nama(G,i)+' melewati giliran.');G.turn=berikut(G,i);hitungPutaran(G);G.unoMiss=null;return {ok:true,lewat:true}}
+ G.players[i].hand.push(c);G.unoMiss=null;
+ log(G,nama(G,i)+' mengambil satu kartu.');
+ log(G,'Anda mengambil '+labelKartu(c)+'.',{only:[i]});
+ if(bisaMain(G,c)){G.phase='drawn';G.drawn=c.id;return {ok:true,kartu:c,bisa:true}}
+ G.turn=berikut(G,i);G.phase='turn';hitungPutaran(G);
+ return {ok:true,kartu:c,bisa:false};
+}
+function lewati(G,i){
+ if(G.phase!=='drawn'||G.turn!==i)return {err:'Tidak bisa melewati giliran sekarang.'};
+ log(G,nama(G,i)+' melewati giliran.');
+ G.drawn=null;G.phase='turn';G.turn=berikut(G,i);hitungPutaran(G);return {ok:true};
+}
+function serukUno(G,i){
+ if(G.unoMiss!==i)return {err:'Belum perlu berseru UNO.'};
+ G.unoMiss=null;log(G,nama(G,i)+' berseru UNO!');sfx(G,'bell_tanda_mulai_setiap_level.mp3');return {ok:true};
+}
+function tangkapUno(G,i){
+ if(G.unoMiss==null||G.unoMiss===i)return {err:'Tidak ada pemain yang lupa berseru UNO.'};
+ const t=G.unoMiss;G.unoMiss=null;tarik(G,t,2);
+ log(G,nama(G,i)+' menangkap '+nama(G,t)+' yang lupa berseru UNO. '+nama(G,t)+' mengambil dua kartu.');
+ sfx(G,'jawaban_salah.mp3');return {ok:true};
+}
+
+/* ---------- senjata ---------- */
+function lepasSenjata(G,i,cs){
+ const p=G.players[i];
+ cs.forEach(c=>{p.hand.splice(p.hand.indexOf(c),1);G.disc.push(c)});
+ const l=cs[cs.length-1];G.color=l.c;G.drawn=null;G.unoMiss=null;
+ const sj=SENJATA[p.weapon];
+ log(G,nama(G,i)+' melepaskan senjata rahasia '+sj.nama+' dengan '+cs.map(labelKartu).join(', ')+'. Semua pemain lain harus melawan dengan senjata rahasianya sendiri, atau mengambil empat kartu.');
+ sfx(G,'taro_kartu.mp3');sfx(G,'mobil_polisi.mp3');
+ const lawan=aktif(G).filter(x=>x.i!==i).map(x=>x.i);
+ G.ctr={atk:i,tunggu:lawan.slice(),jawab:{},deadline:Date.now()+25000,tipe:p.weapon};
+ G.phase='counter';
+ // pemain yang tidak punya kartu senjatanya langsung dianggap tidak bisa melawan
+ lawan.forEach(j=>{if(!cariSenjata(G.players[j].weapon,G.players[j].hand))jawabLawan(G,j,false,true)});
+ cekCounterSelesai(G);
+ return {ok:true};
+}
+function jawabLawan(G,j,ya,diam){
+ const c=G.ctr;if(!c||!c.tunggu.includes(j))return {err:'Anda tidak perlu menjawab sekarang.'};
+ if(ya){
+  const ids=cariSenjata(G.players[j].weapon,G.players[j].hand);
+  if(!ids)return {err:'Kartu senjata rahasia Anda tidak lengkap, jadi Anda tidak bisa melawan.'};
+  c.jawab[j]=ids;
+ }else c.jawab[j]=null;
+ c.tunggu=c.tunggu.filter(x=>x!==j);
+ if(!diam)cekCounterSelesai(G);
+ return {ok:true};
+}
+function cekCounterSelesai(G){
+ const c=G.ctr;if(!c||c.tunggu.length)return;
+ let sukses=0;
+ const a=c.atk;
+ Object.keys(c.jawab).map(Number).forEach(j=>{
+  const ids=c.jawab[j],p=G.players[j];
+  if(ids){
+   const cs=ids.map(id=>p.hand.find(x=>x.id===id)).filter(Boolean);
+   cs.forEach(x=>{p.hand.splice(p.hand.indexOf(x),1);G.disc.push(x)});
+   sukses++;
+   log(G,nama(G,j)+' berhasil melawan dengan senjata rahasia '+SENJATA[p.weapon].nama+'.');
+   acakSenjataBaru(G,j);
+  }else{
+   tarik(G,j,4);
+   log(G,nama(G,j)+' tidak melawan dan mengambil empat kartu.');
+  }
+ });
+ if(sukses>0){tarik(G,a,5*sukses);log(G,nama(G,a)+' mengambil '+(5*sukses)+' kartu karena '+sukses+' pemain berhasil melawan.');sfx(G,'tantangan_gagal.mp3')}
+ else sfx(G,'tantangan_berhasil.mp3');
+ acakSenjataBaru(G,a);
+ G.ctr=null;
+ // pemenang: penyerang lebih dulu, lalu lawan yang kartunya habis
+ if(cekMenang(G,a))return;
+ for(const p of G.players){if(!p.out&&p.i!==a&&cekMenang(G,p.i))return}
+ hitungPutaran(G);
+ G.phase='turn';G.turn=berikut(G,a);
+}
+
+/* ---------- Challenge Attack ---------- */
+function mulaiTantangan(G,a,b){
+ const bank=root.UNO_SOAL||[];
+ const pil=mix(bank.map((_,k)=>k)).slice(0,3).map(k=>{
+  const q=bank[k],opsi=mix([0,1,2,3].map(x=>({t:q[x+1],ok:x===0})));
+  return {q:q[0],o:opsi.map(x=>x.t),a:opsi.findIndex(x=>x.ok)};
+ });
+ G.q={a,b,qs:pil,jawab:[],deadline:Date.now()+G.limit*1000,benar:0};
+ G.phase='quiz';
+ log(G,'Challenge Attack diaktifkan. '+nama(G,b)+' harus menyelesaikan tantangan: '+pil.length+' soal dalam '+G.limit+' detik, semuanya harus benar.');
+ sfx(G,'bell_tanda_mulai_setiap_level.mp3');
+}
+function jawabSoal(G,i,k){
+ const q=G.q;if(G.phase!=='quiz'||!q||q.b!==i)return {err:'Bukan tantangan Anda.'};
+ if(!Number.isInteger(k)||k<0||k>3)return {err:'Pilihan tidak valid.'};
+ const idx=q.jawab.length,s=q.qs[idx];if(!s)return {err:'Soal sudah selesai.'};
+ q.jawab.push(k);const benar=k===s.a;if(benar)q.benar++;
+ sfx(G,benar?'jawaban_benar.mp3':'jawaban_salah.mp3',[i]);
+ if(q.jawab.length>=q.qs.length)akhirSoal(G,false);
+ return {ok:true,benar};
+}
+function akhirSoal(G,waktuHabis){
+ const q=G.q;if(!q)return;
+ const sukses=!waktuHabis&&q.benar===q.qs.length;
+ q.sukses=sukses;
+ log(G,waktuHabis?nama(G,q.b)+' kehabisan waktu, tantangan gagal.':nama(G,q.b)+(sukses?' menjawab semua soal dengan benar. Tantangan berhasil.':' menjawab '+q.benar+' dari '+q.qs.length+' soal dengan benar. Tantangan gagal.'));
+ sfx(G,waktuHabis?'waktu_habis.mp3':sukses?'tantangan_berhasil.mp3':'tantangan_gagal.mp3');
+ const pemberi=sukses?q.b:q.a,penerima=sukses?q.a:q.b;
+ G.give={dari:pemberi,ke:penerima,maks:2,deadline:Date.now()+60000,sukses};
+ G.q.selesai=true;
+ if(!G.players[pemberi].hand.length){G.give=null;lanjutSetelahTantangan(G)}
+ else{G.phase='give';
+  log(G,nama(G,pemberi)+' boleh menyerahkan sampai 2 kartu miliknya sendiri kepada '+nama(G,penerima)+'. '+nama(G,penerima)+' wajib menerimanya.');}
+}
+function beriKartu(G,i,ids){
+ const g=G.give;if(G.phase!=='give'||!g||g.dari!==i)return {err:'Bukan giliran Anda memberi kartu.'};
+ ids=Array.isArray(ids)?ids:[];
+ if(ids.length>g.maks)return {err:'Paling banyak '+g.maks+' kartu.'};
+ const p=G.players[i],cs=[];for(const id of ids){const c=p.hand.find(x=>x.id===id);if(!c||cs.includes(c))return {err:'Kartu tidak valid.'};cs.push(c)}
+ cs.forEach(c=>{p.hand.splice(p.hand.indexOf(c),1);G.players[g.ke].hand.push(c)});
+ if(cs.length){
+  log(G,nama(G,i)+' menyerahkan '+cs.length+' kartu kepada '+nama(G,g.ke)+'.');
+  log(G,'Anda menerima: '+cs.map(labelKartu).join(', ')+'.',{only:[g.ke]});
+  sfx(G,'pembayaran.mp3');
+ }else log(G,nama(G,i)+' memilih tidak menyerahkan kartu.');
+ G.give=null;
+ lanjutSetelahTantangan(G);
+ return {ok:true};
+}
+function lanjutSetelahTantangan(G){
+ const b=G.q?G.q.b:G.turn;G.q=null;G.give=null;
+ const w=G.players.find(p=>!p.out&&p.hand.length===0);
+ if(w){selesai(G,w.i);return}
+ G.phase='turn';G.turn=G.players[b]&&!G.players[b].out?b:berikut(G,b);
+}
+/* dipanggil berkala oleh host untuk menangani batas waktu */
+function waktu(G,now){
+ if(G.phase==='quiz'&&G.q&&now>=G.q.deadline){akhirSoal(G,true);return true}
+ if(G.phase==='give'&&G.give&&now>=G.give.deadline){log(G,'Waktu memberi kartu habis. Tidak ada kartu yang diserahkan.');G.give=null;lanjutSetelahTantangan(G);return true}
+ if(G.phase==='counter'&&G.ctr&&now>=G.ctr.deadline){G.ctr.tunggu.slice().forEach(j=>jawabLawan(G,j,false,true));cekCounterSelesai(G);return true}
+ return false;
+}
+function keluarPemain(G,i){
+ const p=G.players[i];if(p.out||G.phase==='over')return;
+ p.out=true;G.draw=mix(G.draw.concat(p.hand));p.hand=[];
+ log(G,p.name+' keluar dari permainan.');
+ if(aktif(G).length<2){const w=aktif(G)[0];if(w)selesai(G,w.i);return}
+ if(G.phase==='counter'&&G.ctr){
+  G.ctr.tunggu=G.ctr.tunggu.filter(x=>x!==i);delete G.ctr.jawab[i];
+  if(G.ctr.atk===i){G.ctr=null;G.phase='turn';G.turn=berikut(G,i);return}
+  cekCounterSelesai(G);return}
+ if((G.phase==='quiz'||G.phase==='give')&&G.q&&(G.q.a===i||G.q.b===i)){
+  const lanjut=G.q.b===i?berikut(G,i):G.q.b;G.q=null;G.give=null;G.phase='turn';G.turn=lanjut;return}
+ if(G.turn===i){G.phase='turn';G.drawn=null;G.turn=berikut(G,i)}
+ if(G.unoMiss===i)G.unoMiss=null;
+}
+
+/* ---------- tampilan per pemain (kartu orang lain tidak dikirim) ---------- */
+function tampilan(G,i,now){
+ const p=G.players[i];
+ const v={
+  me:i,phase:G.phase,turn:G.turn,dir:G.dir,color:G.color,lap:G.lap,
+  top:top(G),draw:G.draw.length,trigger:G.trigger,
+  players:G.players.map(x=>({i:x.i,name:x.name,n:x.hand.length,bot:x.bot!=null,out:x.out})),
+  hand:p.hand,weapon:p.weapon,drawn:G.drawn,unoMiss:G.unoMiss,
+  log:G.log.filter(l=>!l.only||l.only.includes(i)).slice(-40),
+  sfx:G.sfx.filter(s=>!s.only||s.only.includes(i)),
+  now:now||Date.now(),limit:G.limit,
+  skor:G.skor,target:G.target,ronde:G.ronde,tamat:!!G.tamat,final:G.final||null,poin:G.poinRonde||0
+ };
+ if(G.q&&G.phase==='quiz'){
+  const q=G.q;v.q={a:q.a,b:q.b,deadline:q.deadline,total:q.qs.length,idx:q.jawab.length};
+  if(q.b===i&&q.jawab.length<q.qs.length){const s=q.qs[q.jawab.length];v.q.soal={q:s.q,o:s.o}}
+ }
+ if(G.give&&G.phase==='give')v.give={dari:G.give.dari,ke:G.give.ke,maks:G.give.maks,deadline:G.give.deadline,sukses:G.give.sukses};
+ if(G.ctr&&G.phase==='counter'){
+  v.ctr={atk:G.ctr.atk,deadline:G.ctr.deadline,tunggu:G.ctr.tunggu,tipe:G.ctr.tipe};
+  if(G.ctr.tunggu.includes(i))v.ctr.bisa=!!cariSenjata(p.weapon,p.hand);
+ }
+ if(G.phase==='over'){v.winner=G.winner;v.hasil=G.hasil}
+ return v;
+}
+
+const API={WARNA,WARNA_KODE,JENIS,SENJATA,TIPE_SENJATA,labelKartu,buatDek,cocokSenjata,cariSenjata,baru,top,bisaMain,adaTrigger,main,ambilKartu,lewati,tangkapUno,serukUno,nilaiKartu,jawabLawan,cekCounterSelesai,jawabSoal,beriKartu,waktu,keluarPemain,tampilan,validasiMain,butuhWarna,butuhTrigger,aktif,berikut,mix,akhirSoal,log};
+if(typeof module!=='undefined'&&module.exports)module.exports=API;else root.UNO=API;
+})(typeof window!=='undefined'?window:globalThis);
+
+</script>
+<script>
+/* Bot UNO: bertindak satu langkah tiap dipanggil. Mengembalikan true bila melakukan sesuatu. */
+(function(root){
+const U=()=>root.UNO;
+const pick=a=>a[Math.random()*a.length|0];
+function warnaTerbanyak(hand){
+ const h={R:0,B:0,G:0,Y:0};hand.forEach(c=>{if(c.c)h[c.c]++});
+ const m=Math.max(h.R,h.B,h.G,h.Y);return pick(Object.keys(h).filter(k=>h[k]===m));
+}
+function langkahBot(G,i){
+ const u=U(),p=G.players[i];if(!p||p.out||G.phase==='over')return false;
+ if(G.phase==='quiz'&&G.q&&G.q.b===i){
+  const s=G.q.qs[G.q.jawab.length];if(!s)return false;
+  const benar=Math.random()<0.75;
+  const k=benar?s.a:pick([0,1,2,3].filter(x=>x!==s.a));
+  return !!u.jawabSoal(G,i,k).ok;
+ }
+ if(G.phase==='give'&&G.give&&G.give.dari===i){
+  const urut=p.hand.slice().sort((a,b)=>(b.n||0)-(a.n||0));
+  const n=Math.min(2,urut.length);
+  return !!u.beriKartu(G,i,urut.slice(0,n).map(c=>c.id)).ok;
+ }
+ if(G.phase==='counter'&&G.ctr&&G.ctr.tunggu.includes(i)){
+  return !!u.jawabLawan(G,i,!!u.cariSenjata(p.weapon,p.hand)).ok;
+ }
+ if(G.turn!==i)return false;
+ if(G.phase==='drawn'){
+  const c=p.hand.find(x=>x.id===G.drawn);
+  if(c&&u.bisaMain(G,c))return !!jalan(G,i,[c]);
+  return !!u.lewati(G,i).ok;
+ }
+ if(G.phase!=='turn')return false;
+ // senjata rahasia
+ const sj=u.cariSenjata(p.weapon,p.hand);
+ if(sj&&Math.random()<0.7){const r=u.main(G,i,sj);if(r.ok)return true}
+ const bisa=p.hand.filter(c=>u.bisaMain(G,c));
+ if(!bisa.length)return !!u.ambilKartu(G,i).ok;
+ // pilih: utamakan kartu angka/aksi biasa, simpan Joker
+ const biasa=bisa.filter(c=>c.t!=='w'&&c.t!=='f');
+ const c=biasa.length?pick(biasa):pick(bisa);
+ let grup=[c];
+ if(c.t==='n'){const kembar=p.hand.filter(x=>x.t==='n'&&x.n===c.n&&x!==c);if(kembar.length&&Math.random()<0.6)grup=[c].concat(kembar.slice(0,3))}
+ return !!jalan(G,i,grup);
+}
+function jalan(G,i,cs){
+ const u=U(),p=G.players[i];
+ const sisa=p.hand.length-cs.length;
+ const opsi={uno:sisa!==1||Math.random()>0.1};
+ const l=cs[cs.length-1];
+ if(l.t==='w'||l.t==='f')opsi.color=warnaTerbanyak(p.hand.filter(x=>!cs.includes(x)));
+ if(u.butuhTrigger(G,cs))opsi.ca=Math.random()<0.8;
+ const r=u.main(G,i,cs.map(x=>x.id),opsi);
+ if(r.err&&r.needColor){opsi.color=pick(u.WARNA_KODE);return u.main(G,i,cs.map(x=>x.id),opsi).ok}
+ return r.ok;
+}
+/* bot menangkap pemain yang lupa seru UNO (jarang) */
+function bisaTangkap(G){
+ if(G.unoMiss==null)return null;
+ const b=G.players.filter(x=>x.bot!=null&&!x.out&&x.i!==G.unoMiss);
+ return b.length&&Math.random()<0.25?pick(b).i:null;
+}
+const NAMA_BOT=['Budi','Sari','Dewi','Andi','Rina','Joko','Maya','Dimas','Putri','Agus','Lestari','Eko'];
+root.UNO_BOT={langkahBot,bisaTangkap,NAMA_BOT};
+if(typeof module!=='undefined')module.exports=root.UNO_BOT;
+})(typeof window!=='undefined'?window:globalThis);
+
+</script>
+
+<script>
+'use strict';
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const Q=new URLSearchParams(location.search),MYNAME=(Q.get('nama')||'').trim().slice(0,20)||'Pemain';
+const inF=parent!==window;
+const HP=(()=>{try{return !!parent.__HP}catch(e){return /Android|iPhone|iPad|Mobile/i.test(navigator.userAgent)}})();
+const U=window.UNO,B=window.UNO_BOT;
+if(Q.get('t')==='dark'||Q.get('t')==='light')document.documentElement.dataset.theme=Q.get('t');
+const zoomSet=z=>{z=+z;if(z>=1&&z<=3)document.documentElement.style.zoom=z};zoomSet(Q.get('z'));
+/* ---------- suara dan pengumuman ---------- */
+let st;function say(t){const l=$('#live');l.textContent='';clearTimeout(st);st=setTimeout(()=>l.textContent=t,120)}
+function sfx(f){try{new Audio('audio/'+f).play().catch(()=>{})}catch(e){}}
+/* ---------- sambungan ke game utama ---------- */
+const reqs={};let rid=0;
+function pcall(op,data){return new Promise(ok=>{if(!inF)return ok({ok:false,pesan:'Fitur ini hanya tersedia dari game Tech Adventure.'});const id=++rid;reqs[id]=ok;parent.postMessage({monopoli:op,id,...data},'*');setTimeout(()=>{if(reqs[id]){delete reqs[id];ok({ok:false,pesan:'Game utama tidak menjawab. Coba lagi.'})}},15000)})}
+function parentFocus(){try{if(inF)parent.postMessage({monopoli:'fokus'},'*');window.focus()}catch(e){}}
+addEventListener('message',e=>{if(!inF||e.source!==parent)return;const d=e.data||{};
+ if(d.monoRes&&reqs[d.monoRes.id]){reqs[d.monoRes.id](d.monoRes);delete reqs[d.monoRes.id]}
+ if(d.monoNote)say(d.monoNote);
+ if(d.zoom)zoomSet(d.zoom);if(d.tema)document.documentElement.dataset.theme=d.tema;
+ if(d.hpKey){const k=d.hpKey,t=document.activeElement||document.body;try{t.dispatchEvent(new KeyboardEvent('keydown',{key:k.key,code:k.key,altKey:!!k.alt,bubbles:true,cancelable:true}))}catch(x){}}});
+/* ---------- halaman ---------- */
+let curPg='pg-menu';
+function pg(id){curPg=id;$$('#setup .pg').forEach(e=>e.hidden=e.id!==id);$('#setup').hidden=false;$('#game').hidden=true;
+ const h=$('#'+id+' h2');h.tabIndex=-1;const f=$('#'+id+' button:not([disabled]):not([hidden]), #'+id+' input, #'+id+' select');
+ if(f){f.setAttribute('aria-describedby',h.id=h.id||'h-'+id);f.focus()}else h.focus()}
+$$('[data-back]').forEach(b=>b.onclick=()=>pg(b.dataset.back));
+$('#m-solo').onclick=()=>pg('pg-solo');$('#m-teman').onclick=()=>pg('pg-peran');$('#m-bantuan').onclick=()=>pg('pg-bantuan');
+$('#m-kembali').onclick=()=>keluarKeInduk();
+function toParent(op,d){try{if(inF)parent.postMessage({monopoli:'notif',op,d:d&&d.d},'*')}catch(e){}}
+function terimaUndangan(){if($('#box').hidden)toParent('act');else say('Selesaikan dulu pilihan yang sedang terbuka.')}
+['#m-terima','#terima'].forEach(x=>{const b=$(x);b.hidden=!(inF&&HP);b.onclick=terimaUndangan});
+if(!inF)$('#m-kembali').hidden=true;
+function keluarKeInduk(){try{if(inF)parent.postMessage({monopoli:'keluar'},'*')}catch(e){}}
+/* ---------- dialog ---------- */
+let dlgKey='',dlgBack=null;
+function closeDlg(){$('#box').hidden=true;$('#dlg').innerHTML='';dlgKey='';if(dlgBack){const f=dlgBack;dlgBack=null;try{f.focus()}catch(e){}}}
+function showDlg(key,html,focusSel,keep){if(dlgKey===key&&!$('#box').hidden)return $('#dlg');
+ if($('#box').hidden)dlgBack=document.activeElement;dlgKey=key;const d=$('#dlg');d.innerHTML=html;$('#box').hidden=false;
+ const h=d.querySelector('h2');if(h){h.id='dlg-h';h.tabIndex=-1}
+ const f=focusSel&&d.querySelector(focusSel);setTimeout(()=>{(f||h||d).focus()},30);return d}
+function konfirm(judul,teks,ya,tidak,fn){const d=showDlg('k'+Date.now(),`<h2>${judul}</h2><p>${teks}</p><div class="row"><button class="p" id="k-ya">${ya}</button><button id="k-tidak">${tidak}</button></div>`,'#k-tidak');
+ d.querySelector('#k-ya').onclick=()=>{closeDlg();fn()};d.querySelector('#k-tidak').onclick=closeDlg}
+function tanya(judul,teks,opsi,fn,fokus){const d=showDlg('t'+Date.now(),`<h2>${judul}</h2><p>${teks}</p>`+opsi.map((o,i)=>`<button class="opt${i===0?' p':''}" data-i="${i}">${o}</button>`).join(''),fokus!=null?`[data-i="${fokus}"]`:'[data-i="0"]');
+ d.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{closeDlg();fn(+b.dataset.i)})}
+/* ---------- jaringan ---------- */
+const PCFG={config:{iceServers:[{urls:'stun:stun.l.google.com:19302'},{urls:'stun:stun1.l.google.com:19302'},{urls:'stun:stun.cloudflare.com:3478'},{urls:['turn:eu-0.turn.peerjs.com:3478','turn:us-0.turn.peerjs.com:3478'],username:'peerjs',credential:'peerjsp'}]}};
+let peerP;const needPeer=()=>window.Peer?Promise.resolve():peerP||(peerP=new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js';s.onload=ok;s.onerror=()=>{peerP=null;no()};document.head.append(s)}));
+const NET_ERR=e=>say('Koneksi online gagal'+(e&&e.type?' (jenis: '+e.type+')':'')+'. Periksa internet Anda, lalu coba lagi.');
+const mkKode=()=>{const A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let s='';for(let i=0;i<6;i++)s+=A[Math.random()*A.length|0];return s};
+let skor=[],targetSkor=200,ronde=1,unoFlag=false,role=null,G=null,V=null,seat=0,seats=[],conns=[],hostPeer=null,guest=null,kode='',started=false,waktuT=60,offset=0,lastSfx=0,lastLog=0,botTimer=null,lastChange=0,hasilKirim=false;
+const sendTo=(c,m)=>{try{c.send(m)}catch(e){}};
+/* ----- ruang tunggu ----- */
+function lobbyNames(){return seats.map(s=>({n:s.n,t:s.t}))}
+function renderLobby(){const ul=$('#seat-list');ul.innerHTML='';
+ const l=role==='host'?lobbyNames():(window.__lobby||[]);
+ l.forEach((s,i)=>{const li=document.createElement('li');li.append(`${i+1}. ${s.n}${s.t==='host'?' (server)':s.t==='bot'?' (bot)':''} `);
+  if(role==='host'&&i>0){const b=document.createElement('button');b.textContent=`Keluarkan ${s.n}`;b.onclick=()=>kick(i);li.append(b)}ul.append(li)});
+ $('#lobby-info').textContent=role==='host'?`${l.length} dari 7 pemain. Minimal 2 pemain untuk mulai.`:'Menunggu server memulai permainan.';
+ $('#lobby-host').style.display=role==='host'?'':'none';$('#add-bot').disabled=l.length>=7;$('#l-mulai').disabled=l.length<2}
+function broadcastLobby(){const l=lobbyNames();conns.forEach(c=>sendTo(c,{lobby:l}));renderLobby()}
+function kick(i){const s=seats[i];if(!s)return;if(s.c){sendTo(s.c,{tutup:1});setTimeout(()=>{try{s.c.close()}catch(e){}},150);conns=conns.filter(x=>x!==s.c)}seats.splice(i,1);seats.forEach((x,k)=>{if(x.c)x.c.seat=k});say(s.n+' dikeluarkan.');broadcastLobby()}
+function ruangMasuk(h){role=h;started=false;pg('pg-lobby');$('#lobby-h').textContent=h==='host'?'Ruang tunggu server':'Ruang tunggu';$('#kode').textContent=kode;$('#undang').hidden=!inF||h!=='host';renderLobby()}
+$('#peran-server').onclick=()=>{say('Menyiapkan ruangan.');needPeer().then(hostGo,()=>{NET_ERR();pg('pg-peran')})};
+function hostGo(){kode=mkKode();const peer=new Peer('mta-uno-'+kode,PCFG);hostPeer=peer;
+ peer.on('disconnected',()=>{try{peer.reconnect()}catch(x){}});
+ peer.on('error',e=>{if(e.type==='unavailable-id'){try{peer.destroy()}catch(x){}return hostGo()}NET_ERR(e);if(!started)pg('pg-peran')});
+ peer.on('open',()=>{seats=[{n:MYNAME,t:'host'}];ruangMasuk('host');say('Ruangan dibuat. Kode ruangan '+kode.split('').join(' ')+'. Teman Anda memasukkan kode ini, atau tekan Undang pemain.')});
+ peer.on('connection',c=>{c.on('data',d=>hostData(c,d));
+  c.on('close',()=>{if(vset.delete(c.peer))vBroadcast();const i=seats.findIndex(s=>s.c===c);conns=conns.filter(x=>x!==c);if(i<0)return;
+   if(!started){const n=seats[i].n;seats.splice(i,1);seats.forEach((x,k)=>{if(x.c)x.c.seat=k});say(n+' keluar dari ruangan.');broadcastLobby()}
+   else if(G&&!G.players[i].out){const n=G.players[i].name;U.keluarPemain(G,i);say(n+' terputus dan keluar dari permainan.');setelah()}})})}
+function hostData(c,d){
+ if(d.join!=null){if(started){sendTo(c,{sudah:1});return setTimeout(()=>c.close(),200)}
+  if(seats.length>=7){sendTo(c,{penuh:1});return setTimeout(()=>c.close(),200)}
+  let n=String(d.join||'Pemain').trim().slice(0,20)||'Pemain';while(seats.some(s=>s.n===n))n+='2';
+  c.seat=seats.length;seats.push({n,t:'teman',c});conns.push(c);sendTo(c,{ok:1,seat:c.seat,kode});say(n+' masuk ke ruangan.');sfx('transision.mp3');broadcastLobby();return}
+ if(c.seat==null)return;
+ if(d.vjoin){vset.add(c.peer);vBroadcast();return}if(d.vleave){vset.delete(c.peer);vBroadcast();return}
+ if(d.act)aksi(c.seat,d.act);
+ if(d.chat)chatIn(seats[c.seat].n,d.chat)}
+$('#add-bot').onclick=()=>{if(seats.length>=7)return;const pakai=seats.map(s=>s.n);const n=B.NAMA_BOT.filter(x=>!pakai.includes(x));const nm=n[Math.random()*n.length|0]||('Bot'+seats.length);seats.push({n:nm,t:'bot'});say('Bot '+nm+' ditambahkan.');broadcastLobby()};
+$('#l-waktu').onchange=()=>{waktuT=+$('#l-waktu').value};
+$('#l-mulai').onclick=()=>{if(seats.length<2)return say('Minimal dua pemain.');mulaiHost()};
+$('#salin').onclick=()=>{try{navigator.clipboard.writeText(kode);say('Kode disalin.')}catch(e){say('Kode ruangan '+kode)}};
+/* ----- tamu ----- */
+$('#peran-client').onclick=()=>{pg('pg-client');$('#code').focus()};
+function joinGo(code){code=(code||$('#code').value).toUpperCase().replace(/[^A-Z0-9]/g,'');if(!/^[A-Z0-9]{6}$/.test(code))return say('Kode harus 6 huruf atau angka.');
+ say('Menyambung ke ruangan.');needPeer().then(()=>{const peer=new Peer(undefined,PCFG);let ok=false;guest=peer;
+  const gagal=m=>{if(!ok){say(m);try{peer.destroy()}catch(e){}guest=null;pg(Q.get('gabung')?'pg-menu':'pg-client')}};
+  peer.on('error',e=>gagal(e.type==='peer-unavailable'?'Ruangan tidak ditemukan. Periksa kodenya.':'Koneksi gagal.'));
+  peer.on('open',()=>{const c=peer.connect('mta-uno-'+code,{reliable:true});guest=c;c.peerObj=peer;
+   setTimeout(()=>{if(!ok)gagal('Tidak bisa tersambung. Periksa kode dan internet.')},15000);
+   c.on('open',()=>c.send({join:MYNAME}));
+   c.on('data',d=>{
+    if(d.ok){ok=true;seat=d.seat;kode=d.kode;window.__lobby=[];ruangMasuk('guest');say('Masuk ke ruangan. Menunggu server memulai.');sfx('transision.mp3');parentFocus()}
+    if(d.penuh)gagal('Ruangan penuh.');if(d.sudah)gagal('Permainan sudah dimulai.');
+    if(d.vlist){vSync(d.vlist)}
+    if(d.lobby){window.__lobby=d.lobby;if(role==='guest')renderLobby()}
+    if(d.mulai){started=true;lastSfx=0;lastLog=0;hasilKirim=false;$('#b-ulang').hidden=true;tampilGame()}
+    if(d.v)terima(d.v);if(d.err)say(d.err);
+    if(d.chatmsg)chatAdd(d.chatmsg.n,d.chatmsg.t);
+    if(d.tutup){say('Server menutup ruangan.');selesaiOnline(true)}});
+   c.on('close',()=>{if(guest===c&&role==='guest'){say('Koneksi ke server terputus.');selesaiOnline(true)}})})})}
+$('#join').onclick=()=>joinGo();$('#code').addEventListener('keydown',e=>{if(e.key==='Enter')joinGo()});
+function selesaiOnline(keMenu){vStop(true);try{if(guest){guest.peerObj?guest.peerObj.destroy():guest.close()}}catch(e){}guest=null;
+ if(hostPeer){conns.forEach(c=>{sendTo(c,{tutup:1})});try{hostPeer.destroy()}catch(e){}hostPeer=null}
+ conns=[];seats=[];G=null;V=null;started=false;role=null;clearInterval(botTimer);closeDlg();pg('pg-menu')}
+/* ----- solo ----- */
+$('#s-mulai').onclick=()=>{waktuT=+$('#s-waktu').value;const n=+$('#s-bot').value;seats=[{n:MYNAME,t:'host'}];role='host';conns=[];kode='';
+ const pool=B.NAMA_BOT.slice().sort(()=>Math.random()-.5);for(let i=0;i<n;i++)seats.push({n:pool[i],t:'bot'});mulaiHost()};
+/* ---------- host: mesin permainan ---------- */
+function tanyaTarget(fn){const d=showDlg('t'+Date.now(),'<h2>Tentukan skor target</h2><p>Pertandingan berlangsung beberapa ronde. Pemain pertama yang jumlah poinnya mencapai skor target menjadi juara. Isi angka antara 50 dan 2000. Disarankan 200 untuk pertandingan yang tidak terlalu lama.</p><p><label>Skor target <input id="tg" type="number" inputmode="numeric" min="50" max="2000" step="50" value="'+targetSkor+'" style="width:8em"></label></p><div class="row"><button class="p" id="tg-ok">Mulai pertandingan</button><button id="tg-no">Batal</button></div>','#tg');
+ const go=()=>{const v=parseInt($('#tg').value,10);if(!(v>=50&&v<=2000))return say('Skor target harus antara 50 dan 2000.');closeDlg();fn(v)};
+ d.querySelector('#tg-ok').onclick=go;d.querySelector('#tg').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();go()}});d.querySelector('#tg-no').onclick=closeDlg}
+function mulaiHost(){tanyaTarget(t=>{targetSkor=t;skor=seats.map(()=>0);ronde=1;G=null;hasilKirim=false;mulaiRonde()})}
+function mulaiRonde(){const out=G?G.players.map(p=>p.out):[];
+ G=U.baru(seats.map((s,i)=>({name:s.n,bot:s.t==='bot'?1:null,out:!!out[i]})),{waktuTantangan:waktuT,skor:skor.slice(),target:targetSkor,ronde});
+ started=true;seat=0;lastSfx=0;lastLog=0;lastChange=Date.now();
+ conns.forEach(c=>sendTo(c,{mulai:1}));$('#b-ulang').hidden=false;tampilGame();publish();clearInterval(botTimer);botTimer=setInterval(tick,350)}
+function hitungRonde(){if(!G||G.phase!=='over'||G.dihitung)return;G.dihitung=true;
+ skor[G.winner]=(skor[G.winner]||0)+G.poinRonde;G.skor=skor.slice();
+ if(skor[G.winner]>=targetSkor){G.tamat=true;G.final=G.players.map(p=>({i:p.i,n:p.name,skor:skor[p.i]||0})).sort((a,b)=>b.skor-a.skor).map((x,k)=>({...x,k:k+1}))}}
+function publish(){if(!G)return;const now=Date.now();terima(U.tampilan(G,0,now));conns.forEach(c=>{if(c.seat!=null)sendTo(c,{v:U.tampilan(G,c.seat,now)})})}
+function setelah(){lastChange=Date.now();hitungRonde();publish()}
+let nextBot=0;
+function tick(){if(!G||G.phase==='over')return;const now=Date.now();
+ if(U.waktu(G,now)){setelah();return}
+ if(now<lastChange+nextBot)return;
+ const t=B.bisaTangkap(G);if(t!=null&&U.tangkapUno(G,t).ok){nextBot=900;setelah();return}
+ for(const p of G.players){if(p.bot!=null&&B.langkahBot(G,p.i)){nextBot=800+Math.random()*900;setelah();return}}}
+function aksi(i,a){if(!G||G.phase==='over')return;let r;
+ try{switch(a.k){
+  case 'play':r=U.main(G,i,a.ids,{color:a.color,uno:!!a.uno,ca:!!a.ca});break;
+  case 'draw':r=U.ambilKartu(G,i);break;
+  case 'skip':r=U.lewati(G,i);break;
+  case 'catch':r=U.tangkapUno(G,i);break;
+  case 'uno':r=U.serukUno(G,i);break;
+  case 'quiz':r=U.jawabSoal(G,i,a.o);break;
+  case 'give':r=U.beriKartu(G,i,a.ids||[]);break;
+  case 'ctr':r=U.jawabLawan(G,i,!!a.ya);break;
+  default:r={err:'Aksi tidak dikenal.'}}}catch(e){r={err:'Terjadi kesalahan.'}}
+ if(r&&r.err){if(i===0)say(r.err);else{const c=conns.find(x=>x.seat===i);if(c)sendTo(c,{err:r.err})}return}
+ setelah()}
+function act(a){if(role==='host')aksi(0,a);else if(guest)sendTo(guest,{act:a})}
+/* ---------- klien: menerima tampilan ---------- */
+function terima(v){V=v;offset=Date.now()-v.now;
+ const baruLog=v.log.filter(l=>l.id>lastLog);if(baruLog.length){lastLog=baruLog[baruLog.length-1].id;if(started)say(baruLog.map(l=>l.t).join(' '));const ol=$('#log');baruLog.forEach(l=>{const li=document.createElement('li');li.textContent=l.t;ol.append(li)});while(ol.children.length>40)ol.firstChild.remove();ol.scrollTop=ol.scrollHeight}
+ v.sfx.filter(s=>s.id>lastSfx).forEach(s=>{lastSfx=s.id;sfx(s.f)});
+ render()}
+/* ---------- tampilan permainan ---------- */
+const WN={R:'Merah',B:'Biru',G:'Hijau',Y:'Kuning'};
+function nm(i){return V.players[i]?V.players[i].name:''}
+let marked=new Set(),actIdx=0,handKey='';
+function tampilGame(){$('#setup').hidden=true;$('#game').hidden=false;closeDlg();$('#log').innerHTML='';marked.clear();actIdx=0;handKey='';$('#g-h').focus()}
+function render(){if(!V)return;
+ const top=V.top;$('#top').textContent=U.labelKartu(top);$('#warna').textContent='Warna aktif: '+WN[V.color];$('#warna').className='chip c-'+V.color;
+ $('#arah').textContent='Arah: '+(V.dir===1?'searah':'berbalik');$('#putar').textContent='Ronde '+V.ronde+', putaran '+V.lap+(V.target?'. Skor target '+V.target+'. Skor Anda '+((V.skor&&V.skor[V.me])||0):'');
+ $('#pemicu').textContent='Kartu pemicu Challenge Attack: '+WN[V.trigger.c]+' '+V.trigger.n+'.';
+ const ul=$('#players');ul.innerHTML='';V.players.forEach(p=>{const li=document.createElement('li');li.textContent=`${p.name}${p.i===V.me?' (Anda)':''}: ${p.out?'keluar':p.n+' kartu'}${V.turn===p.i&&V.phase!=='over'?' ← giliran':''}`;if(V.turn===p.i)li.className='now';ul.append(li)});
+ const mine=V.turn===V.me&&(V.phase==='turn'||V.phase==='drawn');
+ $('#giliran').textContent=V.phase==='over'?'Permainan selesai.':mine?'Giliran Anda.':'Giliran '+nm(V.turn)+(V.phase==='quiz'?', sedang Challenge Attack':V.phase==='counter'?', senjata rahasia dilepas':'')+'.';
+ $('#b-ambil').disabled=!(mine&&V.phase==='turn');$('#b-lewat').hidden=!(mine&&V.phase==='drawn');
+ $('#b-uno').hidden=!(V.unoMiss!=null&&V.unoMiss!==V.me);$('#b-main').disabled=!mine;
+ renderHand(mine);renderDlg()}
+function renderHand(mine){const hand=$('#hand'),key=V.hand.map(c=>c.id).join(',')+'|'+V.top.id+V.color+'|'+mine;
+ const ids=new Set(V.hand.map(c=>c.id));[...marked].forEach(x=>{if(!ids.has(x))marked.delete(x)});
+ if(key===handKey)return;handKey=key;if(actIdx>=V.hand.length)actIdx=Math.max(0,V.hand.length-1);
+ hand.innerHTML='';V.hand.forEach((c,k)=>{const li=document.createElement('li');li.id='c'+c.id;li.setAttribute('role','option');li.setAttribute('aria-selected',marked.has(c.id)?'true':'false');
+  li.className='c-'+(c.c||'N')+(mine&&U.bisaMain({color:V.color,disc:[V.top]},c)?' ok':'')+(marked.has(c.id)?' mk':'');li.textContent=U.labelKartu(c);
+  li.setAttribute('aria-label',U.labelKartu(c)+(marked.has(c.id)?', ditandai':'')+(mine&&li.classList.contains('ok')?', bisa dimainkan':''));
+  li.onclick=()=>{if(Date.now()-lpT<700&&lpFired)return;actIdx=k;setAct();if(HP){jalankanIds([c.id])}else{toggle(c.id)}};
+  let t;li.addEventListener('touchstart',()=>{lpFired=false;t=setTimeout(()=>{lpFired=true;lpT=Date.now();actIdx=k;toggle(c.id)},500)},{passive:true});['touchend','touchmove','touchcancel'].forEach(ev=>li.addEventListener(ev,()=>clearTimeout(t),{passive:true}));
+  li.ondblclick=()=>{if(!HP)jalankanIds(marked.size?[...marked]:[c.id])};
+  hand.append(li)});setAct(true)}
+let lpT=0,lpFired=false;
+function setAct(silent){const lis=$$('#hand li');lis.forEach((l,i)=>l.classList.toggle('act',i===actIdx));const a=lis[actIdx];if(a){$('#hand').setAttribute('aria-activedescendant',a.id)}else $('#hand').removeAttribute('aria-activedescendant')}
+function toggle(id){if(marked.has(id))marked.delete(id);else marked.add(id);handKey='';renderHand(V.turn===V.me);const c=V.hand.find(x=>x.id===id);say(U.labelKartu(c)+(marked.has(id)?' ditandai.':' tanda dibatalkan.')+' '+marked.size+' kartu ditandai.')}
+$('#hand').addEventListener('keydown',e=>{if(!V)return;const n=V.hand.length;if(!n)return;
+ if(e.key==='ArrowRight'||e.key==='ArrowDown'){e.preventDefault();actIdx=Math.min(n-1,actIdx+1);setAct();sayCard()}
+ else if(e.key==='ArrowLeft'||e.key==='ArrowUp'){e.preventDefault();actIdx=Math.max(0,actIdx-1);setAct();sayCard()}
+ else if(e.key==='Home'){e.preventDefault();actIdx=0;setAct();sayCard()}else if(e.key==='End'){e.preventDefault();actIdx=n-1;setAct();sayCard()}
+ else if(e.key===' '){e.preventDefault();toggle(V.hand[actIdx].id)}
+ else if(e.key==='Enter'){e.preventDefault();mainDariTangan()}});
+function sayCard(){const c=V.hand[actIdx];if(!c)return;const li=$$('#hand li')[actIdx];say(U.labelKartu(c)+(marked.has(c.id)?', ditandai':'')+(li&&li.classList.contains('ok')?', bisa dimainkan':'')+'. '+(actIdx+1)+' dari '+V.hand.length)}
+function mainDariTangan(){if(!V)return;let ids=[...marked];if(!ids.length&&V.hand[actIdx])ids=[V.hand[actIdx].id];jalankanIds(ids)}
+$('#b-main').onclick=mainDariTangan;
+/* ---------- memainkan kartu: pertanyaan lanjutan ---------- */
+function jalankanIds(ids){if(!V)return;if(V.turn!==V.me||(V.phase!=='turn'&&V.phase!=='drawn'))return say('Bukan giliran Anda.');
+ if(!ids.length)return say('Pilih kartu dulu.');
+ const cs=ids.map(id=>V.hand.find(c=>c.id===id)).filter(Boolean);if(cs.length!==ids.length)return;
+ const l=cs[cs.length-1],a={k:'play',ids};
+ const langkah=[];
+ if(cs.length===1&&(l.t==='w'||l.t==='f'))langkah.push(next=>tanya('Pilih warna','Joker. Warna berikutnya apa?',['Merah','Biru','Hijau','Kuning'],i=>{a.color=['R','B','G','Y'][i];next()}));
+ if(cs.some(c=>c.t==='n'&&c.c===V.trigger.c&&c.n===V.trigger.n))langkah.push(next=>tanya('Challenge Attack','Kartu ini adalah kartu pemicu. Aktifkan Challenge Attack untuk '+nm(nextIdx())+'?',['Ya, aktifkan Challenge Attack','Tidak, main biasa'],i=>{a.ca=i===0;next()}));
+ const jalan=k=>{if(k<langkah.length)langkah[k](()=>jalan(k+1));else{a.uno=unoFlag;unoFlag=false;marked.clear();handKey='';act(a)}};
+ jalan(0)}
+function nextIdx(){const n=V.players.length;let i=V.turn;for(let k=0;k<n;k++){i=(i+V.dir+n)%n;if(!V.players[i].out)return i}return V.turn}
+$('#b-ambil').onclick=()=>act({k:'draw'});$('#b-lewat').onclick=()=>act({k:'skip'});$('#b-uno').onclick=()=>act({k:'catch'});$('#b-seru').onclick=seruUno;
+function seruUno(){if(!V)return;if(V.unoMiss===V.me){act({k:'uno'});return}
+ if(V.hand.length===1)return say('Kartu Anda sudah tinggal satu dan UNO sudah aman.');
+ if(V.hand.length===2){unoFlag=!unoFlag;return say(unoFlag?'UNO disiapkan. Mainkan satu kartu, lalu UNO otomatis diserukan.':'UNO dibatalkan.')}
+ say('Belum perlu. UNO diserukan saat kartu Anda tinggal satu.')}
+$('#b-senjata').onclick=sayWeapon;$('#b-status').onclick=sayStatus;
+function sayWeapon(){if(!V)return;const s=U.SENJATA[V.weapon];say('Senjata rahasia Anda: '+s.nama+'. '+s.desc+' Tandai empat kartu yang sesuai lalu tekan Enter.')}
+function sisaWaktu(d){return Math.max(0,Math.ceil((d-(Date.now()-offset))/1000))}
+function sayStatus(){if(!V)return;const p=V.players.map(x=>x.name+(x.i===V.me?' (Anda)':'')+' '+(x.out?'keluar':x.n+' kartu')).join(', ');
+ say('Kartu teratas '+U.labelKartu(V.top)+', warna aktif '+WN[V.color]+'. '+(V.phase==='over'?'Permainan selesai.':'Giliran '+nm(V.turn)+'.')+' Ronde '+V.ronde+', putaran '+V.lap+'. Skor: '+V.players.map(x=>x.name+' '+((V.skor&&V.skor[x.i])||0)).join(', ')+', target '+V.target+'. Arah '+(V.dir===1?'searah':'berbalik')+'. Kartu pemicu '+WN[V.trigger.c]+' '+V.trigger.n+'. Tumpukan ambil '+V.draw+' kartu. '+p+'.')}
+/* ---------- dialog menurut fase ---------- */
+function renderDlg(){const v=V;
+ if(v.phase==='over'){tampilHasil();return}
+ if(v.phase==='quiz'&&v.q&&v.q.b===v.me&&v.q.soal){const s=v.q.soal,idx=v.q.idx;
+  const d=showDlg('quiz'+idx,`<h2>Challenge Attack. Soal ${idx+1} dari ${v.q.total}</h2><p><strong>${esc(s.q)}</strong></p><p class="tm" id="qt">Sisa waktu ${sisaWaktu(v.q.deadline)} detik</p>`+s.o.map((o,i)=>`<button class="opt" data-o="${i}">${'ABCD'[i]}. ${esc(o)}</button>`).join(''),null);
+  d.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>act({k:'quiz',o:+b.dataset.o}));
+  setTimeout(()=>{const h=$('#dlg h2');if(h)h.focus()},40);return}
+ if(v.phase==='give'&&v.give&&v.give.dari===v.me){
+  const d=showDlg('give','<h2>Serahkan kartu</h2><p>'+(v.give.sukses?'Anda berhasil menjawab. ':'Tantangan gagal. ')+'Anda boleh menyerahkan sampai dua kartu Anda kepada '+esc(nm(v.give.ke))+'. Centang kartu yang diserahkan.</p>'+v.hand.map(c=>`<label class="opt"><input type="checkbox" value="${c.id}"> ${esc(U.labelKartu(c))}</label>`).join('')+'<div class="row"><button class="p" id="g-ok">Serahkan kartu terpilih</button><button id="g-no">Tidak menyerahkan kartu</button></div>',null);
+  d.querySelectorAll('input').forEach(x=>x.onchange=()=>{if(d.querySelectorAll('input:checked').length>v.give.maks){x.checked=false;say('Paling banyak dua kartu.')}});
+  d.querySelector('#g-ok').onclick=()=>{const ids=[...d.querySelectorAll('input:checked')].map(x=>+x.value);closeDlg();act({k:'give',ids})};
+  d.querySelector('#g-no').onclick=()=>{closeDlg();act({k:'give',ids:[]})};return}
+ if(v.phase==='counter'&&v.ctr&&v.ctr.tunggu.includes(v.me)){const s=U.SENJATA[v.ctr.tipe];
+  const d=showDlg('ctr'+v.ctr.atk+v.ctr.tipe,`<h2>${esc(nm(v.ctr.atk))} melepas senjata rahasia</h2><p>Senjatanya: ${esc(s.nama)}. Anda punya kartu lengkap untuk senjata rahasia Anda sendiri, jadi Anda bisa melawan. Jika berhasil, ${esc(nm(v.ctr.atk))} mengambil lima kartu. Jika tidak melawan, Anda mengambil empat kartu.</p><p class="tm">Sisa waktu <span id="ct">${sisaWaktu(v.ctr.deadline)}</span> detik</p><button class="opt p" id="c-ya">Lawan dengan senjata saya</button><button class="opt" id="c-no">Ambil empat kartu</button>`,'#c-ya');
+  d.querySelector('#c-ya').onclick=()=>{closeDlg();act({k:'ctr',ya:true})};d.querySelector('#c-no').onclick=()=>{closeDlg();act({k:'ctr',ya:false})};return}
+ if(!/^(k|t|chat|exit|inv)/.test(dlgKey)&&!$('#box').hidden)closeDlg()}
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+setInterval(()=>{if(!V)return;const qt=$('#qt');if(qt&&V.q)qt.textContent='Sisa waktu '+sisaWaktu(V.q.deadline)+' detik';const ct=$('#ct');if(ct&&V.ctr)ct.textContent=sisaWaktu(V.ctr.deadline)},1000);
+function tampilHasil(){const v=V,kunci='over'+v.ronde+(v.tamat?'t':'');if(dlgKey===kunci&&!$('#box').hidden)return;
+ const menang=v.winner===v.me,sk=(v.skor||[]).map((x,i)=>({i,n:nm(i),s:x})).sort((a,b)=>b.s-a.s);
+ const judul=(menang?'Anda menang ronde '+v.ronde:esc(nm(v.winner))+' menang ronde '+v.ronde)+' dan mendapat '+v.poin+' poin';
+ const skorHtml='<ol>'+sk.map(x=>'<li>'+esc(x.n)+(x.i===v.me?' (Anda)':'')+': '+x.s+' poin</li>').join('')+'</ol><p>Skor target: '+v.target+' poin.</p>';
+ if(v.tamat){const me=v.final.find(x=>x.i===v.me),juara=v.final[0];
+  showDlg(kunci,'<h2>'+(juara.i===v.me?'Selamat, Anda juara pertandingan!':esc(juara.n)+' juara pertandingan')+'</h2><p>'+judul+'. Peringkat Anda: '+me.k+' dari '+v.final.length+'.</p><ol>'+v.final.map(x=>'<li>'+esc(x.n)+(x.i===v.me?' (Anda)':'')+': '+x.skor+' poin</li>').join('')+'</ol><div class="row">'+(role==='host'?'<button class="p" id="o-ulang">Pertandingan baru</button>':'')+'<button id="o-keluar">Keluar</button></div>',role==='host'?'#o-ulang':'#o-keluar');
+  $('#o-keluar').onclick=()=>{closeDlg();tutupPermainan()};if($('#o-ulang'))$('#o-ulang').onclick=()=>{closeDlg();ulangHost()};
+  if(juara.i===v.me)sfx('pemenang_monopoly.mp3');
+  if(!hasilKirim){hasilKirim=true;const sendiri=!conns.length&&role==='host'&&!guest;pcall('hasil',{data:{game:'uno',id:Date.now().toString(36)+Math.random().toString(36).slice(2,8),kode,mode:sendiri?'solo':'online',pemain:v.final.length,peringkat:me.k,menang:me.k===1?1:0,sisa:me.skor}}).then(r=>{if(r.ok)say('Hasil pertandingan Anda tersimpan.');else if(r.pesan)say('Hasil belum tersimpan. '+r.pesan)})}
+  return}
+ showDlg(kunci,'<h2>'+judul+'</h2>'+skorHtml+'<div class="row">'+(role==='host'?'<button class="p" id="o-lanjut">Mulai ronde berikutnya</button>':'<p>Menunggu server memulai ronde berikutnya.</p>')+'<button id="o-keluar">Keluar</button></div>',role==='host'?'#o-lanjut':'#o-keluar');
+ $('#o-keluar').onclick=()=>{closeDlg();tutupPermainan()};if($('#o-lanjut'))$('#o-lanjut').onclick=()=>{closeDlg();ronde++;mulaiRonde()};
+ if(menang)sfx('pemenang_monopoly.mp3')}
+function ulangHost(){if(role!=='host')return;
+ if(G){seats=seats.filter((x,i)=>!(x.t==='teman'&&G.players[i]&&G.players[i].out));seats.forEach((x,k)=>{if(x.c)x.c.seat=k})}
+ mulaiHost()}
+$('#b-ulang').onclick=()=>konfirm('Ulang permainan','Semua pemain akan dibagi kartu baru dan permainan dimulai dari awal. Lanjutkan?','Ya, ulang','Tidak',ulangHost);
+/* ---------- keluar ---------- */
+function tutupPermainan(){vStop(true);clearInterval(botTimer);if(role==='host'&&conns.length)conns.forEach(c=>sendTo(c,{tutup:1}));
+ try{if(guest){guest.peerObj?guest.peerObj.destroy():guest.close()}}catch(e){}try{if(hostPeer)hostPeer.destroy()}catch(e){}
+ guest=null;hostPeer=null;conns=[];seats=[];G=null;V=null;started=false;role=null;closeDlg();keluarKeInduk()}
+function mintaKeluar(){if(!$('#game').hidden||curPg==='pg-lobby'){konfirm('Keluar dari permainan?',role==='host'&&conns.length?'Anda server. Jika Anda keluar, ruangan ditutup untuk semua pemain.':'Anda akan meninggalkan permainan ini.','Ya, keluar','Tidak, tetap bermain',()=>{if(!$('#game').hidden&&role==='host'&&G&&G.phase!=='over'&&conns.length){} tutupPermainan()})}else if(curPg==='pg-menu')keluarKeInduk();else pg(curPg==='pg-client'||curPg==='pg-peran'?(curPg==='pg-client'?'pg-peran':'pg-menu'):'pg-menu')}
+$('#b-keluar').onclick=mintaKeluar;$('#l-keluar').onclick=mintaKeluar;
+/* ---------- obrolan suara ---------- */
+let vs=null,vOn=false,vMute=false,vcalls={};const vset=new Set();
+const myPeer=()=>hostPeer||(guest&&guest.peerObj)||null;
+function vBind(p){if(p.__vb)return;p.__vb=1;p.on('call',c=>{if(!vOn||!vs){try{c.close()}catch(e){}return}c.answer(vs);vAttach(c)})}
+function vAttach(c){vcalls[c.peer]=c;
+ c.on('stream',st=>{let a=document.getElementById('va-'+c.peer);if(!a){a=document.createElement('audio');a.id='va-'+c.peer;a.autoplay=true;a.setAttribute('aria-hidden','true');document.body.append(a)}a.srcObject=st;const pr=a.play();if(pr&&pr.catch)pr.catch(()=>{})});
+ const bye=()=>{if(vcalls[c.peer]===c)delete vcalls[c.peer];const a=document.getElementById('va-'+c.peer);if(a)a.remove()};c.on('close',bye);c.on('error',bye)}
+function vSync(l){if(!vOn||!vs)return;const p=myPeer();if(!p)return;
+ l.forEach(id=>{if(id===p.id||vcalls[id])return;if(p.id<id){const c=p.call(id,vs);if(c)vAttach(c)}});
+ Object.keys(vcalls).forEach(id=>{if(!l.includes(id)){try{vcalls[id].close()}catch(e){}delete vcalls[id]}})}
+function vBroadcast(){const l=[...vset];conns.forEach(c=>sendTo(c,{vlist:l}));vSync(l)}
+function vUi(){const b=$('#b-suara'),m=$('#b-bisu');b.textContent=vOn?'Matikan obrolan suara':'Nyalakan obrolan suara';m.hidden=!vOn;m.textContent=vMute?'Aktifkan mikrofon':'Bisukan mikrofon'}
+async function vStart(){const p=myPeer();
+ if(!p||!p.open||!(guest||conns.length||hostPeer))return say('Obrolan suara hanya tersedia setelah Anda masuk ke ruangan online.');
+ if(vOn)return vStop();
+ if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)return say('Peramban ini tidak mendukung obrolan suara.');
+ try{vs=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}})}catch(e){vs=null;return say('Mikrofon tidak dapat dipakai. Izinkan akses mikrofon pada peramban, lalu coba lagi.')}
+ vOn=true;vMute=false;vBind(p);vUi();say('Obrolan suara aktif. Control Alt M membisukan mikrofon. Control Alt V mematikan obrolan suara.');
+ if(guest){sendTo(guest,{vjoin:1})}else{vset.add(p.id);vBroadcast()}}
+function vStop(quiet){vOn=false;try{vs&&vs.getTracks().forEach(t=>t.stop())}catch(e){}vs=null;
+ Object.values(vcalls).forEach(c=>{try{c.close()}catch(e){}});vcalls={};$$('audio[id^="va-"]').forEach(a=>a.remove());
+ const p=myPeer();if(guest){sendTo(guest,{vleave:1})}else if(p){vset.delete(p.id);vBroadcast()}
+ vUi();if(!quiet)say('Obrolan suara dimatikan.')}
+function vToggleMute(){if(!vOn||!vs)return say('Nyalakan obrolan suara dulu dengan Control Alt V.');vMute=!vMute;vs.getAudioTracks().forEach(t=>t.enabled=!vMute);vUi();say(vMute?'Mikrofon dibisukan.':'Mikrofon aktif.')}
+$('#b-suara').onclick=vStart;$('#b-bisu').onclick=vToggleMute;
+/* ---------- obrolan ---------- */
+const CH=[];
+function chatAdd(n,t){CH.push(n+': '+t);if(CH.length>50)CH.shift();if(dlgKey==='chat'){const l=$('#chat-l');if(l){l.innerHTML=CH.map(x=>`<li>${esc(x)}</li>`).join('');l.scrollTop=l.scrollHeight}}if(n!==MYNAME){say(n+' berkata: '+t);sfx('klik_enter.mp3')}}
+function chatIn(n,t){t=String(t).trim().slice(0,200);if(!t)return;chatAdd(n,t);conns.forEach(c=>sendTo(c,{chatmsg:{n,t}}))}
+function bukaChat(){if(!role||(role==='host'&&!conns.length&&!started))return;if(role==='host'&&!conns.length)return say('Obrolan hanya ada saat bermain dengan teman.');
+ const d=showDlg('chat','<h2>Obrolan</h2><ol id="chat-l" style="max-height:220px;overflow:auto">'+CH.map(x=>`<li>${esc(x)}</li>`).join('')+'</ol><p><label>Pesan <input id="chat-i" maxlength="200" style="width:100%"></label></p><div class="row"><button class="p" id="chat-k">Kirim</button><button id="chat-t">Tutup</button></div>','#chat-i');
+ const kirim=()=>{const i=$('#chat-i');const t=i.value.trim();i.value='';if(!t)return;if(role==='host')chatIn(MYNAME,t);else if(guest){sendTo(guest,{chat:t});chatAdd(MYNAME,t)}};
+ d.querySelector('#chat-k').onclick=kirim;d.querySelector('#chat-i').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();kirim()}});d.querySelector('#chat-t').onclick=closeDlg}
+$('#b-chat').onclick=bukaChat;
+/* ---------- undangan ---------- */
+function bukaUndang(){if(role!=='host'||!kode)return;if(!inF)return say('Undangan hanya ada di game Tech Adventure.');
+ const d=showDlg('inv','<h2>Undang pemain</h2><p>Ketik nama pengguna teman Anda. Dia akan mendapat undangan di Tech Adventure.</p><p><label>Nama pengguna <input id="inv-n" maxlength="30" style="width:100%"></label></p><div class="row"><button class="p" id="inv-k">Kirim undangan</button><button id="inv-t">Batal</button></div>','#inv-n');
+ const kirim=()=>{const n=$('#inv-n').value.trim();if(!n)return say('Isi nama pengguna dulu.');pcall('undang',{kode,ke:n,jenis:'uno'}).then(r=>say(r.ok?'Undangan terkirim ke '+n+'.':(r.pesan||'Undangan gagal.')));closeDlg()};
+ d.querySelector('#inv-k').onclick=kirim;d.querySelector('#inv-n').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();kirim()}});d.querySelector('#inv-t').onclick=closeDlg}
+$('#undang').onclick=bukaUndang;
+/* ---------- papan ketik global ---------- */
+addEventListener('keydown',e=>{
+ if(e.ctrlKey&&e.altKey&&e.code==='KeyY'){e.preventDefault();terimaUndangan();return}
+ if(e.ctrlKey&&e.altKey&&e.code==='KeyX'){e.preventDefault();toParent('del');return}
+ if((e.key==='PageDown'||e.key==='PageUp')&&(e.ctrlKey||e.altKey)&&!(e.ctrlKey&&e.altKey)&&!e.shiftKey){e.preventDefault();toParent('move',{d:e.key==='PageDown'?1:-1});return}
+ if(e.key==='Escape'){e.preventDefault();if(!$('#box').hidden&&/^(chat|inv|k)/.test(dlgKey)){closeDlg();return}if(!$('#box').hidden&&dlgKey==='over'){closeDlg();tutupPermainan();return}if(!$('#box').hidden)return say('Selesaikan dulu pilihan yang sedang terbuka.');mintaKeluar();return}
+ if(e.ctrlKey&&e.altKey&&e.key.toLowerCase()==='u'){e.preventDefault();bukaUndang();return}
+ if(e.ctrlKey&&e.altKey&&e.code==='KeyV'){e.preventDefault();vStart();return}
+ if(e.ctrlKey&&e.altKey&&e.code==='KeyM'){e.preventDefault();vToggleMute();return}
+ if(e.ctrlKey&&e.altKey&&e.code==='KeyB'){e.preventDefault();say(vOn?(Object.keys(vcalls).length+1)+' orang di obrolan suara, termasuk Anda. Mikrofon '+(vMute?'dibisukan':'aktif')+'.':'Obrolan suara belum aktif. Tekan Control Alt V untuk menyalakan.');return}
+ if(e.key==='F3'){e.preventDefault();sayStatus();return}
+ const t=e.target;if(t&&/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))return;
+ if(e.ctrlKey||e.altKey||e.metaKey||$('#game').hidden||!V||!$('#box').hidden)return;
+ const k=e.key.toLowerCase();
+ if(k==='d'){e.preventDefault();if(!$('#b-ambil').disabled)act({k:'draw'});else say('Anda belum bisa mengambil kartu.')}
+ else if(k==='p'){e.preventDefault();if(!$('#b-lewat').hidden)act({k:'skip'})}
+ else if(k==='k'){e.preventDefault();if(!$('#b-uno').hidden)act({k:'catch'});else say('Tidak ada pemain yang lupa berseru UNO.')}
+ else if(k==='w'){e.preventDefault();sayWeapon()}
+ else if(k==='t'){e.preventDefault();say(V.phase==='over'?'Permainan selesai.':V.turn===V.me?'Giliran Anda.':'Giliran '+nm(V.turn)+'.')}
+ else if(k==='c'){e.preventDefault();say('Anda punya '+V.hand.length+' kartu.')}
+ else if(k==='u'){e.preventDefault();seruUno()}
+ else if(k==='l'){e.preventDefault();const l=$$('#log li').slice(-5).map(x=>x.textContent);say(l.length?l.join(' '):'Belum ada riwayat.')}
+ else if(k==='y'){e.preventDefault();say(V.q&&V.phase==='quiz'?'Sisa waktu tantangan '+sisaWaktu(V.q.deadline)+' detik.':'Tidak ada hitung mundur sekarang.')}
+});
+/* ---------- awal ---------- */
+if(Q.get('gabung')){const k=Q.get('gabung').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,6);$('#code').value=k;setTimeout(()=>joinGo(k),200)}
+else{pg('pg-menu');setTimeout(()=>$('#m-solo').focus(),50)}
+window.addEventListener('pagehide',()=>{try{if(hostPeer)conns.forEach(c=>sendTo(c,{tutup:1}))}catch(e){}});
+</script></body></html>
