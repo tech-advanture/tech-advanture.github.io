@@ -815,20 +815,38 @@ body.hp #hpKeys{bottom:4.4rem}
 <!-- FOLDER MULTI PLAYER GAME -->
 <section class="view" id="v-multi" hidden>
   <h1 tabindex="-1">Multi Player Game</h1>
-  <p>Permainan yang dimainkan bersama peserta lain lewat internet.</p>
+  <p>Pilih folder permainan. Semua permainan di sini dimainkan bersama peserta lain lewat internet.</p>
+  <ul class="stack">
+    <li><button class="btn g1" data-go="mputama"><span class="ico" aria-hidden="true">🏆</span><span>Game Utama Tech-Adventure: lomba mengetik, navigasi, dan Word (3 game)</span></button></li>
+    <li><button class="btn g2" data-go="mphiburan"><span class="ico" aria-hidden="true">🎉</span><span>Hiburan Tech-Adventure: Monopoli dan UNO (2 game)</span></button></li>
+    <li><button class="btn quiet" data-go="menu"><span class="ico" aria-hidden="true">↩️</span><span>Kembali ke menu utama</span></button></li>
+  </ul>
+</section>
+
+<section class="view" id="v-mputama" hidden>
+  <h1 tabindex="-1">Game Utama Tech-Adventure</h1>
+  <p>Lomba keterampilan komputer bersama peserta lain. Ada 3 game.</p>
   <ul class="stack">
     <li><button class="btn g1" data-go="lomba"><span class="ico" aria-hidden="true">🏁</span><span>Lomba Mengetik Cepat Online</span></button></li>
     <li><button class="btn g3" data-go="lombanav"><span class="ico" aria-hidden="true">🧭</span><span>Latihan Kecepatan Navigasi</span></button></li>
     <li><button class="btn g2" data-go="lombaedit"><span class="ico" aria-hidden="true">📝</span><span>Lomba Word</span></button></li>
+    <li><button class="btn quiet" data-go="multi" type="button"><span class="ico" aria-hidden="true">↩️</span><span>Kembali ke daftar folder</span></button></li>
+  </ul>
+</section>
+
+<section class="view" id="v-mphiburan" hidden>
+  <h1 tabindex="-1">Hiburan Tech-Adventure</h1>
+  <p>Permainan santai untuk bermain bersama teman atau melawan komputer. Ada 2 game.</p>
+  <ul class="stack">
     <li><button class="btn g1" data-go="monopoli"><span class="ico" aria-hidden="true">🎲</span><span>Monopoli Tech-Adventure (bisa melawan komputer)</span></button></li>
     <li><button class="btn g2" data-go="uno"><span class="ico" aria-hidden="true">🃏</span><span>UNO Technology Challenge (bisa melawan komputer)</span></button></li>
-    <li><button class="btn quiet" data-go="menu"><span class="ico" aria-hidden="true">↩️</span><span>Kembali ke menu utama</span></button></li>
+    <li><button class="btn quiet" data-go="multi" type="button"><span class="ico" aria-hidden="true">↩️</span><span>Kembali ke daftar folder</span></button></li>
   </ul>
 </section>
 
 <section class="view" id="v-monopoli" hidden>
   <h1 tabindex="-1">Monopoli Tech-Adventure</h1>
-  <p><button class="btn quiet" id="btnMonoBack" type="button"><span class="ico" aria-hidden="true">↩️</span><span>Kembali ke menu Multi Player Game</span></button></p>
+  <p><button class="btn quiet" id="btnMonoBack" type="button"><span class="ico" aria-hidden="true">↩️</span><span>Kembali ke Hiburan Tech-Adventure</span></button></p>
   <iframe id="monoFrame" title="Permainan Monopoli Tech-Adventure" src="about:blank" allow="microphone; autoplay" style="width:100%;height:78vh;min-height:520px;border:3px solid var(--line);border-radius:14px"></iframe>
   <style>
   /* layar penuh: bingkai menutupi seluruh jendela; judul dan tombol kembali tetap ada untuk pembaca layar tetapi tidak terlihat */
@@ -931,7 +949,7 @@ body.hp #hpKeys{bottom:4.4rem}
     <li><button class="btn primary" id="btnLbPeranS" type="button"><span class="ico" aria-hidden="true">🖥️</span><span>Server: membuat ruang dan mengatur lomba</span></button></li>
     <li><button class="btn" id="btnLbPeranC" type="button"><span class="ico" aria-hidden="true">🎮</span><span>Client: bergabung ke ruang dengan kode</span></button></li>
     <li><button class="btn" data-bn="lomba" type="button"><span class="ico" aria-hidden="true">❓</span><span>Cara bermain dan pintasan keyboard</span></button></li>
-    <li><button class="btn quiet" data-go="multi" type="button"><span class="ico" aria-hidden="true">↩️</span><span>Kembali ke Multi Player Game</span></button></li>
+    <li><button class="btn quiet" data-go="mputama" type="button"><span class="ico" aria-hidden="true">↩️</span><span>Kembali ke Game Utama Tech-Adventure</span></button></li>
   </ul>
   <p id="lbMsg" class="note" role="status"></p>
 </section>
@@ -2604,7 +2622,7 @@ function show_old(id,focusSel){
   if(id==='report')$('#saveMsgReport').textContent='';
   // Backsound 1 menyala sejak layar pilihan Game 1 (Pemula/Mahir), lalu pilih level dan aturan level; semua layar lain menghentikannya.
   // (Backsound 2 dan 3 dimulai oleh startCountdown setelah lonceng, bukan di sini.)
-  if(id==='bantuan'){} else if(id==='lomba'||id==='lbserver'||id==='lbclient'||id==='lobi')bsPlay('bs4'); else if(id==='typing'||id==='levels'||id==='intro')bsPlay('bs1'); else if(['menu','latihan','multi','profil','rangkuman','users','bagikan','rank','settings','help','zoom','chat','pemain','report'].indexOf(id)>=0)bsPlay('bs6'); else bsStop();
+  if(id==='bantuan'){} else if(id==='lomba'||id==='lbserver'||id==='lbclient'||id==='lobi')bsPlay('bs4'); else if(id==='typing'||id==='levels'||id==='intro')bsPlay('bs1'); else if(['menu','latihan','multi','mputama','mphiburan','profil','rangkuman','users','bagikan','rank','settings','help','zoom','chat','pemain','report'].indexOf(id)>=0)bsPlay('bs6'); else bsStop();
   $$('.view').forEach(function(v){v.hidden=(v.id!=='v-'+id);});
   var zt=$('#zTools'); if(zt)zt.hidden=(id==='play'||id==='edit'||id==='excel'||id==='balap'||id==='misi'||id==='monopoli');
   var _zm=null;   // tombol Atur membuka layar lain dan menghentikan Monopoli; A+ dan A- tetap bisa dipakai   // bilah ukuran tulisan disembunyikan saat bermain agar tidak mengganggu
@@ -2621,7 +2639,8 @@ function goBack(){
   if(cur==='pemain')return $('#btnPmBack').click();
   if(cur==='chat')return $('#btnChBack').click();
   if(cur==='monopoli')return monoClose();
-  if(cur==='lomba')return show('multi');
+  if(cur==='mputama'||cur==='mphiburan')return show('multi');
+  if(cur==='lomba')return show('mputama');
   if(cur==='lbserver'||cur==='lbclient')return show('lomba','#btnLbPeranS');
   if(cur==='hasil')return lbPulang();
   if(cur==='lobi'||cur==='juri'||cur==='balap')return;
@@ -2650,7 +2669,7 @@ function monoOpen(kode,game){
 }
 function monoKill(){ var mf=$('#monoFrame'); if(mf){ mf.onload=null; try{mf.contentWindow.stop();}catch(e){} if(mf.parentNode)mf.parentNode.removeChild(mf); } }
 function monoFresh(){ monoKill(); var f=document.createElement('iframe'); f.id='monoFrame'; f.title='Permainan Monopoli Tech-Adventure'; f.setAttribute('allow','microphone; autoplay'); f.style.cssText='width:100%;height:78vh;min-height:520px;border:3px solid var(--line);border-radius:14px'; (window.__HP?document.body:$('#v-monopoli')).appendChild(f); return f; }
-function monoClose(){ show('multi'); }
+function monoClose(){ show('mphiburan'); }
 function monoTema(){ if(cur!=='monopoli')return; try{$('#monoFrame').contentWindow.postMessage({tema:S.tema||'auto'},'*');}catch(e){} }
 function monoZoom(){ if(cur!=='monopoli')return; try{$('#monoFrame').contentWindow.postMessage({zoom:ZOOMS[zoomIdx()]},'*');}catch(e){} }
 function monoBindUI(){
@@ -4974,7 +4993,7 @@ function lbBubar(msg){
 }
 function lbApply(r){
   if(!LB)return;
-  if(r.ditendang){ var kb=LB; lbStop(); show('multi'); try{sfx.salah();}catch(e){} say('Anda dikeluarkan dari ruang oleh server.'); return; }
+  if(r.ditendang){ var kb=LB; lbStop(); show('mputama'); try{sfx.salah();}catch(e){} say('Anda dikeluarkan dari ruang oleh server.'); return; }
   var rm=LB.room=r.room; if(r.prog)LB.prog=r.prog;
   try{vcSync(r.vc);}catch(e){}
   if(LB.phase!=='selesai'&&LB.phase!=='lobi'&&rm.status==='lobi'&&(rm.ronde||1)>LB.ronde){ lbClearRound(); lbNewRound(rm,'Server mengulang permainan dari awal. Semua peserta kembali ke lobi ruang yang sama, dan skor ronde tadi tidak dihitung. Kode ruang tetap '); return; }
@@ -5076,10 +5095,10 @@ function lbSalin(){
   try{navigator.clipboard.writeText(k).then(ok,function(){setNote('#lbMsg2','Kode ruang: '+lbSpellCode(k)+'.');});}catch(e){setNote('#lbMsg2','Kode ruang: '+lbSpellCode(k)+'.');}
 }
 function lbKeluar(){
-  var k=LB&&LB.kode, wasHost=LB&&LB.isHost, ph=LB&&LB.phase; if(!k){show('multi');return;}
+  var k=LB&&LB.kode, wasHost=LB&&LB.isHost, ph=LB&&LB.phase; if(!k){show('mputama');return;}
   if(ph==='lobi'||ph==='selesai')lbCall({aksi:'lomba_keluar',kode:k}).catch(function(){});
   if(LB&&LB.winAudio){try{LB.winAudio.pause();}catch(e){}}
-  lbStop(); show('multi'); say(ph==='lobi'?(wasHost?'Ruang lomba dibatalkan.':'Anda keluar dari ruang lomba.'):'Anda keluar dari lomba.');
+  lbStop(); show('mputama'); say(ph==='lobi'?(wasHost?'Ruang lomba dibatalkan.':'Anda keluar dari ruang lomba.'):'Anda keluar dari lomba.');
 }
 /* ---------- hitung mundur dan mulai ---------- */
 function lbPrepare(){
@@ -5503,7 +5522,7 @@ function chBindUI(){
 }
 
 /* ---- PEMAIN AKTIF dan PESAN PRIBADI ---- */
-var CH_TAMPIL=['menu','latihan','multi','pemain','chat','lobi','hasil','levels','intro','report','rank','profil','lomba','lbserver','lbclient'];
+var CH_TAMPIL=['menu','latihan','multi','mputama','mphiburan','pemain','chat','lobi','hasil','levels','intro','report','rank','profil','lomba','lbserver','lbclient'];
 function chPing(){
   if(!hasApi()||!AUTH||document.hidden||cur==='balap'||cur==='play'||cur==='edit'||cur==='excel')return Promise.resolve();
   return api({aksi:'chat_aktif'}).then(function(r){
@@ -5574,7 +5593,7 @@ function chToggle(){
   }else if(ruang)chOpen('lb_'+LB.kode,back,'Obrolan ruang '+LB.kode);
   else chOpen('umum',back,'Obrolan umum');
 }
-var CH_PINTAS=['juri','menu','latihan','multi','pemain','chat','lobi','hasil','levels','intro','report','rank','profil','lomba','lbserver','lbclient'];
+var CH_PINTAS=['juri','menu','latihan','multi','mputama','mphiburan','pemain','chat','lobi','hasil','levels','intro','report','rank','profil','lomba','lbserver','lbclient'];
 function chNotifText(n){
   return n.k==='inv'?('Undangan dari '+n.nm+' untuk bermain '+(LB_NAMA[n.jenis]||'multiplayer')+'. Tekan Control Alt Y untuk menerima, Control Alt X untuk menghapus.')
                     :('Pesan pribadi dari '+n.nm+': '+n.t+'. Tekan Control Alt Y untuk membalas, Control Alt X untuk menghapus.');
@@ -8879,8 +8898,8 @@ function exReportBody(info,ul,wl){
 function bindUI(){
   $$('[data-go]').forEach(function(b){b.addEventListener('click',function(){
     var t=b.getAttribute('data-go');
-    if((t==='latihan'||t==='multi'||t==='typing'||t==='kuis'||t==='navigasi'||t==='edit'||t==='excel'||t==='lomba'||t==='lombanav'||t==='lombaedit')&&!PLAYER){askName();return;}   // nama wajib diisi dulu
-    if(t==='menu')goMenu(); else if(t==='latihan')show('latihan'); else if(t==='multi')show('multi'); else if(t==='typing')show('typing'); else if(t==='kuis')buildLevels('kuis'); else if(t==='navigasi')buildLevels('navigasi'); else if(t==='edit')buildLevels('edit'); else if(t==='excel')buildLevels('excel'); else if(t==='lomba')lbOpenMenu('ketik'); else if(t==='lombanav')lbOpenMenu('nav'); else if(t==='lombaedit')lbOpenMenu('edit'); else if(t==='chat')chOpen('umum','menu','Obrolan umum'); else if(t==='pemain')pmOpen();
+    if((t==='latihan'||t==='multi'||t==='mputama'||t==='mphiburan'||t==='typing'||t==='kuis'||t==='navigasi'||t==='edit'||t==='excel'||t==='lomba'||t==='lombanav'||t==='lombaedit')&&!PLAYER){askName();return;}   // nama wajib diisi dulu
+    if(t==='menu')goMenu(); else if(t==='latihan')show('latihan'); else if(t==='multi')show('multi'); else if(t==='mputama')show('mputama'); else if(t==='mphiburan')show('mphiburan'); else if(t==='typing')show('typing'); else if(t==='kuis')buildLevels('kuis'); else if(t==='navigasi')buildLevels('navigasi'); else if(t==='edit')buildLevels('edit'); else if(t==='excel')buildLevels('excel'); else if(t==='lomba')lbOpenMenu('ketik'); else if(t==='lombanav')lbOpenMenu('nav'); else if(t==='lombaedit')lbOpenMenu('edit'); else if(t==='chat')chOpen('umum','menu','Obrolan umum'); else if(t==='pemain')pmOpen();
     else if(t==='rank')openRank(); else if(t==='bagikan')openShare(shareTextUmum(),'menu',{type:'umum',P:P}); else if(t==='profil')openProfil(); else if(t==='rangkuman')openRs(); else if(t==='users')openUs(); else if(t==='settings')show('settings'); else if(t==='help')show('help'); else if(t==='zoom')show('zoom');
   });});
   $$('[data-mode]').forEach(function(b){b.addEventListener('click',function(){buildLevels(b.getAttribute('data-mode'));});});

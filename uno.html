@@ -101,7 +101,7 @@ button.p{background:linear-gradient(180deg,color-mix(in srgb,var(--btn) 88%,#fff
    <li>Spasi: tandai atau batalkan tanda kartu, untuk memainkan beberapa kartu sekaligus.</li>
    <li>Enter: mainkan kartu yang ditandai, atau kartu yang sedang dipilih.</li>
    <li>D: ambil kartu. P: lewati giliran setelah mengambil kartu. U: serukan UNO. K: tangkap pemain yang belum berseru UNO.</li>
-   <li>W: serangan virus yang bisa Anda lepas. V: kartu terakhir di meja sebagai acuan. T: giliran siapa. C: jumlah kartu Anda sendiri. L: baca riwayat terakhir. Y: sisa waktu tantangan.</li>
+   <li>W: serangan virus yang bisa Anda lepas. V: kartu terakhir di meja sebagai acuan. T: giliran siapa. C: jumlah kartu Anda sendiri. E: kartu pemicu tantangan. S: skor semua pemain. L: baca riwayat terakhir. Y: sisa waktu tantangan.</li>
    <li>F3: status lengkap, termasuk jumlah kartu semua pemain. Ctrl+Alt+U: undang pemain. Ctrl+Alt+V: obrolan suara. Ctrl+Alt+M: bisukan mikrofon. Ctrl+Alt+B: siapa di obrolan suara. Ctrl+Alt+Y: terima undangan. Ctrl+PageDown dan Ctrl+PageUp: baca notifikasi. Escape: keluar dengan konfirmasi.</li></ul>
    <p>Di handphone, ketuk kartu untuk memainkannya dan tahan kartu untuk menandai. Tombol Kembali di bawah layar berfungsi seperti Escape.</p></div>
   <div class="row"><button data-back="pg-menu">Kembali</button></div></div>
@@ -224,7 +224,7 @@ function baru(daftar,opsi){
  // kartu awal harus kartu angka
  let top;do{top=G.draw.pop();if(top.t!=='n'){G.draw.unshift(top);top=null}}while(!top);
  G.disc.push(top);G.color=top.c;
- {const a=G.players.filter(p=>!p.out);G.turn=a[Math.random()*a.length|0].i}
+ {const a=G.players.filter(p=>!p.out),m=opsi.mulai;G.turn=(m!=null&&G.players[m]&&!G.players[m].out)?m:a[Math.random()*a.length|0].i}
  lacakGiliran(G);G.tc=1;
  sfx(G,'bagi_kartu.mp3');
  return G;
@@ -695,8 +695,8 @@ function showDlg(key,html,focusSel,keep){if(dlgKey===key&&!$('#box').hidden)retu
  if($('#box').hidden)dlgBack=document.activeElement;dlgKey=key;const d=$('#dlg');d.innerHTML=html;$('#box').hidden=false;
  const h=d.querySelector('h2');if(h){h.id='dlg-h';h.tabIndex=-1}
  const f=focusSel&&d.querySelector(focusSel);setTimeout(()=>{(f||h||d).focus()},30);return d}
-function konfirm(judul,teks,ya,tidak,fn){const d=showDlg('k'+Date.now(),`<h2>${judul}</h2><p>${teks}</p><div class="row"><button class="p" id="k-ya">${ya}</button><button id="k-tidak">${tidak}</button></div>`,'#k-tidak');
- d.querySelector('#k-ya').onclick=()=>{closeDlg();fn()};d.querySelector('#k-tidak').onclick=closeDlg}
+function konfirm(judul,teks,ya,tidak,fn,tdk){const d=showDlg('k'+Date.now(),`<h2>${judul}</h2><p>${teks}</p><div class="row"><button class="p" id="k-ya">${ya}</button><button id="k-tidak">${tidak}</button></div>`,'#k-tidak');
+ d.querySelector('#k-ya').onclick=()=>{closeDlg();fn()};d.querySelector('#k-tidak').onclick=()=>{closeDlg();if(tdk)tdk()}}
 function tanya(judul,teks,opsi,fn,fokus){const d=showDlg('t'+Date.now(),`<h2>${judul}</h2><p>${teks}</p>`+opsi.map((o,i)=>`<button class="opt${i===0?' p':''}" data-i="${i}">${o}</button>`).join(''),fokus!=null?`[data-i="${fokus}"]`:'[data-i="0"]');
  d.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{closeDlg();fn(+b.dataset.i)})}
 /* ---------- jaringan ---------- */
@@ -822,7 +822,7 @@ function tanyaTarget(fn){const d=showDlg('t'+Date.now(),'<h2>Tentukan skor targe
 function mulaiHost(){tanyaTarget(t=>{targetSkor=t;skor=seats.map(()=>0);ronde=1;G=null;hasilKirim=false;mulaiRonde()})}
 function mulaiRonde(){const out=G?G.players.map(p=>p.out):[];
  const lamaP=G?G.players:null;
- G=U.baru(seats.map((s,i)=>({name:s.n,bot:s.t==='bot'?1:null,out:!!out[i]})),{waktuTantangan:waktuT,skor:skor.slice(),target:targetSkor,ronde});
+ G=U.baru(seats.map((s,i)=>({name:s.n,bot:s.t==='bot'?1:null,out:!!out[i]})),{waktuTantangan:waktuT,skor:skor.slice(),target:targetSkor,ronde,mulai:(lamaP&&G.phase==='over'&&G.winner!=null)?G.winner:null});
  if(lamaP)G.players.forEach((p,i)=>{const o=lamaP[i];if(o&&o.off&&!o.out){p.off=true;p.offAt=o.offAt}});
  started=true;lastSfx=0;lastLog=0;lastChange=Date.now();
  conns.forEach(c=>sendTo(c,{mulai:1}));$('#b-ulang').hidden=false;tampilGame();publish();clearInterval(botTimer);botTimer=setInterval(tick,350)}
@@ -869,7 +869,7 @@ function nm(i){return V.players[i]?V.players[i].name:''}
 function kartuHtml(c){const sim={s:'⊘',r:'⇄',d:'+2',f:'+4',w:'★'},v=c.t==='n'?c.n:sim[c.t],pj=c.t==='n'?String(c.n):sim[c.t];
  return `<span class="cf" aria-hidden="true"><span class="cc tl">${pj}</span><span class="oval"><span class="cv">${v}</span></span><span class="cc br">${pj}</span><span class="cn">${c.c?WN[c.c]:c.t==='f'?'PLUS 4':'RUBAH WARNA'}</span></span>`}
 let marked=new Set(),actIdx=0,handKey='';
-function tampilGame(){lastTc=-1;$('#setup').hidden=true;$('#game').hidden=false;closeDlg();$('#log').innerHTML='';marked.clear();actIdx=0;handKey='';$('#g-h').focus()}
+function tampilGame(){lastTc=-1;$('#setup').hidden=true;$('#game').hidden=false;closeDlg();$('#log').innerHTML='';marked.clear();actIdx=0;handKey='';$('#g-h').focus();setTimeout(()=>{const h=$('#hand');if(h&&!$('#game').hidden&&$('#box').hidden)h.focus()},80)}
 function render(){if(!V)return;
  const top=V.top;$('#top').textContent=U.labelKartu(top)+(top.c?'':', warna '+WN[V.color]);$('#warna').textContent='Warna aktif: '+WN[V.color];$('#warna').className='chip c-'+V.color;
  $('#topcard').className='kt big c-'+(top.c||'N');$('#topcard').innerHTML=kartuHtml(top);$('#ring').className='c-'+V.color;$('#pilen').textContent=V.draw+' kartu';
@@ -954,6 +954,8 @@ function renderDlg(){const v=V;
  if(!/^(k|t|chat|exit|inv)/.test(dlgKey)&&!$('#box').hidden)closeDlg()}
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 setInterval(()=>{if(!V)return;const qt=$('#qt');if(qt&&V.q)qt.textContent='Sisa waktu '+sisaWaktu(V.q.deadline)+' detik';const ct=$('#ct');if(ct&&V.ctr)ct.textContent=sisaWaktu(V.ctr.deadline)},1000);
+function sayPemicu(){if(!V||!V.trigger)return;say('Kartu pemicu tantangan: '+U.labelKartu({t:'n',c:V.trigger.c,n:V.trigger.n})+'. Siapa pun yang memainkan kartu ini harus menjawab tantangan kuis.')}
+function saySkor(){if(!V)return;const sk=V.skor||[];say('Skor, ronde '+V.ronde+(V.target?', target '+V.target:'')+': '+V.players.map((p,i)=>(i===V.me?'Anda':p.name)+' '+(sk[i]||0)).join(', ')+'.')}
 function tampilHasil(){const v=V,kunci='over'+v.ronde+(v.tamat?'t':'');if(dlgKey===kunci&&!$('#box').hidden)return;
  const menang=v.winner===v.me,sk=(v.skor||[]).map((x,i)=>({i,n:nm(i),s:x})).sort((a,b)=>b.s-a.s);
  const judul=(menang?'Anda menang ronde '+v.ronde:esc(nm(v.winner))+' menang ronde '+v.ronde)+' dan mendapat '+v.poin+' poin';
@@ -976,7 +978,7 @@ function tutupPermainan(){vStop(true);rj=null;clearInterval(botTimer);
  if(role==='host'&&conns.length){const mig=started&&G&&G.phase!=='over'&&conns.some(c=>seats[c.seat]&&seats[c.seat].t==='teman');conns.forEach(c=>sendTo(c,mig?{hostPergi:1}:{tutup:1}))}
  {const g=guest,hp=hostPeer;if(g)sendTo(g,{pergi:1});setTimeout(()=>{try{if(g){g.peerObj?g.peerObj.destroy():g.close()}}catch(e){}try{if(hp)hp.destroy()}catch(e){}},300)}
  guest=null;hostPeer=null;conns=[];seats=[];G=null;V=null;started=false;role=null;closeDlg();keluarKeInduk()}
-function mintaKeluar(){if(!$('#game').hidden||curPg==='pg-lobby'){konfirm('Keluar dari permainan?',role==='host'&&conns.length?'Anda server. Jika Anda keluar, ruangan ditutup untuk semua pemain.':'Anda akan meninggalkan permainan ini.','Ya, keluar','Tidak, tetap bermain',()=>{if(!$('#game').hidden&&role==='host'&&G&&G.phase!=='over'&&conns.length){} tutupPermainan()})}else if(curPg==='pg-menu')keluarKeInduk();else pg(curPg==='pg-client'||curPg==='pg-peran'?(curPg==='pg-client'?'pg-peran':'pg-menu'):'pg-menu')}
+function mintaKeluar(tdk){if(!$('#game').hidden||curPg==='pg-lobby'){konfirm('Keluar dari permainan?',role==='host'&&conns.length?'Anda server. Jika Anda keluar, ruangan ditutup untuk semua pemain.':'Anda akan meninggalkan permainan ini.','Ya, keluar','Tidak, tetap bermain',()=>{if(!$('#game').hidden&&role==='host'&&G&&G.phase!=='over'&&conns.length){} tutupPermainan()},tdk)}else if(curPg==='pg-menu')keluarKeInduk();else pg(curPg==='pg-client'||curPg==='pg-peran'?(curPg==='pg-client'?'pg-peran':'pg-menu'):'pg-menu')}
 $('#b-keluar').onclick=mintaKeluar;$('#l-keluar').onclick=mintaKeluar;
 /* ---------- obrolan suara ---------- */
 let vs=null,vOn=false,vMute=false,vcalls={};const vset=new Set();
@@ -1046,7 +1048,7 @@ addEventListener('keydown',e=>{
  if(e.ctrlKey&&e.altKey&&e.code==='KeyY'){e.preventDefault();terimaUndangan();return}
  if(e.ctrlKey&&e.altKey&&e.code==='KeyX'){e.preventDefault();toParent('del');return}
  if((e.key==='PageDown'||e.key==='PageUp')&&(e.ctrlKey||e.altKey)&&!(e.ctrlKey&&e.altKey)&&!e.shiftKey){e.preventDefault();toParent('move',{d:e.key==='PageDown'?1:-1});return}
- if(e.key==='Escape'){e.preventDefault();if(!$('#box').hidden&&/^(chat|inv|k)/.test(dlgKey)){closeDlg();return}if(!$('#box').hidden&&dlgKey==='over'){closeDlg();tutupPermainan();return}if(!$('#box').hidden)return say('Selesaikan dulu pilihan yang sedang terbuka.');mintaKeluar();return}
+ if(e.key==='Escape'){e.preventDefault();if(!$('#box').hidden&&/^(chat|inv|k)/.test(dlgKey)){closeDlg();return}if(!$('#box').hidden&&dlgKey==='over'){closeDlg();tutupPermainan();return}if(!$('#box').hidden&&$('#tg')){$('#tg-no').click();return}if(!$('#box').hidden){mintaKeluar(()=>{try{if(V)renderDlg()}catch(x){}});return}mintaKeluar();return}
  if(e.ctrlKey&&e.altKey&&e.key.toLowerCase()==='u'){e.preventDefault();bukaUndang();return}
  if(e.ctrlKey&&e.altKey&&e.code==='KeyV'){e.preventDefault();vStart();return}
  if(e.ctrlKey&&e.altKey&&e.code==='KeyM'){e.preventDefault();vToggleMute();return}
@@ -1063,6 +1065,8 @@ addEventListener('keydown',e=>{
  else if(k==='t'){e.preventDefault();say(V.phase==='over'?'Permainan selesai.':V.turn===V.me?'Giliran Anda.':'Giliran '+nm(V.turn)+'.')}
  else if(k==='c'){e.preventDefault();say('Anda punya '+V.hand.length+' kartu.')}
  else if(k==='u'){e.preventDefault();seruUno()}
+ else if(k==='e'){e.preventDefault();sayPemicu()}
+ else if(k==='s'){e.preventDefault();saySkor()}
  else if(k==='l'){e.preventDefault();const l=$$('#log li').slice(-5).map(x=>x.textContent);say(l.length?l.join(' '):'Belum ada riwayat.')}
  else if(k==='y'){e.preventDefault();say(V.q&&V.phase==='quiz'?'Sisa waktu tantangan '+sisaWaktu(V.q.deadline)+' detik.':'Tidak ada hitung mundur sekarang.')}
 });
