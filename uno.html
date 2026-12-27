@@ -65,15 +65,17 @@ button.p{background:linear-gradient(180deg,color-mix(in srgb,var(--btn) 88%,#fff
 .box>div{background:var(--card);border:3px solid var(--line);border-radius:20px;padding:20px;max-width:580px;width:100%;max-height:92vh;overflow:auto;box-shadow:0 12px 0 rgba(0,0,0,.25)}
 .opt{display:block;width:100%;text-align:left;margin:6px 0}
 #log{max-height:200px;overflow:auto;padding-left:22px;margin:0}
+.lead{margin:.3em 0 .9em;max-width:46em}
 .tm{font-size:1.4em;font-weight:800}
 @media(max-width:600px){body{font-size:18px}#hand li,.kt{width:82px;height:120px}.kt.big{width:108px;height:156px}.menu .row button{min-width:0;width:100%}.cf .cv{font-size:1.8em}}
 </style></head><body>
 <div id="live" class="sr" role="status" aria-live="polite" aria-atomic="true"></div>
 <main>
-<div class="logo"><span class="u" aria-hidden="true"><i>U</i><i>N</i><i>O</i></span><h1 id="judul">UNO Technology Challenge<small>Kartu, kuis komputer, dan misi rahasia</small></h1></div>
+<div class="logo"><span class="u" aria-hidden="true"><i>U</i><i>N</i><i>O</i></span><h1 id="judul">UNO Technology Challenge<small>Kartu, kuis komputer, dan serangan virus</small></h1></div>
 
 <section id="setup">
- <div class="pg" id="pg-menu"><h2>UNO Technology Challenge</h2>
+ <div class="pg" id="pg-menu"><h2 class="sr">UNO Technology Challenge</h2>
+  <p class="lead">Permainan kartu UNO untuk 2 sampai 7 pemain, dengan tantangan kuis komputer dan serangan virus. Bisa melawan bot atau bersama teman.</p>
   <div class="row"><button class="p" id="m-solo">Main sendiri melawan bot</button><button class="p" id="m-teman">Main bersama teman</button><button id="m-bantuan">Cara bermain dan pintasan</button><button id="m-terima" hidden>Terima undangan</button><button id="m-kembali" data-kembali>Kembali</button></div></div>
  <div class="pg" id="pg-solo" hidden><h2>Main sendiri</h2>
   <p><label>Jumlah bot <select id="s-bot"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option><option>6</option></select></label></p>

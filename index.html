@@ -817,8 +817,8 @@ body.hp #hpKeys{bottom:4.4rem}
   <h1 tabindex="-1">Multi Player Game</h1>
   <p>Pilih folder permainan. Semua permainan di sini dimainkan bersama peserta lain lewat internet.</p>
   <ul class="stack">
-    <li><button class="btn g1" data-go="mputama"><span class="ico" aria-hidden="true">🏆</span><span>Game Utama Tech-Adventure: lomba mengetik, navigasi, dan Word (3 game)</span></button></li>
-    <li><button class="btn g2" data-go="mphiburan"><span class="ico" aria-hidden="true">🎉</span><span>Hiburan Tech-Adventure: Monopoli dan UNO (2 game)</span></button></li>
+    <li><button class="btn g1" data-go="mputama"><span class="ico" aria-hidden="true">🏆</span><span>Game Utama: lomba mengetik, navigasi, dan Word</span></button></li>
+    <li><button class="btn g2" data-go="mphiburan"><span class="ico" aria-hidden="true">🎉</span><span>Hiburan: Monopoli dan UNO</span></button></li>
     <li><button class="btn quiet" data-go="menu"><span class="ico" aria-hidden="true">↩️</span><span>Kembali ke menu utama</span></button></li>
   </ul>
 </section>
@@ -838,8 +838,8 @@ body.hp #hpKeys{bottom:4.4rem}
   <h1 tabindex="-1">Hiburan Tech-Adventure</h1>
   <p>Permainan santai untuk bermain bersama teman atau melawan komputer. Ada 2 game.</p>
   <ul class="stack">
-    <li><button class="btn g1" data-go="monopoli"><span class="ico" aria-hidden="true">🎲</span><span>Monopoli Tech-Adventure (bisa melawan komputer)</span></button></li>
-    <li><button class="btn g2" data-go="uno"><span class="ico" aria-hidden="true">🃏</span><span>UNO Technology Challenge (bisa melawan komputer)</span></button></li>
+    <li><button class="btn g1" data-go="monopoli"><span class="ico" aria-hidden="true">🎲</span><span>Monopoli (bisa melawan komputer)</span></button></li>
+    <li><button class="btn g2" data-go="uno"><span class="ico" aria-hidden="true">🃏</span><span>UNO (bisa melawan komputer)</span></button></li>
     <li><button class="btn quiet" data-go="multi" type="button"><span class="ico" aria-hidden="true">↩️</span><span>Kembali ke daftar folder</span></button></li>
   </ul>
 </section>
@@ -853,6 +853,8 @@ body.hp #hpKeys{bottom:4.4rem}
   #v-monopoli.full #monoFrame{position:fixed;left:0;top:0;width:100vw;height:100vh;height:100dvh;min-height:0;border:0;border-radius:0;z-index:70;background:#0b1020}
   #v-monopoli.full>h1,#v-monopoli.full>p{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
   body.monofull{overflow:hidden}
+  #v-monopoli.full{animation:none!important;transform:none!important}
+  body:not(.hp) #v-monopoli.full #monoFrame{position:fixed!important;left:0!important;top:0!important;width:100vw!important;height:100vh!important;height:100dvh!important;min-height:0!important;border:0!important;border-radius:0!important}
   /* HP: bingkai ada langsung di body (bukan di dalam main setinggi satu baris) dan tautan lompat disembunyikan selama Monopoli terbuka */
   body.hp.monofull>#monoFrame{position:fixed!important;left:0!important;top:0!important;width:100vw!important;height:calc(100vh - 4.4rem)!important;height:calc(100dvh - 4.4rem)!important;min-height:0!important;border:0!important;border-radius:0!important;z-index:70;background:#0b1020}
   body.monofull .skip{display:none!important}
