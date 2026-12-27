@@ -95,13 +95,13 @@ button.p{background:linear-gradient(180deg,color-mix(in srgb,var(--btn) 88%,#fff
  <div class="pg" id="pg-bantuan" hidden><h2>Cara bermain UNO Technology Challenge</h2>
   <div class="card"><h3>Tujuan</h3><p>Habiskan semua kartu di tangan Anda lebih dulu. Kartu yang Anda mainkan harus sama warna, sama angka, atau sama jenisnya dengan kartu teratas. Rubah Warna boleh dimainkan kapan saja dan Anda memilih warna berikutnya. Plus Dua membuat pemain berikutnya mengambil dua kartu, Plus Empat mengambil empat kartu. Pemain yang terkena boleh melawan dengan kartu sejenis, Plus Dua dengan Plus Dua dan Plus Empat dengan Plus Empat, maka tumpukan bertambah dan pemain sesudahnya yang terkena. Yang tidak punya kartu sejenis wajib mengambil seluruh tumpukan, lalu giliran dilewati. Beberapa kartu Skip, atau beberapa kartu Reverse, boleh dimainkan sekaligus dalam satu giliran: tandai dengan Spasi lalu tekan Enter. Kartu disebut angka dulu baru warna, misalnya 5 Hijau. Saat kartu Anda tinggal satu, tekan U untuk berseru UNO. UNO tidak bisa diserukan selagi kartu Anda masih dua atau lebih. Kalau lupa, lawan bisa menangkap Anda dan Anda mengambil dua kartu.</p><p>Permainan berlangsung beberapa ronde. Pemenang ronde mendapat poin dari kartu sisa lawan: kartu angka sesuai angkanya, Skip, Reverse, dan Plus Dua bernilai 20, Rubah Warna dan Plus Empat bernilai 50. Server menentukan skor target sebelum mulai. Siapa yang lebih dulu mencapai skor target memenangkan pertandingan.</p></div>
   <div class="card"><h3>Challenge Attack</h3><p>Di awal pertandingan, komputer mengacak satu kartu pemicu, misalnya Hijau 9. Semua pemain diberi tahu. Saat Anda memainkan kartu itu, Anda boleh mengaktifkan Challenge Attack. Pemain berikutnya harus menjawab tiga soal komputer dalam waktu tertentu, semuanya harus benar. Jika berhasil, dia boleh menyerahkan sampai dua kartunya kepada Anda. Jika gagal atau waktu habis, Anda boleh menyerahkan sampai dua kartu Anda kepadanya.</p></div>
-  <div class="card"><h3>Misi Rahasia</h3><p>Setiap pemain punya satu senjata rahasia yang hanya dia sendiri yang tahu. Tekan W untuk mendengarnya. Kumpulkan empat kartu yang sesuai, tandai, lalu tekan Enter untuk melepasnya. Pemain lain harus melawan dengan empat kartu senjata mereka sendiri, atau mengambil empat kartu. Setiap lawan yang berhasil melawan membuat Anda mengambil lima kartu. Senjata semua pemain berganti di setiap ronde baru, dan selalu berbeda dari ronde sebelumnya.</p></div>
+  <div class="card"><h3>Serangan Virus</h3><p>Setiap pemain boleh melepas jenis serangan virus apa pun selama kartunya lengkap, pada giliran sendiri. Tekan W untuk melihat serangan yang bisa Anda lepas sekarang beserta daftar semua serangan, atau tandai empat kartu yang sesuai lalu tekan Enter. Jenisnya: Trojan, empat kartu dua pasang angka berurutan satu warna. Worm, empat angka genap satu warna. Spyware, empat angka ganjil satu warna. Rootkit, empat angka berurutan satu warna. Botnet, empat Skip beda warna. Keylogger, empat Reverse beda warna. Ransomware, empat angka sama beda warna. Pemain lain harus melawan dengan serangan virus apa pun yang kartunya lengkap, atau mengambil empat kartu. Setiap lawan yang berhasil melawan membuat Anda mengambil lima kartu.</p></div>
   <div class="card"><h3>Pintasan keyboard</h3><ul>
    <li>Panah kiri dan kanan: pindah antar kartu di tangan. Home dan End: kartu pertama dan terakhir.</li>
    <li>Spasi: tandai atau batalkan tanda kartu, untuk memainkan beberapa kartu sekaligus.</li>
    <li>Enter: mainkan kartu yang ditandai, atau kartu yang sedang dipilih.</li>
-   <li>D: ambil kartu. P: lewati giliran setelah mengambil kartu. U: serukan UNO. K: tangkap pemain yang lupa UNO.</li>
-   <li>W: dengar senjata rahasia Anda. V: kartu terakhir di meja sebagai acuan. T: giliran siapa. C: jumlah kartu Anda sendiri. L: baca riwayat terakhir. Y: sisa waktu tantangan.</li>
+   <li>D: ambil kartu. P: lewati giliran setelah mengambil kartu. U: serukan UNO. K: tangkap pemain yang belum berseru UNO.</li>
+   <li>W: serangan virus yang bisa Anda lepas. V: kartu terakhir di meja sebagai acuan. T: giliran siapa. C: jumlah kartu Anda sendiri. L: baca riwayat terakhir. Y: sisa waktu tantangan.</li>
    <li>F3: status lengkap, termasuk jumlah kartu semua pemain. Ctrl+Alt+U: undang pemain. Ctrl+Alt+V: obrolan suara. Ctrl+Alt+M: bisukan mikrofon. Ctrl+Alt+B: siapa di obrolan suara. Ctrl+Alt+Y: terima undangan. Ctrl+PageDown dan Ctrl+PageUp: baca notifikasi. Escape: keluar dengan konfirmasi.</li></ul>
    <p>Di handphone, ketuk kartu untuk memainkannya dan tahan kartu untuk menandai. Tombol Kembali di bawah layar berfungsi seperti Escape.</p></div>
   <div class="row"><button data-back="pg-menu">Kembali</button></div></div>
@@ -121,7 +121,7 @@ button.p{background:linear-gradient(180deg,color-mix(in srgb,var(--btn) 88%,#fff
  <div class="card" id="mine"><h3 id="hand-h">Kartu Anda</h3>
   <p id="giliran"></p>
   <ul id="hand" role="listbox" aria-multiselectable="true" tabindex="0" aria-labelledby="hand-h"></ul>
-  <div class="row"><button class="p" id="b-main">Mainkan kartu</button><button id="b-ambil">Ambil kartu</button><button id="b-lewat" hidden>Lewati giliran</button><button id="b-seru">Seru UNO (U)</button><button id="b-uno" hidden>Tangkap UNO</button><button id="b-senjata">Senjata saya</button><button id="b-status">Status</button></div></div>
+  <div class="row"><button class="p" id="b-main">Mainkan kartu</button><button id="b-ambil">Ambil kartu</button><button id="b-lewat" hidden>Lewati giliran</button><button id="b-seru">Seru UNO (U)</button><button id="b-uno" hidden>Tangkap UNO</button><button id="b-senjata">Serangan virus (W)</button><button id="b-status">Status</button></div></div>
  <div class="card"><h3>Riwayat</h3><ol id="log"></ol></div>
  <div class="row"><button id="b-chat">Obrolan</button><button id="b-suara">Nyalakan obrolan suara</button><button id="b-bisu" hidden>Bisukan mikrofon</button><button id="b-ulang" hidden>Ulang permainan</button><button id="b-keluar">Keluar</button></div>
 </section>
@@ -137,20 +137,20 @@ globalThis.UNO_SOAL=[["Untuk menyalakan atau mematikan Lacak Perubahan (Track Ch
    - Dek UNO standar 108 kartu, 7 kartu per pemain, 2 sampai 7 pemain.
    - Challenge Attack dipicu satu kartu (angka + warna) yang diacak komputer tiap pertandingan.
    - Tantangan: 3 soal pengetahuan komputer, semua harus benar dalam batas waktu.
-   - Misi Rahasia: tiap pemain memegang satu senjata rahasia, diganti tiap satu putaran penuh.
+   - Serangan Virus: setiap pemain boleh melepas jenis serangan virus apa pun selama kartunya lengkap; lawan melawan dengan serangan virus apa pun juga.
    - Angka kembar boleh dimainkan sekaligus. Plus Dua dan Plus Empat bisa dilawan dengan kartu sejenis (bertumpuk); yang tidak punya wajib mengambil seluruh tumpukan.
 */
 (function(root){
 const WARNA={R:'Merah',B:'Biru',G:'Hijau',Y:'Kuning'},WARNA_KODE=['R','B','G','Y'];
 const JENIS={s:'Skip',r:'Reverse',d:'Plus Dua',w:'Rubah Warna',f:'Plus Empat'};
 const SENJATA={
- pair2:{nama:'Pasangan Berurutan',desc:'Keluarkan empat kartu: dua kartu angka yang sama dan dua kartu angka berikutnya, semuanya satu warna. Contoh: dua 3 biru dan dua 4 biru.'},
- genap:{nama:'Special Genap',desc:'Keluarkan empat kartu angka genap dengan warna yang sama.'},
- ganjil:{nama:'Special Ganjil',desc:'Keluarkan empat kartu angka ganjil dengan warna yang sama.'},
- seri:{nama:'Angka Seri',desc:'Keluarkan empat kartu angka berurutan dengan warna yang sama. Contoh: 3, 4, 5, 6 hijau.'},
- skip4:{nama:'Lompatan Mematikan',desc:'Keluarkan empat kartu Skip dengan warna yang berbeda-beda.'},
- rev4:{nama:'Putaran Mematikan',desc:'Keluarkan empat kartu Reverse dengan warna yang berbeda-beda.'},
- sakti:{nama:'Angka Sakti',desc:'Keluarkan empat kartu dengan angka yang sama dan warna yang berbeda-beda.'}
+ pair2:{nama:'Virus Trojan',desc:'Keluarkan empat kartu: dua kartu angka yang sama dan dua kartu angka berikutnya, semuanya satu warna. Contoh: dua 3 biru dan dua 4 biru.'},
+ genap:{nama:'Virus Worm',desc:'Keluarkan empat kartu angka genap dengan warna yang sama.'},
+ ganjil:{nama:'Virus Spyware',desc:'Keluarkan empat kartu angka ganjil dengan warna yang sama.'},
+ seri:{nama:'Virus Rootkit',desc:'Keluarkan empat kartu angka berurutan dengan warna yang sama. Contoh: 3, 4, 5, 6 hijau.'},
+ skip4:{nama:'Virus Botnet',desc:'Keluarkan empat kartu Skip dengan warna yang berbeda-beda.'},
+ rev4:{nama:'Virus Keylogger',desc:'Keluarkan empat kartu Reverse dengan warna yang berbeda-beda.'},
+ sakti:{nama:'Virus Ransomware',desc:'Keluarkan empat kartu dengan angka yang sama dan warna yang berbeda-beda.'}
 };
 const TIPE_SENJATA=Object.keys(SENJATA);
 const rnd=a=>a[Math.random()*a.length|0];
@@ -201,11 +201,15 @@ function cariSenjata(tipe,hand){
  return null;
 }
 
+/* setiap pemain boleh memakai jenis serangan virus apa pun */
+function jenisSerangan(cs){for(const t of TIPE_SENJATA)if(cocokSenjata(t,cs))return t;return null}
+function cariSerangan(hand){const o=[];for(const t of TIPE_SENJATA){const ids=cariSenjata(t,hand);if(ids)o.push({tipe:t,nama:SENJATA[t].nama,ids})}return o}
+
 /* ---------- permainan ---------- */
 function baru(daftar,opsi){
  opsi=opsi||{};
  const G={
-  v:1,players:daftar.map((p,i)=>({i,name:p.name,bot:p.bot==null?null:p.bot,hand:[],weapon:null,out:!!p.out})),
+  v:1,players:daftar.map((p,i)=>({i,name:p.name,bot:p.bot==null?null:p.bot,hand:[],out:!!p.out})),
   skor:opsi.skor||null,target:opsi.target||0,ronde:opsi.ronde||1,
   draw:[],disc:[],color:null,dir:1,turn:0,phase:'turn',
   trigger:{c:rnd(WARNA_KODE),n:Math.random()*10|0},
@@ -216,13 +220,12 @@ function baru(daftar,opsi){
  };
  delete G.ms;
  G.draw=mix(buatDek());
- G.players.forEach(p=>{if(p.out)return;for(let k=0;k<7;k++)p.hand.push(G.draw.pop());p.weapon=rnd(TIPE_SENJATA.filter(t=>!(opsi.senjataLama&&opsi.senjataLama[p.i]===t)))});
+ G.players.forEach(p=>{if(p.out)return;for(let k=0;k<7;k++)p.hand.push(G.draw.pop())});
  // kartu awal harus kartu angka
  let top;do{top=G.draw.pop();if(top.t!=='n'){G.draw.unshift(top);top=null}}while(!top);
  G.disc.push(top);G.color=top.c;
  {const a=G.players.filter(p=>!p.out);G.turn=a[Math.random()*a.length|0].i}
  lacakGiliran(G);G.tc=1;
- G.players.forEach(p=>{if(!p.out)log(G,'Senjata rahasia Anda di ronde ini: '+SENJATA[p.weapon].nama+'. '+SENJATA[p.weapon].desc,{only:[p.i]})});
  sfx(G,'bagi_kartu.mp3');
  return G;
 }
@@ -255,12 +258,7 @@ function bisaMain(G,c){
 }
 function adaTrigger(G,c){return c.t==='n'&&c.c===G.trigger.c&&c.n===G.trigger.n}
 
-function acakSenjataBaru(G,i){
- const lama=G.players[i].weapon,p=TIPE_SENJATA.filter(t=>t!==lama);
- G.players[i].weapon=rnd(p);
- log(G,'Senjata rahasia baru Anda: '+SENJATA[G.players[i].weapon].nama+'. '+SENJATA[G.players[i].weapon].desc,{only:[i]});
-}
-/* dipanggil setiap satu giliran selesai; setelah semua pemain aktif mendapat satu giliran, senjata diganti */
+/* dipanggil setiap satu giliran selesai; menghitung putaran */
 function hitungPutaran(G){
  G.lapTurns++;
  if(G.lapTurns>=aktif(G).length){
@@ -298,19 +296,21 @@ function validasiMain(G,i,ids){
   if(!bisaMain(G,cs[0]))return {err:'Kartu '+labelKartu(cs[0])+' tidak cocok dengan '+labelKartu(top(G))+(top(G).c?'':' warna '+WARNA[G.color])+'.'};
   return {ok:true,jenis:'satu',cs};
  }
- if(cs.length===4&&cocokSenjata(p.weapon,cs)&&G.phase==='turn')return {ok:true,jenis:'senjata',cs};
+ const serang=cs.length===4&&G.phase==='turn'&&jenisSerangan(cs);
  if(cs.every(c=>c.t==='n'&&c.n===cs[0].n)){
+  if(serang&&!cs.some(c=>bisaMain(G,c)))return {ok:true,jenis:'senjata',cs};
   if(!cs.some(c=>bisaMain(G,c)))return {err:'Tidak ada satu pun kartu yang dipilih cocok dengan kartu teratas.'};
   if(G.phase==='drawn')return {err:'Setelah mengambil kartu, hanya kartu yang baru diambil yang boleh dimainkan.'};
   return {ok:true,jenis:'kembar',cs};
  }
+ if(serang)return {ok:true,jenis:'senjata',cs};
  if(cs.every(c=>(c.t==='s'||c.t==='r')&&c.t===cs[0].t)){
   if(!cs.some(c=>bisaMain(G,c)))return {err:'Tidak ada satu pun kartu yang dipilih cocok dengan kartu teratas.'};
   if(G.phase==='drawn')return {err:'Setelah mengambil kartu, hanya kartu yang baru diambil yang boleh dimainkan.'};
   return {ok:true,jenis:'kembar',cs};
  }
- if(cs.length===4)return {err:'Empat kartu yang dipilih bukan senjata rahasia Anda ('+SENJATA[p.weapon].nama+') dan bukan angka kembar.'};
- return {err:'Beberapa kartu hanya boleh dimainkan bersamaan jika angkanya sama, semuanya Skip, semuanya Reverse, atau berupa empat kartu senjata rahasia Anda.'};
+ if(cs.length===4)return {err:'Empat kartu yang dipilih bukan serangan virus yang lengkap dan bukan angka kembar.'};
+ return {err:'Beberapa kartu hanya boleh dimainkan bersamaan jika angkanya sama, semuanya Skip, semuanya Reverse, atau berupa empat kartu serangan virus.'};
 }
 function butuhWarna(cs){const l=cs[cs.length-1];return cs.length===1&&(l.t==='w'||l.t==='f')}
 function butuhTrigger(G,cs){return cs.some(c=>adaTrigger(G,c))}
@@ -333,11 +333,11 @@ function main(G,i,ids,o){
  if(l.t==='f')sfx(G,'plus4.mp3');
  if(p.hand.length===1){
   if(o.uno){log(G,nama(G,i)+' berseru UNO!');sfx(G,'uno.mp3')}
-  else{G.unoMiss=i;G.unoAt=Date.now();log(G,nama(G,i)+' lupa berseru UNO.')}
+  else{G.unoMiss=i;G.unoAt=Date.now()}
  }
  let lompat=1,berikutnya=berikut(G,i),ev='';
  const jml=urut.length;
- if(l.t==='s'){lompat=jml+1;const k=[];for(let q=1;q<=jml;q++)k.push(nama(G,berikut(G,i,q)));ev=jml>1?jml+' kartu Skip. Dilewati: '+k.join(', ')+'.':nama(G,berikutnya)+' dilewati.'}
+ if(l.t==='s'){sfx(G,'transision.mp3');lompat=jml+1;const k=[];for(let q=1;q<=jml;q++)k.push(nama(G,berikut(G,i,q)));ev=jml>1?jml+' kartu Skip. Dilewati: '+k.join(', ')+'.':nama(G,berikutnya)+' dilewati.'}
  else if(l.t==='r'){
   if(aktif(G).length===2){lompat=jml+1;ev=(jml>1?jml+' kartu Reverse. ':'Reverse. ')+'Dengan dua pemain, giliran '+(jml%2?'kembali ke '+nama(G,i)+'.':nama(G,berikutnya)+' bermain lagi setelah dilewati dua kali.')}
   else{if(jml%2)G.dir=-G.dir;berikutnya=berikut(G,i);ev=jml>1?jml+' kartu Reverse. '+(jml%2?'Arah permainan berbalik.':'Arah kembali seperti semula.'):'Reverse. Arah permainan berbalik.'}
@@ -407,34 +407,40 @@ function serukUno(G,i){
  G.unoMiss=G.unoMiss===i?null:G.unoMiss;log(G,nama(G,i)+' berseru UNO!');sfx(G,'uno.mp3');return {ok:true};
 }
 function tangkapUno(G,i){
- if(G.unoMiss==null||G.unoMiss===i)return {err:'Tidak ada pemain yang lupa berseru UNO.'};
+ if(G.unoMiss==null||G.unoMiss===i)return {err:'Tidak ada pemain yang bisa ditangkap sekarang.'};
  const t=G.unoMiss;G.unoMiss=null;tarik(G,t,2);
- log(G,nama(G,i)+' menangkap '+nama(G,t)+' yang lupa berseru UNO. '+nama(G,t)+' mengambil dua kartu.');
- sfx(G,'jawaban_salah.mp3');return {ok:true};
+ log(G,nama(G,t)+' tertangkap oleh '+nama(G,i)+' karena belum berseru UNO, dan mengambil dua kartu.');
+ sfx(G,'tantangan_gagal.mp3');return {ok:true};
 }
 
-/* ---------- senjata ---------- */
+/* ---------- serangan virus ---------- */
+function serang(G,i,ids){
+ if(G.phase!=='turn'||G.turn!==i)return {err:'Serangan virus hanya bisa dilepas pada giliran Anda, sebelum mengambil kartu.'};
+ const p=G.players[i],cs=(ids||[]).map(id=>p.hand.find(c=>c.id===id));
+ if(cs.length!==4||cs.some(c=>!c)||!jenisSerangan(cs))return {err:'Empat kartu itu bukan serangan virus yang lengkap.'};
+ return lepasSenjata(G,i,cs);
+}
 function lepasSenjata(G,i,cs){
  const p=G.players[i];
  cs.forEach(c=>{p.hand.splice(p.hand.indexOf(c),1);G.disc.push(c)});
  const l=cs[cs.length-1];G.color=l.c;G.drawn=null;G.unoMiss=null;
- const sj=SENJATA[p.weapon];
- log(G,nama(G,i)+' melepaskan senjata rahasia '+sj.nama+' dengan '+cs.map(labelKartu).join(', ')+'. Semua pemain lain harus melawan dengan senjata rahasianya sendiri, atau mengambil empat kartu.');
+ const tp=jenisSerangan(cs),sj=SENJATA[tp];
+ log(G,nama(G,i)+' melepaskan serangan '+sj.nama+' dengan '+cs.map(labelKartu).join(', ')+'. Semua pemain lain harus melawan dengan serangan virus apa pun yang kartunya lengkap, atau mengambil empat kartu.');
  sfx(G,'taro_kartu.mp3');sfx(G,'mobil_polisi.mp3');
  const lawan=aktif(G).filter(x=>x.i!==i).map(x=>x.i);
- G.ctr={atk:i,tunggu:lawan.slice(),jawab:{},deadline:Date.now()+25000,tipe:p.weapon};
+ G.ctr={atk:i,tunggu:lawan.slice(),jawab:{},deadline:Date.now()+25000,tipe:tp};
  G.phase='counter';
- // pemain yang tidak punya kartu senjatanya langsung dianggap tidak bisa melawan
- lawan.forEach(j=>{if(!cariSenjata(G.players[j].weapon,G.players[j].hand))jawabLawan(G,j,false,true)});
+ // pemain yang tidak punya kartu serangan virus lengkap langsung dianggap tidak bisa melawan
+ lawan.forEach(j=>{if(!cariSerangan(G.players[j].hand).length)jawabLawan(G,j,false,true)});
  cekCounterSelesai(G);
  return {ok:true};
 }
 function jawabLawan(G,j,ya,diam){
  const c=G.ctr;if(!c||!c.tunggu.includes(j))return {err:'Anda tidak perlu menjawab sekarang.'};
  if(ya){
-  const ids=cariSenjata(G.players[j].weapon,G.players[j].hand);
-  if(!ids)return {err:'Kartu senjata rahasia Anda tidak lengkap, jadi Anda tidak bisa melawan.'};
-  c.jawab[j]=ids;
+  const opsi=cariSerangan(G.players[j].hand),pilih=opsi.find(o=>o.tipe===c.tipe)||opsi[0];
+  if(!pilih)return {err:'Kartu serangan virus Anda tidak lengkap, jadi Anda tidak bisa melawan.'};
+  c.jawab[j]=pilih.ids;c.pakai=c.pakai||{};c.pakai[j]=pilih.tipe;
  }else c.jawab[j]=null;
  c.tunggu=c.tunggu.filter(x=>x!==j);
  if(!diam)cekCounterSelesai(G);
@@ -450,8 +456,7 @@ function cekCounterSelesai(G){
    const cs=ids.map(id=>p.hand.find(x=>x.id===id)).filter(Boolean);
    cs.forEach(x=>{p.hand.splice(p.hand.indexOf(x),1);G.disc.push(x)});
    sukses++;
-   log(G,nama(G,j)+' berhasil melawan dengan senjata rahasia '+SENJATA[p.weapon].nama+'.');
-   acakSenjataBaru(G,j);
+   log(G,nama(G,j)+' berhasil melawan dengan '+SENJATA[(c.pakai||{})[j]||c.tipe].nama+'.');
   }else{
    tarik(G,j,4);
    log(G,nama(G,j)+' tidak melawan dan mengambil empat kartu.');
@@ -459,7 +464,6 @@ function cekCounterSelesai(G){
  });
  if(sukses>0){tarik(G,a,5*sukses);log(G,nama(G,a)+' mengambil '+(5*sukses)+' kartu karena '+sukses+' pemain berhasil melawan.');sfx(G,'tantangan_gagal.mp3')}
  else sfx(G,'tantangan_berhasil.mp3');
- acakSenjataBaru(G,a);
  G.ctr=null;
  // pemenang: penyerang lebih dulu, lalu lawan yang kartunya habis
  if(cekMenang(G,a))return;
@@ -552,7 +556,7 @@ function tampilan(G,i,now){
   me:i,phase:G.phase,turn:G.turn,dir:G.dir,color:G.color,lap:G.lap,
   top:top(G),draw:G.draw.length,trigger:G.trigger,
   players:G.players.map(x=>({i:x.i,name:x.name,n:x.hand.length,bot:x.bot!=null,out:x.out,off:!!x.off})),
-  hand:p.hand,weapon:p.weapon,drawn:G.drawn,unoMiss:G.unoMiss,
+  hand:p.hand,drawn:G.drawn,unoMiss:G.unoMiss,
   log:G.log.filter(l=>!l.only||l.only.includes(i)).slice(-40),
   sfx:G.sfx.filter(s=>!s.only||s.only.includes(i)),
   now:now||Date.now(),limit:G.limit,
@@ -565,13 +569,13 @@ function tampilan(G,i,now){
  if(G.give&&G.phase==='give')v.give={dari:G.give.dari,ke:G.give.ke,maks:G.give.maks,deadline:G.give.deadline,sukses:G.give.sukses};
  if(G.ctr&&G.phase==='counter'){
   v.ctr={atk:G.ctr.atk,deadline:G.ctr.deadline,tunggu:G.ctr.tunggu,tipe:G.ctr.tipe};
-  if(G.ctr.tunggu.includes(i))v.ctr.bisa=!!cariSenjata(p.weapon,p.hand);
+  if(G.ctr.tunggu.includes(i))v.ctr.bisa=cariSerangan(p.hand).length>0;
  }
  if(G.phase==='over'){v.winner=G.winner;v.hasil=G.hasil}
  return v;
 }
 
-const API={WARNA,WARNA_KODE,JENIS,SENJATA,TIPE_SENJATA,labelKartu,lacakGiliran,buatDek,cocokSenjata,cariSenjata,baru,top,bisaMain,adaTrigger,main,ambilKartu,lewati,tangkapUno,serukUno,ambilTumpuk,nilaiKartu,jawabLawan,cekCounterSelesai,jawabSoal,beriKartu,waktu,keluarPemain,tampilan,validasiMain,butuhWarna,butuhTrigger,aktif,berikut,mix,akhirSoal,log};
+const API={WARNA,WARNA_KODE,JENIS,SENJATA,TIPE_SENJATA,labelKartu,lacakGiliran,buatDek,cocokSenjata,cariSenjata,jenisSerangan,cariSerangan,serang,baru,top,bisaMain,adaTrigger,main,ambilKartu,lewati,tangkapUno,serukUno,ambilTumpuk,nilaiKartu,jawabLawan,cekCounterSelesai,jawabSoal,beriKartu,waktu,keluarPemain,tampilan,validasiMain,butuhWarna,butuhTrigger,aktif,berikut,mix,akhirSoal,log};
 if(typeof module!=='undefined'&&module.exports)module.exports=API;else root.UNO=API;
 })(typeof window!=='undefined'?window:globalThis);
 
@@ -599,7 +603,7 @@ function langkahBot(G,i){
   return !!u.beriKartu(G,i,urut.slice(0,n).map(c=>c.id)).ok;
  }
  if(G.phase==='counter'&&G.ctr&&G.ctr.tunggu.includes(i)){
-  return !!u.jawabLawan(G,i,!!u.cariSenjata(p.weapon,p.hand)).ok;
+  return !!u.jawabLawan(G,i,u.cariSerangan(p.hand).length>0).ok;
  }
  if(G.turn!==i)return false;
  if(G.phase==='pend'&&G.pend){
@@ -613,9 +617,9 @@ function langkahBot(G,i){
   return !!u.lewati(G,i).ok;
  }
  if(G.phase!=='turn')return false;
- // senjata rahasia
- const sj=u.cariSenjata(p.weapon,p.hand);
- if(sj&&Math.random()<0.7){const r=u.main(G,i,sj);if(r.ok)return true}
+ // serangan virus
+ const sj=u.cariSerangan(p.hand);
+ if(sj.length&&Math.random()<0.7){const r=u.serang(G,i,sj[0].ids);if(r.ok)return true}
  const bisa=p.hand.filter(c=>u.bisaMain(G,c));
  if(!bisa.length)return !!u.ambilKartu(G,i).ok;
  // pilih: utamakan kartu angka/aksi biasa, simpan Rubah Warna dan Plus Empat
@@ -661,6 +665,7 @@ const zoomSet=z=>{z=+z;if(z>=1&&z<=3)document.documentElement.style.zoom=z};zoom
 /* ---------- suara dan pengumuman ---------- */
 let st;function say(t){const l=$('#live');l.textContent='';clearTimeout(st);st=setTimeout(()=>l.textContent=t,120)}
 function sfx(f){try{new Audio('audio/'+f).play().catch(()=>{})}catch(e){}}
+function parentSfx(n){try{if(parent!==window)parent.postMessage({monopoli:'suara',nama:n},'*');else sfx('masuk.mp3')}catch(e){}}
 /* ---------- sambungan ke game utama ---------- */
 const reqs={};let rid=0;
 function pcall(op,data){return new Promise(ok=>{if(!inF)return ok({ok:false,pesan:'Fitur ini hanya tersedia dari game Tech Adventure.'});const id=++rid;reqs[id]=ok;parent.postMessage({monopoli:op,id,...data},'*');setTimeout(()=>{if(reqs[id]){delete reqs[id];ok({ok:false,pesan:'Game utama tidak menjawab. Coba lagi.'})}},15000)})}
@@ -734,7 +739,7 @@ function hostData(c,d){
    sendTo(c,{sudah:1});return setTimeout(()=>c.close(),200)}
   if(seats.length>=7){sendTo(c,{penuh:1});return setTimeout(()=>c.close(),200)}
   let n=String(d.join||'Pemain').trim().slice(0,20)||'Pemain';while(seats.some(s=>s.n===n))n+='2';
-  c.seat=seats.length;seats.push({n,t:'teman',c,tok:tk});conns.push(c);sendTo(c,{ok:1,seat:c.seat,kode});say(n+' masuk ke ruangan.');sfx('transision.mp3');broadcastLobby();return}
+  c.seat=seats.length;seats.push({n,t:'teman',c,tok:tk});conns.push(c);sendTo(c,{ok:1,seat:c.seat,kode});say(n+' masuk ke ruangan.');parentSfx('masuk');broadcastLobby();return}
  if(c.seat==null)return;
  if(d.vjoin){vset.add(c.peer);vBroadcast();return}if(d.vleave){vset.delete(c.peer);vBroadcast();return}
  if(d.act)aksi(c.seat,d.act);
@@ -757,7 +762,7 @@ function joinGo(code,n0){const n=n0||0;code=(code||$('#code').value).toUpperCase
    setTimeout(()=>{if(!ok)lagi()},15000);
    c.on('open',()=>c.send({join:MYNAME,token:myTok}));
    c.on('data',d=>{
-    if(d.ok){ok=true;seat=d.seat;kode=d.kode;window.__lobby=[];ruangMasuk('guest');say('Masuk ke ruangan. Menunggu server memulai.');sfx('transision.mp3');parentFocus()}
+    if(d.ok){ok=true;seat=d.seat;kode=d.kode;window.__lobby=[];ruangMasuk('guest');say('Masuk ke ruangan. Menunggu server memulai.');parentSfx('masuk');parentFocus()}
     if(d.penuh){gagal('Ruangan penuh.')}if(d.sudah){gagal('Permainan sudah dimulai.')}
     guestData(d)});
    c.on('close',()=>{if(guest===c&&role==='guest'){if(started)startRejoin();else{say('Koneksi ke server terputus.');selesaiOnline(true)}}else if(!ok&&!done)lagi()})})})}
@@ -765,7 +770,7 @@ $('#join').onclick=()=>joinGo();$('#code').addEventListener('keydown',e=>{if(e.k
 function guestData(d){
  if(d.snap){snapSaved=d.snap;return}if(d.hostPergi){hostPergiFlag=true;return}
     if(d.vlist){vSync(d.vlist)}
-    if(d.lobby){window.__lobby=d.lobby;if(role==='guest')renderLobby()}
+    if(d.lobby){const nn=d.lobby.filter(x=>x&&x.t!=='kosong').length;if(window.lobbyN!=null&&nn>window.lobbyN)parentSfx('masuk');window.lobbyN=nn;window.__lobby=d.lobby;if(role==='guest')renderLobby()}
     if(d.mulai){started=true;lastSfx=0;lastLog=0;hasilKirim=false;$('#b-ulang').hidden=true;tampilGame()}
     if(d.v)terima(d.v);if(d.err)say(d.err);
     if(d.chatmsg)chatAdd(d.chatmsg.n,d.chatmsg.t);
@@ -817,7 +822,7 @@ function tanyaTarget(fn){const d=showDlg('t'+Date.now(),'<h2>Tentukan skor targe
 function mulaiHost(){tanyaTarget(t=>{targetSkor=t;skor=seats.map(()=>0);ronde=1;G=null;hasilKirim=false;mulaiRonde()})}
 function mulaiRonde(){const out=G?G.players.map(p=>p.out):[];
  const lamaP=G?G.players:null;
- G=U.baru(seats.map((s,i)=>({name:s.n,bot:s.t==='bot'?1:null,out:!!out[i]})),{senjataLama:G?G.players.map(p=>p.weapon):null,waktuTantangan:waktuT,skor:skor.slice(),target:targetSkor,ronde});
+ G=U.baru(seats.map((s,i)=>({name:s.n,bot:s.t==='bot'?1:null,out:!!out[i]})),{waktuTantangan:waktuT,skor:skor.slice(),target:targetSkor,ronde});
  if(lamaP)G.players.forEach((p,i)=>{const o=lamaP[i];if(o&&o.off&&!o.out){p.off=true;p.offAt=o.offAt}});
  started=true;lastSfx=0;lastLog=0;lastChange=Date.now();
  conns.forEach(c=>sendTo(c,{mulai:1}));$('#b-ulang').hidden=false;tampilGame();publish();clearInterval(botTimer);botTimer=setInterval(tick,350)}
@@ -846,6 +851,7 @@ function aksi(i,a){if(!G||G.phase==='over')return;let r;
   case 'quiz':r=U.jawabSoal(G,i,a.o);break;
   case 'give':r=U.beriKartu(G,i,a.ids||[]);break;
   case 'ctr':r=U.jawabLawan(G,i,!!a.ya);break;
+  case 'serang':r=U.serang(G,i,a.ids||[]);break;
   default:r={err:'Aksi tidak dikenal.'}}}catch(e){r={err:'Terjadi kesalahan.'}}
  if(r&&r.err){if(i===seat)say(r.err);else{const c=conns.find(x=>x.seat===i);if(c)sendTo(c,{err:r.err})}return}
  setelah()}
@@ -871,7 +877,7 @@ function render(){if(!V)return;
  $('#pemicu').textContent='Kartu pemicu Challenge Attack: '+WN[V.trigger.c]+' '+V.trigger.n+'.';
  const ul=$('#players');ul.innerHTML='';V.players.forEach(p=>{const li=document.createElement('li');li.innerHTML=`<span class="av" aria-hidden="true">${esc(p.name.slice(0,1).toUpperCase())}</span><span><span class="pn">${esc(p.name)}${p.i===V.me?' (Anda)':''}</span>: <span class="pc">${p.out?'keluar':p.n+' kartu'}</span>${p.off&&!p.out?', terputus, ditunggu':''}${V.turn===p.i&&V.phase!=='over'?', giliran':''}</span>`;li.className=(V.turn===p.i&&V.phase!=='over'?'now ':'')+(p.off||p.out?'off':'');ul.append(li)});
  const mine=V.turn===V.me&&(V.phase==='turn'||V.phase==='drawn'||V.phase==='pend');
- $('#giliran').textContent=V.phase==='over'?'Permainan selesai.':mine?'Giliran Anda.':'Giliran '+nm(V.turn)+(V.phase==='quiz'?', sedang Challenge Attack':V.phase==='counter'?', senjata rahasia dilepas':'')+'.';
+ $('#giliran').textContent=V.phase==='over'?'Permainan selesai.':mine?'Giliran Anda.':'Giliran '+nm(V.turn)+(V.phase==='quiz'?', sedang Challenge Attack':V.phase==='counter'?', serangan virus dilepas':'')+'.';
  $('#b-ambil').disabled=!(mine&&(V.phase==='turn'||V.phase==='pend'));$('#b-ambil').textContent=V.phase==='pend'&&V.pend?'Ambil '+V.pend.n+' kartu':'Ambil kartu';$('#b-lewat').hidden=!(mine&&V.phase==='drawn');
  $('#b-uno').hidden=!(V.unoMiss!=null&&V.unoMiss!==V.me);$('#b-main').disabled=!mine;
  $('#hand').classList.toggle('mine',mine);renderHand(mine);renderDlg()}
@@ -912,8 +918,15 @@ $('#b-ambil').onclick=()=>act({k:'draw'});$('#b-lewat').onclick=()=>act({k:'skip
 function seruUno(){if(!V)return;const n=V.hand.length;
  if(n===1){act({k:'uno'});return}
  say('UNO belum bisa diserukan, kartu Anda masih '+n+'. UNO hanya bisa diserukan saat kartu tinggal satu.')}
-$('#b-senjata').onclick=sayWeapon;$('#b-status').onclick=sayStatus;
-function sayWeapon(){if(!V)return;const s=U.SENJATA[V.weapon];say('Senjata rahasia Anda: '+s.nama+'. '+s.desc+' Tandai empat kartu yang sesuai lalu tekan Enter.')}
+$('#b-senjata').onclick=bukaVirus;$('#b-status').onclick=sayStatus;
+function bukaVirus(){if(!V)return;
+ const ada=U.cariSerangan(V.hand),mine=V.turn===V.me&&V.phase==='turn';
+ const daftar=U.TIPE_SENJATA.map(t=>'<li><strong>'+esc(U.SENJATA[t].nama)+'</strong>. '+esc(U.SENJATA[t].desc)+'</li>').join('');
+ const tombol=ada.map((a,k)=>'<button class="opt p" data-v="'+k+'"'+(mine?'':' disabled')+'>Lepas '+esc(a.nama)+': '+esc(a.ids.map(id=>U.labelKartu(V.hand.find(c=>c.id===id))).join(', '))+'</button>').join('');
+ const ket=ada.length?(mine?'Kartu Anda sudah lengkap untuk '+ada.length+' serangan virus. Pilih salah satu untuk melepasnya.':'Kartu Anda sudah lengkap untuk '+ada.length+' serangan virus, tetapi serangan hanya bisa dilepas pada giliran Anda.'):'Kartu Anda belum lengkap untuk serangan virus apa pun.';
+ const d=showDlg('kvirus','<h2>Serangan virus</h2><p>'+ket+'</p>'+tombol+'<p>Semua pemain boleh memakai semua jenis serangan. Pemain lain harus melawan dengan serangan virus apa pun yang kartunya lengkap, atau mengambil empat kartu.</p><ul>'+daftar+'</ul><button class="opt" id="vr-t">Tutup</button>',ada.length&&mine?'[data-v]':'#vr-t');
+ d.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{const a=ada[+b.dataset.v];closeDlg();marked.clear();act({k:'serang',ids:a.ids})});
+ d.querySelector('#vr-t').onclick=closeDlg}
 function sisaWaktu(d){return Math.max(0,Math.ceil((d-(Date.now()-offset))/1000))}
 function sayStatus(){if(!V)return;const p=V.players.map(x=>x.name+(x.i===V.me?' (Anda)':'')+' '+(x.out?'keluar':x.n+' kartu')).join(', ');
  say('Kartu teratas '+U.labelKartu(V.top)+', warna aktif '+WN[V.color]+'. '+(V.phase==='over'?'Permainan selesai.':'Giliran '+nm(V.turn)+'.')+' Ronde '+V.ronde+', putaran '+V.lap+'. Skor: '+V.players.map(x=>x.name+' '+((V.skor&&V.skor[x.i])||0)).join(', ')+', target '+V.target+'. Arah '+(V.dir===1?'searah':'berbalik')+'. Kartu pemicu '+WN[V.trigger.c]+' '+V.trigger.n+'. Tumpukan ambil '+V.draw+' kartu. '+p+'.')}
@@ -936,7 +949,7 @@ function renderDlg(){const v=V;
   d.querySelectorAll('[data-id]').forEach(b=>b.onclick=()=>{closeDlg();jalankanIds([+b.dataset.id])});
   d.querySelector('#pd-ambil').onclick=()=>{closeDlg();act({k:'draw'})};return}
  if(v.phase==='counter'&&v.ctr&&v.ctr.tunggu.includes(v.me)){const s=U.SENJATA[v.ctr.tipe];
-  const d=showDlg('ctr'+v.ctr.atk+v.ctr.tipe,`<h2>${esc(nm(v.ctr.atk))} melepas senjata rahasia</h2><p>Senjatanya: ${esc(s.nama)}. Anda punya kartu lengkap untuk senjata rahasia Anda sendiri, jadi Anda bisa melawan. Jika berhasil, ${esc(nm(v.ctr.atk))} mengambil lima kartu. Jika tidak melawan, Anda mengambil empat kartu.</p><p class="tm">Sisa waktu <span id="ct">${sisaWaktu(v.ctr.deadline)}</span> detik</p><button class="opt p" id="c-ya">Lawan dengan senjata saya</button><button class="opt" id="c-no">Ambil empat kartu</button>`,'#c-ya');
+  const d=showDlg('ctr'+v.ctr.atk+v.ctr.tipe,`<h2>${esc(nm(v.ctr.atk))} melepas serangan virus</h2><p>Serangannya: ${esc(s.nama)}. Anda punya kartu serangan virus yang lengkap, jadi Anda bisa melawan. Jika berhasil, ${esc(nm(v.ctr.atk))} mengambil lima kartu. Jika tidak melawan, Anda mengambil empat kartu.</p><p class="tm">Sisa waktu <span id="ct">${sisaWaktu(v.ctr.deadline)}</span> detik</p><button class="opt p" id="c-ya">Lawan dengan serangan virus</button><button class="opt" id="c-no">Ambil empat kartu</button>`,'#c-ya');
   d.querySelector('#c-ya').onclick=()=>{closeDlg();act({k:'ctr',ya:true})};d.querySelector('#c-no').onclick=()=>{closeDlg();act({k:'ctr',ya:false})};return}
  if(!/^(k|t|chat|exit|inv)/.test(dlgKey)&&!$('#box').hidden)closeDlg()}
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -1021,9 +1034,12 @@ $('#undang').onclick=bukaUndang;
 /* musik ruang tunggu = sama dengan Monopoli: audio/backsound_monopoly.mp3, volume kecil, Alt+panah kiri/kanan mengatur; berhenti saat permainan dimulai */
 let bsVol=.08;try{const v=parseFloat(localStorage.getItem('monoBsVol2'));if(v>=0&&v<=1)bsVol=v}catch(e){}
 const BSU=new Audio('audio/backsound_monopoly.mp3');BSU.loop=true;BSU.volume=bsVol;
-const bsuNow=()=>{const want=$('#game').hidden;if(!want){if(!BSU.paused)BSU.pause();return}if(BSU.paused)BSU.play().catch(()=>{})};
+const BSG=new Audio('audio/backsound_uno.mp3');BSG.loop=true;BSG.volume=bsVol;
+const bsuNow=()=>{const gm=!$('#game').hidden,fin=gm&&typeof V!=='undefined'&&V&&V.phase==='over';
+ if(gm){if(!BSU.paused)BSU.pause()}else if(BSU.paused)BSU.play().catch(()=>{});
+ if(gm&&!fin){if(BSG.paused)BSG.play().catch(()=>{})}else if(!BSG.paused)BSG.pause()};
 addEventListener('keydown',e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(!d||!e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();e.stopPropagation();
-bsVol=Math.max(0,Math.min(1,Math.round((bsVol+d*.05)*100)/100));BSU.volume=bsVol;try{localStorage.setItem('monoBsVol2',bsVol)}catch(x){}
+bsVol=Math.max(0,Math.min(1,Math.round((bsVol+d*.05)*100)/100));BSU.volume=bsVol;BSG.volume=bsVol;try{localStorage.setItem('monoBsVol2',bsVol)}catch(x){}
 say(bsVol<=0?'Musik latar mati.':bsVol>=1?'Volume musik latar maksimal, 100 persen.':'Volume musik latar '+Math.round(bsVol*100)+' persen.')},true);
 bsuNow();['pointerdown','keydown'].forEach(ev=>document.addEventListener(ev,bsuNow,true));setInterval(bsuNow,500);
 addEventListener('keydown',e=>{
@@ -1041,8 +1057,8 @@ addEventListener('keydown',e=>{
  const k=e.key.toLowerCase();
  if(k==='d'){e.preventDefault();if(!$('#b-ambil').disabled)act({k:'draw'});else say('Anda belum bisa mengambil kartu.')}
  else if(k==='p'){e.preventDefault();if(!$('#b-lewat').hidden)act({k:'skip'})}
- else if(k==='k'){e.preventDefault();if(!$('#b-uno').hidden)act({k:'catch'});else say('Tidak ada pemain yang lupa berseru UNO.')}
- else if(k==='w'){e.preventDefault();sayWeapon()}
+ else if(k==='k'){e.preventDefault();if(!$('#b-uno').hidden)act({k:'catch'});else say('Tidak ada pemain yang bisa ditangkap sekarang.')}
+ else if(k==='w'){e.preventDefault();bukaVirus()}
  else if(k==='v'){e.preventDefault();say('Kartu terakhir di meja: '+U.labelKartu(V.top)+(V.top.c?'':', warna aktif '+WN[V.color])+'. Warna yang harus diikuti: '+WN[V.color]+'.')}
  else if(k==='t'){e.preventDefault();say(V.phase==='over'?'Permainan selesai.':V.turn===V.me?'Giliran Anda.':'Giliran '+nm(V.turn)+'.')}
  else if(k==='c'){e.preventDefault();say('Anda punya '+V.hand.length+' kartu.')}
