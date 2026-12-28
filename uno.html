@@ -76,7 +76,7 @@ button.p{background:linear-gradient(180deg,color-mix(in srgb,var(--btn) 88%,#fff
 <section id="setup">
  <div class="pg" id="pg-menu"><h2 class="sr">UNO Technology Challenge</h2>
   <p class="lead">Permainan kartu UNO untuk 2 sampai 7 pemain, dengan tantangan kuis komputer dan serangan virus. Bisa melawan bot atau bersama teman.</p>
-  <div class="row"><button class="p" id="m-solo">Main sendiri melawan bot</button><button class="p" id="m-teman">Main bersama teman</button><button id="m-bantuan">Cara bermain dan pintasan</button><button id="m-terima" hidden>Terima undangan</button><button id="m-kembali" data-kembali>Kembali</button></div></div>
+  <div class="row"><button class="p" id="m-solo">Main sendiri melawan bot</button><button class="p" id="m-teman">Main bersama teman</button><button id="m-bantuan">Cara bermain dan pintasan</button><button id="m-kembali" data-kembali>Kembali</button></div></div>
  <div class="pg" id="pg-solo" hidden><h2>Main sendiri</h2>
   <p><label>Jumlah bot <select id="s-bot"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option><option>6</option></select></label></p>
   <p><label>Waktu tantangan <select id="s-waktu"><option value="30">30 detik</option><option value="60" selected>60 detik</option><option value="90">90 detik</option><option value="120">120 detik</option></select></label></p>
@@ -93,7 +93,7 @@ button.p{background:linear-gradient(180deg,color-mix(in srgb,var(--btn) 88%,#fff
    <button id="add-bot">Tambah bot</button>
    <label>Waktu tantangan <select id="l-waktu"><option value="30">30 detik</option><option value="60" selected>60 detik</option><option value="90">90 detik</option><option value="120">120 detik</option></select></label>
    <button id="undang">Undang pemain</button><button class="p" id="l-mulai">Mulai permainan</button></div>
-  <div class="row"><button id="terima" hidden>Terima undangan</button><button id="l-keluar">Keluar dari ruangan</button></div></div>
+  <div class="row"><button id="l-keluar">Keluar dari ruangan</button></div></div>
  <div class="pg" id="pg-bantuan" hidden><h2>Cara bermain UNO Technology Challenge</h2>
   <div class="card"><h3>Tujuan</h3><p>Habiskan semua kartu di tangan Anda lebih dulu. Kartu yang Anda mainkan harus sama warna, sama angka, atau sama jenisnya dengan kartu teratas. Rubah Warna boleh dimainkan kapan saja dan Anda memilih warna berikutnya. Plus Dua membuat pemain berikutnya mengambil dua kartu, Plus Empat mengambil empat kartu. Pemain yang terkena boleh melawan dengan kartu sejenis, Plus Dua dengan Plus Dua dan Plus Empat dengan Plus Empat, maka tumpukan bertambah dan pemain sesudahnya yang terkena. Yang tidak punya kartu sejenis wajib mengambil seluruh tumpukan, lalu giliran dilewati. Beberapa kartu Skip, atau beberapa kartu Reverse, boleh dimainkan sekaligus dalam satu giliran: tandai dengan Spasi lalu tekan Enter. Kartu disebut angka dulu baru warna, misalnya 5 Hijau. Saat kartu Anda tinggal satu, tekan U untuk berseru UNO. UNO tidak bisa diserukan selagi kartu Anda masih dua atau lebih. Kalau lupa, lawan bisa menangkap Anda dan Anda mengambil dua kartu.</p><p>Permainan berlangsung beberapa ronde. Pemenang ronde mendapat poin dari kartu sisa lawan: kartu angka sesuai angkanya, Skip, Reverse, dan Plus Dua bernilai 20, Rubah Warna dan Plus Empat bernilai 50. Server menentukan skor target sebelum mulai. Siapa yang lebih dulu mencapai skor target memenangkan pertandingan.</p></div>
   <div class="card"><h3>Challenge Attack</h3><p>Di awal pertandingan, komputer mengacak satu kartu pemicu, misalnya Hijau 9. Semua pemain diberi tahu. Saat Anda memainkan kartu itu, Anda boleh mengaktifkan Challenge Attack. Pemain berikutnya harus menjawab tiga soal komputer dalam waktu tertentu, semuanya harus benar. Jika berhasil, dia boleh menyerahkan sampai dua kartunya kepada Anda. Jika gagal atau waktu habis, Anda boleh menyerahkan sampai dua kartu Anda kepadanya.</p></div>
@@ -687,7 +687,6 @@ $('#m-solo').onclick=()=>pg('pg-solo');$('#m-teman').onclick=()=>pg('pg-peran');
 $('#m-kembali').onclick=()=>keluarKeInduk();
 function toParent(op,d){try{if(inF)parent.postMessage({monopoli:'notif',op,d:d&&d.d},'*')}catch(e){}}
 function terimaUndangan(){if($('#box').hidden)toParent('act');else say('Selesaikan dulu pilihan yang sedang terbuka.')}
-['#m-terima','#terima'].forEach(x=>{const b=$(x);b.hidden=!(inF&&HP);b.onclick=terimaUndangan});
 if(!inF)$('#m-kembali').hidden=true;
 function keluarKeInduk(){try{if(inF)parent.postMessage({monopoli:'keluar'},'*')}catch(e){}}
 /* ---------- dialog ---------- */

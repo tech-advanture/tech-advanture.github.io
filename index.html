@@ -817,8 +817,8 @@ body.hp #hpKeys{bottom:4.4rem}
   <h1 tabindex="-1">Multi Player Game</h1>
   <p>Pilih folder permainan. Semua permainan di sini dimainkan bersama peserta lain lewat internet.</p>
   <ul class="stack">
-    <li><button class="btn g1" data-go="mputama"><span class="ico" aria-hidden="true">🏆</span><span>Game Utama: lomba mengetik, navigasi, dan Word</span></button></li>
-    <li><button class="btn g2" data-go="mphiburan"><span class="ico" aria-hidden="true">🎉</span><span>Hiburan: Monopoli dan UNO</span></button></li>
+    <li><button class="btn g1" data-go="mputama"><span class="ico" aria-hidden="true">🏆</span><span>Game Utama Tech-Adventure</span></button></li>
+    <li><button class="btn g2" data-go="mphiburan"><span class="ico" aria-hidden="true">🎉</span><span>Hiburan Tech-Adventure</span></button></li>
     <li><button class="btn quiet" data-go="menu"><span class="ico" aria-hidden="true">↩️</span><span>Kembali ke menu utama</span></button></li>
   </ul>
 </section>
@@ -9438,5 +9438,122 @@ loadAll(); bindUI(); startApp();
 })();
 </script>
 
+<style id="temaModern">
+/* ===================================================================
+   TEMA MODERN (lapisan penyegar di atas TEMA CERIA).
+   Hanya tampilan: warna, bayangan, gerak halus. Tidak mengubah struktur,
+   label, urutan Tab, atau perilaku pembaca layar. Tidak memakai teks hiasan
+   (tanpa content berisi huruf) dan tidak memakai filter/blur pada .view agar
+   bingkai layar penuh Monopoli dan UNO tidak bergeser.
+   Tidak berlaku pada Kontras sangat tinggi (data-contrast="tinggi").
+   =================================================================== */
+:root{
+  --glass:rgba(255,255,255,.90);
+  --ring:rgba(255,255,255,.75);
+  --lift:0 28px 60px -26px rgba(47,63,208,.45),0 8px 18px -10px rgba(23,32,66,.18);
+  --chev:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 5l7 7-7 7'/%3E%3C/svg%3E");
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--glass:rgba(19,27,48,.92);--ring:rgba(255,255,255,.10);--lift:0 28px 60px -26px rgba(0,0,0,.8),0 8px 18px -10px rgba(0,0,0,.5)}
+}
+:root[data-theme="dark"]{--glass:rgba(19,27,48,.92);--ring:rgba(255,255,255,.10);--lift:0 28px 60px -26px rgba(0,0,0,.8),0 8px 18px -10px rgba(0,0,0,.5)}
+
+/* latar: beberapa lapis cahaya lembut yang bergeser pelan */
+:root:not([data-contrast="tinggi"]) body{
+  background:
+    radial-gradient(60rem 36rem at 8% -6%,rgba(255,183,3,.34),transparent 62%),
+    radial-gradient(50rem 34rem at 100% 8%,rgba(122,47,208,.16),transparent 60%),
+    radial-gradient(54rem 38rem at 92% 108%,rgba(47,63,208,.20),transparent 62%),
+    linear-gradient(180deg,#FFF3D6 0,#FFF8EC 240px,#EBF3FF 100%) fixed;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]):not([data-contrast="tinggi"]) body{
+    background:
+      radial-gradient(60rem 36rem at 8% -6%,rgba(255,213,74,.16),transparent 62%),
+      radial-gradient(50rem 34rem at 100% 8%,rgba(154,168,255,.16),transparent 60%),
+      radial-gradient(54rem 38rem at 92% 108%,rgba(127,227,196,.14),transparent 62%),
+      linear-gradient(180deg,#1b1f45 0,#11142B 300px,#0c1022 100%) fixed;
+  }
+}
+:root[data-theme="dark"]:not([data-contrast="tinggi"]) body{
+  background:
+    radial-gradient(60rem 36rem at 8% -6%,rgba(255,213,74,.16),transparent 62%),
+    radial-gradient(50rem 34rem at 100% 8%,rgba(154,168,255,.16),transparent 60%),
+    radial-gradient(54rem 38rem at 92% 108%,rgba(127,227,196,.14),transparent 62%),
+    linear-gradient(180deg,#1b1f45 0,#11142B 300px,#0c1022 100%) fixed;
+}
+:root:not([data-contrast="tinggi"]) body::before{animation:tmDrift 26s ease-in-out infinite alternate}
+:root:not([data-contrast="tinggi"]) body::after{animation:tmDrift 32s ease-in-out infinite alternate-reverse}
+@keyframes tmDrift{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(3rem,2rem,0) scale(1.12)}}
+
+/* kartu layar */
+:root:not([data-contrast="tinggi"]) .view{
+  background:var(--glass);border:1px solid var(--line);border-radius:1.8rem;
+  box-shadow:inset 0 1px 0 var(--ring),var(--lift);
+}
+:root:not([data-contrast="tinggi"]) .view::before{height:.6rem;box-shadow:0 6px 18px -4px rgba(122,47,208,.55)}
+:root:not([data-contrast="tinggi"]) .view:has(#stage){background:transparent;border:0;box-shadow:none}
+:root:not([data-contrast="tinggi"]) .ztools{
+  background:var(--glass);border:1px solid var(--line);border-radius:99px;box-shadow:0 10px 24px -14px rgba(23,32,66,.4);
+}
+
+/* judul: gradasi hanya antara dua warna berkontras tinggi; fokus lebih halus */
+:root:not([data-contrast="tinggi"]) h1{
+  color:var(--accent);
+  background:linear-gradient(92deg,var(--g1) 0,var(--g2) 100%);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]):not([data-contrast="tinggi"]) h1{background:linear-gradient(92deg,#FFD54A 0,#7FE3C4 100%);-webkit-background-clip:text;background-clip:text}
+}
+:root[data-theme="dark"]:not([data-contrast="tinggi"]) h1{background:linear-gradient(92deg,#FFD54A 0,#7FE3C4 100%);-webkit-background-clip:text;background-clip:text}
+:root:not([data-contrast="tinggi"]) h1:focus-visible{outline:3px solid var(--focus);outline-offset:8px;border-radius:1rem;-webkit-text-fill-color:transparent}
+@media (forced-colors:active){h1{background:none!important;-webkit-text-fill-color:currentColor!important;color:CanvasText!important}}
+
+/* gambar beranda */
+:root:not([data-contrast="tinggi"]) .hero img{border-radius:1.5rem;box-shadow:0 26px 50px -24px rgba(47,63,208,.55),0 6px 16px -8px rgba(23,32,66,.25)}
+
+/* tombol: bayangan warna, kilau bawah (gelap, jadi kontras tidak turun), panah hiasan tanpa teks */
+:root:not([data-contrast="tinggi"]) .btn{
+  border-radius:1.15rem;
+  transition:transform .16s cubic-bezier(.2,.8,.2,1),box-shadow .16s,background .16s,filter .16s;
+}
+:root:not([data-contrast="tinggi"]) .btn.g1,:root:not([data-contrast="tinggi"]) .btn.g2,:root:not([data-contrast="tinggi"]) .btn.g3,
+:root:not([data-contrast="tinggi"]) .btn.g4,:root:not([data-contrast="tinggi"]) .btn.g5{
+  background-image:linear-gradient(180deg,rgba(0,0,0,0) 48%,rgba(0,0,0,.10) 100%);
+}
+:root:not([data-contrast="tinggi"]) .btn.g1:hover{box-shadow:0 7px 0 var(--g1-edge),0 18px 30px -12px var(--g1)}
+:root:not([data-contrast="tinggi"]) .btn.g2:hover{box-shadow:0 7px 0 var(--g2-edge),0 18px 30px -12px var(--g2)}
+:root:not([data-contrast="tinggi"]) .btn.g3:hover{box-shadow:0 7px 0 var(--g3-edge),0 18px 30px -12px var(--g3)}
+:root:not([data-contrast="tinggi"]) .btn.g4:hover{box-shadow:0 7px 0 var(--g4-edge),0 18px 30px -12px var(--g4)}
+:root:not([data-contrast="tinggi"]) .btn.g5:hover{box-shadow:0 7px 0 var(--g5-edge),0 18px 30px -12px var(--g5)}
+:root:not([data-contrast="tinggi"]) .btn .ico{width:2.75rem;height:2.75rem;border-radius:.95rem;box-shadow:inset 0 0 0 2px rgba(255,255,255,.22)}
+:root:not([data-contrast="tinggi"]) .stack>li>.btn::after{
+  content:"";margin-left:auto;flex:0 0 1.25rem;height:1.25rem;background:currentColor;opacity:.7;
+  -webkit-mask:var(--chev) center/contain no-repeat;mask:var(--chev) center/contain no-repeat;
+  transition:transform .16s;
+}
+:root:not([data-contrast="tinggi"]) .stack>li>.btn:hover::after{transform:translateX(4px);opacity:1}
+
+/* daftar tombol muncul bergantian (mati otomatis bila perangkat meminta kurangi gerakan) */
+:root:not([data-contrast="tinggi"]) .view:not([hidden]) .stack>li{animation:tmRise .4s cubic-bezier(.2,.8,.2,1) both}
+:root:not([data-contrast="tinggi"]) .view:not([hidden]) .stack>li:nth-child(2){animation-delay:.04s}
+:root:not([data-contrast="tinggi"]) .view:not([hidden]) .stack>li:nth-child(3){animation-delay:.08s}
+:root:not([data-contrast="tinggi"]) .view:not([hidden]) .stack>li:nth-child(4){animation-delay:.12s}
+:root:not([data-contrast="tinggi"]) .view:not([hidden]) .stack>li:nth-child(5){animation-delay:.16s}
+:root:not([data-contrast="tinggi"]) .view:not([hidden]) .stack>li:nth-child(n+6){animation-delay:.2s}
+@keyframes tmRise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+/* kotak pesan yang masih kosong tidak boleh tampil sebagai batang berwarna.
+   Elemen tetap ada di pohon aksesibilitas, jadi pengumuman status tetap terbaca. */
+.note:empty{background:none;border:0;padding:0;margin:0;min-height:0;height:0;overflow:hidden}
+
+/* kolom isian dan pilihan */
+:root:not([data-contrast="tinggi"]) input[type=text],:root:not([data-contrast="tinggi"]) select{box-shadow:inset 0 2px 0 rgba(23,32,66,.05);transition:border-color .15s,box-shadow .15s}
+:root:not([data-contrast="tinggi"]) input[type=text]:focus,:root:not([data-contrast="tinggi"]) select:focus{border-color:var(--accent)}
+::selection{background:var(--sun);color:#14161f}
+html{scrollbar-color:var(--line) transparent}
+@media (prefers-reduced-motion:reduce){body::before,body::after{animation:none!important}}
+</style>
 </body>
 </html>
