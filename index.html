@@ -373,6 +373,7 @@ input::placeholder,textarea::placeholder{color:#444!important;opacity:1}
 select option{color:#000;background:#fff}
 input:-webkit-autofill,input:-webkit-autofill:focus{-webkit-text-fill-color:#000;box-shadow:0 0 0 1000px #fff inset}
 
+#wtFrame{width:100%;height:70vh;min-height:420px;border:4px solid var(--line);border-radius:.8rem;background:#fff;display:block}
 #edDoc{background:#fff;color:#000;border:4px solid var(--line);border-radius:.8rem;padding:1rem 1.2rem;font-family:Georgia,'Times New Roman',serif;font-size:1.35rem;line-height:1.7;min-height:9rem;margin:.6rem 0 1rem}
 #edDoc:focus{outline:4px solid var(--focus);outline-offset:3px}
 #edDoc p{margin:0 0 .8rem}
@@ -902,6 +903,7 @@ body.hp #hpKeys{bottom:4.4rem}
   <div id="edQ" role="application" tabindex="-1" aria-label="Soal" hidden><h2 aria-hidden="true">Soal per baris</h2><ul id="edQList" aria-hidden="true"></ul><p aria-hidden="true">Panah atas dan bawah pindah baris. Ctrl+panah kiri atau kanan pindah kata. Panah kiri atau kanan pindah huruf. Escape kembali ke lembar jawaban.</p></div>
   <p id="edDocLabel"><strong>Dokumen. Sunting di sini, lalu tekan Enter.</strong></p>
   <div id="edDoc" contenteditable="false" role="textbox" aria-multiline="true" aria-labelledby="edDocLabel" spellcheck="false" autocapitalize="off" autocorrect="off" translate="no"></div>
+  <div id="wtWrap" hidden><iframe id="wtFrame" title="Dokumen Word, latihan tabel" allow="clipboard-read; clipboard-write"></iframe></div>
   <p id="edFb" role="status"></p>
   <div class="stack">
     <button class="btn primary" id="btnEdSubmit">Kirim jawaban (Enter)</button>
@@ -4696,7 +4698,7 @@ function edReportBody(info,ul,wl){
   addStat(ul,'Batas salah yang diizinkan',String(ED_MAXWRONG));
   addStat(ul,'Tombol yang ditekan saat menyunting',String(info.keys));
   addStat(ul,'Perintah diulang (F2)',info.repeats+' kali');
-  addStat(ul,'Bantuan hasil yang benar (Tab)',info.hints+' kali');
+  addStat(ul,'Bantuan hasil yang benar (Tab, atau F8 di level 9 dan 10)',info.hints+' kali');
   addStat(ul,'Total waktu yang dihabiskan',fmtDur(info.timeMs));
   addStat(ul,'Rata-rata waktu per soal',fmtSec(info.timeMs/Math.max(1,info.answered))+' detik');
   $('#reportWrongHead').textContent=info.passed?'Soal yang masih salah, beserta caranya':'Pembahasan: cara mengerjakan soal yang salah';
@@ -4873,7 +4875,7 @@ function lbShowResultEd(me,rm,h,n,maxWin){
     addStat(stats,'Tahap tertinggi yang dicapai','Level '+(log.length?lbEdLevel(log.length-1):'-'));
     addStat(stats,'Tombol yang ditekan',String(me.keys));
     addStat(stats,'Soal dibuka per baris dengan F2',me.repeats+' kali');
-    addStat(stats,'Bantuan hasil yang benar (Tab)',me.hints+' kali');
+    addStat(stats,'Bantuan hasil yang benar (Tab, atau F8 di level 9 dan 10)',me.hints+' kali');
     addStat(stats,'Rata-rata waktu per soal',fmtSec(ms/Math.max(1,log.length))+' detik');
     var bad=log.filter(function(x){return !x.ok;});
     bad.forEach(function(x){addLi(wl,'Soal '+x.n+' (setara level '+x.lv+'): '+x.prompt+' Hasil yang benar: '+x.expect+' '+(x.timeout?'Waktu habis. ':'Dokumen Anda: '+x.typed+'. ')+(x.why&&!x.timeout?'Penyebab: '+x.why+'.':''));});
@@ -9433,6 +9435,463 @@ show=function(id,focusSel){
   return r;
 };
 tmpIkon();
+
+/* ===== LATIHAN WORD LEVEL 9 DAN 10: TABEL =====
+   Dokumen disunting di halaman wordtabel.html (Word tiruan berbahasa Inggris dengan pita menu) yang dimuat di dalam bingkai.
+   Di sini ada pembuat soal (30 soal per level), penilai, pembaca dokumen, dan sambungan ke alur Latihan Word yang sudah ada.
+   Fungsi lama dibungkus, bukan diganti, sehingga level 1 sampai 8 dan Lomba Word tidak berubah.
+   Bentuk dokumen (snapshot dari bingkai) dan bentuk target (spec) sama:
+   paragraf {t:'p',x,b,i,u,a,z,h,l}  tabel {t:'t',rows:[[{x,b,i,u,a,z,v}]]}
+   b,i,u: 'all' | 'none' | 'mix'.  a: l c r j.  z: ukuran huruf.  h: heading 0 sampai 3.  l: spasi baris.  v: t m b (rata vertikal sel). */
+var WT_N=30, WT_CACHE={}, WT_ON=false, WT_WANT=false;
+var WT_NAMES=['Dina','Rafi','Budi','Sari','Andi','Tika','Joko','Lina','Maya','Fajar','Putri','Doni','Rina','Hadi','Wulan','Eka','Bayu','Nisa','Gita','Yoga','Citra','Dimas','Farah','Galih','Hana','Indra','Kiki','Lutfi','Mira','Nanda'];
+var WT_DAYS=['Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'];
+var WT_TH=[
+ {t:'Data siswa peserta lomba karaoke',c:['Nama','Jenis lagu'],p:[WT_NAMES,['Pop','Dangdut','Rock','Jazz','Balada','Keroncong','Reggae']]},
+ {t:'Daftar nilai ulangan harian',c:['Nama','Pelajaran','Nilai'],p:[WT_NAMES,['Matematika','Biologi','Sejarah','Ekonomi','Geografi','Fisika','Kimia'],['70','75','80','85','90','95','65','78','88','92']]},
+ {t:'Jadwal piket kelas',c:['Hari','Petugas','Tugas'],p:[WT_DAYS,WT_NAMES,['Menyapu','Mengepel','Menghapus papan','Membuang sampah','Menyiram tanaman','Merapikan buku']]},
+ {t:'Harga buah di pasar',c:['Buah','Harga','Stok'],p:[['Apel','Jeruk','Mangga','Pisang','Salak','Nanas','Semangka','Pepaya','Anggur'],['12000','8000','15000','6000','20000','9000','5000','18000'],['10','25','40','15','30','50','8','22']]},
+ {t:'Anggota klub komputer',c:['Nama','Kelas','Hobi'],p:[WT_NAMES,['X IPA','X IPS','XI IPA','XI IPS','XII IPA','XII IPS'],['Membaca','Menulis','Menggambar','Bermain musik','Memasak','Fotografi','Berkebun']]},
+ {t:'Hasil panen bulan ini',c:['Kebun','Hasil','Berat'],p:[['Kebun A','Kebun B','Kebun C','Kebun D','Kebun E','Kebun F'],['Jagung','Padi','Cabai','Tomat','Kopi','Kakao','Kedelai'],['120','300','45','80','150','210','60','95']]},
+ {t:'Koleksi perpustakaan sekolah',c:['Judul','Penulis','Tahun'],p:[['Belajar Komputer','Ilmu Bumi','Dasar Ekonomi','Cerita Rakyat','Kamus Besar','Atlas Dunia','Seni Musik','Sejarah Nusantara'],WT_NAMES,['2015','2018','2020','2012','2019','2021','2017','2016']]},
+ {t:'Pengeluaran mingguan',c:['Hari','Keperluan','Biaya'],p:[WT_DAYS,['Makan siang','Transportasi','Buku','Pulsa','Kopi','Parkir','Alat tulis'],['15000','10000','25000','20000','8000','5000','12000','30000']]},
+ {t:'Jadwal latihan olahraga',c:['Hari','Cabang','Jam'],p:[WT_DAYS,['Renang','Voli','Futsal','Atletik','Catur','Bulu tangkis','Tenis meja'],['07.00','08.30','15.00','16.30','09.00','13.00']]},
+ {t:'Daftar belanja dapur',c:['Barang','Jumlah','Harga'],p:[['Beras','Gula','Minyak','Telur','Tepung','Garam','Susu','Teh','Kopi'],['2 kg','1 kg','2 liter','1 lusin','500 gram','3 bungkus','4 kotak'],['26000','14000','32000','28000','9000','5000','60000','18000']]},
+ {t:'Inventaris laboratorium komputer',c:['Perangkat','Jumlah','Kondisi'],p:[['Monitor','Keyboard','Mouse','Printer','Scanner','Proyektor','Router','Kabel LAN'],['12','20','15','3','2','1','4','30'],['Baik','Rusak ringan','Baik sekali','Perlu servis']]},
+ {t:'Jadwal acara radio sekolah',c:['Hari','Acara','Jam'],p:[WT_DAYS,['Berita pagi','Musik santai','Kuis ilmu','Cerita malam','Info sekolah','Obrolan siswa','Lagu daerah'],['06.30','10.00','12.30','16.00','19.00','20.30']]},
+ {t:'Peserta pelatihan menulis',c:['Nama','Asal sekolah','Kelas'],p:[WT_NAMES,['SMA 1','SMA 2','SMK 3','MA 1','SMP 4'],['10','11','12','9','8']]},
+ {t:'Daftar kegiatan bakti sosial',c:['Kegiatan','Tempat','Tanggal'],p:[['Donor darah','Kerja bakti','Bagi sembako','Penghijauan','Bersih sungai','Baca buku'],['Balai desa','Masjid','Sekolah','Lapangan','Taman kota','Pasar'],['5 Mei','12 Mei','19 Mei','26 Mei','2 Juni','9 Juni']]}
+];
+var WT_ORD=['pertama','kedua','ketiga','keempat','kelima','keenam','ketujuh'];
+var WT_EXTRA=[ ['Status',['Hadir','Lunas','Selesai','Diterima','Terkirim','Aktif']], ['Catatan',['Baik','Cukup','Perlu revisi','Lengkap','Menyusul','Disetujui']], ['Paraf',['Sudah','Belum','Sudah','Belum','Sudah','Sudah']], ['Ket',['Ya','Tidak','Ya','Ya','Tidak','Ya']] ];
+var WT_AP={b:'cetak tebal',i:'cetak miring',u:'garis bawah',ac:'rata tengah',ar:'rata kanan',al:'rata kiri'};
+var WT_AK={b:'Ctrl+B',i:'Ctrl+I',u:'Ctrl+U',ac:'Ctrl+E',ar:'Ctrl+R',al:'Ctrl+L'};
+var WT_VN={t:'Top',m:'Center',b:'Bottom'}, WT_HN={l:'Left',c:'Center',r:'Right'}, WT_VNUM={tl:1,tc:2,tr:3,ml:4,mc:5,mr:6,bl:7,bc:8,br:9};
+var WT_HSZ={1:16,2:13,3:12};
+
+function wtC(x){return {x:x,b:0,i:0,u:0,a:'l',z:12,v:'t'};}
+function wtClone(o){return JSON.parse(JSON.stringify(o));}
+function wtVName(a){var v=a.charAt(1),h=a.charAt(2);return v==='m'&&h==='c'?'Align Center':(v==='m'?'Align Center '+WT_HN[h]:'Align '+WT_VN[v]+' '+WT_HN[h]);}
+function wtAP(a){var c=a.charAt(0);return c==='z'?'ukuran huruf '+a.slice(1):(c==='v'?'perataan sel '+wtVName(a)+' (tab Table Layout)':(c==='h'?'gaya Heading '+a.slice(1):(c==='l'?'spasi baris '+a.slice(1).replace('.',','):WT_AP[a])));}
+function wtAHow(a,sel){
+  var c=a.charAt(0);
+  if(c==='z')return 'Tekan Alt, H, F, S, ketik '+a.slice(1)+', lalu Enter. Atau tekan Ctrl+Shift+> atau Ctrl+Shift+< sampai ukurannya pas.';
+  if(c==='v')return 'Tekan Alt, J, L, Z, lalu angka '+WT_VNUM[a.slice(1)]+' ('+wtVName(a)+').';
+  if(c==='h')return 'Tekan Ctrl+Alt+'+a.slice(1)+' (angka di baris atas), atau Alt, H, L, lalu pilih Heading '+a.slice(1)+'.';
+  if(c==='l')return 'Tekan '+(a==='l1.5'?'Ctrl+5':(a==='l2'?'Ctrl+2':'Ctrl+1'))+', atau Alt, H, K lalu pilih angkanya.';
+  return 'Tekan '+WT_AK[a]+'.';
+}
+function wtSet(c,a){
+  var k=a.charAt(0);
+  if(a==='b'||a==='i'||a==='u')c[a]=1;
+  else if(a==='ac')c.a='c';else if(a==='ar')c.a='r';else if(a==='al')c.a='l';
+  else if(k==='z'){c.z=+a.slice(1);c.zs=1;}
+  else if(k==='v'){c.v=a.charAt(1);c.a=a.charAt(2);}
+  else if(k==='h'){c.h=+a.slice(1);if(!c.zs)c.z=WT_HSZ[c.h];}
+  else if(k==='l'){c.l=+a.slice(1);}
+}
+/* terapkan satu perintah ke model soal M = {title, tbl} */
+function wtApply(M,x){
+  var t=M.tbl,i,j;
+  if(x.k==='title')wtSet(M.title,x.a);
+  else if(x.k==='create'){M.tbl=[];for(i=0;i<x.r;i++){var row=[];for(j=0;j<x.c;j++)row.push(wtC(''));M.tbl.push(row);}}
+  else if(x.k==='fill'){x.rows.forEach(function(r,ri){r.forEach(function(v,ci){t[ri][ci].x=v;});});}
+  else if(x.k==='fmt'){
+    if(x.kind==='row')t[x.ri].forEach(function(c){wtSet(c,x.a);});
+    else if(x.kind==='col')t.forEach(function(r){wtSet(r[x.ci],x.a);});
+    else if(x.kind==='cell')wtSet(t[x.ri][x.ci],x.a);
+    else t.forEach(function(r){r.forEach(function(c){wtSet(c,x.a);});});
+  }else if(x.k==='addRow'){
+    var nr=x.cells.map(function(v){return wtC(v===null?'':v);});
+    if(x.copy)nr[x.copy.to].x=t[x.copy.from[0]][x.copy.from[1]].x;
+    t.splice(x.where==='above'?x.ri:x.ri+1,0,nr);
+  }else if(x.k==='addCol'){
+    var at=x.where==='left'?x.ci:x.ci+1;
+    t.forEach(function(r,ri){r.splice(at,0,wtC(x.cells[ri]));});
+  }else if(x.k==='delRow')t.splice(x.ri,1);
+  else if(x.k==='delCol')t.forEach(function(r){r.splice(x.ci,1);});
+  else if(x.k==='set')t[x.ri][x.ci].x=x.text;
+}
+/* ubah model menjadi bentuk dokumen (sama dengan snapshot) */
+function wtSpecOf(M){
+  var out=[],F=function(v){return v?'all':'none';};
+  if(M.title){var T=M.title;out.push({t:'p',x:T.x,b:F(T.b),i:F(T.i),u:F(T.u),a:T.a,z:T.z,h:T.h||0,l:T.l||1.15});}
+  if(M.tbl)out.push({t:'t',rows:M.tbl.map(function(r){return r.map(function(c){return {x:c.x,b:F(c.b),i:F(c.i),u:F(c.u),a:c.a,z:c.z,v:c.v};});})});
+  return out;
+}
+
+/* ---------- penilaian ---------- */
+function wtFmtWhy(who,o,e){   // o = jawaban, e = target
+  if(o.b!==e.b)return e.b==='all'?who+' belum dicetak tebal':'cetak tebal pada '+who+' tidak diminta';
+  if(o.i!==e.i)return e.i==='all'?who+' belum dicetak miring':'cetak miring pada '+who+' tidak diminta';
+  if(o.u!==e.u)return e.u==='all'?who+' belum bergaris bawah':'garis bawah pada '+who+' tidak diminta';
+  if(o.a!==e.a)return 'perataan '+who+' belum sesuai';
+  if(o.z!==e.z)return 'ukuran huruf '+who+' belum sesuai';
+  if(e.v!==undefined&&o.v!==e.v)return 'rata vertikal '+who+' belum sesuai';
+  if(e.h!==undefined&&o.h!==e.h)return 'gaya heading '+who+' belum sesuai';
+  if(e.l!==undefined&&Math.abs(o.l-e.l)>0.001)return 'spasi baris '+who+' belum sesuai';
+  return '';
+}
+function wtCheck(snap,spec){
+  var A=snap.slice();
+  while(A.length&&A[A.length-1].t==='p'&&!A[A.length-1].x)A.pop();
+  var ta=A.filter(function(b){return b.t==='t';}).length,ts=spec.filter(function(b){return b.t==='t';}).length;
+  if(ts&&!ta)return {ok:false,why:'dokumen belum berisi tabel'};
+  if(ta>ts)return {ok:false,why:'ada tabel yang tidak diminta'};
+  if(A.length!==spec.length)return {ok:false,why:ts?'jumlah paragraf di luar tabel belum sesuai':'dokumen belum sesuai'};
+  for(var n=0;n<spec.length;n++){
+    var o=A[n],e=spec[n];
+    if(o.t!==e.t)return {ok:false,why:e.t==='t'?'tabel belum berada di bawah judul':'urutan isi dokumen belum sesuai'};
+    if(e.t==='p'){
+      var who=n===0?'judul':'paragraf '+(n+1);
+      if(o.x!==e.x)return {ok:false,why:'tulisan '+who+' belum sesuai'};
+      var w=wtFmtWhy(who,o,e);if(w)return {ok:false,why:w};
+    }else{
+      if(o.rows.length!==e.rows.length)return {ok:false,why:'jumlah baris tabel belum sesuai, sekarang '+o.rows.length+' seharusnya '+e.rows.length};
+      if(o.rows[0].length!==e.rows[0].length)return {ok:false,why:'jumlah kolom tabel belum sesuai, sekarang '+o.rows[0].length+' seharusnya '+e.rows[0].length};
+      for(var r=0;r<e.rows.length;r++)for(var c=0;c<e.rows[0].length;c++){
+        var oc=o.rows[r][c],ec=e.rows[r][c],who2='sel baris '+(r+1)+' kolom '+(c+1);
+        if(oc.x!==ec.x)return {ok:false,why:'isi '+who2+' belum sesuai'};
+        if(!ec.x)continue;
+        var w2=wtFmtWhy(who2,oc,ec);if(w2)return {ok:false,why:w2};
+      }
+    }
+  }
+  return {ok:true};
+}
+/* ---------- bacaan dokumen (F4, jawaban peserta, hasil yang benar) ---------- */
+var WT_AN={l:'rata kiri',c:'rata tengah',r:'rata kanan',j:'rata kiri dan kanan'};
+function wtFlags(o,hd){
+  var f=[];
+  if(o.b==='all')f.push('tebal');else if(o.b==='mix')f.push('sebagian tebal');
+  if(o.i==='all')f.push('miring');else if(o.i==='mix')f.push('sebagian miring');
+  if(o.u==='all')f.push('garis bawah');else if(o.u==='mix')f.push('sebagian garis bawah');
+  if(o.a&&o.a!=='l')f.push(WT_AN[o.a]);
+  var dz=hd?(WT_HSZ[hd]||12):12;
+  if(o.z==='mix')f.push('ukuran huruf campuran');else if(o.z!==dz&&o.z)f.push('ukuran '+o.z);
+  if(hd)f.push('Heading '+hd);
+  if(o.l&&Math.abs(o.l-1.15)>0.001&&o.t!=='t')f.push('spasi baris '+String(o.l).replace('.',','));
+  if(o.v&&o.v!=='t')f.push('rata '+(o.v==='m'?'tengah':'bawah')+' secara vertikal');
+  return f;
+}
+function wtDescribe(snap){
+  var out=[],A=snap.slice();
+  while(A.length&&A[A.length-1].t==='p'&&!A[A.length-1].x)A.pop();
+  A.forEach(function(b,n){
+    if(b.t==='p'){if(!b.x)return;var f=wtFlags(b,b.h);out.push('Paragraf '+(n+1)+': '+b.x+(f.length?' ('+f.join(', ')+')':'')+'.');}
+    else{
+      out.push('Tabel '+b.rows.length+' baris, '+b.rows[0].length+' kolom. '+b.rows.map(function(r,ri){
+        return 'Baris '+(ri+1)+': '+r.map(function(c){var f=c.x?wtFlags(c,0):[];return (c.x||'kosong')+(f.length?' ('+f.join(', ')+')':'');}).join('; ')+'.';}).join(' '));
+    }
+  });
+  return out.length?out.join(' '):'Dokumen kosong.';
+}
+
+/* ---------- pembuat soal ---------- */
+function wtHtml(M){   // dokumen awal
+  var h='';
+  if(M.title)h+='<p>'+M.title.x+'</p>';
+  if(M.tbl)h+='<table class="tb"><tbody>'+M.tbl.map(function(r){return '<tr>'+r.map(function(c){return '<td>'+(c.x||'<br>')+'</td>';}).join('')+'</tr>';}).join('')+'</tbody></table>';
+  return h+'<p><br></p>';
+}
+function wtRows(r,th,n){
+  var cols=th.c.length,pk=th.p.map(function(p){return edShuf(r,p).slice(0,n);}),rows=[th.c.slice()],i,c;
+  for(i=0;i<n;i++){var row=[];for(c=0;c<cols;c++)row.push(pk[c][i]);rows.push(row);}
+  return rows;
+}
+function wtPickOf(r,a){return a[edPick(r,a.length)];}
+function wtSlots(lv){
+  var types=lv===9?['A','A','A','A','A','A','A','A','A','A','A','A','B','B','B','B','B','B','B','B','B','B','C','C','C','C','C','C','C','C']
+                  :['A','A','A','A','A','A','A','A','A','A','B','B','B','B','B','B','B','B','B','B','C','C','C','C','C','C','C','C','C','C'];
+  return edShuf(edRng(5100+lv*31),types);
+}
+/* kerangka satu soal. Mengembalikan {M0 (model awal), ops:[{x,txt,how}], lead:[kalimat awal]} */
+function wtGen(lv,j,att){
+  var r=edRng(48611+lv*7919+j*104729+att*15485863),slot=wtSlots(lv)[j];
+  var th=wtPickOf(r,WT_TH),M={title:null,tbl:null},ops=[],lead=[];
+  function say(x,txt,how){ops.push({x:x,txt:txt,how:how||[]});wtApply(M,x);}
+  function pick(a){return wtPickOf(r,a);}
+  function ord(n){return WT_ORD[n]||String(n+1);}
+  function rowName(ri,m){
+    var row=M.tbl[ri];
+    if(m===1&&ri>0&&row[0].x)return 'baris yang berisi '+row[0].x;
+    if(ri===0)return pick(['baris pertama','baris judul kolom']);
+    if(ri===M.tbl.length-1&&m===2)return 'baris terakhir';
+    return 'baris ke-'+(ri+1);
+  }
+  function colName(ci,m){
+    var h=M.tbl[0][ci].x;
+    if(m===1&&h)return 'kolom '+h;
+    if(ci===M.tbl[0].length-1&&m===2)return 'kolom terakhir';
+    return 'kolom ke-'+(ci+1);
+  }
+  var taken={};   // sel+jenis yang sudah diformat, supaya tidak saling menimpa
+  function tk(kind,ri,ci,a){
+    var key=a.charAt(0)==='z'?'z':(a.charAt(0)==='v'?'v':(a==='ac'||a==='ar'||a==='al'?'a':a)),cells=[],c,rr;
+    for(rr=0;rr<M.tbl.length;rr++)for(c=0;c<M.tbl[0].length;c++){
+      if(kind==='row'&&rr!==ri)continue;if(kind==='col'&&c!==ci)continue;if(kind==='cell'&&(rr!==ri||c!==ci))continue;
+      if((key==='a'||key==='v')&&(taken[rr+','+c+',a']||taken[rr+','+c+',v']))return false;
+      if(taken[rr+','+c+','+key])return false;cells.push(rr+','+c+','+key);
+    }
+    cells.forEach(function(k){taken[k]=1;});return true;
+  }
+  /* langkah memformat: kind = row|col|cell|tbl */
+  function fmt(kind,ri,ci,a,nameMode){
+    if(!tk(kind,ri,ci,a))return false;
+    var who,sel,hw;
+    if(kind==='row'){who=rowName(ri,nameMode);sel='Letakkan kursor di salah satu sel pada '+who+'. Tekan Alt, J, L, K, R (Table Layout, Select, Select Row).';}
+    else if(kind==='col'){who=colName(ci,nameMode);sel='Letakkan kursor di salah satu sel pada '+who+'. Tekan Alt, J, L, K, L (Table Layout, Select, Select Column).';}
+    else if(kind==='cell'){who='sel pada '+rowName(ri,nameMode)+' di '+colName(ci,nameMode);sel='Letakkan kursor di sel itu. Tekan Alt, J, L, K, C (Table Layout, Select, Select Cell).';}
+    else{who='seluruh tabel';sel='Letakkan kursor di dalam tabel. Tekan Alt, J, L, K, T (Table Layout, Select, Select Table).';}
+    var ph=wtAP(a),txt;
+    var forms=[function(){return 'Atur '+who+' menjadi '+ph+'.';},function(){return 'Terapkan '+ph+' pada '+who+'.';},function(){return 'Beri '+ph+' pada '+who+'.';}];
+    txt=pick(forms)();
+    if(kind==='cell'&&a.charAt(0)==='v')txt='Atur '+who+' dengan '+ph+'.';
+    say({k:'fmt',kind:kind,ri:ri,ci:ci,a:a},txt,[sel,wtAHow(a)]);
+    return true;
+  }
+  function titleOp(a){
+    var phr={b:['Cetak tebal judul.','Judul harus dicetak tebal.'],i:['Cetak miring judul.','Buat judul menjadi miring.'],u:['Beri garis bawah pada judul.','Judul diberi garis bawah.'],
+      ac:['Atur judul menjadi rata tengah.','Judul dibuat rata tengah.'],ar:['Judul dibuat rata kanan.','Atur judul menjadi rata kanan.']};
+    var txt;
+    if(phr[a])txt=pick(phr[a]);
+    else if(a.charAt(0)==='z'){
+      var n=+a.slice(1),mult={18:'satu setengah kali',24:'dua kali',36:'tiga kali',48:'empat kali'}[n];
+      txt=mult&&r()<0.7?'Ukuran huruf judul '+mult+' lebih besar dari ukuran biasa 12, yaitu '+n+'.':pick(['Ubah ukuran huruf judul menjadi '+n+'.','Perbesar judul sampai ukuran huruf '+n+'.']);
+    }else if(a.charAt(0)==='h')txt=pick(['Jadikan judul sebagai Heading '+a.slice(1)+'.','Terapkan gaya Heading '+a.slice(1)+' pada judul.']);
+    else txt='Atur spasi baris judul menjadi '+a.slice(1).replace('.',',')+'.';
+    var how=['Letakkan kursor di judul. Tekan Home lalu Shift+End untuk memilih seluruh judul.',wtAHow(a)];
+    say({k:'title',a:a},txt,how);
+  }
+  var tt=th.t;
+  if(lv===9){
+    var withTitle=slot!=='B'||r()<0.5;
+    if(withTitle)M.title={x:tt,b:0,i:0,u:0,a:'l',z:12,h:0,l:1.15};
+    var nData=2+edPick(r,3),nCols=th.c.length,rowsData=wtRows(r,th,nData),R=nData+1;
+    var Cname=nCols;
+    lead.push(withTitle?'Di dokumen sudah ada judul '+tt+', dan di bawahnya ada satu baris kosong.':'Dokumen masih kosong.');
+    var tOps=[];
+    if(slot==='A'){
+      var pool=['b','ac','z18','z24','z36','z48','i','u','ar'],k=pick([1,1,2,2,3]),chosen=[];
+      while(chosen.length<k){var a=pick(pool);if(chosen.indexOf(a)>=0)continue;
+        if((a==='ac'&&chosen.indexOf('ar')>=0)||(a==='ar'&&chosen.indexOf('ac')>=0))continue;
+        if(a.charAt(0)==='z'&&chosen.some(function(x){return x.charAt(0)==='z';}))continue;chosen.push(a);}
+      tOps=chosen;
+    }
+    var titleFirst=r()<0.6;
+    function doTitle(){tOps.forEach(titleOp);}
+    function doCreate(){
+      var forms=['Buat tabel dengan '+R+' baris dan '+Cname+' kolom.','Sisipkan tabel yang terdiri dari '+Cname+' kolom dan '+R+' baris.','Buat tabel ukuran '+R+' baris dan '+Cname+' kolom.'];
+      var t0=pick(forms);if(withTitle)t0=t0.replace(/\.$/,' di bawah judul.');
+      say({k:'create',r:R,c:Cname},t0+(r()<0.4?' Baris pertama sudah termasuk baris judul kolom.':''),
+        ['Pindahkan kursor ke baris kosong di bawah judul dengan Panah bawah (jika kursor masih di judul, tabel tetap muncul tepat di bawahnya).','Tekan Alt, N, T untuk membuka menu Table di tab Insert. Kotak ukuran mulai dari 1 kolom dan 1 baris: tekan Panah kanan sampai '+Cname+' kolom dan Panah bawah sampai '+R+' baris, lalu Enter.','Cara lain: Alt, N, T, I membuka kotak Insert Table. Isi jumlah kolom dan jumlah baris, lalu tekan Enter.']);
+    }
+    function doFill(){
+      var byCol=nCols>=3&&r()<0.4,rows=rowsData;
+      var how=['Kursor sudah di sel pertama. Ketik isi sel, lalu tekan Tab untuk pindah ke sel berikutnya.','Di sel terakhir jangan tekan Tab lagi, karena Tab di sel terakhir menambah baris baru.','Tekan F4 untuk memeriksa isi tabel sebelum mengirim.'];
+      var x={k:'fill',rows:rows};
+      if(byCol){
+        ops.push({x:x,txt:'Isi tabel per kolom, dari atas ke bawah.',how:how});wtApply(M,x);
+        for(var c=0;c<nCols;c++)ops.push({x:null,txt:'Kolom '+ord(c)+': '+rows.map(function(rw){return rw[c];}).join(', ')+'.',how:[]});
+      }else{
+        ops.push({x:x,txt:'Baris pertama berisi judul kolom: '+rows[0].join(', ')+'.',how:how});wtApply(M,x);
+        for(var q=1;q<rows.length;q++)ops.push({x:null,txt:'Baris '+ord(q)+': '+rows[q].join(', ')+'.',how:[]});
+      }
+    }
+    function tableOps(){
+      var opts=[
+        function(){return fmt('row',0,0,pick(['b','b','b','ac','i']),0);},
+        function(){return fmt('col',0,0,pick(['b','i','ac']),0);},
+        function(){return fmt('col',0,nCols-1,pick(['ar','ac','i']),2);},
+        function(){var ri=1+edPick(r,nData),ci=edPick(r,nCols);return fmt('cell',ri,ci,pick(['u','b','i','ac']),1);},
+        function(){return fmt('tbl',0,0,pick(['z14','z16','z11','z10','ac']),0);},
+        function(){var ri=1+edPick(r,nData);return fmt('row',ri,0,pick(['i','u','b']),1);}
+      ],n=slot==='A'?(r()<0.5?1:0):(slot==='B'?1+edPick(r,2):2),done=0,guard=0;
+      while(done<n&&guard++<30){if(pick(opts)())done++;}
+    }
+    if(slot==='A'){
+      if(titleFirst){doTitle();doCreate();doFill();}else{doCreate();doFill();doTitle();}
+      tableOps();
+    }else if(slot==='B'){
+      doCreate();doFill();tableOps();
+    }else{   // C: isi per kolom, format seluruh tabel dan baris judul
+      doCreate();
+      var rows=rowsData,x2={k:'fill',rows:rows};
+      ops.push({x:x2,txt:'Isi tabel per kolom, dari atas ke bawah.',how:['Kursor sudah di sel pertama. Ketik isi sel, lalu Tab untuk pindah ke sel berikutnya. Isi tabel dari kiri ke kanan per baris, walaupun perintah ditulis per kolom.','Di sel terakhir jangan tekan Tab lagi.','Tekan F4 untuk memeriksa isi tabel.']});wtApply(M,x2);
+      for(var c2=0;c2<nCols;c2++)ops.push({x:null,txt:'Kolom '+ord(c2)+': '+rows.map(function(rw){return rw[c2];}).join(', ')+'.',how:[]});
+      fmt('tbl',0,0,pick(['z14','z16','z11','z10']),0);
+      if(r()<0.7)fmt('row',0,0,pick(['b','ac','i']),0);else fmt('col',0,nCols-1,'ar',2);
+      if(withTitle&&r()<0.5)titleOp(pick(['b','ac','z18','z24']));
+    }
+  }else{   // ===== level 10: menyunting tabel yang sudah ada =====
+    var nData2=3+edPick(r,2),nC=th.c.length,rowsD=wtRows(r,th,nData2);
+    M.title={x:tt,b:0,i:0,u:0,a:'l',z:12,h:0,l:1.15};
+    M.tbl=rowsD.map(function(rw){return rw.map(wtC);});
+    var M0=wtClone(M),used={};
+    rowsD.forEach(function(rw){rw.forEach(function(v){used[v]=1;});});
+    var pools=th.p;
+    function poolOf(h){var k=th.c.indexOf(h);if(k>=0)return pools[k];for(var q=0;q<WT_EXTRA.length;q++)if(WT_EXTRA[q][0]===h)return WT_EXTRA[q][1];return [];}
+    function newVals(){return M.tbl[0].map(function(hc){var ext=th.c.indexOf(hc.x)<0,cand=edShuf(r,poolOf(hc.x)).filter(function(v){return ext||!used[v];});var v=cand[0]||String(edPick(r,90)+10);used[v]=1;return v;});}
+    lead.push('Di dokumen ada judul '+tt+' dan sebuah tabel berisi '+M.tbl.length+' baris dan '+nC+' kolom. Tekan F4 untuk membaca isinya.');
+    var nS=2+edPick(r,2),kinds=edShuf(r,['addRow','addRowAbove','addCol','delRow','delCol','set','copyRow','addRowAbove2']),sdone=0,si=0,usedCol=false,did={};
+    while(sdone<nS&&si<kinds.length){
+      var kd=kinds[si++],T=M.tbl,nr=T.length,nc=T[0].length;
+      if(kd==='addRow'){
+        var vals=newVals();
+        say({k:'addRow',ri:nr-1,where:'below',cells:vals},pick(['Tambahkan satu baris di bawah baris terakhir, lalu isi: '+vals.join(', ')+'.','Sisipkan baris baru di bawah baris terakhir dengan isi: '+vals.join(', ')+'.']),
+          ['Pindahkan kursor ke sel mana pun di baris terakhir (Ctrl+End menuju sel terakhir).','Tekan Alt, J, L, B (Insert Below). Kursor pindah ke sel pertama baris baru.','Ketik isi sel dan pindah dengan Tab. Di sel terakhir jangan menekan Tab lagi.']);
+      }else if(kd==='addRowAbove'||kd==='addRowAbove2'){
+        if(did.above)continue;did.above=1;
+        var ri=1+edPick(r,nr-1),vals2=newVals(),tgt=T[ri][0].x;
+        say({k:'addRow',ri:ri,where:'above',cells:vals2},'Sisipkan satu baris tepat di atas baris yang berisi '+tgt+', lalu isi: '+vals2.join(', ')+'.',
+          ['Pindahkan kursor ke sel pada baris yang berisi '+tgt+'.','Tekan Alt, J, L, A (Insert Above). Kursor pindah ke sel pertama baris baru.','Ketik isi sel dan pindah dengan Tab.']);
+      }else if(kd==='addCol'){
+        if(usedCol||nc>=4)continue;usedCol=true;
+        var ex=pick(WT_EXTRA),ci=edPick(r,nc),wh=r()<0.5?'left':'right',vals3=[ex[0]].concat(edShuf(r,ex[1]).slice(0,nr-1));
+        say({k:'addCol',ci:ci,where:wh,cells:vals3},'Tambahkan satu kolom di sebelah '+(wh==='left'?'kiri':'kanan')+' kolom '+T[0][ci].x+'. Isi dari atas ke bawah: '+vals3.join(', ')+'.',
+          ['Pindahkan kursor ke sel pada kolom '+T[0][ci].x+'.','Tekan Alt, J, L, '+(wh==='left'?'L (Insert Left)':'R (Insert Right)')+'. Kursor pindah ke sel baru di baris yang sama.','Ketik isi kolom baru dari atas ke bawah. Pindah ke bawah dengan Panah bawah, bukan Tab.']);
+      }else if(kd==='delRow'){
+        if(nr<=3||did.del)continue;did.del=1;
+        var ri2=1+edPick(r,nr-1);
+        say({k:'delRow',ri:ri2},pick(['Hapus baris yang berisi '+T[ri2][0].x+'.','Baris yang berisi '+T[ri2][0].x+' tidak diperlukan lagi, hapus baris itu.']),
+          ['Pindahkan kursor ke sel pada baris yang berisi '+T[ri2][0].x+'.','Tekan Alt, J, L, D, R (Delete, Delete Rows).']);
+      }else if(kd==='delCol'){
+        if(nc<=2||did.delc||usedCol)continue;did.delc=1;
+        var ci2=1+edPick(r,nc-1);
+        say({k:'delCol',ci:ci2},'Hapus kolom '+T[0][ci2].x+'.',['Pindahkan kursor ke sel pada kolom '+T[0][ci2].x+'.','Tekan Alt, J, L, D, C (Delete, Delete Columns).']);
+      }else if(kd==='set'){
+        var ri3=1+edPick(r,nr-1),ci3=1+edPick(r,nc-1),nv=newVals()[ci3];
+        say({k:'set',ri:ri3,ci:ci3,text:nv},'Ganti isi sel pada baris yang berisi '+T[ri3][0].x+' di kolom '+T[0][ci3].x+' menjadi '+nv+'.',
+          ['Pindahkan kursor ke sel itu.','Tekan Alt, J, L, K, C untuk memilih isi sel (Select Cell), lalu ketik teks baru. Teks lama otomatis terganti.']);
+      }else if(kd==='copyRow'){
+        if(did.copy||nc<3)continue;did.copy=1;
+        var vals4=newVals(),to=1+edPick(r,nc-1),fromR=1+edPick(r,nr-1),fromC=to,cells=vals4.map(function(v,c){return c===to?null:v;});
+        say({k:'addRow',ri:nr-1,where:'below',cells:cells,copy:{from:[fromR,fromC],to:to}},
+          'Tambahkan satu baris di bawah baris terakhir. Isi sel '+ord(0)+' dengan '+vals4[0]+(nc>2?', dan sel lainnya: '+cells.filter(function(v,c){return c>0&&c!==to&&v!==null;}).join(', '):'')+'. Khusus sel '+ord(to)+', salin isi sel pada baris yang berisi '+T[fromR][0].x+' di kolom '+T[0][fromC].x+'.',
+          ['Tambahkan baris dengan Alt, J, L, B, lalu isi sel seperti diminta dan lewati sel yang harus disalin.','Pindah ke sel sumber, tekan Alt, J, L, K, C lalu Ctrl+C.','Pindah ke sel tujuan yang kosong, lalu tekan Ctrl+V.']);
+      }else continue;
+      sdone++;
+    }
+    /* format */
+    var nF=2+edPick(r,2),fo=[
+      function(){return fmt('row',0,0,pick(['b','b','ac','i']),0);},
+      function(){var ci=edPick(r,M.tbl[0].length);return fmt('col',0,ci,pick(['b','i','ar','ac']),1);},
+      function(){var ci=M.tbl[0].length-1;return fmt('col',0,ci,pick(['ar','ac','i','b']),2);},
+      function(){var ri=1+edPick(r,M.tbl.length-1),ci=edPick(r,M.tbl[0].length);return fmt('cell',ri,ci,pick(['u','b','i']),1);},
+      function(){return fmt('tbl',0,0,pick(['z14','z16','z11','z10']),0);},
+      function(){return fmt('row',0,0,pick(['vmc','vbc','vtr','vbl']),0);},
+      function(){var ri=1+edPick(r,M.tbl.length-1);return fmt('row',ri,0,pick(['vmc','vbr','ac']),1);}
+    ],fd=0,g2=0;
+    while(fd<nF&&g2++<40){if(pick(fo)())fd++;}
+    /* judul */
+    var tp=[['h1','b'],['h2'],['h3'],['ac','b'],['ac'],['z24'],['z18','b'],['l1.5'],['l2'],['h1','ac'],['b','i'],['u'],['ar']],tchosen=pick(tp);
+    tchosen.forEach(titleOp);
+    M.lead=lead;
+    return {M0:M0,M:M,ops:ops,lead:lead,withTitle:true};
+  }
+  return {M0:{title:M.title?wtClone(M.title):null,tbl:null},M:M,ops:ops,lead:lead,withTitle:!!M.title};
+}
+function wtBuild(lv,j,att){
+  var g=wtGen(lv,j,att||0),M0=g.M0;
+  var instr=g.lead.slice(),steps=[];
+  g.ops.forEach(function(o){instr.push(o.txt);if(o.how&&o.how.length){steps.push({t:o.txt.replace(/\s+$/,''),l:o.how});}});
+  instr.push('Kirim jawaban dengan Enter setelah selesai. Tekan F2 untuk membaca soal lagi.');
+  steps.push({t:'Periksa lalu kirim jawaban',l:['Tekan F4 untuk mendengar isi dokumen dan memastikan tiap perintah sudah terlaksana.','Tekan Enter untuk mengirim jawaban.']});
+  var spec=wtSpecOf(g.M),start=[{a:'l',x:wtDescribe(wtSpecOf(M0).concat([{t:'p',x:''}]))}];
+  start.html=wtHtml(M0);start.tbl=true;
+  var q={lv:lv,n:j,tbl:true,start:start,target:[],ops:g.ops.map(function(o){return o.x;}).filter(Boolean),spec:spec,instr:instr,steps:steps,say:instr.join(' '),goal:wtDescribe(spec),nw:true,sig:instr.join('|')};
+  return q;
+}
+function wtBank(lv){
+  if(!WT_CACHE[lv]){
+    var a=[],seen={},j,att;
+    for(j=0;j<WT_N;j++){
+      for(att=0;att<60;att++){var q=wtBuild(lv,j,att);if(!seen[q.sig]){seen[q.sig]=1;a.push(q);break;}}
+    }
+    WT_CACHE[lv]=a;
+  }
+  return WT_CACHE[lv];
+}
+
+/* ---------- sambungan ke Latihan Word ---------- */
+function wtFrame(){return document.getElementById('wtFrame');}
+function wtApi(){try{var f=wtFrame();return (f&&f.contentWindow&&f.contentWindow.__wt)||null;}catch(e){return null;}}
+function wtShow(on){
+  var w=document.getElementById('wtWrap'),d=document.getElementById('edDoc'),l=document.getElementById('edDocLabel');
+  if(w)w.hidden=!on;if(d)d.style.display=on?'none':'';if(l)l.hidden=on;
+  var g=document.getElementById('btnEdGoal');if(g)g.textContent=on?'Dengar hasil yang benar (F8)':'Dengar hasil yang benar (Tab)';
+  WT_ON=on;
+}
+function wtEnsureFrame(){
+  var f=wtFrame();if(!f)return;
+  if(!f.getAttribute('src')){var z=1;try{z=ZOOMS[zoomIdx()]||1;}catch(e){}f.src='wordtabel.html?z='+z;}
+}
+function wtHint(){
+  if(!E||!E.cur||E.locked||E.paused||E.over)return;
+  E.hints++;say('Hasil yang benar: '+E.cur.goal);
+}
+function wtLoad(html,tries){
+  var a=wtApi();
+  if(a){a.load(html);a.setEditable(!E||!E.locked);if(WT_WANT){WT_WANT=false;a.focusDoc();}return;}
+  if((tries||0)>60)return;
+  setTimeout(function(){if(WT_ON)wtLoad(html,(tries||0)+1);},100);
+}
+(function(){
+  var d=document.getElementById('edDoc');
+  if(d){var of=d.focus.bind(d);d.focus=function(o){if(WT_ON){var a=wtApi();if(a)a.focusDoc();else WT_WANT=true;return;}return of(o);};}
+  var oRender=edRender,oDom=edDomModel,oDesc=edDescribe,oCmp=edCompare,oBank=edBank,oPick=edPickItems,oSize=edBankSize,oKeys=edKeysNote,oEdit=edEditable,oLock=edQLock,oBegin=edBegin,oIntro=edIntro;
+  edRender=function(paras){
+    if(paras&&paras.tbl){wtShow(true);WT_WANT=true;wtEnsureFrame();wtLoad(paras.html);return;}
+    wtShow(false);return oRender(paras);
+  };
+  edDomModel=function(root){if(WT_ON){var a=wtApi();return {wt:a?a.snapshot():[]};}return oDom(root);};
+  edDescribe=function(m){if(m&&m.wt)return wtDescribe(m.wt);return oDesc(m);};
+  edCompare=function(a,t){if(a&&a.wt)return wtCheck(a.wt,E.cur.spec);return oCmp(a,t);};
+  edBank=function(lv){return lv>=9?wtBank(lv):oBank(lv);};
+  edPickItems=function(l){return l>=9?shuffle(wtBank(l)).slice(0,ED_TOTAL):oPick(l);};
+  edBankSize=function(l){return l>=9?WT_N:oSize(l);};
+  edKeysNote=function(l){
+    if(l<9)return oKeys(l);
+    return 'Level ini memakai Word tiruan berbahasa Inggris lengkap dengan pita menu. Alt membuka pita menu, lalu tekan huruf yang tampil, misalnya Alt, N, T untuk menu Table di tab Insert. Atau tekan Alt, panah kiri atau kanan untuk memilih tab, lalu Tab untuk menelusuri perintahnya. Di kotak ukuran tabel, panah kanan dan kiri mengatur kolom, panah bawah dan atas mengatur baris, Enter menyisipkan. Di dalam tabel, Tab pindah ke sel berikutnya dan Shift+Tab ke sel sebelumnya. Alt, J, L membuka tab Table Layout: K untuk Select, D untuk Delete, A dan B menyisipkan baris di atas dan bawah, L dan R menyisipkan kolom di kiri dan kanan. Format: Ctrl+B tebal, Ctrl+I miring, Ctrl+U garis bawah, Ctrl+E rata tengah, Ctrl+R rata kanan, Ctrl+L rata kiri. Ukuran huruf: Alt, H, F, S lalu ketik angka dan Enter. Heading: Ctrl+Alt+1 sampai 3. Spasi baris: Ctrl+1, Ctrl+5, Ctrl+2. Pintasan game: F2 baca soal per baris, F3 status dan sisa waktu, F4 baca dokumen, F7 posisi dan format di kursor, F8 dengar hasil yang benar, Enter kirim jawaban, Escape jeda. Enter tidak membuat baris baru.';
+  };
+  edEditable=function(on){if(WT_ON){var a=wtApi();if(a)a.setEditable(on);}return oEdit(on);};
+  edQLock=function(on){var f=wtFrame();if(f&&WT_ON){if(on)f.setAttribute('inert','');else f.removeAttribute('inert');}return oLock(on);};
+  edIntro=function(l,ul){
+    oIntro(l,ul);
+    if(l>=9){
+      Array.prototype.slice.call(ul.children).forEach(function(li){
+        if(li.textContent.indexOf('Sedikitnya 3 dari 5')>=0)li.textContent='Jumlah soal: '+ED_TOTAL+'. Soal dipilih acak dari bank '+WT_N+' soal pada level ini. Semua soal memakai tabel di Word tiruan berbahasa Inggris dengan pita menu.';
+        else if(li.textContent.indexOf('Tombol:')===0)li.textContent='Tombol: '+edKeysNote(l);
+      });
+    }
+  };
+  edBegin=function(){
+    var s0=HP_EDIT0,s7=HP_FMT7,w=curLevel>=9;
+    if(w){HP_EDIT0=s0.slice(0,4).concat([s0[s0.length-1]]);HP_FMT7=[];wtEnsureFrame();}
+    else{wtShow(false);}
+    try{oBegin();}finally{HP_EDIT0=s0;HP_FMT7=s7;}
+  };
+  ED_SECS[8]=360; ED_SECS[9]=480;
+  ED_LEVEL_DESC[9]='Membuat tabel dengan ukuran tertentu di Word tiruan berbahasa Inggris, mengisinya, lalu memformat judul, baris, kolom, atau sel: cetak tebal, miring, garis bawah, rata tengah atau kanan, dan ukuran huruf. Memakai pita menu lewat Alt.';
+  ED_LEVEL_DESC[10]='Menyunting tabel yang sudah ada: menyisipkan dan menghapus baris atau kolom, mengganti dan menyalin isi sel, memformat baris, kolom, dan sel, mengatur perataan sel di tab Table Layout, serta heading, ukuran huruf, dan spasi baris pada judul. Perintah banyak dan urutannya berubah-ubah.';
+  try{
+    BN.edit.kunci.push('Level 9 dan 10 memakai Word tiruan berbahasa Inggris dengan pita menu. Tab di dalam tabel pindah sel, jadi hasil yang benar didengar dengan F8, bukan Tab. F7 menyebut posisi dan format di kursor.');
+    BN.edit.cara.push('Level 9 dan 10 berisi soal tabel. Level 9: membuat tabel, mengisi, dan memformat. Level 10: menyunting tabel yang sudah ada dengan banyak perintah. Tiap level punya 30 soal dan tiap permainan memilih 5.');
+  }catch(e){}
+  var oMz=(typeof monoZoom==='function')?monoZoom:null;
+  if(oMz){monoZoom=function(){oMz();try{var f=wtFrame();if(f&&f.contentWindow)f.contentWindow.postMessage({zoom:ZOOMS[zoomIdx()]},'*');}catch(e){}};}
+})();
+/* jembatan untuk bingkai wordtabel.html (halaman ini dibungkus fungsi sehingga nama di atas tidak global) */
+(function(){
+  var W=window;
+  W.edSubmit=function(){return edSubmit.apply(this,arguments);};
+  W.edQOpen=function(){return edQOpen.apply(this,arguments);};
+  W.edStatus=function(){return edStatus.apply(this,arguments);};
+  W.edPause=function(){return edPause.apply(this,arguments);};
+  W.wtDescribe=function(s){return wtDescribe(s);};
+  W.wtHint=function(){return wtHint();};
+  try{Object.defineProperty(W,'E',{get:function(){return E;},configurable:true});}catch(e){}
+})();
 
 loadAll(); bindUI(); startApp();
 })();

@@ -1,0 +1,751 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Word table editor</title>
+<style>
+:root{--bg:#EEF1F8;--fg:#14182B;--muted:#444B6B;--line:#9AA4C6;--blue:#1F4E9C;--blue-fg:#fff;--rib:#F3F2F1;--sel:#fff;--focus:#C25A00}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;font:1rem/1.4 system-ui,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--fg)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:4px solid var(--focus);outline-offset:2px}
+.btn{font:inherit;font-weight:700;padding:.5rem 1rem;min-height:2.6rem;border:3px solid var(--blue);border-radius:10px;background:#fff;color:var(--blue);cursor:pointer}
+.btn.pri{background:var(--blue);color:#fff}
+.row{display:flex;flex-wrap:wrap;gap:.6rem;margin:.6rem 0}
+.word{display:flex;flex-direction:column;height:100dvh;background:#fff;position:relative;overflow:hidden}
+.title{background:var(--blue);color:var(--blue-fg);padding:.35rem 1rem;font-weight:700;font-size:.95rem}
+#qat{display:flex;gap:.2rem;background:#E4E8F5;padding:.15rem .6rem;border-bottom:1px solid var(--line)}
+#qat .rb{min-height:2.2rem;min-width:2.4rem;flex-direction:row;padding:.1rem .5rem}
+[role=tablist]{display:flex;gap:.1rem;background:var(--rib);padding:.3rem .6rem 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+[role=tab]{font:inherit;font-weight:700;font-size:.9rem;border:2px solid transparent;border-bottom:0;border-radius:8px 8px 0 0;background:transparent;color:var(--fg);padding:.35rem .6rem;cursor:pointer;position:relative}
+[role=tab][aria-selected=true]{background:var(--sel);border-color:var(--line);color:var(--blue)}
+[role=tab].ctx{color:#6A24B8}
+#panels{max-height:34vh;overflow:auto}
+[role=tabpanel]{background:var(--sel);border-bottom:1px solid var(--line);padding:.4rem .6rem}
+[role=toolbar]{display:flex;flex-wrap:wrap;gap:.2rem .6rem;align-items:flex-start}
+.grp{display:flex;flex-direction:column;border-right:1px solid var(--line);padding-right:.6rem}
+.grp:last-child{border-right:0}
+.grp>.items{display:flex;flex-wrap:wrap;gap:.1rem;max-width:36rem}
+.grp>span.lab{font-size:.78rem;color:var(--muted);text-align:center;margin-top:.1rem}
+.rb{position:relative;font:inherit;font-size:.82rem;display:flex;flex-direction:column;align-items:center;gap:.1rem;min-width:3.7rem;min-height:3.3rem;padding:.25rem .3rem;background:#fff;color:var(--fg);border:2px solid transparent;border-radius:8px;cursor:pointer;line-height:1.1;text-align:center}
+.rb:hover{background:#E8EEFB;border-color:var(--line)}
+.rb[aria-pressed=true]{background:#D6E2FA;border-color:var(--blue)}
+.rb .ic{font:700 1rem/1 system-ui;width:1.8rem;height:1.8rem;display:grid;place-items:center;border:1.5px solid var(--line);border-radius:6px;background:#F4F6FC;color:var(--fg)}
+.rb.stub .ic{border-style:dashed;color:var(--muted)}
+.fw{position:relative;display:flex;flex-direction:column;gap:.1rem;padding:.25rem .3rem;font-size:.82rem}
+.fw input{font:inherit;padding:.3rem .4rem;border:2px solid var(--line);border-radius:6px;width:6.2rem;background:#fff;color:var(--fg)}
+.tip{position:absolute;left:50%;top:-.2rem;transform:translateX(-50%);background:#14182B;color:#fff;font-weight:700;font-size:.78rem;border-radius:6px;padding:0 .35rem;display:none;z-index:5;white-space:nowrap}
+.tip.on{display:block}
+[role=tab] .tip{top:-.5rem}
+.menu{position:absolute;z-index:20;background:#fff;border:2px solid var(--blue);border-radius:10px;padding:.3rem;box-shadow:0 12px 26px rgba(0,0,0,.25);min-width:14rem;max-width:92vw;max-height:80vh;overflow:auto}
+.menu .mi{position:relative;display:block;width:100%;text-align:left;font:inherit;padding:.45rem .8rem .45rem 2.4rem;border:2px solid transparent;border-radius:6px;background:#fff;color:var(--fg);cursor:pointer}
+.menu .mi:hover,.menu .mi:focus{background:#E8EEFB}
+.menu .mi .tip{left:.2rem;top:50%;transform:translateY(-50%)}
+.tgrid{padding:.4rem .5rem;border-radius:8px;margin-bottom:.3rem}
+.tgrid .cells{display:grid;grid-template-columns:repeat(10,1.3rem);gap:3px}
+.tgrid .c{width:1.3rem;height:1.3rem;border:1.5px solid #8A93B5;background:#fff}
+.tgrid .c.on{background:#9DB6EA;border-color:var(--blue)}
+.tgrid .glbl{font-weight:700;margin-top:.4rem}
+.page{background:#E1E4EE;padding:1rem;flex:1;overflow:auto;min-height:8rem}
+#ed{background:#fff;min-height:12rem;max-width:46rem;margin:0 auto;padding:1.4rem 1.8rem;box-shadow:0 4px 18px rgba(0,0,0,.25);font:12pt/1.15 Georgia,serif;color:#000}
+#ed p,#ed h1,#ed h2,#ed h3{margin:0 0 .6rem;font-weight:normal;font-size:12pt}
+#ed [data-h="1"]{font-size:16pt;color:#2F5496}
+#ed [data-h="2"]{font-size:13pt;color:#2F5496}
+#ed [data-h="3"]{font-size:12pt;color:#1F3763}
+#ed table.tb{border-collapse:collapse;width:100%;table-layout:fixed;margin:.3rem 0 .8rem}
+#ed table.tb td{border:1.5px solid #333;padding:.3rem .5rem;min-width:3rem;vertical-align:top}
+.status{background:var(--blue);color:#fff;padding:.25rem 1rem;font-size:.85rem;min-height:1.7rem}
+#dlg{position:fixed;inset:0;display:grid;place-items:center;background:rgba(10,15,40,.55);z-index:60}
+#dlg[hidden]{display:none}
+#dlg .box{background:#fff;border:3px solid var(--blue);border-radius:14px;padding:1rem 1.2rem;min-width:min(22rem,92vw)}
+#dlg label{display:block;font-weight:700;margin:.6rem 0}
+#dlg input{font:inherit;padding:.4rem .6rem;width:6rem;border:2px solid var(--line);border-radius:8px;margin-left:.6rem}
+#solo{display:none;padding:1rem}
+body.solo #solo{display:block}body.solo .word{display:none}
+@media (max-width:600px){#ed{padding:1rem}.rb{min-width:3.3rem}.tgrid .cells{grid-template-columns:repeat(10,1.15rem)}.tgrid .c{width:1.15rem;height:1.15rem}}
+@media (forced-colors:active){.rb[aria-pressed=true]{outline:3px solid Highlight}}
+</style>
+</head>
+<body>
+<div id="solo"><h1>Word table editor</h1><p>Halaman ini dipakai di dalam Latihan Word, level 9 dan 10. Buka Tech-Adventure, lalu pilih Latihan Word.</p></div>
+<div class="word" id="word">
+  <div class="title" aria-hidden="true">Document1 - Word</div>
+  <div id="qat" role="toolbar" aria-label="Quick Access Toolbar"></div>
+  <div role="tablist" aria-label="Ribbon" id="tabs"></div>
+  <div id="panels"></div>
+  <div id="menus"></div>
+  <div class="page">
+    <div id="ed" role="textbox" aria-multiline="true" aria-label="Document" contenteditable="true" spellcheck="false"><p><br></p></div>
+  </div>
+  <div class="status" id="status" aria-hidden="true"></div>
+</div>
+
+<div id="dlg" hidden>
+  <div class="box" role="dialog" aria-modal="true" aria-labelledby="dlgT">
+    <h2 id="dlgT" style="margin-top:0">Insert Table</h2>
+    <label>Number of columns: <input id="dCols" type="number" min="1" max="10" value="5"></label>
+    <label>Number of rows: <input id="dRows" type="number" min="1" max="10" value="2"></label>
+    <div class="row"><button class="btn pri" id="dOk" type="button">OK</button><button class="btn" id="dNo" type="button">Cancel</button></div>
+  </div>
+</div>
+<div id="live" class="sr" aria-live="polite" aria-atomic="true"></div>
+
+<script>
+(function(){
+var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+var ed=$('#ed'),live=$('#live'),word=$('#word');
+var PAR=null;try{if(window.parent&&window.parent!==window){void window.parent.document;PAR=window.parent;}}catch(e){PAR=null;}
+if(!PAR){document.body.classList.add('solo');}
+function say(t){live.textContent='';setTimeout(function(){live.textContent=t},30);}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');}
+function keyCount(){try{if(PAR&&PAR.E)PAR.E.keys++;}catch(e){}}
+
+/* =====================================================================
+   RIBBON DATA (English, like Word).  I(key,label,icon,command,opts)  M(key,label,icon,[menu items])  F(key,label,id,value)
+   KeyTip letters follow Word in English; verify them against your own Word.
+   Commands without a function are shown but not active in this exercise.
+   ===================================================================== */
+function I(k,l,ic,cmd,o){return {k:k,l:l,ic:ic,cmd:cmd||'stub',o:o||{}};}
+function M(k,l,ic,items,o){return {k:k,l:l,ic:ic,menu:items,o:o||{}};}
+function F(k,l,id,val){return {k:k,l:l,field:id,val:val};}
+function G(l,items){return {l:l,it:items};}
+var RIB=[
+ {id:'f',l:'File',k:'F',g:[G('File',[I('I','Info','i'),I('N','New','+'),I('O','Open','▤'),I('S','Save','▣'),I('A','Save As','▣+'),I('P','Print','⎙'),I('H','Share','⇪'),I('E','Export','⇩'),I('C','Close','✕'),I('D','Account','☺'),I('T','Options','⚙')])]},
+ {id:'h',l:'Home',k:'H',g:[
+  G('Clipboard',[I('V','Paste','▤'),I('X','Cut','✂','cut'),I('C','Copy','⧉','copy'),I('FP','Format Painter','✎')]),
+  G('Font',[F('FF','Font','font','Georgia'),F('FS','Font Size','size','12'),
+    I('FG','Increase Font Size','A+','grow',{sc:'Control+Shift+>'}),I('FK','Decrease Font Size','A−','shrink',{sc:'Control+Shift+<'}),I('E','Clear All Formatting','Ax','clear'),
+    I('1','Bold','B','bold',{t:1,sc:'Control+B'}),I('2','Italic','I','italic',{t:1,sc:'Control+I'}),I('3','Underline','U','underline',{t:1,sc:'Control+U'}),
+    I('4','Strikethrough','S','strike',{t:1}),I('5','Subscript','x₂','sub',{t:1}),I('6','Superscript','x²','sup',{t:1}),
+    I('TX','Text Effects','A✦'),I('I','Text Highlight Color','▰'),I('FC','Font Color','A▾')]),
+  G('Paragraph',[I('U','Bullets','•≡'),I('N','Numbering','1≡'),I('M','Multilevel List','≡≡'),I('AO','Decrease Indent','⇤'),I('AI','Increase Indent','⇥'),
+    I('SO','Sort','A↓Z'),I('8','Show/Hide ¶','¶'),
+    I('AL','Align Left','≡◂','left',{sc:'Control+L'}),I('AC','Center','≡','center',{sc:'Control+E'}),I('AR','Align Right','▸≡','right',{sc:'Control+R'}),I('AJ','Justify','☰','justify',{sc:'Control+J'}),
+    M('K','Line and Paragraph Spacing','↕≡',[I('1','1.0','1','sp1',{sc:'Control+1'}),I('2','1.15','1.15','sp115'),I('3','1.5','1.5','sp15',{sc:'Control+5'}),I('4','2.0','2','sp2',{sc:'Control+2'}),I('5','2.5','2.5','sp25'),I('6','3.0','3','sp3'),I('L','Line Spacing Options...','…')]),
+    I('H','Shading','▨'),I('B','Borders','▦')]),
+  G('Styles',[M('L','Styles','Aa',[I('N','Normal','¶','stN'),I('1','Heading 1','H1','st1',{sc:'Control+Alt+1'}),I('2','Heading 2','H2','st2',{sc:'Control+Alt+2'}),I('3','Heading 3','H3','st3',{sc:'Control+Alt+3'})])]),
+  G('Editing',[I('FD','Find','⌕'),I('R','Replace','ab→'),M('SL','Select','▭',[I('A','Select All','▭','selAll',{sc:'Control+A'}),I('O','Select Objects','↖')])])]},
+ {id:'n',l:'Insert',k:'N',g:[
+  G('Pages',[I('V','Cover Page','▭'),I('B','Blank Page','▯'),I('JB','Page Break','⤓')]),
+  G('Tables',[M('T','Table','▦',[{grid:1},I('I','Insert Table...','▦','dlgTabel'),I('D','Draw Table','✎'),I('C','Convert Text to Table...','⇄'),I('X','Excel Spreadsheet','X'),I('Q','Quick Tables','▦▾')])]),
+  G('Illustrations',[I('P','Pictures','▣'),I('SH','Shapes','◇'),I('4','Icons','☻'),I('3','3D Models','◈'),I('M','SmartArt','⌘'),I('C','Chart','▥'),I('SC','Screenshot','⌧')]),
+  G('Links',[I('I','Link','⛓'),I('K','Bookmark','⚑'),I('RS','Cross-reference','↗')]),
+  G('Comments',[I('ZC','Comment','✉')]),
+  G('Header & Footer',[I('H','Header','▔'),I('O','Footer','▁'),I('NU','Page Number','#')]),
+  G('Text',[I('X','Text Box','▭A'),I('Q','Quick Parts','⚡'),I('W','WordArt','A★'),I('DC','Drop Cap','A'),I('SL','Signature Line','✍')]),
+  G('Symbols',[I('EQ','Equation','π'),I('U','Symbol','Ω')])]},
+ {id:'gb',l:'Draw',k:'JI',g:[G('Drawing Tools',[I('1','Pen 1','✎'),I('2','Pen 2','✎'),I('3','Highlighter','▰'),I('E','Eraser','⌫'),I('S','Select Objects','↖'),I('L','Lasso Select','◌')]),G('Convert',[I('T','Ink to Shape','◇'),I('M','Ink to Math','∑'),I('R','Ink Replay','▶')])]},
+ {id:'g',l:'Design',k:'G',g:[G('Document Formatting',[I('T','Themes','Aa'),I('S','Style Set','Aa'),I('C','Colors','◐'),I('F','Fonts','Aa'),I('P','Paragraph Spacing','↕'),I('E','Effects','✦'),I('D','Set as Default','★')]),G('Page Background',[I('W','Watermark','▨'),I('B','Page Color','◐'),I('G','Page Borders','▦')])]},
+ {id:'p',l:'Layout',k:'P',g:[
+  G('Page Setup',[I('M','Margins','▯'),I('O','Orientation','⟳'),I('SZ','Size','▭'),I('J','Columns','▥'),I('B','Breaks','⤓'),I('LN','Line Numbers','1-'),I('H','Hyphenation','a-')]),
+  G('Paragraph',[I('IL','Indent Left','⇥'),I('IR','Indent Right','⇤'),I('SB','Spacing Before','↑'),I('SA','Spacing After','↓')]),
+  G('Arrange',[I('PO','Position','⌖'),I('WT','Wrap Text','▭≡'),I('FW','Bring Forward','▲'),I('KW','Send Backward','▼'),I('AO','Selection Pane','☰'),I('AG','Align','⫼'),I('GR','Group','▣'),I('RO','Rotate','⟳')])]},
+ {id:'s',l:'References',k:'S',g:[G('Table of Contents',[I('T','Table of Contents','≡'),I('A','Add Text','+'),I('U','Update Table','⟳')]),G('Footnotes',[I('F','Insert Footnote','¹'),I('E','Insert Endnote','ⁱ'),I('N','Next Footnote','▸'),I('S','Show Notes','▤')]),G('Citations & Bibliography',[I('Z','Insert Citation','❝'),I('M','Manage Sources','▤'),I('G','Style','Aa'),I('B','Bibliography','≡')]),G('Captions',[I('P','Insert Caption','▭'),I('I','Insert Table of Figures','≡'),I('V','Update Table','⟳'),I('R','Cross-reference','↗')]),G('Index',[I('X','Mark Entry','⚑'),I('D','Insert Index','≡')])]},
+ {id:'m',l:'Mailings',k:'M',g:[G('Create',[I('E','Envelopes','✉'),I('L','Labels','▭')]),G('Start Mail Merge',[I('S','Start Mail Merge','▶'),I('R','Select Recipients','☺'),I('DP','Edit Recipient List','✎')]),G('Write & Insert Fields',[I('H','Highlight Merge Fields','▰'),I('B','Address Block','▭'),I('G','Greeting Line','☺'),I('I','Insert Merge Field','+'),I('U','Rules','☰')]),G('Preview Results',[I('P','Preview Results','◉'),I('K','Find Recipient','⌕'),I('C','Check for Errors','✓')]),G('Finish',[I('F','Finish & Merge','⇥')])]},
+ {id:'r',l:'Review',k:'R',g:[G('Proofing',[I('C','Spelling & Grammar','✓'),I('W','Word Count','123','wordCount'),I('A','Check Accessibility','♿')]),G('Language',[I('L','Translate','文'),I('T','Language','A')]),G('Comments',[I('N','New Comment','✉'),I('D','Delete','✕'),I('V','Previous','◂'),I('X','Next','▸')]),G('Tracking',[I('G','Track Changes','⟲'),I('M','Simple Markup','☰'),I('S','Show Markup','◉')]),G('Changes',[I('Q','Accept','✓'),I('J','Reject','✕')]),G('Compare & Protect',[I('BD','Compare','⇆'),I('PR','Restrict Editing','⚿')])]},
+ {id:'w',l:'View',k:'W',g:[G('Views',[I('P','Print Layout','▭'),I('R','Read Mode','▤'),I('L','Web Layout','◍'),I('U','Outline','☰'),I('E','Draft','≡')]),G('Show',[I('S','Ruler','▬'),I('G','Gridlines','▦'),I('K','Navigation Pane','☰')]),G('Zoom',[I('Q','Zoom','⌕'),I('J','100%','1:1'),I('O','One Page','▭'),I('W','Page Width','↔')]),G('Window',[I('N','New Window','▭+'),I('A','Arrange All','▤'),I('V','View Side by Side','◫')])]},
+ {id:'y',l:'Help',k:'Y',g:[G('Help',[I('H','Help','?'),I('C','Contact Support','☎'),I('F','Feedback','✉'),I('S','Show Training','▶')])]},
+ {id:'dt',l:'Table Design',k:'JT',ctx:1,g:[
+  G('Table Style Options',[I('J','Header Row','▤',null,{t:1}),I('T','Total Row','▤',null,{t:1}),I('R','Banded Rows','▤',null,{t:1}),I('K','First Column','▥',null,{t:1}),I('L','Last Column','▥',null,{t:1}),I('C','Banded Columns','▥',null,{t:1})]),
+  G('Table Styles',[I('S','Table Styles','▦'),I('H','Shading','▨'),I('B','Borders','▦')]),
+  G('Borders',[I('Y','Pen Style','╌'),I('W','Pen Weight','━'),I('P','Pen Color','◐'),I('D','Draw Table','✎'),I('E','Eraser','⌫')])]},
+ {id:'tl',l:'Table Layout',k:'JL',ctx:1,g:[
+  G('Table',[M('K','Select','▣',[I('C','Select Cell','▢','selCell'),I('L','Select Column','▥','selCol'),I('R','Select Row','▤','selRow'),I('T','Select Table','▦','selTable')]),I('V','View Gridlines','▦'),I('O','Properties','☰')]),
+  G('Draw',[I('G','Draw Table','✎'),I('E','Eraser','⌫')]),
+  G('Rows & Columns',[M('D','Delete','✕▦',[I('C','Delete Columns','✕▥','delCol'),I('R','Delete Rows','✕▤','delRow'),I('T','Delete Table','✕▦','delTable'),I('E','Delete Cells...','✕▢')]),I('A','Insert Above','+▲','rowAbove'),I('B','Insert Below','+▼','rowBelow'),I('L','Insert Left','+◀','colLeft'),I('R','Insert Right','+▶','colRight')]),
+  G('Merge',[I('M','Merge Cells','▢▢'),I('P','Split Cells','▢|▢'),I('Q','Split Table','▦/▦')]),
+  G('Cell Size',[I('I','AutoFit','↔'),I('H','Height','↕'),I('W','Width','↔'),I('N','Distribute Rows','☰'),I('Y','Distribute Columns','⫼')]),
+  G('Alignment',[M('Z','Align','▢≡',[I('1','Align Top Left','↖','vTL'),I('2','Align Top Center','↑','vTC'),I('3','Align Top Right','↗','vTR'),I('4','Align Center Left','←','vML'),I('5','Align Center','•','vMC'),I('6','Align Center Right','→','vMR'),I('7','Align Bottom Left','↙','vBL'),I('8','Align Bottom Center','↓','vBC'),I('9','Align Bottom Right','↘','vBR')]),I('X','Text Direction','A⟳'),I('U','Cell Margins','▢')]),
+  G('Data',[I('S','Sort','A↓Z'),I('J','Repeat Header Rows','▤'),I('C','Convert to Text','▤→¶'),I('F','Formula','fx')])]}
+];
+var QAT=[I('1','Save','▣'),I('2','Undo','↶','undo',{sc:'Control+Z'}),I('3','Redo','↷','redo',{sc:'Control+Y'})];
+
+var LAB={'':'Ribbon'},TABS=[],menusHTML='';
+function btn(it,path,show,cls){
+  var h='<button class="rb'+(it.cmd==='stub'?' stub':'')+(cls?' '+cls:'')+'" type="button" data-cmd="'+esc(it.cmd||'')+'" data-path="'+path+'" data-show="'+show+'" data-label="'+esc(it.l)+'"';
+  if(it.menu){h+=' data-menu="mn-'+path+'" aria-haspopup="menu" aria-expanded="false" data-kind="menu"';}
+  else h+=' data-kind="cmd"';
+  if(it.o&&it.o.t)h+=' aria-pressed="false"';
+  if(it.o&&it.o.sc)h+=' aria-keyshortcuts="'+it.o.sc+'"';
+  return h+'><span class="ic" aria-hidden="true">'+esc(it.ic)+'</span>'+esc(it.l)+'<span class="tip" aria-hidden="true">'+esc(it.k)+'</span></button>';
+}
+function buildMenu(it,path){
+  LAB[path]=it.l;
+  var h='<div class="menu" id="mn-'+path+'" role="menu" aria-label="'+esc(it.l)+'" hidden>';
+  it.menu.forEach(function(m){
+    if(m.grid){
+      h+='<div class="tgrid" id="tgrid" tabindex="0" role="application" aria-roledescription="table size picker" aria-label="Table size"><div class="cells" aria-hidden="true">';
+      for(var r=1;r<=8;r++)for(var c=1;c<=10;c++)h+='<div class="c" data-r="'+r+'" data-c="'+c+'"></div>';
+      h+='</div><div class="glbl" id="glbl" aria-hidden="true"></div></div>';
+    }else{
+      h+='<button class="mi'+(m.cmd==='stub'?' stub':'')+'" role="menuitem" type="button" data-cmd="'+esc(m.cmd)+'" data-path="'+path+m.k+'" data-show="'+path+'" data-kind="cmd" data-label="'+esc(m.l)+'">'+esc(m.l)+'<span class="tip" aria-hidden="true">'+esc(m.k)+'</span></button>';
+    }
+  });
+  menusHTML+=h+'</div>';
+}
+(function build(){
+  var tabsH='',panH='';
+  RIB.forEach(function(t){
+    TABS.push(t.id);LAB[t.k]=t.l;
+    tabsH+='<button role="tab" id="tab-'+t.id+'" class="'+(t.ctx?'ctx':'')+'" aria-controls="pn-'+t.id+'" aria-selected="'+(t.id==='h')+'" tabindex="'+(t.id==='h'?0:-1)+'" data-path="'+t.k+'" data-show="" data-kind="tab" data-label="'+esc(t.l)+'"'+(t.ctx?' hidden':'')+'>'+esc(t.l)+'<span class="tip" aria-hidden="true">'+t.k+'</span></button>';
+    panH+='<div role="tabpanel" id="pn-'+t.id+'" aria-labelledby="tab-'+t.id+'"'+(t.id==='h'?'':' hidden')+'><div role="toolbar" aria-label="'+esc(t.l)+' commands">';
+    t.g.forEach(function(g){
+      panH+='<div class="grp" role="group" aria-label="'+esc(g.l)+'"><div class="items">';
+      g.it.forEach(function(it){
+        var path=t.k+it.k;
+        if(it.field){
+          panH+='<div class="fw" data-path="'+path+'" data-show="'+t.k+'" data-kind="field" data-label="'+esc(it.l)+'"><label for="f-'+it.field+'">'+esc(it.l)+'</label><input id="f-'+it.field+'" type="text" value="'+esc(it.val)+'" autocomplete="off" data-field="'+it.field+'"><span class="tip" aria-hidden="true">'+esc(it.k)+'</span></div>';
+        }else{
+          panH+=btn(it,path,t.k);
+          if(it.menu)buildMenu(it,path);
+        }
+      });
+      panH+='</div><span class="lab" aria-hidden="true">'+esc(g.l)+'</span></div>';
+    });
+    panH+='</div></div>';
+  });
+  $('#tabs').innerHTML=tabsH;$('#panels').innerHTML=panH;$('#menus').innerHTML=menusHTML;
+  $('#qat').innerHTML=QAT.map(function(it){return btn(it,it.k,'');}).join('');
+})();
+
+/* ---------- selection ---------- */
+var saved=null;
+function inEd(n){return n&&(n===ed||ed.contains(n));}
+function saveSel(){var s=getSelection();if(s.rangeCount&&inEd(s.anchorNode)){saved=s.getRangeAt(0).cloneRange();}}
+function restoreSel(){var s=getSelection();if(document.activeElement===ed&&s.rangeCount&&inEd(s.anchorNode))return;ed.focus();if(saved){s.removeAllRanges();s.addRange(saved);}}
+function nodeEl(n){return n&&n.nodeType===1?n:(n&&n.parentElement)}
+function ctx(r){
+  var n=nodeEl((r||saved||{}).startContainer);if(!n||!inEd(n))return null;
+  var td=n.closest('td'),tr=td&&td.parentElement,tb=td&&td.closest('table');
+  if(!td||!tb||!ed.contains(tb))return null;
+  var rows=$$('tr',tb),cells=$$('td',tr);
+  return {td:td,tr:tr,tb:tb,ri:rows.indexOf(tr),ci:cells.indexOf(td),nr:rows.length,nc:cells.length};
+}
+function caretIn(el,end){
+  var r=document.createRange();r.selectNodeContents(el);r.collapse(!end);
+  var s=getSelection();s.removeAllRanges();s.addRange(r);saved=r.cloneRange();ed.focus();
+}
+function fixCells(){$$('td',ed).forEach(function(td){if(!td.firstChild)td.appendChild(document.createElement('br'));});
+  if(!ed.firstChild)ed.innerHTML='<p><br></p>';
+  var last=ed.lastElementChild;if(last&&last.tagName==='TABLE'){var p=document.createElement('p');p.innerHTML='<br>';ed.appendChild(p);}}
+function dims(tb){var rows=$$('tr',tb);return rows.length+' baris, '+(rows[0]?$$('td',rows[0]).length:0)+' kolom';}
+function blank(t){return !String(t).replace(/\u200b/g,'').trim();}
+
+/* ---------- table commands ---------- */
+var skipEnter=false;
+function insertTable(rows,cols){
+  var c=ctx();if(c){say('Tabel tidak bisa disisipkan di dalam tabel.');return;}
+  var tb=document.createElement('table');tb.className='tb';var tbody=document.createElement('tbody');tb.appendChild(tbody);
+  for(var i=0;i<rows;i++){var tr=document.createElement('tr');for(var j=0;j<cols;j++){var td=document.createElement('td');td.innerHTML='<br>';tr.appendChild(td);}tbody.appendChild(tr);}
+  var n=nodeEl((saved||{}).startContainer),blk=n&&inEd(n)?n:null;
+  while(blk&&blk.parentElement!==ed)blk=blk.parentElement;
+  if(!blk){ed.appendChild(tb);}
+  else if(blank(blk.textContent)&&blk.tagName==='P'){ed.insertBefore(tb,blk);}
+  else{blk.after(tb);}
+  skipEnter=true;fixCells();caretIn($('td',tb));
+  say('Tabel '+rows+' baris, '+cols+' kolom disisipkan. Kursor di baris 1, kolom 1.');
+}
+function addRow(below){
+  var c=ctx();if(!c)return say('Kursor harus di dalam tabel.');
+  var tr=document.createElement('tr');for(var j=0;j<c.nc;j++){var td=document.createElement('td');td.innerHTML='<br>';tr.appendChild(td);}
+  if(below)c.tr.after(tr);else c.tr.before(tr);
+  caretIn($('td',tr));say('Baris disisipkan di '+(below?'bawah':'atas')+'. Sekarang '+dims(c.tb)+'.');
+}
+function addCol(right){
+  var c=ctx();if(!c)return say('Kursor harus di dalam tabel.');
+  var newCur=null;
+  $$('tr',c.tb).forEach(function(tr,i){var cells=$$('td',tr),ref=cells[c.ci],td=document.createElement('td');td.innerHTML='<br>';
+    if(right)ref.after(td);else ref.before(td);if(i===c.ri)newCur=td;});
+  caretIn(newCur);say('Kolom disisipkan di '+(right?'kanan':'kiri')+'. Sekarang '+dims(c.tb)+'.');
+}
+function delRow(){
+  var c=ctx();if(!c)return say('Kursor harus di dalam tabel.');
+  if(c.nr===1)return delTable();
+  var nxt=c.tr.nextElementSibling||c.tr.previousElementSibling;c.tr.remove();
+  caretIn($$('td',nxt)[Math.min(c.ci,$$('td',nxt).length-1)]);say('Baris dihapus. Sekarang '+dims(c.tb)+'.');
+}
+function delCol(){
+  var c=ctx();if(!c)return say('Kursor harus di dalam tabel.');
+  if(c.nc===1)return delTable();
+  var keep=null;$$('tr',c.tb).forEach(function(tr,i){var cells=$$('td',tr);cells[c.ci].remove();if(i===c.ri){var k=$$('td',tr);keep=k[Math.min(c.ci,k.length-1)];}});
+  caretIn(keep);say('Kolom dihapus. Sekarang '+dims(c.tb)+'.');
+}
+function delTable(){
+  var c=ctx();if(!c)return say('Kursor harus di dalam tabel.');
+  var nxt=c.tb.nextElementSibling;c.tb.remove();fixCells();caretIn(nxt&&nxt.isConnected?nxt:ed.lastElementChild);say('Tabel dihapus.');
+}
+var SELC=null,SELB=null;
+function selRange(a,b,cells){SELC=cells||null;SELB={s:a,e:b};var r=document.createRange();r.setStart(a,0);r.setEnd(b,b.childNodes.length);var s=getSelection();s.removeAllRanges();s.addRange(r);saved=r.cloneRange();ed.focus();}
+function selCell(){var c=ctx();if(!c)return say('Kursor harus di dalam tabel.');selRange(c.td,c.td);say('Sel dipilih: baris '+(c.ri+1)+', kolom '+(c.ci+1)+'.');}
+function selRow(){var c=ctx();if(!c)return say('Kursor harus di dalam tabel.');var cs=$$('td',c.tr);selRange(cs[0],cs[cs.length-1]);say('Baris '+(c.ri+1)+' dipilih, '+cs.length+' sel.');}
+function selCol(){var c=ctx();if(!c)return say('Kursor harus di dalam tabel.');var cs=$$('tr',c.tb).map(function(tr){return $$('td',tr)[c.ci]});selRange(cs[0],cs[cs.length-1],cs);say('Kolom '+(c.ci+1)+' dipilih, '+cs.length+' sel.');}
+function selTable(){var c=ctx();if(!c)return say('Kursor harus di dalam tabel.');var all=$$('td',c.tb);selRange(all[0],all[all.length-1]);say('Seluruh tabel dipilih.');}
+
+/* ---------- format huruf, ukuran, rata, spasi, gaya ---------- */
+function colSelOn(){var s=getSelection();if(!SELC||!SELB||!s.rangeCount)return false;var r=s.getRangeAt(0);return r.startContainer===SELB.s&&r.endContainer===SELB.e;}
+function reselect(){var s=getSelection(),r=document.createRange();r.setStart(SELB.s,0);r.setEnd(SELB.e,SELB.e.childNodes.length);s.removeAllRanges();s.addRange(r);saved=r.cloneRange();}
+function cellsInRange(){
+  var s=getSelection();if(!s.rangeCount)return [];var r=s.getRangeAt(0);
+  if(colSelOn())return SELC.slice();
+  return $$('td',ed).filter(function(td){try{return r.intersectsNode(td)}catch(e){return false}});
+}
+function blocksInRange(){
+  var s=getSelection();if(!s.rangeCount)return [];var r=s.getRangeAt(0);
+  return $$(':scope > *',ed).filter(function(b){if(b.tagName==='TABLE')return false;try{return r.intersectsNode(b)}catch(e){return false}});
+}
+function hasFmt(node,k){
+  var el=node.parentElement;
+  while(el&&el!==ed){var t=el.tagName,st=el.style||{};
+    if(k==='b'&&(t==='B'||t==='STRONG'||st.fontWeight==='bold'||parseInt(st.fontWeight,10)>=600))return true;
+    if(k==='i'&&(t==='I'||t==='EM'||st.fontStyle==='italic'))return true;
+    if(k==='u'&&(t==='U'||String(st.textDecoration||st.textDecorationLine||'').indexOf('underline')>=0))return true;
+    el=el.parentElement;}
+  return false;
+}
+function attrOf(root,k){
+  var tw=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),n,all=0,none=0;
+  while((n=tw.nextNode())){if(blank(n.nodeValue))continue;if(hasFmt(n,k))all++;else none++;}
+  return all&&!none?'all':(all?'mix':'none');
+}
+function allHave(root,k){return attrOf(root,k)==='all';}
+var NAMA={bold:'Tebal',italic:'Miring',underline:'Garis bawah',strikeThrough:'Coret',subscript:'Subskrip',superscript:'Superskrip'};
+var TG={bold:'b',italic:'i',underline:'u',strikeThrough:'s',subscript:'sub',superscript:'sup'};
+var KMAP={bold:'b',italic:'i',underline:'u'};
+function qs(c){try{return document.queryCommandState(c)}catch(e){return false}}
+function formatSel(cmd){
+  restoreSel();document.execCommand('styleWithCSS',false,false);
+  var cells=cellsInRange(),s=getSelection(),multi=cells.length>1&&KMAP[cmd];
+  if(multi){
+    var k=KMAP[cmd];
+    var target=!cells.every(function(td){return blank(td.textContent)||allHave(td,k)});
+    cells.forEach(function(td){if(blank(td.textContent))return;
+      if(allHave(td,k)!==target){var rr=document.createRange();rr.selectNodeContents(td);s.removeAllRanges();s.addRange(rr);document.execCommand(cmd,false,null);}});
+    if(SELC&&SELB&&cells.length===SELC.length&&cells[0]===SELC[0])reselect();else{var rr2=document.createRange();rr2.setStart(cells[0],0);rr2.setEnd(cells[cells.length-1],cells[cells.length-1].childNodes.length);s.removeAllRanges();s.addRange(rr2);saved=rr2.cloneRange();}
+    say(NAMA[cmd]+(target?' diterapkan':' dilepas')+' pada '+cells.length+' sel.');
+  }else{
+    var r0=s.rangeCount?s.getRangeAt(0):null;
+    if(r0&&r0.collapsed&&TG[cmd]&&!qs(cmd)){
+      var el=document.createElement(TG[cmd]);el.appendChild(document.createTextNode('\u200b'));r0.insertNode(el);
+      var nr=document.createRange();nr.setStart(el.firstChild,1);nr.collapse(true);s.removeAllRanges();s.addRange(nr);saved=nr.cloneRange();
+      say(NAMA[cmd]+' aktif.');
+    }else{
+      document.execCommand(cmd,false,null);saveSel();
+      say(NAMA[cmd]+' '+(document.queryCommandState(cmd)?'aktif':'mati')+'.');
+    }
+  }
+  fixCells();refreshState();
+}
+function alignTargets(){
+  var out=cellsInRange();
+  blocksInRange().forEach(function(b){out.push(b);});
+  if(!out.length){var n=nodeEl((saved||{}).startContainer);while(n&&n!==ed&&n.parentElement!==ed)n=n.parentElement;if(n&&n!==ed&&n.tagName!=='TABLE')out.push(n);}
+  return out;
+}
+var ALNAME={left:'Rata kiri',center:'Rata tengah',right:'Rata kanan',justify:'Rata kiri dan kanan'};
+function align(kind){
+  restoreSel();var t=alignTargets();if(!t.length)return say('Tidak ada paragraf atau sel yang dipilih.');
+  t.forEach(function(b){b.style.textAlign=kind;});saveSel();
+  say(ALNAME[kind]+(t.length>1?' pada '+t.length+' bagian':'')+'.');refreshState();
+}
+function vAlign(v,h){
+  restoreSel();var cells=cellsInRange();if(!cells.length)return say('Kursor harus di dalam tabel.');
+  cells.forEach(function(td){td.style.verticalAlign=v;td.style.textAlign=h;});saveSel();
+  var vn={top:'atas',middle:'tengah',bottom:'bawah'}[v],hn={left:'kiri',center:'tengah',right:'kanan'}[h];
+  say('Rata '+vn+' '+hn+(cells.length>1?' pada '+cells.length+' sel':'')+'.');
+}
+var SIZES=[8,9,10,11,12,14,16,18,20,22,24,26,28,36,48,72];
+function ptOf(el){return Math.round(parseFloat(getComputedStyle(el).fontSize)*0.75*2)/2;}
+function sizeAt(){
+  var s=getSelection(),r=(s.rangeCount&&inEd(s.anchorNode))?s.getRangeAt(0):saved;if(!r)return 12;
+  var n=r.startContainer,el;
+  if(n.nodeType===1&&n.childNodes[r.startOffset]&&!r.collapsed)el=nodeEl(n.childNodes[r.startOffset]);else el=nodeEl(n);
+  if(!el||!inEd(el))return 12;
+  return ptOf(el);
+}
+function setSize(pt){
+  pt=Math.max(1,Math.min(1638,pt));restoreSel();var s=getSelection();if(!s.rangeCount)return;var r=s.getRangeAt(0);
+  if(r.collapsed){
+    var sp=document.createElement('span');sp.style.fontSize=pt+'pt';sp.appendChild(document.createTextNode('\u200b'));r.insertNode(sp);
+    var nr=document.createRange();nr.setStart(sp.firstChild,1);nr.collapse(true);s.removeAllRanges();s.addRange(nr);saved=nr.cloneRange();
+  }else{
+    document.execCommand('styleWithCSS',false,false);
+    var fx=function(){document.execCommand('fontSize',false,'7');
+      $$('font[size="7"]',ed).forEach(function(f){f.removeAttribute('size');f.style.fontSize=pt+'pt';$$('[style*="font-size"]',f).forEach(function(x){x.style.fontSize='';});});};
+    if(colSelOn()){var cs=SELC.slice();cs.forEach(function(td){if(blank(td.textContent))return;var rr=document.createRange();rr.selectNodeContents(td);s.removeAllRanges();s.addRange(rr);fx();});SELC=cs;reselect();}
+    else{fx();saveSel();}
+  }
+  say('Ukuran huruf '+pt+'.');fixCells();refreshState();
+}
+function stepSize(dir){
+  var cur=sizeAt(),i;
+  if(dir>0){for(i=0;i<SIZES.length;i++)if(SIZES[i]>cur)return setSize(SIZES[i]);setSize(cur+10);}
+  else{for(i=SIZES.length-1;i>=0;i--)if(SIZES[i]<cur)return setSize(SIZES[i]);setSize(Math.max(1,cur-1));}
+}
+function spacing(v,nm){
+  restoreSel();var b=blocksInRange();
+  if(!b.length){var n=nodeEl((saved||{}).startContainer);while(n&&n!==ed&&n.parentElement!==ed)n=n.parentElement;if(n&&n!==ed&&n.tagName!=='TABLE')b=[n];}
+  if(!b.length)return say('Spasi baris hanya untuk paragraf di luar tabel.');
+  b.forEach(function(x){x.style.lineHeight=String(v);});saveSel();say('Spasi baris '+nm+'.');
+}
+function style(n){
+  restoreSel();var b=blocksInRange();
+  if(!b.length)return say('Gaya heading hanya untuk paragraf di luar tabel.');
+  b.forEach(function(x){if(n){x.setAttribute('data-h',String(n));x.setAttribute('role','heading');x.setAttribute('aria-level',String(n));}else{x.removeAttribute('data-h');x.removeAttribute('role');x.removeAttribute('aria-level');}});
+  saveSel();say(n?'Heading '+n+'.':'Gaya Normal.');
+}
+function clearAll(){
+  restoreSel();var t=alignTargets();if(!t.length)return;
+  t.forEach(function(b){var tx=b.textContent.replace(/\u200b/g,'');b.textContent=tx;if(!tx)b.appendChild(document.createElement('br'));b.removeAttribute('style');b.removeAttribute('data-h');b.removeAttribute('role');b.removeAttribute('aria-level');});
+  selRange(t[0],t[t.length-1]);say('Semua format dihapus.');
+}
+
+/* ---------- dialog ---------- */
+var dlgOpen=false;
+function openDlg(){
+  saveSel();dlgOpen=true;$('#dlg').hidden=false;document.querySelector('.word').inert=true;$('#dCols').value=5;$('#dRows').value=2;
+  $('#dCols').focus();$('#dCols').select();
+}
+function closeDlg(ok){
+  var cols=Math.max(1,Math.min(10,parseInt($('#dCols').value,10)||1)),rows=Math.max(1,Math.min(10,parseInt($('#dRows').value,10)||1));
+  $('#dlg').hidden=true;document.querySelector('.word').inert=false;dlgOpen=false;restoreSel();
+  if(ok)insertTable(rows,cols);else say('Dibatalkan.');
+}
+$('#dOk').addEventListener('click',function(){closeDlg(true)});
+$('#dNo').addEventListener('click',function(){closeDlg(false)});
+$('#dlg').addEventListener('keydown',function(e){
+  if(e.key==='Escape'){e.preventDefault();e.stopPropagation();closeDlg(false);}
+  else if(e.key==='Enter'&&e.target.tagName==='INPUT'){e.preventDefault();e.stopPropagation();closeDlg(true);}
+  else if(e.key==='Tab'){var f=$$('input,button',$('#dlg'));var i=f.indexOf(document.activeElement);
+    if(e.shiftKey&&i<=0){e.preventDefault();f[f.length-1].focus();}else if(!e.shiftKey&&i===f.length-1){e.preventDefault();f[0].focus();}}
+},true);
+
+/* ---------- table size grid: starts at 1 x 1, arrows change size ---------- */
+var gc=1,gr=1,tgrid=$('#tgrid');
+function gridDraw(){
+  $$('.c',tgrid).forEach(function(c){c.classList.toggle('on',+c.dataset.c<=gc&&+c.dataset.r<=gr);});
+  $('#glbl').textContent=gc+' × '+gr+' Table';
+}
+function gridReset(){gc=1;gr=1;gridDraw();}
+function gridInsert(){closeMenus();exitTips(true);restoreSel();keyCount();insertTable(gr,gc);}
+tgrid.addEventListener('keydown',function(e){
+  var k=e.key,ch=true;
+  if(k==='ArrowRight')gc=Math.min(10,gc+1);else if(k==='ArrowLeft')gc=Math.max(1,gc-1);
+  else if(k==='ArrowDown')gr=Math.min(8,gr+1);else if(k==='ArrowUp')gr=Math.max(1,gr-1);
+  else ch=false;
+  if(ch){e.preventDefault();e.stopPropagation();gridDraw();say(gc+' kolom, '+gr+' baris.');}
+  else if(k==='Enter'||k===' '){e.preventDefault();e.stopPropagation();gridInsert();}
+});
+tgrid.addEventListener('mousemove',function(e){var c=e.target.closest('.c');if(c){gc=+c.dataset.c;gr=+c.dataset.r;gridDraw();}});
+tgrid.addEventListener('mousedown',function(e){e.preventDefault();});
+tgrid.addEventListener('click',function(e){var c=e.target.closest('.c');if(c){gc=+c.dataset.c;gr=+c.dataset.r;gridInsert();}});
+gridDraw();
+
+/* ---------- run commands ---------- */
+function stub(label){say('"'+label+'" tidak dipakai pada latihan ini.');$('#status').textContent='Tidak dipakai di latihan ini: '+label;}
+var CMD={
+  bold:function(){formatSel('bold')},italic:function(){formatSel('italic')},underline:function(){formatSel('underline')},
+  strike:function(){formatSel('strikeThrough')},sub:function(){formatSel('subscript')},sup:function(){formatSel('superscript')},
+  left:function(){align('left')},center:function(){align('center')},right:function(){align('right')},justify:function(){align('justify')},
+  grow:function(){stepSize(1)},shrink:function(){stepSize(-1)},clear:clearAll,
+  cut:function(){restoreSel();document.execCommand('cut');say('Dipotong.');},copy:function(){restoreSel();document.execCommand('copy');say('Disalin.');},
+  undo:function(){restoreSel();document.execCommand('undo');say('Undo.');},redo:function(){restoreSel();document.execCommand('redo');say('Redo.');},
+  sp1:function(){spacing(1,'1,0')},sp115:function(){spacing(1.15,'1,15')},sp15:function(){spacing(1.5,'1,5')},sp2:function(){spacing(2,'2,0')},sp25:function(){spacing(2.5,'2,5')},sp3:function(){spacing(3,'3,0')},
+  stN:function(){style(0)},st1:function(){style(1)},st2:function(){style(2)},st3:function(){style(3)},
+  selAll:function(){restoreSel();document.execCommand('selectAll');saveSel();say('Seluruh dokumen dipilih.');},
+  wordCount:function(){var t=(ed.textContent||'').replace(/\u200b/g,'').replace(/\s+/g,' ').trim();say('Jumlah kata: '+(t?t.split(' ').length:0)+'.');},
+  dlgTabel:function(){openDlg()},
+  rowAbove:function(){restoreSel();addRow(false)},rowBelow:function(){restoreSel();addRow(true)},
+  colLeft:function(){restoreSel();addCol(false)},colRight:function(){restoreSel();addCol(true)},
+  delRow:function(){restoreSel();delRow()},delCol:function(){restoreSel();delCol()},delTable:function(){restoreSel();delTable()},
+  selCell:function(){restoreSel();selCell()},selRow:function(){restoreSel();selRow()},selCol:function(){restoreSel();selCol()},selTable:function(){restoreSel();selTable()},
+  vTL:function(){vAlign('top','left')},vTC:function(){vAlign('top','center')},vTR:function(){vAlign('top','right')},
+  vML:function(){vAlign('middle','left')},vMC:function(){vAlign('middle','center')},vMR:function(){vAlign('middle','right')},
+  vBL:function(){vAlign('bottom','left')},vBC:function(){vAlign('bottom','center')},vBR:function(){vAlign('bottom','right')}
+};
+function run(cmd,el){
+  closeMenus();exitTips(true);keyCount();
+  if(CMD[cmd])CMD[cmd]();else stub(el?el.dataset.label:cmd);
+  if(cmd!=='dlgTabel'){ed.focus();}
+}
+
+/* ---------- tabs and menus ---------- */
+function tabEl(k){return $('#tab-'+k)}
+function showTab(k,focus){
+  TABS.forEach(function(x){var t=tabEl(x),on=x===k;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;$('#pn-'+x).hidden=!on;});
+  if(focus)tabEl(k).focus();
+}
+function visibleTabs(){return TABS.filter(function(k){return !tabEl(k).hidden})}
+$('#tabs').addEventListener('click',function(e){var t=e.target.closest('[role=tab]');if(t)showTab(t.id.slice(4),true);});
+$('#tabs').addEventListener('keydown',function(e){
+  var t=e.target.closest('[role=tab]');if(!t)return;var vs=visibleTabs(),i=vs.indexOf(t.id.slice(4));
+  if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();var j=(i+(e.key==='ArrowRight'?1:-1)+vs.length)%vs.length;showTab(vs[j],true);}
+  else if(e.key==='ArrowDown'||e.key==='Enter'){e.preventDefault();var b=$$('.rb,.fw input',$('#pn-'+t.id.slice(4)))[0];if(b)b.focus();}
+  else if(e.key==='Escape'){e.preventDefault();restoreSel();}
+});
+function rovingItems(tb){return $$('.rb,.fw input',tb);}
+$$('[role=toolbar]').forEach(function(tb){
+  rovingItems(tb).forEach(function(b){b.tabIndex=0;});
+  tb.addEventListener('keydown',function(e){
+    var t=e.target,list=rovingItems(tb),i=list.indexOf(t);if(i<0)return;
+    var isIn=t.tagName==='INPUT';
+    if(isIn&&e.key!=='Escape')return;
+    var step=null;
+    if(e.key==='ArrowRight')step=1;else if(e.key==='ArrowLeft')step=-1;
+    if(step!==null){e.preventDefault();var j=(i+step+list.length)%list.length;list[j].focus();}
+    else if(e.key==='ArrowUp'&&tb.parentElement.id){e.preventDefault();tabEl(tb.parentElement.id.slice(3)).focus();}
+    else if(e.key==='Escape'){e.preventDefault();restoreSel();}
+  });
+});
+$$('.rb').forEach(function(b){
+  b.addEventListener('mousedown',function(e){e.preventDefault();});
+  b.addEventListener('click',function(){
+    if(b.dataset.menu){toggleMenu(b);return;}
+    run(b.dataset.cmd,b);
+  });
+});
+$$('.fw input').forEach(function(inp){
+  inp.addEventListener('focus',function(){inp.select();});
+  inp.addEventListener('keydown',function(e){
+    if(e.key==='Enter'){
+      e.preventDefault();e.stopPropagation();keyCount();
+      if(inp.dataset.field==='size'){var v=parseFloat(String(inp.value).replace(',','.'));
+        if(!(v>=1&&v<=1638)){say('Ukuran huruf harus antara 1 dan 1638.');return;}setSize(v);}
+      else{restoreSel();document.execCommand('fontName',false,inp.value||'Georgia');saveSel();say('Jenis huruf '+inp.value+'.');}
+      restoreSel();
+    }else if(e.key==='Escape'){e.preventDefault();e.stopPropagation();restoreSel();refreshState();say('Dibatalkan.');}
+  });
+});
+function menuOf(b){return $('#'+b.dataset.menu)}
+function closeMenus(){$$('.menu').forEach(function(m){m.hidden=true});$$('[data-menu]').forEach(function(b){b.setAttribute('aria-expanded','false')});}
+function ownText(el){var r='';for(var n=el.firstChild;n;n=n.nextSibling){if(n.nodeType===3)r+=n.nodeValue;}return r.trim();}
+function openMenu(b,focusFirst){
+  closeMenus();var m=menuOf(b),r=b.getBoundingClientRect(),w=word.getBoundingClientRect();
+  m.hidden=false;var left=r.left-w.left;left=Math.max(4,Math.min(left,w.width-m.offsetWidth-4));
+  m.style.left=left+'px';m.style.top=(r.bottom-w.top+2)+'px';b.setAttribute('aria-expanded','true');
+  var isT=!!$('.tgrid',m);if(isT)gridReset();
+  if(focusFirst)($('.tgrid,.mi',m)).focus();
+  return isT;
+}
+var GRIDHELP='Panah kanan dan kiri mengatur kolom, panah bawah dan atas mengatur baris. Enter menyisipkan. Tab untuk pilihan lain.';
+function toggleMenu(b){
+  if(b.getAttribute('aria-expanded')==='true'){closeMenus();b.focus();return;}
+  var isT=openMenu(b,true);if(isT)say('Table. Ukuran 1 kolom, 1 baris. '+GRIDHELP);
+}
+$$('.menu').forEach(function(m){
+  m.addEventListener('keydown',function(e){
+    var it=$$('.tgrid,.mi',m),i=it.indexOf(document.activeElement);
+    if(e.key==='ArrowDown'){e.preventDefault();it[(i+1)%it.length].focus();}
+    else if(e.key==='ArrowUp'){e.preventDefault();it[(i-1+it.length)%it.length].focus();}
+    else if(e.key==='Tab'){e.preventDefault();it[(i+(e.shiftKey?-1:1)+it.length)%it.length].focus();}
+    else if(e.key==='Escape'){e.preventDefault();e.stopPropagation();var b=$('[aria-expanded=true]');closeMenus();if(b)b.focus();}
+  });
+  $$('.mi',m).forEach(function(b){b.addEventListener('mousedown',function(e){e.preventDefault()});b.addEventListener('click',function(){run(b.dataset.cmd,b)});});
+});
+
+/* ---------- KeyTips: Alt then letters ---------- */
+var tips={on:false,buf:''},altDown=false,altUsed=false,tipPend='';
+function visibleEl(el){return !el.hidden&&!el.closest('[hidden]:not(.menu)');}
+function elsByShow(p){return $$('[data-path]').filter(function(el){return el.dataset.show===p&&visibleEl(el);});}
+function renderTips(){
+  $$('.tip').forEach(function(t){t.classList.remove('on')});
+  elsByShow(tips.buf).forEach(function(el){var t=$('.tip',el);if(t)t.classList.add('on');});
+}
+function optionsText(p){
+  return elsByShow(p).map(function(el){var t=$('.tip',el);return (t?t.textContent:'')+' '+(el.dataset.label||ownText(el));}).join(', ');
+}
+function tabByPath(p){return RIB.filter(function(t){return t.k===p})[0];}
+function enterTips(){
+  saveSel();closeMenus();tips.on=true;tips.buf='';tipPend='';word.classList.add('tipmode');
+  var cur=$$('[role=tab]').filter(function(t){return t.getAttribute('aria-selected')==='true'})[0];if(cur)cur.focus();
+  renderTips();
+  say('Ribbon. Tekan huruf: '+optionsText('')+'. Escape untuk keluar.');
+}
+function exitTips(silent,keepMenus){
+  if(!tips.on)return;tips.on=false;tips.buf='';tipPend='';word.classList.remove('tipmode');$$('.tip').forEach(function(t){t.classList.remove('on')});
+  if(!keepMenus)closeMenus();if(!silent){restoreSel();}
+}
+function announceTips(nb,extra){say((LAB[nb]||'')+'. '+(extra||'')+optionsText(nb)+'.');}
+function activateHit(hit,nb){
+  var kind=hit.dataset.kind;
+  if(kind==='cmd'){run(hit.dataset.cmd,hit);return;}
+  if(kind==='field'){exitTips(true);var inp=$('input',hit);inp.focus();say(hit.dataset.label+'. '+(inp.dataset.field==='size'?'Ketik angka lalu Enter.':'Ketik nama huruf lalu Enter.'));return;}
+  tips.buf=nb;
+  if(kind==='tab'){showTab(hit.id.slice(4),true);closeMenus();renderTips();announceTips(nb);}
+  else if(kind==='menu'){var isT=openMenu(hit,true);renderTips();announceTips(nb,isT?'Ukuran 1 kolom, 1 baris. '+GRIDHELP+' ':'');}
+}
+function tipKey(e){
+  var k=e.key;
+  if(k==='Escape'||k==='Backspace'){
+    e.preventDefault();e.stopPropagation();tipPend='';
+    if(tips.buf){tips.buf=tips.buf.slice(0,-1);while(tips.buf&&!LAB[tips.buf])tips.buf=tips.buf.slice(0,-1);closeMenus();
+      var tb=tabByPath(tips.buf);if(tb)showTab(tb.id,true);
+      renderTips();say((LAB[tips.buf]||'Ribbon')+'. '+optionsText(tips.buf)+'.');}
+    else{exitTips();say('Keluar dari ribbon.');}
+    return true;}
+  if(k.length!==1||e.ctrlKey||e.metaKey)return false;
+  e.preventDefault();e.stopPropagation();
+  var nb=(tipPend||tips.buf)+k.toUpperCase();
+  if(tipPend)nb=tipPend+k.toUpperCase();else nb=tips.buf+k.toUpperCase();
+  var hit=$$('[data-path]').filter(function(el){return el.dataset.path===nb&&el.dataset.show===tips.buf&&visibleEl(el);})[0];
+  if(hit){tipPend='';activateHit(hit,nb);return true;}
+  var more=$$('[data-path]').some(function(el){return el.dataset.path.indexOf(nb)===0&&el.dataset.show===tips.buf&&visibleEl(el);});
+  if(more){tipPend=nb;return true;}
+  tipPend='';
+  if(/^J/.test(nb)){say('Tab Table Design dan Table Layout hanya tersedia saat kursor di dalam tabel.');return true;}
+  say('Tidak ada pintasan '+nb+'.');return true;
+}
+document.addEventListener('keydown',function(e){
+  if(dlgOpen)return;
+  if(e.key==='Alt'){if(!e.repeat){altDown=true;altUsed=false;}return;}
+  if(altDown)altUsed=true;
+  if(tips.on){if(tipKey(e))return;exitTips(true,true);}
+},true);
+document.addEventListener('keyup',function(e){
+  if(e.key==='Alt'){
+    if(altDown&&!altUsed&&!dlgOpen){e.preventDefault();if(tips.on){exitTips();say('Keluar dari ribbon.');}else enterTips();}
+    altDown=false;
+  }
+},true);
+
+/* ---------- keyboard in the document ---------- */
+ed.addEventListener('beforeinput',function(e){if(e.inputType==='insertParagraph'||e.inputType==='insertLineBreak')e.preventDefault();});
+ed.addEventListener('paste',function(e){e.preventDefault();var t=((e.clipboardData||window.clipboardData).getData('text/plain')||'').replace(/[\r\n\t]+/g,' ').trim();if(t)document.execCommand('insertText',false,t);});
+ed.addEventListener('drop',function(e){e.preventDefault();});
+ed.addEventListener('input',function(){fixCells();});
+function submit(){try{if(PAR&&PAR.edSubmit)PAR.edSubmit();}catch(e){}}
+ed.addEventListener('keydown',function(e){
+  var k=e.key;
+  if(k==='Enter'){e.preventDefault();submit();return;}
+  if(k==='Tab'){
+    var c=ctx(getSelection().rangeCount?getSelection().getRangeAt(0):null);
+    if(!c)return;
+    e.preventDefault();keyCount();
+    var cells=$$('td',c.tb),i=cells.indexOf(c.td);
+    if(!e.shiftKey){
+      if(i===cells.length-1){saveSel();addRow(true);return;}
+      caretIn(cells[i+1]);
+    }else{
+      if(i===0){say('Sudah di sel pertama.');return;}
+      caretIn(cells[i-1]);
+    }
+    return;
+  }
+  if((k==='ArrowDown'||k==='ArrowUp')&&!e.shiftKey&&!e.ctrlKey&&!e.altKey&&!e.metaKey){
+    var c2=ctx(getSelection().rangeCount?getSelection().getRangeAt(0):null);
+    if(c2){var rows2=$$('tr',c2.tb),to=rows2[c2.ri+(k==='ArrowDown'?1:-1)];
+      if(to&&$$('td',to)[c2.ci]){e.preventDefault();keyCount();caretIn($$('td',to)[c2.ci]);say('Baris '+(rows2.indexOf(to)+1)+', kolom '+(c2.ci+1)+'.');return;}}
+  }
+  var dig=function(n){return k===n||e.code==='Digit'+n||e.code==='Numpad'+n;};
+  if(e.ctrlKey&&e.altKey&&!e.shiftKey){
+    for(var n=1;n<=3;n++){if(dig(String(n))){e.preventDefault();saveSel();keyCount();style(n);return;}}
+    return;
+  }
+  if(e.ctrlKey&&!e.altKey&&!e.metaKey){
+    var lk=k.toLowerCase(),m={b:'bold',i:'italic',u:'underline'},a={l:'left',e:'center',r:'right',j:'justify'};
+    if(e.shiftKey&&(k==='>'||k==='.')){e.preventDefault();saveSel();keyCount();stepSize(1);}
+    else if(e.shiftKey&&(k==='<'||k===',')){e.preventDefault();saveSel();keyCount();stepSize(-1);}
+    else if(k===']'){e.preventDefault();saveSel();keyCount();setSize(sizeAt()+1);}
+    else if(k==='['){e.preventDefault();saveSel();keyCount();setSize(Math.max(1,sizeAt()-1));}
+    else if(!e.shiftKey&&dig('1')){e.preventDefault();saveSel();keyCount();spacing(1,'1,0');}
+    else if(!e.shiftKey&&dig('2')){e.preventDefault();saveSel();keyCount();spacing(2,'2,0');}
+    else if(!e.shiftKey&&dig('5')){e.preventDefault();saveSel();keyCount();spacing(1.5,'1,5');}
+    else if(m[lk]&&!e.shiftKey){e.preventDefault();saveSel();keyCount();formatSel(m[lk]);}
+    else if(a[lk]&&!e.shiftKey){e.preventDefault();saveSel();keyCount();align(a[lk]);}
+    return;
+  }
+  if(k.length===1||k==='Backspace'||k==='Delete')keyCount();
+});
+/* game keys (also work from the ribbon) */
+document.addEventListener('keydown',function(e){
+  if(dlgOpen||tips.on||e.defaultPrevented)return;
+  var k=e.key;
+  if(!PAR)return;
+  try{
+    if(k==='F2'){e.preventDefault();PAR.edQOpen();}
+    else if(k==='F3'){e.preventDefault();PAR.edStatus();}
+    else if(k==='F4'){e.preventDefault();say(describeNow());}
+    else if(k==='F7'){e.preventDefault();statusText();}
+    else if(k==='F8'){e.preventDefault();PAR.wtHint();}
+    else if(k==='Escape'){e.preventDefault();PAR.edPause();}
+  }catch(x){}
+});
+
+/* ---------- state, position, status ---------- */
+var lastCell=null,tmr=0;
+var TOG={bold:'bold',italic:'italic',underline:'underline',strike:'strikeThrough',sub:'subscript',sup:'superscript'};
+var ALN={left:'rata kiri',start:'rata kiri',center:'rata tengah',right:'rata kanan',end:'rata kanan',justify:'rata kiri dan kanan'};
+function blockOf(){var n=nodeEl((saved||{}).startContainer);while(n&&n!==ed&&!/^(P|H1|H2|H3|LI|TD|DIV)$/.test(n.tagName))n=n.parentElement;return n&&n!==ed?n:null;}
+function alignAt(){var b=blockOf();return b?getComputedStyle(b).textAlign:'left';}
+function refreshState(){
+  Object.keys(TOG).forEach(function(c){var b=$('[data-cmd='+c+']');if(!b)return;var v=false;try{v=document.queryCommandState(TOG[c])}catch(x){}b.setAttribute('aria-pressed',v);});
+  var f=$('#f-size');if(f&&document.activeElement!==f)f.value=String(sizeAt()).replace('.',',');
+  var c=ctx();$('#status').textContent=(c?'Tabel: baris '+(c.ri+1)+' dari '+c.nr+', kolom '+(c.ci+1)+' dari '+c.nc:'Di luar tabel')+' | Huruf '+sizeAt();
+}
+function statusText(){
+  var r=getSelection().rangeCount?getSelection().getRangeAt(0):null,c=ctx(r);
+  var fm=['ukuran huruf '+sizeAt()];if(qs('bold'))fm.push('tebal');if(qs('italic'))fm.push('miring');if(qs('underline'))fm.push('garis bawah');fm.push(ALN[alignAt()]||'rata kiri');
+  say((c?'Kursor di tabel, baris '+(c.ri+1)+' dari '+c.nr+', kolom '+(c.ci+1)+' dari '+c.nc+'.':'Kursor di luar tabel.')+' Format: '+fm.join(', ')+'.');
+}
+document.addEventListener('selectionchange',function(){
+  var s=getSelection();if(!s.rangeCount||!inEd(s.anchorNode))return;
+  saveSel();clearTimeout(tmr);tmr=setTimeout(function(){
+    var c=ctx(),was=!tabEl('dt').hidden;
+    tabEl('dt').hidden=!c;tabEl('tl').hidden=!c;
+    var curTab=TABS.filter(function(x){return tabEl(x).getAttribute('aria-selected')==='true'})[0];
+    if(!c&&was&&/^(dt|tl)$/.test(curTab))showTab('h',false);
+    if(c&&!was){if(!skipEnter)say('Masuk tabel '+dims(c.tb)+'. Tab Table Design dan Table Layout tersedia: Alt, J, T atau Alt, J, L.');skipEnter=false;}
+    else if(!c&&was){say('Keluar dari tabel.');}
+    else if(c&&c.td!==lastCell){say('Baris '+(c.ri+1)+', kolom '+(c.ci+1)+'.');}
+    lastCell=c?c.td:null;refreshState();
+  },90);
+});
+
+/* ---------- snapshot for the game (read by the main page) ---------- */
+function norm(t){return (t||'').replace(/\u200b/g,'').replace(/\s+/g,' ').trim();}
+function sizeSet(el){
+  var tw=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),n,out=[];
+  while((n=tw.nextNode())){if(blank(n.nodeValue))continue;var v=ptOf(n.parentElement);if(out.indexOf(v)<0)out.push(v);}
+  return out.length===0?ptOf(el):(out.length===1?out[0]:'mix');
+}
+function alignKey(el){var a=getComputedStyle(el).textAlign;return a==='center'?'c':(a==='right'||a==='end')?'r':a==='justify'?'j':'l';}
+function snapshot(){
+  var out=[];
+  $$(':scope > *',ed).forEach(function(el){
+    if(el.tagName==='TABLE'){
+      out.push({t:'t',rows:$$('tr',el).map(function(tr){return $$('td',tr).map(function(td){
+        var v=td.style.verticalAlign;
+        return {x:norm(td.textContent),b:attrOf(td,'b'),i:attrOf(td,'i'),u:attrOf(td,'u'),a:alignKey(td),z:sizeSet(td),v:v==='middle'?'m':(v==='bottom'?'b':'t')};
+      });})});
+    }else{
+      var h=parseInt(el.getAttribute('data-h')||'0',10)||(/^H[1-3]$/.test(el.tagName)?parseInt(el.tagName.charAt(1),10):0),lh=parseFloat(el.style.lineHeight);
+      out.push({t:'p',x:norm(el.textContent),b:attrOf(el,'b'),i:attrOf(el,'i'),u:attrOf(el,'u'),a:alignKey(el),z:sizeSet(el),h:h,l:isNaN(lh)?1.15:lh});
+    }
+  });
+  return out;
+}
+function describeNow(){try{return PAR&&PAR.wtDescribe?PAR.wtDescribe(snapshot()):'Dokumen.';}catch(e){return 'Dokumen.';}}
+
+/* ---------- API for the main page ---------- */
+var EMB={
+  load:function(html){
+    closeMenus();exitTips(true);ed.innerHTML=html||'<p><br></p>';fixCells();
+    tabEl('dt').hidden=true;tabEl('tl').hidden=true;showTab('h',false);lastCell=null;skipEnter=false;
+    var f=ed.firstElementChild;if(f){var r=document.createRange();r.selectNodeContents(f);r.collapse(true);saved=r;}else saved=null;
+    refreshState();
+  },
+  focusDoc:function(){try{window.focus();}catch(e){}restoreSel();ed.focus();},
+  setEditable:function(on){ed.setAttribute('contenteditable',on?'true':'false');document.querySelector('.word').inert=!on;if(!on){closeMenus();exitTips(true);}},
+  snapshot:snapshot,
+  setZoom:function(z){document.documentElement.style.fontSize=(z*100)+'%';},
+  _t:{CMD:CMD,caretIn:caretIn,selRange:selRange,ctx:ctx,setSize:setSize,insertTable:insertTable,ed:ed,say:say,saveSel:saveSel,
+      selCell:selCell,selRow:selRow,selCol:selCol,selTable:selTable,formatSel:formatSel,align:align,vAlign:vAlign,style:style,spacing:spacing}
+};
+window.__wt=EMB;
+try{var z=parseFloat((location.search.match(/[?&]z=([0-9.]+)/)||[])[1]);if(z>0)EMB.setZoom(z);}catch(e){}
+window.addEventListener('message',function(e){if(e.data&&e.data.zoom)EMB.setZoom(e.data.zoom);});
+})();
+</script>
+</body>
+</html>
