@@ -170,7 +170,7 @@ setTimeout(()=>{steps(from,n,dir);for(let j=1;j<=n;j++)setTimeout(()=>{p.vis=sq(
 setTimeout(()=>{delete p.vis;p.pos=sq(n);if(lw)p.money+=200;draw();busy=false;window.walking=false;const t2=`${lw?`${p.name} melewati Start dan mendapat ${rp(200)}. `:''}${p.name} tiba di ${S[p.pos].n}.`;say(t2);land(p,t2,n)},n*220+350)},600)}
 let jbP=null;function jailLoad(){if(jbP)return jbP;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();jbP=Promise.all(['mobil_polisi.mp3','gerbang_penjara.mp3'].map(f=>fetch('audio/'+f).then(r=>r.ok?r.arrayBuffer():Promise.reject()).then(b=>new Promise((ok,no)=>ac.decodeAudioData(b,ok,no)))));jbP.catch(()=>{jbP=null})}catch(e){jbP=Promise.resolve(null)}return jbP}
 ['click','keydown'].forEach(ev=>addEventListener(ev,()=>{try{jailLoad()}catch(e){}},{once:true}));
-function jailSnd(noBc){if(!noBc)sndAll('@jail');try{jailLoad().then(r=>{if(!r)return;ac.resume();let t=ac.currentTime+.05;r.forEach(d=>{const x=ac.createBufferSource();x.buffer=d;x.connect(ac.destination);x.start(t);t+=d.duration})}).catch(()=>{})}catch(e){}}
+function jailSnd(noBc){if(!noBc)sndAll('@jail');try{jailLoad().then(r=>{if(!r)return;ac.resume();let t=ac.currentTime+.05;r.forEach(d=>{const x=ac.createBufferSource();x.buffer=d;const gn=ac.createGain();gn.gain.value=.3;x.connect(gn);gn.connect(ac.destination);x.start(t);t+=d.duration})}).catch(()=>{})}catch(e){}}
 function jail(p){p.pos=10;p.jail=1;p.jq=0;p.again=false;jailSnd()}
 function move(p,n){if(p.pos+n>=40)p.money+=200;p.pos=(p.pos+n)%40}
 let ac,stepBuf=null,stepTried=false;
@@ -1637,7 +1637,7 @@ if(e.key.toLowerCase()!='c'||e.ctrlKey||e.altKey||e.metaKey||e.repeat||(/INPUT|T
 if(guest){const r=$$('.p')[seat],m=r&&r.textContent.match(/Rp[\d.]+/);tellNow(m?`Uang Anda ${m[0]}.`:'Anda sudah bangkrut.')}else if(P.length){const p=P[0];tellNow(p.out?'Anda sudah bangkrut.':`Uang Anda ${rp(p.money)}.`)}},true);
 </script>
 <script>
-function sfx(f){new Audio('audio/'+f).play().catch(()=>{});if(!/pemenang/.test(f))sndAll(f)}
+function sfx(f){const au=new Audio('audio/'+f);if(/bangun_rumah/.test(f))au.volume=.3;au.play().catch(()=>{});if(!/pemenang/.test(f))sndAll(f)}
 function card(title,m,done){busy=true;sfx('transision.mp3');setTimeout(()=>{ask('Kartu '+title,`<div class="card" role="group" aria-label="Kartu ${title}">${title=='Kesempatan'?'❓':'💰'}<p class="kartu">${m}</p></div>`,[]);const opp=isOpp(turn),isi='Kartu '+title+(opp?' untuk '+P[turn].name:'')+'. '+m;if(!opp)logMsg('Kartu '+title+' untuk '+P[turn].name+'. '+m);setTimeout(()=>opp?say(isi):tellNow(isi),300);setTimeout(()=>{$('#dlg').close();busy=false;done()},Math.min(12000,5000+m.length*70))},900)}
 document.head.insertAdjacentHTML('beforeend','<style>#dice{font-size:96px;line-height:1.1}.card{font-size:48px;text-align:center;border:4px dashed var(--gold);border-radius:14px;padding:16px;animation:flip .5s}.card p{font-size:20px}@keyframes flip{from{transform:rotateY(90deg)}}</style>');
 setInterval(()=>{if(guest||!P.length||window.walking)return;P.forEach(p=>{if(p.prev!=null&&p.money!==p.prev)sndMoney(p.money<p.prev?'pembayaran.mp3':'mendapatkan_uang.mp3');p.prev=p.money})},200);

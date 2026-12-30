@@ -293,7 +293,7 @@ function validasiMain(G,i,ids){
   if(cs.length!==1||cs[0].t!==G.pend.t)return {err:'Anda hanya bisa melawan dengan satu kartu '+JENIS[G.pend.t]+', atau mengambil '+G.pend.n+' kartu.'};
   return {ok:true,jenis:'satu',cs};
  }
- if(G.phase==='drawn'){if(cs.length!==1||cs[0].id!==G.drawn)return {err:'Setelah mengambil kartu, Anda hanya boleh memainkan kartu yang baru diambil atau melewati giliran.'}}
+ if(G.phase==='drawn'){if(cs.length!==1||(cs[0].id!==G.drawn&&cs[0].t!=='f'))return {err:'Setelah mengambil kartu, Anda hanya boleh memainkan kartu yang baru diambil, kartu Plus Empat, atau melewati giliran.'}}
  if(cs.length===1){
   if(!bisaMain(G,cs[0]))return {err:'Kartu '+labelKartu(cs[0])+' tidak cocok dengan '+labelKartu(top(G))+(top(G).c?'':' warna '+WARNA[G.color])+'.'};
   return {ok:true,jenis:'satu',cs};
@@ -358,7 +358,7 @@ function main(G,i,ids,o){
   return {ok:true};
  }
  G.turn=berikut(G,i,lompat);
- if(G.pend){G.phase='pend';autoPend(G)}
+ if(G.pend)G.phase='pend';
  else G.phase='turn';
  return {ok:true};
 }
@@ -366,14 +366,14 @@ function main(G,i,ids,o){
 function autoPend(G){
  let guard=0;
  while(G.phase==='pend'&&G.pend&&guard++<20){
-  const t=G.turn;if(G.players[t].hand.some(c=>c.t===G.pend.t))return;
+  const t=G.turn;if(G.players[t].hand.some(c=>c.t===G.pend.t||c.t==='f'))return;
   ambilTumpuk(G,t,true);
  }
 }
 function ambilTumpuk(G,i,otomatis){
  if(G.phase!=='pend'||!G.pend||G.turn!==i)return {err:'Tidak ada tumpukan kartu yang harus Anda ambil.'};
  const n=G.pend.n,t=G.pend.t,k=tarik(G,i,n);
- log(G,nama(G,i)+(otomatis?' tidak punya kartu '+JENIS[t]+', jadi wajib mengambil ':' memilih mengambil ')+k+' kartu dan dilewati.');
+ log(G,nama(G,i)+(otomatis?' tidak punya kartu '+JENIS[t]+(t==='f'?'':' atau Plus Empat')+', jadi wajib mengambil ':' memilih mengambil ')+k+' kartu dan dilewati.');
  sfx(G,'jawaban_salah.mp3');
  G.pend=null;G.drawn=null;if(!otomatis)G.unoMiss=null;
  G.phase='turn';G.turn=berikut(G,i);hitungPutaran(G);
@@ -946,7 +946,7 @@ function renderDlg(){const v=V;
  if(v.phase==='pend'&&v.pend&&v.turn===v.me){
   if(/^t/.test(dlgKey)&&!$('#box').hidden)return;
   const jn=U.JENIS[v.pend.t],n=v.pend.n,seen={},opsi=v.hand.filter(c=>c.t===v.pend.t&&!seen[U.labelKartu(c)]&&(seen[U.labelKartu(c)]=1));
-  const d=showDlg('pend'+v.pend.t+n+'_'+v.tc,'<h2>Anda terkena '+esc(jn)+'</h2><p>Tumpukan sekarang '+n+' kartu. Anda boleh melawan dengan satu kartu '+esc(jn)+', maka pemain berikutnya yang terkena tumpukan '+(n+(v.pend.t==='d'?2:4))+' kartu. Atau ambil '+n+' kartu dan giliran Anda dilewati.</p>'+opsi.map(c=>'<button class="opt p" data-id="'+c.id+'">Lawan dengan '+esc(U.labelKartu(c))+'</button>').join('')+'<button class="opt" id="pd-ambil">Ambil '+n+' kartu</button>','[data-id]');
+  const d=showDlg('pend'+v.pend.t+n+'_'+v.tc,'<h2>Anda terkena '+esc(jn)+'</h2><p>Tumpukan sekarang '+n+' kartu. '+(opsi.length?'Anda boleh melawan dengan satu kartu '+esc(jn)+', maka pemain berikutnya yang terkena tumpukan '+(n+(v.pend.t==='d'?2:4))+' kartu. Atau ambil '+n+' kartu.':'Anda tidak punya kartu '+esc(jn)+', jadi Anda harus mengambil '+n+' kartu.')+' Setelah mengambil, giliran Anda dilewati.</p>'+opsi.map(c=>'<button class="opt p" data-id="'+c.id+'">Lawan dengan '+esc(U.labelKartu(c))+'</button>').join('')+'<button class="opt" id="pd-ambil">Ambil '+n+' kartu</button>','[data-id]');
   d.querySelectorAll('[data-id]').forEach(b=>b.onclick=()=>{closeDlg();jalankanIds([+b.dataset.id])});
   d.querySelector('#pd-ambil').onclick=()=>{closeDlg();act({k:'draw'})};return}
  if(v.phase==='counter'&&v.ctr&&v.ctr.tunggu.includes(v.me)){const s=U.SENJATA[v.ctr.tipe];
